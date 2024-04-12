@@ -1,0 +1,43 @@
+<?php
+
+namespace DummyNamespace;
+
+use App\Models\#Modelo#;
+use App\Services\#Modelo#Services;
+use Livewire\Attributes\Validate;
+use Livewire\Form;
+
+class DummyClass extends Form
+{
+    #[Validate('required', as: 'Nombre del #modelo#',  message: 'El :attribute Es Obligatorio')]
+    public $nombre;
+    public $descripcion;
+
+    public $editId = null;
+    public ?#Modelo# $modelItem = null;
+
+    public function save()
+    {
+        $this->validate();
+
+        $data = [
+            'id' => $this->editId,
+            'nombre' => $this->nombre,
+            'descripcion' => $this->descripcion
+        ];
+
+        $resp = #Modelo#Services::upsert($data);
+
+        $this->reset();
+
+        return $resp;
+    }
+
+    public function set#Modelo#(?#Modelo# $modelItem = null)
+    {
+        $this->modelItem = $modelItem;
+        $this->editId = $modelItem->id;
+        $this->nombre = $modelItem->nombre;
+        $this->descripcion = $modelItem->descripcion;
+    }
+}
