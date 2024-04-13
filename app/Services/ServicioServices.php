@@ -10,7 +10,7 @@ use Livewire\WithPagination;
 
 class ServicioServices
 {
-    use WithPagination;
+    // use WithPagination;
 
     /**
      * Create a new service instance.
