@@ -49,8 +49,8 @@
             @keydown.enter="$wire.drawer = false" />
 
         <x-slot:actions>
-            <x-button label="Reset" icon="o-x-mark" wire:click="clear" spinner />
-            <x-button label="Done" icon="o-check" class="btn-primary" @click="$wire.drawer = false" />
+            <x-button label="Reiniciar" icon="o-x-mark" wire:click="clear" spinner />
+            <x-button label="Hecho" icon="o-check" class="btn-primary" @click="$wire.drawer = false" />
         </x-slot:actions>
     </x-drawer>
 

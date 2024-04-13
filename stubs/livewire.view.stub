@@ -21,16 +21,14 @@
 
     <!-- TABLE  -->
     <x-card>
-        <x-button label="Nuevo"
-            @click="Livewire.dispatch('openModal', { component: '$CLASS_NAME$s-modal', arguments: { title: '$CLASS_NAME$Cap' }})"
-            responsive icon="o-document-plus" class="btn-primary" />
+        <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()" />
 
         <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
             @scope('actions', $item)
                 <div class="flex justify-items-end">
-                    <x-button
-                        @click="Livewire.dispatch('openModal', { component: '$CLASS_NAME$lc-modal', arguments: { title: '$CLASS_NAME$Cap', $CLASS_NAME$obj: {{ $item->id }} }})"
-                        responsive icon="o-pencil-square" class="btn-ghost btn-sm text-green-500" />
+                    <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})" spinner
+                        class="btn-ghost btn-sm text-green-500" />
+
                     <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})" spinner
                         class="btn-ghost btn-sm text-red-500" />
                 </div>
@@ -43,12 +41,12 @@
         <x-input placeholder="Buscar..." wire:model.live.debounce="search" icon="o-magnifying-glass" @keydown.enter="$wire.drawer = false" />
 
         <x-slot:actions>
-            <x-button label="Reset" icon="o-x-mark" wire:click="clear" spinner />
-            <x-button label="Done" icon="o-check" class="btn-primary" @click="$wire.drawer = false" />
+            <x-button label="Reiniciar" icon="o-x-mark" wire:click="clear" spinner />
+            <x-button label="Hecho" icon="o-check" class="btn-primary" @click="$wire.drawer = false" />
         </x-slot:actions>
     </x-drawer>
 
-    <x-modal wire:model="openmodaldelete" title="¿Desea Eliminar?">
+    <x-modal wire:model="openmodaldelete" title="¿Desea Eliminar?" class="backdrop-blur">
         <div>Click "Cancelar" or presione ESC para salir.
         </div>
 

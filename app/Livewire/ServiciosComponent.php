@@ -46,7 +46,7 @@ class ServiciosComponent extends Component
 
     protected $listeners = ['resetComponent'];
 
-    //Prueba de modal
+    //Para controlar el modal de creación y edición
     public $openmodalcreate = false;
     public $idEdit = null;
     public $idmodalcreate;
@@ -62,6 +62,7 @@ class ServiciosComponent extends Component
         $this->idEdit = $id;
         $this->openModalCreate();
     }
+    //Fin Para controlar el modal de creación y edición
 
     public function mount()
     {
