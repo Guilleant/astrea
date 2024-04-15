@@ -55,4 +55,6 @@
             <x-button label="Confirmar" class="btn-ghost bg-error" spinner @click="$wire.confirmDelete()" />
         </x-slot:actions>
     </x-modal>
+
+    @livewire('modals.$CLASS_NAME$-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
 </div>

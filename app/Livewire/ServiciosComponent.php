@@ -126,11 +126,11 @@ class ServiciosComponent extends Component
         return  ServicioServices::paginate($this->search, $this->sortBy, $this->numItems);
     }
 
-    public function updatedSortBy()
-    {
-        $this->sortBy['direction'] == 'desc' ? 'asc' : 'desc';
-        $this->resetPage();
-    }
+    // public function updatedSortBy()
+    // {
+    //     $this->sortBy['direction'] == 'desc' ? 'asc' : 'desc';
+    //     $this->resetPage();
+    // }
 
     public function updatedSearch()
     {
