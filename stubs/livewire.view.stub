@@ -1,6 +1,6 @@
 <div>
     <!-- HEADER -->
-    <x-header title="$CLASS_NAME$Cap" separator progress-indicator>
+    <x-header title="$CLASS_NAME$" separator progress-indicator>
         <x-slot:middle class="!justify-end">
             <div class="flex flex-col gap-4 sm:flex-row justify-end">
                 <div>
@@ -56,5 +56,5 @@
         </x-slot:actions>
     </x-modal>
 
-    @livewire('modals.$CLASS_NAME$-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
+    @livewire('modals.$VIEW_MODAL_NAME$-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
 </div>

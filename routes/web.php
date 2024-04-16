@@ -13,4 +13,9 @@ Volt::route('/', 'users.index');
 
 Route::get('servicios', ServiciosComponent::class)->name('servicios');
 
-Route::get('documentos', DocumentoComponent::class)->name('documentos');
+// Route::get('documentos', DocumentoComponent::class)->name('documentos');
+
+// Route::get('pruebas', function () {
+//     dd(base_path('app/Livewire//DocumentosComponent.php'));
+//     dd(file_get_contents(base_path('app/Livewire//DocumentosComponent.php')));
+// })->name('pruebas');
