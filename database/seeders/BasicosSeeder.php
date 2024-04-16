@@ -20,10 +20,10 @@ class BasicosSeeder extends Seeder
 
             DB::table('servicios')->truncate();
             $data = array(
-                ['id' => 1, 'nombre' => 'Rent to Rent', 'descripcion' => 'Arrendar para arrendar'],
-                ['id' => 2, 'nombre' => 'Buy to Rent', 'descripcion' => 'Comprar, modificar para arrendar'],
-                ['id' => 3, 'nombre' => 'Buy to Sell', 'descripcion' => 'Comprar, adecuar y vender'],
-                ['id' => 4, 'nombre' => 'Remodel to Rent', 'descripcion' => 'Remodelar para que el propietario arriende'],
+                ['id' => 1, 'nombre' => 'Rent to Rent', 'descripcion' => 'Arrendar para arrendar', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 2, 'nombre' => 'Buy to Rent', 'descripcion' => 'Comprar, modificar para arrendar', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 3, 'nombre' => 'Buy to Sell', 'descripcion' => 'Comprar, adecuar y vender', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 4, 'nombre' => 'Remodel to Rent', 'descripcion' => 'Remodelar para que el propietario arriende', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
             );
             DB::table('servicios')->insert($data);
 

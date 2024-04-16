@@ -46,6 +46,24 @@ class ServiciosComponent extends Component
 
     protected $listeners = ['resetComponent'];
 
+    //Para controlar el modal de creación y edición
+    public $openmodalcreate = false;
+    public $idEdit = null;
+    public $idmodalcreate;
+
+    public function openModalCreate()
+    {
+        $this->openmodalcreate = true;
+        $this->idmodalcreate = rand();
+    }
+
+    public function edit($id)
+    {
+        $this->idEdit = $id;
+        $this->openModalCreate();
+    }
+    //Fin Para controlar el modal de creación y edición
+
     public function mount()
     {
         $this->headers = $this->headers();
@@ -61,7 +79,7 @@ class ServiciosComponent extends Component
     // Clear filters
     public function clear(): void
     {
-        $this->reset();
+        $this->reset(['search', 'drawer']);
         $this->success('Filtros limpiados.', position: 'toast-bottom');
     }
 
@@ -108,11 +126,11 @@ class ServiciosComponent extends Component
         return  ServicioServices::paginate($this->search, $this->sortBy, $this->numItems);
     }
 
-    public function updatedSortBy()
-    {
-        $this->sortBy['direction'] == 'desc' ? 'asc' : 'desc';
-        $this->resetPage();
-    }
+    // public function updatedSortBy()
+    // {
+    //     $this->sortBy['direction'] == 'desc' ? 'asc' : 'desc';
+    //     $this->resetPage();
+    // }
 
     public function updatedSearch()
     {
@@ -126,6 +144,7 @@ class ServiciosComponent extends Component
 
     public function resetComponent()
     {
-        $this->resetPage();
+        $this->openmodalcreate = false;
+        $this->render();
     }
 }

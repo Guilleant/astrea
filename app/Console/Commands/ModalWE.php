@@ -160,7 +160,7 @@ class ModalWE extends Command
 
     public function getSourceFilePathView()
     {
-        return base_path('resources/views/modalwes') . '/' . strtolower($this->getSingularClassName($this->argument('name'))) . '-modal.blade.php';
+        return base_path('resources/views/livewire/modalwes') . '/' . strtolower($this->getSingularClassName($this->argument('name'))) . '-modal.blade.php';
     }
 
     /**

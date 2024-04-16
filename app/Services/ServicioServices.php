@@ -3,14 +3,11 @@
 namespace App\Services;
 
 use App\Models\Servicio;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Livewire\WithPagination;
-
 
 class ServicioServices
 {
-    use WithPagination;
+    // use WithPagination;
 
     /**
      * Create a new service instance.
@@ -70,7 +67,14 @@ class ServicioServices
 
     public static function paginate($search, $sortBy, $numItems = 3)
     {
+        // $query = Servicio::query();
+
+        // foreach ($sortBy as $criteria) {
+        //     $query->orderBy($criteria['column'], $criteria['direction']);
+        // }
+
         return Servicio::orderBy($sortBy['column'], $sortBy['direction'])
+            // return $query
             ->where('nombre', 'like', '%' . $search . '%')
             ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
