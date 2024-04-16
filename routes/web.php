@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\DocumentoComponent;
+use App\Livewire\PreferenciasComponent;
 use App\Livewire\ServiciosComponent;
 use App\Models\Servicio;
 use App\Models\User;
@@ -14,3 +15,4 @@ Volt::route('/', 'users.index');
 Route::get('servicios', ServiciosComponent::class)->name('servicios');
 
 Route::get('documentos', DocumentoComponent::class)->name('documentos');
+Route::get('preferencias', PreferenciasComponent::class)->name('documentos');
