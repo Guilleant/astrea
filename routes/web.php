@@ -1,7 +1,7 @@
 <?php
 
 use App\Livewire\CategoriaComponent;
-use App\Livewire\DocumentoComponent;
+// use App\Livewire\DocumentoComponent;
 use App\Livewire\GrupoComponent;
 use App\Livewire\ServiciosComponent;
 use App\Models\Servicio;
@@ -15,7 +15,7 @@ Volt::route('/', 'users.index');
 
 Route::get('servicios', ServiciosComponent::class)->name('servicios');
 
-Route::get('documentos', DocumentoComponent::class)->name('documentos');
+// Route::get('documentos', DocumentoComponent::class)->name('documentos');
 
 Route::get('grupos', GrupoComponent::class)->name('grupos');
 

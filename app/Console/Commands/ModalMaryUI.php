@@ -99,9 +99,9 @@ class ModalMaryUI extends Command
         $contents = $this->getSourceFileForm();
         if (!$this->files->exists($path)) {
             $this->files->put($path, $contents);
-            $this->info("File : " . $this->argument('name') . "Form.php created");
+            $this->info("File : " . $this->getSingularClassName($this->argument('name')) . "Form.php created");
         } else {
-            $this->info("File : " . $this->argument('name') . "Form.php already exits");
+            $this->info("File : " . $this->getSingularClassName($this->argument('name')) . "Form.php already exits");
         }
     }
 
@@ -148,6 +148,7 @@ class ModalMaryUI extends Command
         return [
             'NAMESPACE'         => 'App\\Livewire\\Modals',
             'CLASS_NAME'        => $this->getSingularClassName($this->argument('name')),
+            'VIEW_NAME'        => strtolower($this->getSingularClassName($this->argument('name'))),
         ];
     }
 
@@ -216,12 +217,12 @@ class ModalMaryUI extends Command
      */
     public function getSourceFilePath()
     {
-        return base_path('app/Livewire/Modals') . '/' . $this->getSingularClassName($this->argument('name')) . 'ModalComponent.php';
+        return base_path('app/Livewire/Modals') . '/' . $this->argument('name') . 'ModalComponent.php';
     }
 
     public function getSourceFilePathView()
     {
-        return base_path('resources/views/livewire/modals') . '/' . strtolower($this->getSingularClassName($this->argument('name'))) . '-modal-component.blade.php';
+        return base_path('resources/views/livewire/modals') . '/' . strtolower($this->argument('name')) . '-modal-component.blade.php';
     }
 
     public function getSourceFilePathForm()
