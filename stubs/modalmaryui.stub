@@ -35,7 +35,7 @@ class $CLASS_NAME$sModalComponent extends Component
 
     public function render()
     {
-        return view('livewire.$CLASS_NAME$s-modal');
+        return view('livewire.modals.$VIEW_NAME$s-modal-component');
     }
 
     public function save()
