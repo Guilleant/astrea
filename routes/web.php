@@ -1,10 +1,9 @@
 <?php
 
 use App\Livewire\CaracteristicasComponent;
-use App\Livewire\DocumentoComponent;
 use App\Livewire\PreferenciasComponent;
 use App\Livewire\ServiciosComponent;
-use App\Livewire\TypoValoracionsComponent;
+use App\Livewire\TipoValoracionsComponent;
 use App\Models\Servicio;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -18,5 +17,5 @@ Route::get('servicios', ServiciosComponent::class)->name('servicios');
 
 
 Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
-Route::get('typovaloraciones', TypoValoracionsComponent::class)->name('typovaloraciones');
+Route::get('tipovaloraciones', TipoValoracionsComponent::class)->name('tipovaloraciones');
 Route::get('caracteristicas', CaracteristicasComponent::class)->name('caracteristicas');

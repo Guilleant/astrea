@@ -73,7 +73,7 @@ class TipoValoracionsComponent extends Component
     public function render()
     {
         $rows = $this->rows();
-        return view('livewire.typo-valoracions-component', compact('rows'));
+        return view('livewire.tipo-valoracions-component', compact('rows'));
     }
 
     // Clear filters
@@ -113,10 +113,9 @@ class TipoValoracionsComponent extends Component
     public function headers(): array
     {
         return [
-           
+          
             ['key' => 'nombre', 'label' => 'Nombre', 'class' => 'w-64'],
             ['key' => 'descripcion', 'label' => 'Descripción', 'class' => 'w-20']
-            
         ];
     }
 

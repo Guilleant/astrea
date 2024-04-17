@@ -56,5 +56,5 @@
         </x-slot:actions>
     </x-modal>
 
-    @livewire('modals.typo-valoracions-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
+    @livewire('modals.tipovaloracions-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
 </div>

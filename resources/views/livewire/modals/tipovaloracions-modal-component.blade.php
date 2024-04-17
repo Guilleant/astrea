@@ -1,10 +1,11 @@
 <div>
-    <x-modal wire:model="openmodalcreate" title="TypoValoracions" personalWidth="{{ $personalWidth }}"
+    <x-modal wire:model="openmodalcreate" title="TipoValoracions" personalWidth="{{ $personalWidth }}"
         class="backdrop-blur">
         <div class="m-4">
             <x-form wire:submit="save">
-                <x-input label="Tipo de valoración" wire:model="form.nombre" />
-                <x-textarea label="Descripción" wire:model="form.descripcion" placeholder="" hint="" rows="4"/>
+                <x-input label="Nombre" wire:model="form.nombre" />
+                <x-input label="Descripcion" wire:model="form.descripcion" />
+
                 <x-slot:actions>
                     <x-button label="Cancelar" @click="$wire.cancel" />
                     <x-button label="Guardar" class="btn-primary" type="submit" spinner="save" />

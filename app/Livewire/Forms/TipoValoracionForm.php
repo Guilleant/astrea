@@ -23,9 +23,8 @@ class TipoValoracionForm extends Form
 
         $data = [
             'id' => $this->editId,
-            'nombre' =>$this->nombre,
-            'descripcion' =>$this->descripcion
-            
+            'nombre' => $this->nombre,
+'descripcion' => $this->descripcion,
         ];
 
         $resp = TipoValoracionServices::upsert($data);
@@ -35,12 +34,11 @@ class TipoValoracionForm extends Form
         return $resp;
     }
 
-    public function setTypoValoracion(?TipoValoracion $tipovaloracion = null)
+    public function setTipoValoracion(?TipoValoracion $modelItem = null)
     {
-        $this->modelItem = $tipovaloracion;
-        $this->editId = $tipovaloracion->id;
-        $this->nombre = $tipovaloracion->nombre;
-        $this->descripcion = $tipovaloracion->descripcion;
-        
+        $this->modelItem = $modelItem;
+        $this->editId = $modelItem->id;
+        $this->nombre = $modelItem->nombre;
+$this->descripcion = $modelItem->descripcion;
     }
 }

@@ -2,40 +2,40 @@
 
 namespace App\Livewire\Modals;
 
-use App\Livewire\Forms\TypoValoracionForm;
-use App\Models\TypoValoracion;
-use App\Services\TypoValoracionServices;
+use App\Livewire\Forms\TipoValoracionForm;
+use App\Models\TipoValoracion;
+use App\Services\TipoValoracionServices;
 use App\Utils\Globals;
 use Livewire\Component;
 use Mary\Traits\Toast;
 
 
-class TypoValoracionsModalComponent extends Component
+class TipoValoracionsModalComponent extends Component
 {
     use Toast;
 
     public $openmodalcreate = false;
     public $personalWidth = Globals::W_MD;
 
-    public TypoValoracionForm $form;
-    public ?TypoValoracion $modelItem = null;
+    public TipoValoracionForm $form;
+    public ?TipoValoracion $modelItem = null;
 
     public function mount($openmodalcreate, $idEdit = null): void
     {
         $this->$openmodalcreate = $openmodalcreate;
 
         if ($idEdit) {
-            $modelItem = TypoValoracionServices::getById($idEdit);
+            $modelItem = TipoValoracionServices::getById($idEdit);
 
             if ($modelItem && $modelItem->exists) {
-                $this->form->setTypoValoracion($modelItem);
+                $this->form->setTipoValoracion($modelItem);
             }
         }
     }
 
     public function render()
     {
-        return view('livewire.modals.typovaloracions-modal-component');
+        return view('livewire.modals.tipovaloracions-modal-component');
     }
 
     public function save()
