@@ -55,6 +55,9 @@
                     <x-menu-item title="Servicios" icon="o-wifi" link="{{ route('servicios') }}" />
                     <x-menu-item title="Archives" icon="o-archive-box" link="####" />
                 </x-menu-sub>
+                <x-menu-item title="Preferencias" icon="o-adjustments-horizontal" link="{{ route('preferencias') }}" />
+                <x-menu-item title="Tipo de valoraciones" icon="o-star" link="{{ route('typovaloraciones') }}" />
+                <x-menu-item title="Caracteristicas" icon="o-rectangle-stack" link="{{ route('caracteristicas') }}" />
             </x-menu>
         </x-slot:sidebar>
 

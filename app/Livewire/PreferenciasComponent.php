@@ -36,7 +36,7 @@ class PreferenciasComponent extends Component
 
     public bool $drawer = false;
 
-    public array $sortBy = ['column' => 'name', 'direction' => 'asc'];
+    public array $sortBy = ['column' => 'nombre', 'direction' => 'asc'];
 
     public $headers;
 
@@ -112,10 +112,8 @@ class PreferenciasComponent extends Component
     public function headers(): array
     {
         return [
-            ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
-            ['key' => 'name', 'label' => 'Name', 'class' => 'w-64'],
-            ['key' => 'age', 'label' => 'Age', 'class' => 'w-20'],
-            ['key' => 'email', 'label' => 'E-mail', 'sortable' => false]
+            ['key' => 'nombre', 'label' => 'Nombre', 'class' => 'w-64'],
+            ['key' => 'descripcion', 'label' => 'Descripción', 'class' => 'w-20']       
         ];
     }
 

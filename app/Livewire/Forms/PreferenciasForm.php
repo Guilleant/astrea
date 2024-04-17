@@ -9,11 +9,13 @@ use Livewire\Form;
 
 class PreferenciasForm extends Form
 {
-    #[Validate('required', as: 'Nombre del Preferenciass',  message: 'El :attribute Es Obligatorio')]
-    
+    #[Validate('required', as: 'Nombre de la Preferencia',  message: 'El :attribute es Obligatorio')]
+    public $nombre;
+    #[Validate('required', as: 'descripción de la Preferencia',  message: 'La :attribute es Obligatorio')]
+    public $descripcion;
 
     public $editId = null;
-    public ?Preferencia $modelItem = null;
+    public ?Preferencia $preferencia = null;
 
     public function save()
     {
@@ -21,7 +23,9 @@ class PreferenciasForm extends Form
 
         $data = [
             'id' => $this->editId,
-            
+            'nombre'=> $this->nombre ,
+            'descripcion'=> $this->descripcion
+
         ];
 
         $resp = PreferenciaServices::upsert($data);
@@ -31,10 +35,11 @@ class PreferenciasForm extends Form
         return $resp;
     }
 
-    public function setPreferenciass(?Preferencia $modelItem = null)
+    public function setPreferenciass(?Preferencia $preferencia = null)
     {
-        $this->modelItem = $modelItem;
-        $this->editId = $modelItem->id;
-        
+        $this->preferencia = $preferencia;
+        $this->editId = $preferencia->id;
+        $this->nombre = $preferencia->nombre;
+        $this->descripcion = $preferencia->descripcion;
     }
 }
