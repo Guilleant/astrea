@@ -2,12 +2,12 @@
 
 namespace App\Livewire\Forms;
 
-use App\Models\TypoValoracion;
-use App\Services\TypoValoracionServices;
+use App\Models\TipoValoracion;
+use App\Services\TipoValoracionServices;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
-class TypoValoracionForm extends Form
+class TipoValoracionForm extends Form
 {
     #[Validate('required', as: 'nombre del tipo de valoración',  message: 'El :attribute es obligatorio')]
     public $nombre;
@@ -15,7 +15,7 @@ class TypoValoracionForm extends Form
     public $descripcion;
 
     public $editId = null;
-    public ?TypoValoracion $modelItem = null;
+    public ?TipoValoracion $modelItem = null;
 
     public function save()
     {
@@ -28,14 +28,14 @@ class TypoValoracionForm extends Form
             
         ];
 
-        $resp = TypoValoracionServices::upsert($data);
+        $resp = TipoValoracionServices::upsert($data);
 
         $this->reset();
 
         return $resp;
     }
 
-    public function setTypoValoracion(?TypoValoracion $tipovaloracion = null)
+    public function setTypoValoracion(?TipoValoracion $tipovaloracion = null)
     {
         $this->modelItem = $tipovaloracion;
         $this->editId = $tipovaloracion->id;

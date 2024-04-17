@@ -2,13 +2,13 @@
 
 namespace App\Livewire;
 
-use App\Services\TypoValoracionServices;
+use App\Services\TipoValoracionServices;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Mary\Traits\Toast;
 
-class TypoValoracionsComponent extends Component
+class TipoValoracionsComponent extends Component
 {
     use WithPagination;
     use Toast;
@@ -98,7 +98,7 @@ class TypoValoracionsComponent extends Component
 
     public function confirmDelete(): void
     {
-        $resp = TypoValoracionServices::delete($this->idDelete);
+        $resp = TipoValoracionServices::delete($this->idDelete);
 
         if ($resp->getStatusCode() == 200) {
             $this->warning("Eliminado", position: 'toast-bottom');
@@ -125,7 +125,7 @@ class TypoValoracionsComponent extends Component
      */
     public function rows(): LengthAwarePaginator
     {
-        return  TypoValoracionServices::paginate($this->search, $this->sortBy, $this->numItems);
+        return  TipoValoracionServices::paginate($this->search, $this->sortBy, $this->numItems);
     }
 
     public function updatedSortBy()

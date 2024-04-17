@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f32aaf043280e7e796f1bb3793eafc55",
+    "content-hash": "721e867a8e5c12c081ffd1ddd1aaa7eb",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -3783,17 +3783,11 @@
         },
         {
             "name": "robsontenorio/mary",
-            "version": "1.26.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/robsontenorio/mary.git",
-                "reference": "cd060d65e86555f2794e7a39970274ee8cb6fdca"
-            },
+            "version": "dev-luisklcs-dev",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/robsontenorio/mary/zipball/cd060d65e86555f2794e7a39970274ee8cb6fdca",
-                "reference": "cd060d65e86555f2794e7a39970274ee8cb6fdca",
-                "shasum": ""
+                "type": "path",
+                "url": "resources/views/components/ui/mary",
+                "reference": "3250db1bcd476a287e29528a2643484c0d644c2e"
             },
             "require": {
                 "blade-ui-kit/blade-heroicons": "^2.3",
@@ -3821,7 +3815,11 @@
                     "Mary\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Mary\\Tests\\": "tests"
+                }
+            },
             "license": [
                 "MIT"
             ],
@@ -3835,11 +3833,11 @@
             "description": "Laravel Blade UI Components for Livewire 3",
             "homepage": "https://mary-ui.com",
             "keywords": [
-                "DaisyUI",
                 "alpinejs",
                 "blade",
                 "blade ui components",
                 "components",
+                "daisyUI",
                 "laravel",
                 "livewire",
                 "livewire 3",
@@ -3856,17 +3854,10 @@
                 "tallstackui",
                 "ui"
             ],
-            "support": {
-                "issues": "https://github.com/robsontenorio/mary/issues",
-                "source": "https://github.com/robsontenorio/mary/tree/1.26.2"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/robsontenorio",
-                    "type": "github"
-                }
-            ],
-            "time": "2024-04-14T21:24:34+00:00"
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "spatie/laravel-package-tools",

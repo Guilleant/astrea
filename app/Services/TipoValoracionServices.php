@@ -2,12 +2,12 @@
 
 namespace App\Services;
 
-use App\Models\TypoValoracion;
+use App\Models\TipoValoracion;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 
 
-class TypoValoracionServices
+class TipoValoracionServices
 {
     use WithPagination;
 
@@ -26,7 +26,7 @@ class TypoValoracionServices
         DB::beginTransaction();
         try {
 
-            $registro = TypoValoracion::updateOrCreate(
+            $registro = TipoValoracion::updateOrCreate(
                 [
                     'id' => $data['id']
                 ],
@@ -39,26 +39,26 @@ class TypoValoracionServices
         }
     }
 
-    public static function getById(int $id): TypoValoracion
+    public static function getById(int $id): TipoValoracion
     {
-        return TypoValoracion::find($id);
+        return TipoValoracion::find($id);
     }
 
     public static function all()
     {
-        return TypoValoracion::all();
+        return TipoValoracion::all();
     }
 
     public static function first()
     {
-        return TypoValoracion::first();
+        return TipoValoracion::first();
     }
 
     public static function delete($id)
     {
         DB::beginTransaction();
         try {
-            TypoValoracion::find($id)->delete();
+            TipoValoracion::find($id)->delete();
             DB::commit();
             return response()->json(['message' => 'OK'], 200);;
         } catch (\Throwable $th) {
@@ -70,7 +70,7 @@ class TypoValoracionServices
 
     public static function paginate($search, $sortBy, $numItems = 5)
     {
-        return TypoValoracion::orderBy($sortBy['column'], $sortBy['direction'])
+        return TipoValoracion::orderBy($sortBy['column'], $sortBy['direction'])
             ->where('nombre', 'like', '%' . $search . '%')
             ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
