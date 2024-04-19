@@ -14,8 +14,7 @@
         "laravel/tinker": "^2.8",
         "livewire/livewire": "^3.4",
         "livewire/volt": "^1.6",
-        "robsontenorio/mary": "dev-luisklcs-dev",
-        "robsontenorio/mary": "dev-jhobahego-dev",
+        "robsontenorio/mary": "dev-main",
         "wire-elements/modal": "^2.0"
     },
     "require-dev": {
