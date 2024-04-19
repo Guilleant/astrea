@@ -7,7 +7,7 @@
                 {{-- <pre class="max-w-screen-sm">{{ $groups }}</pre> --}}
                 <x-select label="Grupo id" :options="$groups" wire:model.live.debounce="form.grupo_id" />
                 <x-select label="Tipo" :options="$tipos_grupo" wire:model.live.debounce="form.tipo"/>
-
+                
                 <x-slot:actions>
                     <x-button label="Cancelar" @click="$wire.cancel" />
                     <x-button label="Guardar" class="btn-primary" type="submit" spinner="save" />
