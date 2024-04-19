@@ -57,6 +57,9 @@
                     <x-menu-item title="Grupos" icon="o-user-group" link="{{ route('grupos') }}" />
                     <x-menu-item title="Categorias" icon="o-bookmark" link="{{ route('categorias') }}" />
                 </x-menu-sub>
+                <x-menu-item title="Preferencias" icon="o-adjustments-horizontal" link="{{ route('preferencias') }}" />
+                <x-menu-item title="Tipo de valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
+                <x-menu-item title="Caracteristicas" icon="o-rectangle-stack" link="{{ route('caracteristicas') }}" />
             </x-menu>
         </x-slot:sidebar>
 
