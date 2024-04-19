@@ -2,7 +2,9 @@
     <x-modal wire:model="openmodalcreate" title="$CLASS_NAME$s" personalWidth="{{ $personalWidth }}" class="backdrop-blur">
         <div class="m-4">
             <x-form wire:submit="save">
-                $INPUTS_MODEL$
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    $INPUTS_MODEL$
+                </div>
 
                 <x-slot:actions>
                     <x-button label="Cancelar" @click="$wire.cancel" />

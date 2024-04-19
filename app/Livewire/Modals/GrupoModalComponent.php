@@ -15,7 +15,7 @@ class GrupoModalComponent extends Component
     use Toast;
 
     public $openmodalcreate = false;
-    public $personalWidth = Globals::W_MD;
+    public $personalWidth = Globals::W_XL;
 
     public GrupoForm $form;
     public ?Grupo $modelItem = null;

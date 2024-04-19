@@ -25,7 +25,7 @@ class CreateGruposTable extends Migration
             $table->id();
             $table->string('nombre', 45)->nullable();
             $table->text('descripcion')->nullable();
-            $table->bigInteger('grupo_id')->nullable();
+            $table->foreignId('grupo_id')->nullable()->constrained('grupos');
             $table->enum('tipo', ['Arrendatario', 'Propietario'])->nullable();
             $table->timestamps();
             $table->softDeletes();
