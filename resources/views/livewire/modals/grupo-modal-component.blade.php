@@ -3,9 +3,9 @@
         <div class="m-4">
             <x-form wire:submit="save">
                 <x-input label="Nombre" wire:model="form.nombre" />
-                <x-input label="Descripcion" wire:model="form.descripcion" />
-                {{-- <pre class="max-w-screen-sm">{{ $groups }}</pre> --}}
-                <x-select label="Grupo id" :options="$groups" wire:model.live.debounce="form.grupo_id" />
+                <x-textarea label="Descripción" wire:model="form.descripcion" placeholder="" hint="" rows="4"
+                    inline />
+                <x-select label="Subgrupo de" :options="$groups" wire:model.live.debounce="form.grupo_id" />
                 <x-select label="Tipo" :options="$tipos_grupo" wire:model.live.debounce="form.tipo"/>
 
                 <x-slot:actions>

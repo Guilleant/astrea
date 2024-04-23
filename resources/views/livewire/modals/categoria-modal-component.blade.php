@@ -1,11 +1,11 @@
 <div>
-    <x-modal wire:model="openmodalcreate" title="Categorias" personalWidth="{{ $personalWidth }}" class="backdrop-blur">
+    <x-modal wire:model="openmodalcreate" title="Categorías" personalWidth="{{ $personalWidth }}" class="backdrop-blur">
         <div class="m-4">
             <x-form wire:submit="save">
                 <x-input label="Nombre" wire:model="form.nombre" />
-                <x-input label="Descripcion" wire:model="form.descripcion" />
-                {{-- <x-choices label="Categoria" wire:model.live.debounce="form.categoria_id" :options="$categorias" single /> --}}
-                <x-select label="Categoria_id" :options="$categorias" wire:model.live.debounnce="form.categoria_id" />
+                <x-textarea label="Descripción" wire:model="form.descripcion" placeholder="" hint="" rows="4"
+                    inline />
+                <x-select label="Subcategoría de" :options="$categorias" wire:model.live.debounnce="form.categoria_id" />
 
                 <x-slot:actions>
                     <x-button label="Cancelar" @click="$wire.cancel" />
