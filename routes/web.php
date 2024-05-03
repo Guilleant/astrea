@@ -3,6 +3,7 @@
 use App\Livewire\CaracteristicasComponent;
 use App\Livewire\PreferenciasComponent;
 use App\Livewire\CategoriaComponent;
+use App\Livewire\ContratosComponent;
 use App\Livewire\GrupoComponent;
 use App\Livewire\ServiciosComponent;
 use App\Livewire\TipoValoracionsComponent;
@@ -23,3 +24,4 @@ Route::get('tipovaloraciones', TipoValoracionsComponent::class)->name('tipovalor
 Route::get('caracteristicas', CaracteristicasComponent::class)->name('caracteristicas');
 Route::get('grupos', GrupoComponent::class)->name('grupos');
 Route::get('categorias', CategoriaComponent::class)->name('categorias');
+Route::get('contratos', ContratosComponent::class)->name('contratos');

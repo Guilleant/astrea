@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ isset($title) ? $title . ' - ' . config('app.name') : config('app.name') }}</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}"> 
+    {{-- EasyMDE --}}
+    <link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css">
+    <script src="https://unpkg.com/easymde/dist/easymde.min.js"></script>
+ 
+    {{-- TinyMCE --}}
+    <script src="https://cdn.tiny.cloud/1/hpvyxk6z0j9660ho971v45jg1x9l6zlre26ixpo12uxh2xkq/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -60,6 +67,7 @@
                 <x-menu-item title="Preferencias" icon="o-adjustments-horizontal" link="{{ route('preferencias') }}" />
                 <x-menu-item title="Tipo de valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
                 <x-menu-item title="Caracteristicas" icon="o-rectangle-stack" link="{{ route('caracteristicas') }}" />
+                <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
             </x-menu>
         </x-slot:sidebar>
 
