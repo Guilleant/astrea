@@ -35,21 +35,27 @@ class CategoriaModalComponent extends Component
 
     public function render()
     {
-        $data = $this->categorias();
-        $this->form->setCategoriaId($data[0]->id ?? null);
+        $categorias = $this->categorias();
 
-        $categorias = array_map(function ($item) {
-            return [
-                'id' => $item['id'],
-                'name' => $item['nombre']
-            ];
-        }, $data->toArray());
         return view('livewire.modals.categoria-modal-component', compact('categorias'));
     }
 
     private function categorias()
     {
-        return CategoriaServices::all();
+        $data = CategoriaServices::all();
+
+        return collect($data->toArray())
+            ->map(function ($item) {
+                return [
+                    'id' => $item['id'],
+                    'name' => $item['nombre']
+                ];
+            })
+            ->prepend([
+                'id' => 0,
+                'name' => 'Seleccione categoría'
+            ])
+            ->toArray();
     }
 
     public function save()
@@ -60,6 +66,7 @@ class CategoriaModalComponent extends Component
         if ($resp->getStatusCode() == 200) {
             $this->success("Guardado", position: 'toast-bottom');
         } else {
+            dd($resp->getData()->message);
             $this->error("Error al Guardar", $resp->getData()->message, position: 'toast-bottom');
         }
 

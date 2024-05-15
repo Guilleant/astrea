@@ -15,7 +15,7 @@ class GrupoModalComponent extends Component
     use Toast;
 
     public $openmodalcreate = false;
-    public $personalWidth = Globals::W_XL;
+    public $personalWidth = Globals::W_LG;
 
     public GrupoForm $form;
     public ?Grupo $modelItem = null;
@@ -45,21 +45,26 @@ class GrupoModalComponent extends Component
 
     public function render()
     {
-        $data = $this->grupos();
-        $this->form->setGroupId($data[0]->id ?? null);
+        $groups = $this->grupos();
 
-        $groups = array_map(function ($item) {
-            return [
-                'id' => $item['id'],
-                'name' => $item['nombre']
-            ];
-        }, $data->toArray());
         return view('livewire.modals.grupo-modal-component', compact('groups'));
     }
 
     public function grupos()
     {
-        return GrupoServices::all();
+        $data = GrupoServices::all();
+        return collect($data->toArray())
+            ->map(function ($item) {
+                return [
+                    'id' => $item['id'],
+                    'name' => $item['nombre']
+                ];
+            })
+            ->prepend([
+                'id' => 0,
+                'name' => 'Seleccione grupo'
+            ])
+            ->toArray();
     }
 
     public function save()

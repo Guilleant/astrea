@@ -116,7 +116,7 @@ class CategoriaComponent extends Component
             ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
             ['key' => 'nombre', 'label' => 'Nombre', 'class' => 'w-30'],
             ['key' => 'descripcion', 'label' => 'Descripción', 'class' => 'w-64'],
-            ['key' => 'categoria_id', 'label' => 'Categoria', 'sortable' => false]
+            ['key' => 'categoria_id', 'label' => 'Subcategoría de', 'sortable' => false]
         ];
     }
 
@@ -125,7 +125,14 @@ class CategoriaComponent extends Component
      */
     public function rows(): LengthAwarePaginator
     {
-        return CategoriaServices::paginate($this->search, $this->sortBy, $this->numItems);
+        $rows = CategoriaServices::paginate($this->search, $this->sortBy, $this->numItems);
+        collect(
+            $rows->items()
+        )->map(function ($row) {
+            $row->categoria_id = $row->categoria_id != null ? $row->categoria_id : 'N/A';
+        })->toArray();
+
+        return $rows;
     }
 
     public function updatedSortBy()

@@ -25,7 +25,7 @@ class GrupoForm extends Form
         $data = [
             'id' => $this->editId,
             'descripcion' => $this->descripcion,
-            'grupo_id' => $this->grupo_id,
+            'grupo_id' => $this->grupo_id == 0 ? null : $this->grupo_id,
             'nombre' => $this->nombre,
             'tipo' => $this->tipo,
         ];
@@ -35,11 +35,6 @@ class GrupoForm extends Form
         $this->reset();
 
         return $resp;
-    }
-
-    public function setGroupId($id)
-    {
-        $this->grupo_id = $id;
     }
 
     public function setGrupo(?Grupo $modelItem = null)
