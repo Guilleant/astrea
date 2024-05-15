@@ -50,12 +50,12 @@ class ContratosComponent extends Component
     public $openmodalcreate = false;
     public $idEdit = null;
     public $idmodalcreate;
-    public $editor = '';
     public $contrato = null;
 
     public function openModalCreate()
     {
-        #$this->dispatch('editor');
+
+        $this->dispatch('modalcreate');
         $this->openmodalcreate = true;
         $this->idmodalcreate = rand();
     }
@@ -64,9 +64,7 @@ class ContratosComponent extends Component
     {
         $this->idEdit = $id;
         $this->contrato = ContratoServices::getById($id);
-       # $this->dispatch('editor');
-       # $this->editor = true;
-         $this->openModalCreate();
+        $this->openModalCreate();
     }
     //Fin Para controlar el modal de creación y edición
 
@@ -100,6 +98,7 @@ class ContratosComponent extends Component
     {
         $this->idDelete = null;
         $this->openmodaldelete = false;
+        $this->reset();
     }
 
     public function confirmDelete(): void

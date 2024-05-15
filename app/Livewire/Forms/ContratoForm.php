@@ -15,12 +15,14 @@ class ContratoForm extends Form
     public $descripcion;
     #[Validate('required', as: 'cuerpo del Contrato',  message: 'El :attribute Es Obligatorio')]
     public $cuerpocontrato;
+    public $detalles = [];
 
     public $editId = null;
     public ?Contrato $modelItem = null;
 
     public function save()
     {
+        dd($this->detalles);
         $this->validate();
 
         $data = [

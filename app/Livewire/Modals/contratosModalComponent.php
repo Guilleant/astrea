@@ -15,7 +15,7 @@ class ContratosModalComponent extends Component
     use Toast;
 
     public $openmodalcreate = false;
-    public $personalWidth = Globals::W_2XL ;
+    public $personalWidth = Globals::W_7XL ;
 
     public ContratoForm $form;
     public ?Contrato $modelItem = null;
