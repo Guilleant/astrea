@@ -9,9 +9,6 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
 
-    <!-- Floatbite -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
-
     <title>{{ isset($title) ? $title . ' - ' . config('app.name') : config('app.name') }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -90,6 +87,15 @@
         </x-slot:content>
 
     </x-main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mainDrawer = document.getElementsByClassName('drawer-content')[0];
+            mainDrawer.classList.remove('p-5');
+            mainDrawer.classList.remove('lg:px-10');
+            mainDrawer.classList.remove('lg:py-5');
+        });
+    </script>
 </body>
 
 </html>
