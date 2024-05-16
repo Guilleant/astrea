@@ -25,7 +25,7 @@ class CategoriaForm extends Form
             'id' => $this->editId,
             'nombre' => $this->nombre,
             'descripcion' => $this->descripcion,
-            'categoria_id' => $this->categoria_id,
+            'categoria_id' => $this->categoria_id == 0 ? null : $this->categoria_id,
         ];
 
         $resp = CategoriaServices::upsert($data);
@@ -33,11 +33,6 @@ class CategoriaForm extends Form
         $this->reset();
 
         return $resp;
-    }
-
-    public function setCategoriaId($id)
-    {
-        $this->categoria_id = $id;
     }
 
     public function setCategoria(?Categoria $modelItem = null)

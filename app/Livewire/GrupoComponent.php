@@ -117,7 +117,7 @@ class GrupoComponent extends Component
             ['key' => 'nombre', 'label' => 'Nombre', 'class' => 'w-24'],
             ['key' => 'descripcion', 'label' => 'Descripción', 'class' => 'w-64'],
             ['key' => 'tipo', 'label' => 'Tipo', 'class' => 'w-20'],
-            ['key' => 'grupo_id', 'label' => 'Grupo', 'class' => 'w-20']
+            ['key' => 'grupo_id', 'label' => 'Subgrupo de', 'class' => 'w-20']
         ];
     }
 
@@ -127,7 +127,12 @@ class GrupoComponent extends Component
     public function rows(): LengthAwarePaginator
     {
         $rows = GrupoServices::paginate($this->search, $this->sortBy, $this->numItems);
-        // dd($rows);
+        collect(
+            $rows->items()
+        )->map(function ($row) {
+            $row->grupo_id = $row->grupo_id != null ? $row->grupo_id : 'N/A';
+        })->toArray();
+
         return $rows;
     }
 

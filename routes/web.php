@@ -3,9 +3,11 @@
 use App\Livewire\CaracteristicasComponent;
 use App\Livewire\PreferenciasComponent;
 use App\Livewire\CategoriaComponent;
+use App\Livewire\Componentes\Publica\CarruselComponent;
 use App\Livewire\GrupoComponent;
 use App\Livewire\ServiciosComponent;
 use App\Livewire\TipoValoracionsComponent;
+use App\Livewire\Componentes\Publica\IndexComponent;
 use App\Models\Servicio;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +17,7 @@ use Livewire\Volt\Volt;
 
 Volt::route('/', 'users.index');
 
+Route::get('inicio', IndexComponent::class)->name('inicio');
 Route::get('servicios', ServiciosComponent::class)->name('servicios');
 
 

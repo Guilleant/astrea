@@ -35,6 +35,7 @@ class GrupoServices
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
+            dd($th->getMessage());
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
