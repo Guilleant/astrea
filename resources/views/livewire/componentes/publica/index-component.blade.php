@@ -3,8 +3,7 @@
         <img class="aspect-video object-cover min-h-dvh w-full -z-20" src="{{ asset('img/header-index.avif') }}"
             alt="salón de una casa con una mesa y varias sillas">
 
-        <div
-            class="absolute inset-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20">
+        <div class="absolute inset-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
             <div class="flex flex-col items-start gap-y-2 animate-header-text">
                 <h1 class="text-2xl md:text-6xl font-bold my-4 text-white/80 max-w-80"
                     style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">¡Esto es dreamco!
@@ -21,11 +20,11 @@
     </header>
 
     <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-48 mt-32">
-        <h2 class="text-xl md:text-4xl text-blue dark:text-white text-center mt-12 mb-4 font-bold animate-fadeInLeft">
+        <h2 class="text-xl md:text-4xl text-blue dark:text-white text-center mt-12 mb-4 font-bold animate-fadeInUp">
             Conoce nuestras
             ubicaciones
         </h2>
-        <p class="text-sm md:text-2xl opacity-80 dark:text-white/80 font-base mb-4 animate-fadeInLeft">Descubre todos
+        <p class="text-sm md:text-2xl opacity-80 dark:text-white/80 font-base mb-4 animate-fadeInUp">Descubre todos
             los espacios y
             experiencias
             unicas
@@ -37,11 +36,11 @@
     </section>
 
     <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-48">
-        <h2 class="text-xl md:text-4xl dark:text-white text-center mt-12 mb-4 font-bold animate-fadeInRight">Nuestros
+        <h2 class="text-xl md:text-4xl dark:text-white text-center mt-12 mb-4 font-bold animate-fadeInDown">Nuestros
             mejores
             espacios
         </h2>
-        <p class="text-sm md:text-2xl opacity-80 dark:text-white/80 font-base mb-8 animate-fadeInRight">Descubre
+        <p class="text-sm md:text-2xl opacity-80 dark:text-white/80 font-base mb-8 animate-fadeInDown">Descubre
             nuestros colivings
             mejor
             valorados
@@ -102,7 +101,7 @@
     </section>
 
     <section class="flex flex-col items-center mb-20 lg:mb-48">
-        <h2 class="text-xl md:text-4xl dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInLeft">Contrata
+        <h2 class="text-xl md:text-4xl dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInScale">Contrata
             con
             nuestros
             servicios Dreamco
@@ -115,11 +114,11 @@
     </section>
 
     <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-48">
-        <h2 class="text-xl md:text-4xl dark:text-white text-center mt-12 mb-4 font-bold animate-fadeInRight">¿Por qué
+        <h2 class="text-xl md:text-4xl dark:text-white text-center mt-12 mb-4 font-bold animate-fadeInScale">¿Por qué
             elegir
             dreamco?
         </h2>
-        <p class="text-sm md:text-2xl opacity-80 dark:text-white/80 font-base mb-12 md:mb-16 animate-fadeInRight">
+        <p class="text-sm md:text-2xl opacity-80 dark:text-white/80 font-base mb-12 md:mb-16 animate-fadeInScale">
             Descubre que nos hace
             especial por sobre
             las
@@ -179,7 +178,7 @@
     </section>
 
     <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-48">
-        <h2 class="text-xl md:text-4xl dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInLeft">¿Qué dicen
+        <h2 class="text-xl md:text-4xl dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInScale">¿Qué dicen
             nuestros
             clientes?
         </h2>
@@ -235,24 +234,24 @@
         <h2 class="text-2xl md:text-4xl dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInDown">Preguntas
             frecuentes</h2>
 
-        <div class="animate-fadeInLeft w-full">
+        <div class="animate-fadeInScale w-full">
             <x-accordion-propio :preguntasFrequentes="$preguntasFrequentes" />
         </div>
     </section>
 
     <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
-        <h2 class="text-xl md:text-4xl dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInScale">¿Listo
+        <h2 class="text-xl md:text-4xl dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInDown">¿Listo
             para vivir
             la
             experiencia Dreamco?</h2>
         <p
-            class="text-center text-sm md:text-xl opacity-80 dark:text-white/80 font-base mb-8 md:mb-16 animate-fadeInScale">
+            class="text-center text-sm md:text-xl opacity-80 dark:text-white/80 font-base mb-8 md:mb-16 animate-fadeInDown">
             Contacta con
             nosotros</p>
 
         <section class="grid grid-cols-1 lg:grid-cols-2 items-center gap-x-12 w-full justify-items-center">
             <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 lg:gap-10 mb-3">
-                <header class="self-start animate-fadeInLeft">
+                <header class="self-start animate-fadeInOpacity">
                     <img src="{{ asset('img/fundador-dreamco.avif') }}"
                         alt="foto de jhon victor vidal fundador de Dreamco" class="w-20 lg:w-32 mb-2">
                     <h3 class="dark:text-white text-xs md:text-xl font-bold">Jhon Victor Vidal</h3>
@@ -270,7 +269,7 @@
             </div>
 
             <x-form wire:submit.prevent="contactar"
-                class="flex flex-col items-center gap-y-4 w-[90%] max-w-96 lg:max-w-full self-start border dark:border-white/80 pt-4 pb-6 px-8 rounded-xl animate-fadeInRight">
+                class="flex flex-col items-center gap-y-4 w-[90%] max-w-96 lg:max-w-full self-start border dark:border-white/80 pt-4 pb-6 px-8 rounded-xl animate-fadeInUp">
                 <x-errors title="Ha habido un error"
                     description="Error al contactar con nosotros, intentelo mas tarde!" icon="o-face-frown" />
 
@@ -321,7 +320,7 @@
         .animate-fadeInUp {
             animation: fadeInUp linear both;
             animation-timeline: view();
-            animation-range: entry 20% cover 40%;
+            animation-range: entry 30% cover 50%;
         }
 
         @keyframes fadeInDown {
@@ -344,31 +343,7 @@
         .animate-fadeInDown {
             animation: fadeInDown linear both;
             animation-timeline: view();
-            animation-range: entry 20% cover 40%;
-        }
-
-        /* Animar elemento para que salga desde la izquierda hacia la derecha con opacity 0 a opacidad 1 */
-        @keyframes fadeInLeft {
-            0% {
-                opacity: 0;
-                transform: translateX(-110px);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: translateX(-50px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .animate-fadeInLeft {
-            animation: fadeInLeft linear both;
-            animation-timeline: view();
-            animation-range: entry 20% cover 40%;
+            animation-range: entry 30% cover 50%;
         }
 
         /* Animar elemento para que salga desde la derecha hacia la izquierda con opacity 0 a opacidad 1 */
@@ -387,12 +362,6 @@
                 opacity: 1;
                 transform: translateX(0);
             }
-        }
-
-        .animate-fadeInRight {
-            animation: fadeInRight linear both;
-            animation-timeline: view();
-            animation-range: entry 20% cover 40%;
         }
 
         /* Animar la opacidad y el scale */
@@ -416,7 +385,7 @@
         .animate-fadeInScale {
             animation: fadeInScale linear both;
             animation-timeline: view();
-            animation-range: entry 20% cover 40%;
+            animation-range: entry 30% cover 50%;
         }
 
         /* Animar la opacidad con el scroll */
@@ -433,7 +402,7 @@
         .animate-fadeInOpacity {
             animation: fadeInOpacity linear both;
             animation-timeline: view();
-            animation-range: entry 20% cover 40%;
+            animation-range: entry 30% cover 50%;
         }
     </style>
 @endassets
