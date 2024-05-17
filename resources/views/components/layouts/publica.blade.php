@@ -41,7 +41,7 @@
                     <x-icon name="o-bell" class="-mt-1" />
                     <span>Nosotros</span>
                 </a>
-                <a href="#" class="py-1 btn-ghost btn-sm items-center rounded-md">
+                <a href="{{ route('comunidad') }}" class="py-1 btn-ghost btn-sm items-center rounded-md">
                     <x-icon name="o-user-group" class="-mt-1" />
                     <span>Comunidad</span>
                 </a>
@@ -94,7 +94,7 @@
                     <x-icon name="o-bell" class="-mt-1" />
                     <span>Nosotros</span>
                 </a>
-                <a href="#" class="py-1 btn-ghost btn-sm items-center rounded-md">
+                <a href="{{ route('comunidad') }}" class="py-1 btn-ghost btn-sm items-center rounded-md">
                     <x-icon name="o-user-group" class="-mt-1" />
                     <span>Comunidad</span>
                 </a>

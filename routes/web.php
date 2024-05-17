@@ -4,6 +4,7 @@ use App\Livewire\CaracteristicasComponent;
 use App\Livewire\PreferenciasComponent;
 use App\Livewire\CategoriaComponent;
 use App\Livewire\Componentes\Publica\CarruselComponent;
+use App\Livewire\Componentes\Publica\ComunidadComponent;
 use App\Livewire\GrupoComponent;
 use App\Livewire\ServiciosComponent;
 use App\Livewire\TipoValoracionsComponent;
@@ -20,6 +21,7 @@ Volt::route('/', 'users.index');
 
 Route::get('inicio', IndexComponent::class)->name('inicio');
 Route::get('nosotros', NosotrosComponent::class)->name('nosotros');
+Route::get('comunidad', ComunidadComponent::class)->name('comunidad');
 
 Route::get('servicios', ServiciosComponent::class)->name('servicios');
 
