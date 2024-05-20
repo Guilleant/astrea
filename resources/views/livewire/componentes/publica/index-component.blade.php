@@ -282,7 +282,7 @@
                 <x-textarea label="Mensaje" placeholder="Me gustaria contratar sus serv..." rows="3"
                     hint="Mandanos un mensaje con la inquietud" wire:model="form.mensaje" />
 
-                <x-button type="submit" class="btn-primary" spinner="contactar">Contactar</x-button>
+                <x-button type="submit" class="btn-primary">Contactar</x-button>
             </x-form>
         </section>
     </section>
