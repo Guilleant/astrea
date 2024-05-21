@@ -24,10 +24,13 @@ class CiudadComponent extends Component
         ]
     ];
 
-    public function mount()
-    {
-    }
-    
+    public $form = [
+        'nombre' => '',
+        'email' => '',
+        'telefono' => '',
+        'mensaje' => '',
+    ];
+
     #[Layout('components.layouts.publica')]
     public function render()
     {
