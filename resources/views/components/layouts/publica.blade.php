@@ -46,11 +46,13 @@
                     <span>Comunidad</span>
                 </a>
 
-                <x-dropdown label="Servicios" class="btn-ghost btn-sm flex gap-1 items-center rounded-md" right>
-                    <x-menu-item title="Buy to rent" link="{{ route('servicio', ['id' => 1]) }}" />
-                    <x-menu-item title="Buy to sell" />
-                    <x-menu-item title="Rent to rent" />
-                    <x-menu-item title="Remodel to rent" />
+                <x-dropdown label="Servicios" class="btn-ghost btn-sm flex flex-col gap-1 items-center rounded-md">
+                    <div class="flex flex-col w-full gap-y-1">
+                        <a href="{{ route('servicio', ['id' => 1]) }}" class="btn-ghost btn-sm rounded-md">Buy to rent</a>
+                        <a href="{{ route('servicio', ['id' => 2]) }}" class="btn-ghost btn-sm rounded-md">Buy to sell</a>
+                        <a href="{{ route('servicio', ['id' => 3]) }}" class="btn-ghost btn-sm rounded-md">Rent to rent</a>
+                        <a href="{{ route('servicio', ['id' => 4]) }}" class="btn-ghost btn-sm rounded-md">Remodel to rent</a>
+                    </div>
                 </x-dropdown>
 
                 <x-dropdown label="Opciones de sesión" class="btn-outline">
@@ -100,10 +102,12 @@
                 </a>
 
                 <x-menu-sub title="Servicios" icon="o-chat-bubble-left-right">
-                    <x-menu-item title="Buy to rent" />
-                    <x-menu-item title="Buy to sell" />
-                    <x-menu-item title="Rent to rent" />
-                    <x-menu-item title="Remodel to rent" />
+                    <div class="flex flex-col w-full gap-y-1">
+                        <a href="{{ route('servicio', ['id' => 1]) }}" class="btn-ghost btn-sm rounded-md">Buy to rent</a>
+                        <a href="{{ route('servicio', ['id' => 2]) }}" class="btn-ghost btn-sm rounded-md">Buy to sell</a>
+                        <a href="{{ route('servicio', ['id' => 3]) }}" class="btn-ghost btn-sm rounded-md">Rent to rent</a>
+                        <a href="{{ route('servicio', ['id' => 4]) }}" class="btn-ghost btn-sm rounded-md">Remodel to rent</a>
+                    </div>
                 </x-menu-sub>
 
                 <x-menu-sub title="Opciones de sesión" icon="o-cog-6-tooth">
@@ -139,7 +143,7 @@
     @livewireScripts
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const mainDrawer = document.getElementsByClassName('drawer-content')[0];
             mainDrawer.classList.remove('p-5');
             mainDrawer.classList.remove('lg:px-10');

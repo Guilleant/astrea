@@ -2,18 +2,13 @@
 
 namespace App\Livewire\Componentes\Publica;
 
+use App\Services\ServicioServices;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
 class ServicioComponent extends Component
 {
-    public $showModal;
-
-    public $servicio = [
-        'nombre' => 'Buy to rent',
-        'descripcion' => 'Compranos un immueble y nosotros lo rentamos por ti.',
-        'ruta_imagen' => 'img/servicio/header-servicio.avif',
-    ];
+    public $servicio = [];
 
     public $form = [
         'nombre' => '',
@@ -22,9 +17,14 @@ class ServicioComponent extends Component
         'mensaje' => '',
     ];
 
-    public function mount()
+    public function mount($id)
     {
-        $this->showModal = false;
+        $servicioSeleccionado = $this->allServices()->firstWhere('id', $id);
+        $this->servicio = [
+            'nombre' => $servicioSeleccionado->nombre,
+            'descripcion' => $servicioSeleccionado->descripcion,
+            'ruta_imagen' => 'img/servicio/header-servicio.avif',
+        ];
     }
 
     #[Layout('components.layouts.publica')]
@@ -33,13 +33,8 @@ class ServicioComponent extends Component
         return view('livewire.componentes.publica.servicio-component', ['servicio' => $this->servicio]);
     }
 
-    public function openModal()
+    public function allServices()
     {
-        $this->showModal = true;
-    }
-    
-    public function closeModal()
-    {
-        $this->showModal = false;
+        return ServicioServices::all();
     }
 }
