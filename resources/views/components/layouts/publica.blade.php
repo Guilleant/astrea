@@ -47,7 +47,7 @@
                 </a>
 
                 <x-dropdown label="Servicios" class="btn-ghost btn-sm flex gap-1 items-center rounded-md" right>
-                    <x-menu-item title="Buy to rent" />
+                    <x-menu-item title="Buy to rent" link="{{ route('servicio', ['id' => 1]) }}" />
                     <x-menu-item title="Buy to sell" />
                     <x-menu-item title="Rent to rent" />
                     <x-menu-item title="Remodel to rent" />
