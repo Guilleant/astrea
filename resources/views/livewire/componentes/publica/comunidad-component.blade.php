@@ -26,9 +26,6 @@
 
                 <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem ipsum dolor sit amet consectetur,
                     adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
-
-                <x-button link="#" class="mt-1 btn-primary btn-sm text-xs sm:text-sm">Descubrir
-                    comunidad</x-button>
         </div>
     </section>
 
@@ -43,8 +40,6 @@
 
                 <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem ipsum dolor sit amet consectetur,
                     adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
-
-                <x-button link="#" class="mt-1 btn-primary btn-sm text-xs sm:text-sm">Ver servicios</x-button>
         </div>
         <img src="{{ asset('img/comunidad/servicios.webp') }}"
             class="w-full aspect-square max-w-96 rounded-md animate-fadeInOpacity" />
@@ -63,8 +58,6 @@
 
                 <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem ipsum dolor sit amet consectetur,
                     adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
-
-                <x-button link="#" class="mt-1 btn-primary btn-sm text-xs sm:text-sm">Ver colivings</x-button>
         </div>
     </section>
 </div>
