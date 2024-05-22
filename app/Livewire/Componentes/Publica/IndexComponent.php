@@ -42,30 +42,30 @@ class IndexComponent extends Component
     public $carruselCiudades = [
         'primerItem' => [
             'id' => 1,
-            'imagen' => 'https://img.daisyui.com/images/stock/photo-1665553365602-b2fb8e5d1707.jpg',
-            'nombre' => 'Ciudad 1',
-            'descripcion' => 'lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla quam velit, vulputate eu pharetra nec, mattis ac neque. Duis vulputate commodo.',
+            'imagen' => 'img/ciudad/medellin.avif',
+            'nombre' => 'Medellin',
+            'descripcion' => 'Vive la experiencia de co-living en Medellín, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.',
             'ruta_redireccion' => 'ciudad',
         ],
         'segundoItem' => [
             'id' => 2,
-            'imagen' => 'https://img.daisyui.com/images/stock/photo-1665553365602-b2fb8e5d1707.jpg',
-            'nombre' => 'Ciudad 2',
-            'descripcion' => 'lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla quam velit, vulputate eu pharetra nec, mattis ac neque. Duis vulputate commodo.',
+            'imagen' => 'img/ciudad/cali.avif',
+            'nombre' => 'Cali',
+            'descripcion' => 'Cali, la capital mundial de la salsa, te espera con una experiencia de co-living vibrante y llena de ritmo. Conoce gente apasionada, disfruta de la vida nocturna y deja que el sabor de la salsa te envuelva.',
             'ruta_redireccion' => 'ciudad',
         ],
         'tercerItem' => [
             'id' => 3,
-            'imagen' => 'https://img.daisyui.com/images/stock/photo-1665553365602-b2fb8e5d1707.jpg',
-            'nombre' => 'Ciudad 3',
-            'descripcion' => 'lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla quam velit, vulputate eu pharetra nec, mattis ac neque. Duis vulputate commodo.',
+            'imagen' => 'img/ciudad/bogota.avif',
+            'nombre' => 'Bogota',
+            'descripcion' => 'Explora la historia y la cultura de Bogotá desde un co-living moderno y confortable. Conéctate con una comunidad internacional y disfruta de la vida en la capital colombiana.',
             'ruta_redireccion' => 'ciudad',
         ],
         'cuartoItem' => [
             'id' => 4,
-            'imagen' => 'https://img.daisyui.com/images/stock/photo-1665553365602-b2fb8e5d1707.jpg',
-            'nombre' => 'Ciudad 4',
-            'descripcion' => 'lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla quam velit, vulputate eu pharetra nec, mattis ac neque. Duis vulputate commodo.',
+            'imagen' => 'img/ciudad/barranquilla.avif',
+            'nombre' => 'Barranquilla',
+            'descripcion' => 'Vive la alegría y la tradición de Barranquilla en un co-living lleno de energía. Disfruta de la cultura caribeña, las playas y el ambiente festivo de la ciudad.',
             'ruta_redireccion' => 'ciudad',
         ],
     ];
@@ -99,17 +99,6 @@ class IndexComponent extends Component
     public function contactar()
     {
         // enviar correo
-        // Mail::to(config('mail.from.address'))->send(new ContactFormMail($this->form));
-
-        // limpiar formulario
-        $this->form = [
-            'nombre' => '',
-            'email' => '',
-            'telefono' => '',
-            'mensaje' => '',
-        ];
-
-        dd('correo enviado');
     }
 
     #[Layout('components.layouts.publica')]

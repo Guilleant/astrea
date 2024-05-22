@@ -10,29 +10,33 @@ class NosotrosComponent extends Component
 {
     public $carruselServicios = [
         'primerItem' => [
+            'id' => 1,
             'imagen' => 'img/carrusel-servicios/servicio1.avif',
-            'title' => 'Buy to rent',
-            'paragraph' => 'Compranos un immueble y nosotros lo rentamos por ti.',
-            'botonUrl' => '#',
+            'nombre' => 'Buy to rent',
+            'descripcion' => 'Compranos un immueble y nosotros lo rentamos por ti.',
+            'ruta_redireccion' => 'servicio',
         ],
         'segundoItem' => [
+            'id' => 2,
             'imagen' => 'img/carrusel-servicios/servicio2.avif',
-            'title' => 'Buy to sell',
-            'paragraph' => 'Tienes un immueble y quieres venderlo, nosotros lo vendemos por ti.',
-            'botonUrl' => '#',
+            'nombre' => 'Buy to sell',
+            'descripcion' => 'Tienes un immueble y quieres venderlo, nosotros lo vendemos por ti.',
+            'ruta_redireccion' => 'servicio',
         ],
         'tercerItem' => [
+            'id' => 3,
             'imagen' => 'img/carrusel-servicios/servicio3.avif',
-            'title' => 'Rent to rent',
-            'paragraph' => 'Tienes un immueble y quieres rentarlo, nosotros lo rentamos por ti.',
-            'botonUrl' => '#',
+            'nombre' => 'Rent to rent',
+            'descripcion' => 'Tienes un immueble y quieres rentarlo, nosotros lo rentamos por ti.',
+            'ruta_redireccion' => 'servicio',
         ],
         'cuartoItem' => [
+            'id' => 4,
             'imagen' => 'img/carrusel-servicios/servicio4.avif',
-            'title' => 'Remodel to rent',
-            'paragraph' => 'Quieres remodelar tu inmueble para rentarlo, nosotros lo remodelamos y lo rentamos por
+            'nombre' => 'Remodel to rent',
+            'descripcion' => 'Quieres remodelar tu inmueble para rentarlo, nosotros lo remodelamos y lo rentamos por
             ti.',
-            'botonUrl' => '#',
+            'ruta_redireccion' => 'servicio',
         ],
     ];
 
