@@ -15,6 +15,16 @@
     <title>{{ isset($title) ? $title . ' - ' . config('app.name') : config('app.name') }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.3/dist/umd/photoswipe.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.3/dist/umd/photoswipe-lightbox.umd.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.3/dist/photoswipe.min.css" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+ 
+    {{-- Sortable.js --}}
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.1/Sortable.min.js"></script>
 </head>
 
 <body class="antialiased">
@@ -28,7 +38,7 @@
                 </label>
 
                 {{-- Brand --}}
-                <x-button label="Inicio" icon="o-home" link="{{ route('inicio') }}" class="btn-ghost btn-sm hidden md:flex" />
+                {{--   <x-button label="Inicio" icon="o-home"  link="{{ route('inicio') }}"  class="btn-ghost btn-sm hidden md:flex" /> --}}
             </x-slot:brand>
 
 
@@ -60,7 +70,7 @@
         <x-slot:sidebar drawer="main-drawer" collapsible class="bg-base-100 lg:bg-inherit lg:hidden">
 
             {{-- BRAND --}}
-            <x-button label="Inicio" icon="o-home" link="{{ route('inicio') }}" class="btn-ghost btn-sm mt-2 ml-3" />
+            {{-- <x-button label="Inicio" icon="o-home" link="{{ route('inicio') }}" class="btn-ghost btn-sm mt-2 ml-3" /> --}}
 
             {{-- MENU --}}
             <x-menu activate-by-route>

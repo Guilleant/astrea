@@ -22,7 +22,7 @@ class ContratoForm extends Form
 
     public function save()
     {
-        dd($this->detalles);
+       /*  dd($this->detalles); */
         $this->validate();
 
         $data = [

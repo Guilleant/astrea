@@ -1,6 +1,4 @@
 <div>
-
-
     <x-modal wire:model="openmodalcreate" title="Editor de contratos" personalWidth="{{ $personalWidth }}"
         class="backdrop-blur">
         <div class="m-4">
@@ -31,10 +29,10 @@
                             <div id="partes mx-8">
                                 <p><b>Partes del contrato:</b></p>
                                 <ul>
-                                    <li> <input type="checkbox" id="Arrendador" wire:model.live="form.detalles"
+                                    <li> <input type="checkbox" id="Arrendador" wire:model="form.detalles"
                                             value="Arrendador" onchange="insert('Arrendador')">Arrendador
                                     </li>
-                                    <li> <input type="checkbox" wire:model.live="form.detalles" id="Arrendatario"
+                                    <li> <input type="checkbox" wire:model="form.detalles" id="Arrendatario"
                                             value="Arrendatario" onchange="insert('Arrendatario')">
                                         Arrendatario</li>
                                     <li> <input type="checkbox" wire:model="form.detalles" id="Nommbre"
@@ -67,7 +65,6 @@
                             </div>
                         </div>
                     </div>
-                    <input type="text" wire:model.live="form.detalles">
                     <br>
                     <div class="w-full mb-2">
                         <x-slot:actions>
