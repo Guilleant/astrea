@@ -25,17 +25,19 @@
 
         <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-items-center gap-4 my-4">
             @foreach ($ciudad['habitaciones'] as $habitacion)
-            <div class="relative w-full h-56 overflow-hidden rounded-lg min-h-80 max-w-72 sm:max-w-full animate-fadeInOpacity">
-                <img src="{{ asset('img/ciudad/habitacion-1.avif') }}" loading="lazy"
-                    class="absolute block w-full h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
-                    alt="...">
-                <div class="absolute bottom-0 left-0 right-0 px-4 pt-2 pb-6 bg-black bg-opacity-50 text-white ">
-                    <h3 class="text-lg font-semibold sm:text-xl">{{ $habitacion['nombre'] }}</h3>
-                    <p class="text-xs sm:text-sm truncate mb-2">{{ $habitacion['descripcion'] }}</p>
+                <div
+                    class="relative w-full h-56 overflow-hidden rounded-lg min-h-80 max-w-72 sm:max-w-full animate-fadeInOpacity">
+                    <img src="{{ asset('img/ciudad/habitacion-1.avif') }}" loading="lazy"
+                        class="absolute block w-full h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+                        alt="...">
+                    <div class="absolute bottom-0 left-0 right-0 px-4 pt-2 pb-6 bg-black bg-opacity-50 text-white ">
+                        <h3 class="text-lg font-semibold sm:text-xl">{{ $habitacion['nombre'] }}</h3>
+                        <p class="text-xs sm:text-sm mb-2">{{ $habitacion['descripcion'] }}</p>
 
-                    <x-button class="btn-primary btn-sm text-xs sm:text-sm" link="#">Ver mas</x-button>
+                        <a class="btn-sm text-xs sm:text-sm text-white py-1 px-2 rounded-md bg-indigo-500"
+                            href="{{ route($habitacion['ruta_redireccion'], ['id' => $habitacion['id']]) }}">Ver mas</a>
+                    </div>
                 </div>
-            </div>
             @endforeach
         </div>
     </section>
