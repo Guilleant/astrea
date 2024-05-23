@@ -106,11 +106,11 @@ class CiudadComponent extends Component
                 'ruta_redireccion' => 'ciudad',
                 'habitaciones' => [
                     ['id' => 1, 'nombre' => 'El prado', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
-                    ['id' => 2, 'nombre' => 'El recreo', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
-                    ['id' => 3, 'nombre' => 'El prado', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
-                    ['id' => 4, 'nombre' => 'El recreo', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
-                    ['id' => 5, 'nombre' => 'El prado', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
-                    ['id' => 6, 'nombre' => 'El recreo', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
+                    ['id' => 2, 'nombre' => 'La chinita', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
+                    ['id' => 3, 'nombre' => 'San roque', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
+                    ['id' => 4, 'nombre' => 'Santa helena', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
+                    ['id' => 5, 'nombre' => 'Simon bolivar', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
+                    ['id' => 6, 'nombre' => 'Tayrona', 'descripcion' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum ipsum quaerat, optio quis praesentium assumenda, nesciunt ipsam vero nam voluptas.', 'ruta_redireccion' => 'habitacion'],
                 ],
             ],
         ]);
