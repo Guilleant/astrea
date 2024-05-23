@@ -3,7 +3,8 @@
         <img class="aspect-video object-cover min-h-dvh w-full -z-20" src="{{ asset('img/header-index.avif') }}"
             alt="salón de una casa con una mesa y varias sillas">
 
-        <div class="absolute inset-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
+        <div
+            class="absolute inset-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
             <div class="flex flex-col items-start gap-y-2 animate-header-text">
                 <h1 class="text-2xl md:text-6xl font-bold my-4 text-white/80 max-w-80"
                     style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">¡Esto es dreamco!
@@ -49,54 +50,19 @@
 
         <!--Grid de espacios-->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
-            <div class="relative w-[90%] max-w-80 animate-fadeInOpacity">
-                <img src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.jpg"
-                    class="min-h-80 rounded-md object-cover" />
-                <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
-                    <h3 class="text-white
-                text-xl md:text-2xl font-bold">Espacio 1</h3>
-                </div>
-            </div>
-            <div class="relative w-[90%] max-w-80 animate-fadeInOpacity">
-                <img src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.jpg"
-                    class="min-h-80 rounded-md object-cover" />
-                <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
-                    <h3 class="text-white
-                text-xl md:text-2xl font-bold">Espacio 2</h3>
-                </div>
-            </div>
-            <div class="relative w-[90%] max-w-80 animate-fadeInOpacity">
-                <img src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.jpg"
-                    class="min-h-80 rounded-md object-cover" />
-                <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
-                    <h3 class="text-white
-                text-xl md:text-2xl font-bold">Espacio 3</h3>
-                </div>
-            </div>
-            <div class="relative w-[90%] max-w-80 animate-fadeInOpacity">
-                <img src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.jpg"
-                    class="min-h-80 rounded-md object-cover" />
-                <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
-                    <h3 class="text-white
-                text-xl md:text-2xl font-bold">Espacio 4</h3>
-                </div>
-            </div>
-            <div class="relative w-[90%] max-w-80 animate-fadeInOpacity">
-                <img src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.jpg"
-                    class="min-h-80 rounded-md object-cover" />
-                <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
-                    <h3 class="text-white
-                text-xl md:text-2xl font-bold">Espacio 5</h3>
-                </div>
-            </div>
-            <div class="relative w-[90%] max-w-80 animate-fadeInOpacity">
-                <img src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.jpg"
-                    class="min-h-80 rounded-md object-cover" />
-                <div class="absolute inset-0 bg-black/50 flex items-center justify-center">
-                    <h3 class="text-white
-                text-xl md:text-2xl font-bold">Espacio 6</h3>
-                </div>
-            </div>
+            @foreach ($habitaciones as $habitacion)
+                <a href="{{ route('habitacion', ['id' => $habitacion['id']]) }}"
+                    class="relative w-[90%] max-w-80 animate-fadeInOpacity">
+                    <img src="{{ $habitacion['imagen'] }}" class="min-h-80 rounded-md object-cover" />
+
+                    <h3 class="text-white text-xl md:text-2xl font-bold absolute top-2 right-2">
+                        {{ $habitacion['likes'] }}<x-icon class="size-2 md:size-6 -mt-1" name="o-heart" /></h3>
+
+                    <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
+                        <strong>{{ $habitacion['ciudad'] }}</strong>
+                    </span>
+                </a>
+            @endforeach
         </div>
     </section>
 

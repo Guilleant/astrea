@@ -6,7 +6,7 @@ use Livewire\Component;
 use Livewire\Attributes\Layout;
 
 class IndexComponent extends Component
-{    
+{
     public $carruselServicios = [
         'primerItem' => [
             'id' => 1,
@@ -88,6 +88,8 @@ class IndexComponent extends Component
         ],
     ];
 
+    public $habitaciones = [];
+
     // formulario de contacto
     public $form = [
         'nombre' => '',
@@ -95,6 +97,11 @@ class IndexComponent extends Component
         'telefono' => '',
         'mensaje' => '',
     ];
+
+    public function mount()
+    {
+        $this->habitaciones = $this->allHabitaciones();
+    }
 
     public function contactar()
     {
@@ -105,5 +112,47 @@ class IndexComponent extends Component
     public function render()
     {
         return view('livewire.componentes.publica.index-component');
+    }
+
+    public function allHabitaciones()
+    {
+        return collect([
+            [
+                'id' => 1,
+                'ciudad' => 'Medellin',
+                'imagen' => 'https://hotelparkway.com.co/wp-content/uploads/2018/07/habitacion-sencilla4.jpg',
+                'likes' => 21,
+            ],
+            [
+                'id' => 2,
+                'ciudad' => 'Bogota',
+                'imagen' => 'https://crm.elmenut.com/images/composiciones/2021/11/3012/8348-habitacion-infantil-con-cama-simple-y-escritorio-en-paralelo..jpg',
+                'likes' => 32,
+            ],
+            [
+                'id' => 3,
+                'ciudad' => 'Cali',
+                'imagen' => 'https://hotelparkway.com.co/wp-content/uploads/2018/07/habitacion-sencilla4.jpg',
+                'likes' => 27,
+            ],
+            [
+                'id' => 4,
+                'ciudad' => 'Barranquilla',
+                'imagen' => 'https://www.sofitelbarucalablanca.com/wp-content/uploads/sites/19/2023/04/DUF_8644-v-ok-1170x780.jpg',
+                'likes' => 24,
+            ],
+            [
+                'id' => 5,
+                'ciudad' => 'Medellin',
+                'imagen' => 'https://www.hotelsanbara.com/uploads/imagenes/habitaciones/habitacion_estandar_1.jpg',
+                'likes' => 45,
+            ],
+            [
+                'id' => 6,
+                'ciudad' => 'Cali',
+                'imagen' => 'https://www.conely.es/wp-content/uploads/2019/07/decoracion-habitacion-hotel.jpg',
+                'likes' => 30,
+            ],
+        ]);
     }
 }
