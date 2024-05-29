@@ -26,10 +26,11 @@ class CreateInmueblesTable extends Migration
             $table->foreignId('propietarioarrendatario_id')->nullable()->constrained('propietarioarrendatarios');
             $table->text('descripcion')->nullable();
             $table->string('direccion', 100)->nullable();
-            $table->bigInteger('ciudad_id')->nullable();
+            $table->foreignId('ciudad_id')->nullable()->constrained('regiondepartamentomunicipios');
             $table->text('ubicaciongps')->nullable();
             $table->foreignId('servicio_id')->nullable()->constrained('servicios');
             $table->foreignId('categoria_id')->nullable()->constrained('categorias');
+            $table->double('precio');
             $table->integer('likes')->nullable();
             $table->timestamps();
             $table->softDeletes();

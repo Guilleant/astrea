@@ -76,13 +76,13 @@ class Card extends Component
 
                                 @if($progressIndicator)
                                     <div class="h-0.5 -mt-4 mb-4">
-                                        <progress
+                                        <!-- <progress
                                             class="progress progress-primary w-full h-0.5 dark:h-1"
                                             wire:loading
 
                                             @if($progressTarget())
                                                 wire:target="{{ $progressTarget() }}"
-                                             @endif></progress>
+                                             @endif></progress> -->
                                     </div>
                                 @endif
                             @endif
