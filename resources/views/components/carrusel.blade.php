@@ -1,18 +1,18 @@
 <div id="default-carousel" class="relative w-full {{ $maxWidthClass }}" data-carousel="slide">
-    <div
-        class="relative h-56 overflow-hidden {{ $roundedClass }} md:h-96">
+    <div class="relative h-56 overflow-hidden {{ $roundedClass }} md:h-96">
         @foreach ($carruselOptions as $index => $item)
-            <div class="{{ $index === 0 ? 'block' : 'hidden' }} duration-700 ease-in-out" data-carousel-item>
+            <a href="{{ route($item['ruta_redireccion'], ['id' => $item['id']]) }}" class="{{ $index === 0 ? 'block' : 'hidden' }} duration-700 ease-in-out"
+                data-carousel-item>
                 <img src="{{ asset($item['imagen']) }}" loading="{{ $lazyLoad }}"
                     class="absolute block w-full h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
                     alt="...">
-                <div class="absolute bottom-0 left-0 right-0 px-4 py-2 bg-black bg-opacity-50 text-white">
-                    <h3 class="text-lg font-semibold sm:text-xl">{{ $item['title'] }}</h3>
-                    <p class="text-xs sm:text-sm truncate mb-2">{{ $item['paragraph'] }}</p>
-                    <x-button link="{{ $item['botonUrl'] }}"
-                        class="mt-1 btn-primary btn-sm text-xs sm:text-sm">Ver más</x-button>
+
+                <div class="absolute bottom-0 left-0 right-0 px-4 pt-2 pb-6 bg-black bg-opacity-50 text-white">
+                    <h3 class="text-lg font-semibold sm:text-xl">{{ $item['nombre'] }}</h3>
+                    <p class="text-xs sm:text-sm mb-2">{{ $item['descripcion'] }}</p>
+
                 </div>
-            </div>
+            </a>
         @endforeach
     </div>
     <div class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3 rtl:space-x-reverse">

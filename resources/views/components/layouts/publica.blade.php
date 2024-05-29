@@ -25,29 +25,56 @@
                 </label>
 
                 {{-- Brand --}}
-                <x-button label="Inicio" icon="o-home" link="{{ route('inicio') }}" class="btn-ghost btn-sm hidden md:flex" />
+                {{-- <x-button label="Inicio" icon="o-home" link="{{ route('inicio') }}"
+                    class="btn-ghost btn-sm hidden md:flex" /> --}}
+
+                <a href="{{ route('inicio') }}" class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                    <x-icon name="o-home" />
+                    <span>Inicio</span></a>
+
             </x-slot:brand>
 
 
             {{-- Right side actions --}}
             <x-slot:actions class="hidden md:block">
-                <x-button label="Nosotros" icon="o-bell" link="#" class="btn-ghost btn-sm" />
-                <x-button label="Comunidad" icon="o-user-group" link="#" class="btn-ghost btn-sm" />
+                <a href="{{ route('nosotros') }}" class="py-1 btn-ghost btn-sm items-center rounded-md">
+                    <x-icon name="o-bell" class="-mt-1" />
+                    <span>Nosotros</span>
+                </a>
+                <a href="{{ route('comunidad') }}" class="py-1 btn-ghost btn-sm items-center rounded-md">
+                    <x-icon name="o-user-group" class="-mt-1" />
+                    <span>Comunidad</span>
+                </a>
 
-                <x-dropdown label="Servicios" class="btn-ghost btn-sm" right>
-                    <x-menu-item title="Buy to rent" />
-                    <x-menu-item title="Buy to sell" />
-                    <x-menu-item title="Rent to rent" />
-                    <x-menu-item title="Remodel to rent" />
+                <x-dropdown label="Servicios" class="btn-ghost btn-sm flex flex-col gap-1 items-center rounded-md">
+                    <div class="flex flex-col w-full gap-y-1">
+                        <a href="{{ route('servicio', ['id' => 1]) }}" class="btn-ghost btn-sm rounded-md">Buy to rent</a>
+                        <a href="{{ route('servicio', ['id' => 2]) }}" class="btn-ghost btn-sm rounded-md">Buy to sell</a>
+                        <a href="{{ route('servicio', ['id' => 3]) }}" class="btn-ghost btn-sm rounded-md">Rent to rent</a>
+                        <a href="{{ route('servicio', ['id' => 4]) }}" class="btn-ghost btn-sm rounded-md">Remodel to rent</a>
+                    </div>
                 </x-dropdown>
 
                 <x-dropdown label="Opciones de sesión" class="btn-outline">
-                    <x-menu-item title="Registrarse" icon="o-user-plus" link="#" />
-                    <x-menu-item title="Iniciar sesión" icon="o-user-circle" link="#" />
+                    <a title="Registrarse" icon="o-user-plus" link="#"
+                        class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                        <x-icon name="o-user-plus" />
+                        <span>Registrase</span>
+                    </a>
+
+                    <a title="Iniciar sesión" icon="o-user-circle" link="#"
+                        class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                        <x-icon name="o-user-circle" />
+                        <span>Iniciar sesión</span>
+                    </a>
 
                     <x-menu-separator />
 
-                    <x-menu-item title="Administración" icon="o-chart-pie" link="#" />
+                    <a title="Administración" icon="o-chart-pie" link="#"
+                        class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                        <x-icon name="o-chart-pie" />
+                        <span>Administración</span>
+                    </a>
                 </x-dropdown>
             </x-slot:actions>
         </x-nav>
@@ -57,27 +84,52 @@
         <x-slot:sidebar drawer="main-drawer" collapsible class="bg-base-100 lg:bg-inherit lg:hidden">
 
             {{-- BRAND --}}
-            <x-button label="Inicio" icon="o-home" link="{{ route('inicio') }}" class="btn-ghost btn-sm mt-2 ml-3" />
+            <a href="{{ route('inicio') }}" class="btn-ghost btn-sm flex gap-1 items-center rounded-md mt-2 ml-3">
+                <x-icon name="o-home" />
+                <span>Inicio</span></a>
 
             {{-- MENU --}}
             <x-menu activate-by-route>
-                <x-menu-item label="Nosotros" icon="o-bell" link="#" />
-                <x-menu-item label="Comunidad" icon="o-user-group" link="#" />
+                {{-- <x-menu-item label="Nosotros" icon="o-bell" link="{{ route('nosotros') }}" /> --}}
+                {{-- <x-menu-item label="Comunidad" icon="o-user-group" link="#" /> --}}
+                <a href="{{ route('nosotros') }}" class="py-1 btn-ghost btn-sm items-center rounded-md">
+                    <x-icon name="o-bell" class="-mt-1" />
+                    <span>Nosotros</span>
+                </a>
+                <a href="{{ route('comunidad') }}" class="py-1 btn-ghost btn-sm items-center rounded-md">
+                    <x-icon name="o-user-group" class="-mt-1" />
+                    <span>Comunidad</span>
+                </a>
 
                 <x-menu-sub title="Servicios" icon="o-chat-bubble-left-right">
-                    <x-menu-item title="Buy to rent" />
-                    <x-menu-item title="Buy to sell" />
-                    <x-menu-item title="Rent to rent" />
-                    <x-menu-item title="Remodel to rent" />
+                    <div class="flex flex-col w-full gap-y-1">
+                        <a href="{{ route('servicio', ['id' => 1]) }}" class="btn-ghost btn-sm rounded-md">Buy to rent</a>
+                        <a href="{{ route('servicio', ['id' => 2]) }}" class="btn-ghost btn-sm rounded-md">Buy to sell</a>
+                        <a href="{{ route('servicio', ['id' => 3]) }}" class="btn-ghost btn-sm rounded-md">Rent to rent</a>
+                        <a href="{{ route('servicio', ['id' => 4]) }}" class="btn-ghost btn-sm rounded-md">Remodel to rent</a>
+                    </div>
                 </x-menu-sub>
 
                 <x-menu-sub title="Opciones de sesión" icon="o-cog-6-tooth">
-                    <x-menu-item title="Registrarse" icon="o-user-plus" link="#" />
-                    <x-menu-item title="Iniciar sesión" icon="o-user-circle" link="#" />
+                    <a title="Registrarse" icon="o-user-plus" link="#"
+                        class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                        <x-icon name="o-user-plus" />
+                        <span>Registrase</span>
+                    </a>
+
+                    <a title="Iniciar sesión" icon="o-user-circle" link="#"
+                        class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                        <x-icon name="o-user-circle" />
+                        <span>Iniciar sesión</span>
+                    </a>
 
                     <x-menu-separator />
 
-                    <x-menu-item title="Administración" icon="o-chart-pie" link="#" />
+                    <a title="Administración" icon="o-chart-pie" link="#"
+                        class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                        <x-icon name="o-chart-pie" />
+                        <span>Administración</span>
+                    </a>
                 </x-menu-sub>
             </x-menu>
         </x-slot:sidebar>
@@ -88,8 +140,10 @@
 
     </x-main>
 
+    @livewireScripts
+
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const mainDrawer = document.getElementsByClassName('drawer-content')[0];
             mainDrawer.classList.remove('p-5');
             mainDrawer.classList.remove('lg:px-10');
