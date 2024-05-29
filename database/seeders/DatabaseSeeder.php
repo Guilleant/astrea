@@ -20,5 +20,6 @@ class DatabaseSeeder extends Seeder
         // ]);
 
         $this->call(BasicosSeeder::class);
+        $this->call(RegionDptoMunicipioSeeder::class);
     }
 }
