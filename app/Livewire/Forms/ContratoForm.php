@@ -10,11 +10,12 @@ use Livewire\Form;
 class ContratoForm extends Form
 {
     #[Validate('required', as: 'Nombre del Contrato',  message: 'El :attribute Es Obligatorio')]
-    public $nombredocumento;
+    public $nombrecontrato;
     #[Validate('required', as: 'descripción del Contrato',  message: 'la :attribute Es Obligatorio')]
     public $descripcion;
     #[Validate('required', as: 'cuerpo del Contrato',  message: 'El :attribute Es Obligatorio')]
     public $cuerpocontrato;
+  
     public $detalles = [];
 
     public $editId = null;
@@ -22,29 +23,33 @@ class ContratoForm extends Form
 
     public function save()
     {
-       /*  dd($this->detalles); */
+      # dd($this->cuerpocontrato);
         $this->validate();
 
         $data = [
             'id' => $this->editId,
-            'nombredocumento' => $this->nombredocumento,
+            'nombrecontrato' => $this->nombrecontrato,
             'descripcion' => $this->descripcion,
             'cuerpocontrato' => $this->cuerpocontrato,
+         
+
         ];
 
-        $resp = ContratoServices::upsert($data);
+         $resp = ContratoServices::upsert($data);
 
         $this->reset();
 
-        return $resp;
+        return $resp; 
     }
 
     public function setContrato(?Contrato $modelItem = null)
     {
         $this->modelItem = $modelItem;
         $this->editId = $modelItem->id;
-        $this->nombredocumento = $modelItem->nombredocumento;
+        $this->nombrecontrato = $modelItem->nombrecontrato;
         $this->descripcion = $modelItem->descripcion;
         $this->cuerpocontrato = $modelItem->cuerpocontrato;
+      
+
     }
 }

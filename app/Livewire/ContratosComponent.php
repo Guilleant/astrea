@@ -36,7 +36,7 @@ class ContratosComponent extends Component
 
     public bool $drawer = false;
 
-    public array $sortBy = ['column' => 'nombredocumento', 'direction' => 'asc'];
+    public array $sortBy = ['column' => 'nombrecontrato', 'direction' => 'asc'];
 
     public $headers;
 
@@ -118,7 +118,7 @@ class ContratosComponent extends Component
     public function headers(): array
     {
         return [
-            ['key' => 'nombredocumento', 'label' => 'Nombre', 'class' => 'w-64'],
+            ['key' => 'nombrecontrato', 'label' => 'Nombre', 'class' => 'w-64'],
             ['key' => 'descripcion', 'label' => 'Descripcion', 'class' => 'w-64'],
             /*  ['key' => 'habitacion', 'label' => 'Habitación', 'class' => 'w-20'],
             ['key' => 'cliente', 'label' => 'Cliente', 'sortable' => false] */

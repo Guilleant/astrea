@@ -35,7 +35,7 @@ class inmuebleServices
             );
             $documentos = documentoInmueble::updateOrCreate(
                 ['inmueble_id' => $registro->id],
-                ['rutadocumentos' => implode(',', $data['rutadocumentos'])]
+                ['rutadocumentos' => implode(',', $data['documentos'])]
             );
           
             DB::commit();

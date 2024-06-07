@@ -31,10 +31,10 @@ class Inmueble extends Model
         'galeria' => AsCollection::class,
     ];
   
-   /*  public function propietarioArrendatario()
+    public function propietarioArrendatario()
     {
-        return $this->belongsTo(PropietarioArrendatario::class);
-    } */
+        return $this->belongsTo(PropietarioArrendatario::class, 'propietarioarrendatario_id');
+    }
 
    /*  public function ciudad()
     {

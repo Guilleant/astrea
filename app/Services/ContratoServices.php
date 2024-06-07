@@ -71,7 +71,7 @@ class ContratoServices
     public static function paginate($search, $sortBy, $numItems = 5)
     {
         return Contrato::orderBy($sortBy['column'], $sortBy['direction'])
-            ->where('nombredocumento', 'like', '%' . $search . '%')
+            ->where('nombrecontrato', 'like', '%' . $search . '%')
             ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }

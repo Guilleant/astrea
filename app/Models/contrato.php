@@ -11,11 +11,15 @@ class contrato extends Model
     use HasFactory;
     use SoftDeletes;
     protected $primaryKey = "id";
-    protected $table = "documentos";
+    protected $table = "contrato";
 
     protected $fillable = [
-        'nombredocumento',
+        'nombrecontrato',
         'descripcion',
-        'cuerpocontrato'
+        'cuerpocontrato',
+        'canon',
+        'administracion',
+        'matricula',
+
     ];
 }

@@ -11,11 +11,10 @@ use App\Services\InmuebleServices;
 use App\Utils\Globals;
 use Livewire\Component;
 use Mary\Traits\Toast;
-use Livewire\Attributes\Rule;
 use Livewire\WithFileUploads;
 use Mary\Traits\WithMediaSync;
-use Illuminate\Support\Collection;
 use App\Services\CategoriaServices;
+use Illuminate\Support\Facades\Storage;
 
 class InmueblesModalComponent extends Component
 {
@@ -31,19 +30,13 @@ class InmueblesModalComponent extends Component
     public Inmueble $inmueble;
     public ciudad $ciudad;
 
-    #[Rule(['imagenes.*' => 'image|max:5000'])]
-    public array $imagenes = [];
+    public $galeria = [];
+    
 
-    #[Rule('required')]
-    public Collection $galeria;
-
-    #[Rule('required|max:2000')]
-    public $documentos = [];
 
     public function __construct()
     {
         $this->inmueble = new Inmueble();
-        $this->galeria = collect();
     }
 
     public function mount($openmodalcreate, $idEdit = null): void
@@ -52,13 +45,18 @@ class InmueblesModalComponent extends Component
 
 
         if ($idEdit) {
-            $modelItem = InmuebleServices::getById($idEdit);
-
-            if ($modelItem && $modelItem->exists) {
-                $this->form->setInmueble($modelItem);
+            $this->modelItem = InmuebleServices::getById($idEdit);
+           
+            if ($this->modelItem &&  $this->modelItem->exists) {
+                $this->form->setInmueble($this->modelItem);
+                $this->galeria = $this->modelItem->pluck('galeria')->toArray();
             }
         }
+
+        
     }
+
+    
 
     public function render()
     {
@@ -123,7 +121,7 @@ class InmueblesModalComponent extends Component
     }
     private function servicios()
     {
-       $data = Servicio::all();
+        $data = Servicio::all();
 
         return collect($data->toArray())
             ->map(function ($item) {
@@ -138,23 +136,36 @@ class InmueblesModalComponent extends Component
             ])
             ->toArray();
     }
-    public function save()
+
+  
+    public function info()
     {
-        $data['imagenes'] = $this->imagenes;
-        $data['documentos'] = $this->documentos;
-        $resp = $this->form->save($data);
+        if ($this->form->info()) {
+            $this->next();
+        }
+    }
+     public function fotos()
+    {
+     
+            if ($this->form->fotos()) {
+                $this->next();
+            }
+        
+    } 
 
+    public function CargarDocumentos()
+    {
+        $resp = $this->form->documentos();
 
-     if ($resp->getStatusCode() == 200) {
+        if ($resp->getStatusCode() == 200) {
             $this->success("Guardado", position: 'toast-bottom');
         } else {
             $this->error("Error al Guardar", $resp->getData()->message, position: 'toast-bottom');
         }
 
         $this->dispatch(['resetComponent']);
-        $this->reset(['openmodalcreate']);   
+        $this->reset(['openmodalcreate']);
     }
-   
     public function cancel()
     {
         $this->reset(['openmodalcreate']);
@@ -167,5 +178,22 @@ class InmueblesModalComponent extends Component
     public function prev()
     {
         $this->step--;
+    }
+
+    public function removeImage($index)
+    {
+        // Eliminar la imagen del array de imágenes
+        unset($this->form->imagenes[$index]);
+        $this->step = 2;
+    }
+
+
+    public function removeImageEdit($index)
+    {
+        if (isset($this->form->imagenes[$index])) {
+
+            $this->form->deleteImage($index);
+            $this->step = 2;
+        }
     }
 }

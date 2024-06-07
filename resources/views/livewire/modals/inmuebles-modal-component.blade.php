@@ -4,184 +4,149 @@
 
             <div class="p-6 rounded-lg shadow-md flex justify-center items-center">
 
-                <div class="w-full max-w-3xl">+
+                <div class="w-full max-w-3xl">
 
 
                     <div class="grid">
 
                         <div class="grid-1">
-                            <h2 class="text-2xl font-semibold mb-6">Crear Nuevo Inmueble</h2>
+                            @if ($step == 1)
+                                <h2 class="text-2xl font-semibold mb-6">Información del inmueble imágenes</h2>
+                                <x-form wire:submit="info">
+                                    <div class="grid grid-cols-1 gap-6 mb-6">
+                                        <x-input label="Descripción del inmueble" class="py-2 px-4 rounded-md w-full"
+                                            wire:model="form.descripcion" />
+                                        <x-input label="Dirección del inmueble" class="py-2 px-4 rounded-md w-full"
+                                            wire:model="form.direccion" />
+                                        <x-input label="Número de matricula" class="py-2 px-4 rounded-md w-full"
+                                            wire:model="form.matricula" />
+                                        <x-input label="Canon de arrendamiento" class="py-2 px-4 rounded-md w-full"
+                                            wire:model="form.canon" />
+                                        <x-input label="Canon de administración" class="py-2 px-4 rounded-md w-full"
+                                            wire:model="form.administracion" />
+                                        <x-select label="Tipo de servicio" :options="$servicios"
+                                            wire:model="form.servicio" />
+                                        <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" />
+                                        <x-select label="Categoría" :options="$categorias" wire:model="form.categoria" />
+                                        {{-- <div class="flex mx-auto gap-4">
 
-                            <x-steps wire:model="step" class="gap-6 mb-6">
-
-                                <br><br>
-                                {{-- INFORMACIÓN BÁSICA --}}
-                                <x-form wire:submit="save">
-                                    <x-step step="1" text="Información básica">
-
-                                        <div class="grid grid-cols-1 gap-6 mb-6">
-                                            <x-input label="Descripción del inmueble" wire:model="form.descripcion" />
-                                            <x-input label="Dirección del inmueble" wire:model="form.direccion" />
-                                            <x-select label="Tipo de servicio" :options="$servicios"
-                                                wire:model="form.servicio" />
-                                            <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" />
-                                            <x-select label="Categoría" :options="$categorias" wire:model="form.categoria" />
-                                            {{-- <div class="flex mx-auto gap-4">
-
-                                                @foreach ($caracteristicas as $item)
-                                                    <x-input label="{{ $item->nombre }}" wire:model="form.caracteristicas" class="w-32 mx-2" />
-                                                @endforeach
-                                            </div> --}}
-
-                                        </div>
-                                        <div class="w-full justify-center items-center flex">
+                                    @foreach ($caracteristicas as $item)
+                                        <x-input label="{{ $item->nombre }}" wire:model="form.caracteristicas" class="w-32 mx-2" />
+                                    @endforeach
+                                </div> --}}
+                                        <x-slot:actions>
                                             <x-button
                                                 class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
                                                 label="Cancelar" @click="$wire.cancel" />
                                             <x-button
                                                 class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                                label="Siguiente" wire:click="next" />
-                                        </div>
-                                    </x-step>
-                                    {{-- CARGA DE IMÁGENES --}}
-                                    <x-step step="2" text="Imágenes">
+                                                label="Siguiente" type="submit" spinner="save" />
+                                        </x-slot:actions>
+                                </x-form>
+                        </div>
+                        @endif
+                        <style>
+                            .custom-grid {
+                                display: grid;
+                                grid-template-columns: repeat(3, 1fr);
+                                gap: 1rem;
+                            }
+                            .custom-grid img {
+                                height: 150px;
+                                width: 250px;
+                            }
 
-                                        @php $config = ['guides' => false]; @endphp
-
-                                        @if ($form->estado != null)
-
-
-                                            <div class="grid grid-cols-3 gap-4">
-                                                @foreach ($form->galeria as $index => $item)
-                                                    @php
-                                                        $imagen = substr($item, 7);
-                                                    @endphp
-
-                                                    <div class="relative">
-                                                        <img src="{{ asset('storage/' . $imagen) }}"
-                                                            alt="Imagen {{ $index + 1 }}" class="w-full h-auto"
-                                                            style="height: 150px; width: 250px;">
-                                                        <button wire:click="removeImage({{ $index }})"
-                                                            class="absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center -mt-2 -mr-2">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4"
-                                                                fill="none" viewBox="0 0 24 24"
-                                                                stroke="currentColor">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                            </svg>
-                                                        </button>
-                                                    </div>
-                                                @endforeach
-                                            </div>
-                                        @else
-                                            <x-image-library wire:model="imagenes" wire:library="galeria"
-                                                :preview="$galeria" label="Imágenes del inmueble" hint="Max 100Kb"
-                                                :crop-config="$config" />
-
-                                        @endif
-                                        <br><br>
-                                        <div class="w-full justify-center items-center flex">
-                                            <x-button
-                                                class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                                label="Cancelar" @click="$wire.cancel" />
-                                            <x-button
-                                                class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                                label="Anterior" wire:click="prev" />
-                                            <x-button
-                                                class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                                label="Siguiente" wire:click="next" />
-                                        </div>
-
-                                    </x-step>
-                                    {{-- CARGA DE DOCUMENTOS --}}
-                                    <x-step step="3" text="Documentos" class="bg-orange-500/20">
-
-                                        @if ($form->estado != null)
-                                            @php
-                                                $num = 1;
-                                            @endphp
-                                            @foreach (json_decode($form->rutadocumentos, true) as $documento)
+                        </style>
+                        
+                        @if ($step == 2)
+                            <h2 class="text-2xl font-semibold mb-6">Galería de imágenes</h2>
+                            <x-form wire:submit.live="fotos">
+                                <div class="grid grid-cols-1 gap-6 mb-6">
+                                    <input type="file" wire:model="form.imagenes" multiple>
+                                    <div class="mt-4 custom-grid">
+                                        @if ($form->editId)
+                                            @foreach ($form->imagenes as $index => $image)
                                                 @php
-                                                    $enlaces = explode(',', $documento['rutadocumentos']);
+                                                    $image = substr($image, 7);
                                                 @endphp
-                                                @foreach ($enlaces as $enlace)
-                                                    @php
-                                                        $link = substr($enlace, 7); // Eliminar 'public/' del inicio de la ruta
-                                                    @endphp
-                                                    <span>Documento {{ $num }} </span>
-                                                    <x-button icon="o-document-minus" spinner
-                                                        class="btn-ghost btn-sm text-blue-800">
-                                                        <a href="{{ asset('storage/' . $link) }}" target="_blank">Ver
-                                                            documento</span></a>
-                                                    </x-button>
-                                                    <x-button icon="o-trash" spinner
-                                                        class="btn-ghost btn-sm text-red-500">
-                                                        <a href="{{ asset('storage/' . $link) }}"
-                                                            target="_blank">Eliminar
-                                                            documento</span></a>
-                                                    </x-button>
-                                                    <br>
-                                                    @php
-                                                        $num++;
-                                                    @endphp
-                                                @endforeach
+                                                <div>
+                                                    <img src="{{ asset('storage/' . $image)  }}" alt="Image">
+                                                    <button wire:click="removeImageEdit({{ $index }})">Eliminar</button>
+                                                </div>
                                             @endforeach
                                         @else
-                                            <div class="grid grid-cols-1 gap-6 mb-6">
-                                                <x-file wire:model="documentos" label="Documento 1"
-                                                    accept="application/pdf" />
-                                                <x-file wire:model="documentos" label="Documento 2"
-                                                    accept="application/pdf" />
-                                                <x-file wire:model="documentos" label="Documento 3"
-                                                    accept="application/pdf" />
-                                            </div>
+                                            @foreach ($form->imagenes as $index => $image)
+                                                <div>
+                                                    <img src="{{ $image->temporaryUrl() }}" alt="Image">
+                                                    <button wire:click="removeImage({{ $index }})">Eliminar</button>
+                                                </div>
+                                            @endforeach
                                         @endif
-                                        <br><br>
-
-                                        <div class="w-full justify-center items-center flex">
-                                            <x-button
-                                                class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                                label="Cancelar" @click="$wire.cancel" />
-                                            <x-button
-                                                class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                                label="Anterior" wire:click="prev" />
-                                            <x-button label="Guardar"
-                                                class="btn-outline text-white font-bold py-2 px-4 rounded mx-2"
-                                                type="submit" spinner="save" />
-                                        </div>
-                                    </x-step>
-                                </x-form>
-                            </x-steps>
-
+                                    </div>
+                                </div>
+                        
+                                <x-slot:actions>
+                                    <x-button
+                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Cancelar" @click="$wire.cancel" />
+                                    <x-button
+                                        class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Anterior" wire:click="prev" spinner="save" />
+                                    <x-button
+                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Siguiente" type="submit" spinner="save" />
+                                </x-slot:actions>
+                            </x-form>
+                        @endif
+                        
+                @if ($step == 3)
+                    <h2 class="text-2xl font-semibold mb-6">Documentación del inmueble </h2>
+                    <x-form wire:submit="CargarDocumentos">
+                        <div class="grid grid-cols-1 gap-6 mb-6">
+                            <x-file wire:model="form.documentos" label="Documento 1" accept="application/pdf" />
+                            <x-file wire:model="form.documentos" label="Documento 2" accept="application/pdf" />
+                            <x-file wire:model="form.documentos" label="Documento 3" accept="application/pdf" />
                         </div>
-
-                    </div>
-
-
-
-                </div>
+                        <x-slot:actions>
+                            <x-button
+                                class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                label="Cancelar" @click="$wire.cancel" />
+                            <x-button
+                                class="btn-secondary  bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                label="Anterior" wire:click="prev" spinner="save" />
+                            <x-button
+                                class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                label="Finalizar" type="submit" spinner="save" />
+                        </x-slot:actions>
+                    </x-form>
+                @endif
             </div>
 
 
-    </x-modal>
-    <style>
-        .cropper-point {
-            width: 10px !important;
-            height: 10px !important;
-        }
 
-        .carousel-item {
-            width: 150px !important;
-        }
+        </div>
+</div>
 
-        .pswp img {
-            width: 400px !important;
-            height: 400px !important;
-        }
 
-        .pswp__zoom-wrap {
-            transform-origin: 0px 0px;
-            transform: translate3d(600px, 300px, 0px) scale3d(1, 1, 1);
-        }
-    </style>
+</x-modal>
+<style>
+    .cropper-point {
+        width: 10px !important;
+        height: 10px !important;
+    }
+
+    .carousel-item {
+        width: 150px !important;
+    }
+
+    .pswp img {
+        width: 400px !important;
+        height: 400px !important;
+    }
+
+    .pswp__zoom-wrap {
+        transform-origin: 0px 0px;
+        transform: translate3d(600px, 300px, 0px) scale3d(1, 1, 1);
+    }
+</style>
 </div>

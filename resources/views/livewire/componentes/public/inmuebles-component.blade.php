@@ -1,24 +1,7 @@
 <div>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <!-- HEADER -->
-    <x-header title="Inmuebles" separator progress-indicator>
-        <x-slot:middle class="!justify-end">
-            <div class="flex flex-col gap-4 sm:flex-row justify-end">
-                <div>
-                    <x-input placeholder="Buscar..." wire:model.live.debounce="search" clearable
-                        icon="o-magnifying-glass" />
-                </div>
-
-                <div>
-                    <x-select label="" :options="$items" wire:model.live.debounce="numItems" />
-                </div>
-
-            </div>
-        </x-slot:middle>
-        <x-slot:actions>
-            <x-button label="Filtrar" @click="$wire.drawer = true" responsive icon="o-funnel" />
-        </x-slot:actions>
-    </x-header>
+  
 
     <!-- TABLE  -->
     <x-card>
@@ -48,14 +31,14 @@
             @endscope
             @scope('actions', $item)
                 <div class="flex justify-items-end">
-                    <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})" spinner
+                    <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})" 
                         class="btn-ghost btn-sm text-blue-500" />
-                    <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})" spinner
+                    <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})" 
                         class="btn-ghost btn-sm text-green-500" />
-                    <x-button icon="o-document-minus" @click="$wire.contrato({{ $item['id'] }})" spinner
+                    <x-button icon="o-document-minus" @click="$wire.contrato({{ $item['id'] }})" 
                         class="btn-ghost btn-sm text-blue-800" />
 
-                    <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})" spinner
+                    <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})" 
                         class="btn-ghost btn-sm text-red-500" />
                 </div>
             @endscope
@@ -171,8 +154,8 @@
                 <br>
                 <div class="flex justify-around">
                     <x-button @click="$wire.edit({{ $idEdit }})" spinner label="Editar"
-                        class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-green-500" />
-                    <x-button label="Cancelar" @click="$wire.cancel" />
+                        class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-green-500" style="color: aliceblue;" />
+                    <x-button label="Cancelar"  @click="$wire.cancel" />
                 </div>
             </div>
 
