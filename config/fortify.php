@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Auth;
 use Laravel\Fortify\Features;
+use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
 return [
 
@@ -119,7 +120,7 @@ return [
     |
     */
 
-    'middleware' => ['web'],
+    'middleware' => ['web', EnsureFrontendRequestsAreStateful::class,],
 
     /*
     |--------------------------------------------------------------------------
