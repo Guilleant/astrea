@@ -26,6 +26,9 @@ class CreateContratosTable extends Migration
             $table->foreignId('propietarioarrendatario_id')->nullable()->constrained('propietarioarrendatarios');
             $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
             $table->foreignId('habitacion_id')->nullable()->constrained('habitacions');
+            $table->integer('meses')->default(1);
+            $table->date('fechainicio')->nullable();
+            $table->date('fechafin')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

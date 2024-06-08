@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Laravel\Fortify\Features;
 
 return [
@@ -73,7 +74,24 @@ return [
     |
     */
 
-    'home' => '/home',
+    'home' => function () {
+        $user = Auth::user();
+        if ($user) {
+            $userpa = $user->propietarioarrendatario;
+
+            if (!$userpa) {
+                return '/dashboard';
+            } else if ($userpa->grupo->tipo == 'Propietario') {
+                return '/';
+            } else if ($userpa->grupo->tipo == 'Arrendatario') {
+                return '/';
+            }
+
+            return '/';
+        }
+    },
+
+    //'/home',
 
     /*
     |--------------------------------------------------------------------------

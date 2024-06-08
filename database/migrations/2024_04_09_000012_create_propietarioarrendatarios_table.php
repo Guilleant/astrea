@@ -23,13 +23,14 @@ class CreatePropietarioarrendatariosTable extends Migration
         Schema::create($this->tableName, function (Blueprint $table) {
             $table->engine = 'InnoDB';
             $table->id();
-            $table->bigInteger('tipoidentificacion_id')->nullable();
+            $table->foreignId('tipoidentificacion_id')->nullable()->constrained('tipoidentificacions');
             $table->bigInteger('nroidentificacion')->nullable();
             $table->string('razonsocial', 100)->nullable();
             $table->string('direccion', 100)->nullable();
             $table->string('telefono', 20)->nullable();
             $table->string('email', 100)->nullable();
             $table->foreignId('grupo_id')->nullable()->constrained('grupos');
+            $table->foreignId('user_id')->unique()->nullable()->constrained('users');
             $table->timestamps();
             $table->softDeletes();
         });

@@ -28,7 +28,7 @@
                 {{-- <x-button label="Inicio" icon="o-home" link="{{ route('inicio') }}"
                     class="btn-ghost btn-sm hidden md:flex" /> --}}
 
-                <a href="{{ route('inicio') }}" class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                <a href="{{ route('index') }}" class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
                     <x-icon name="o-home" />
                     <span>Inicio</span></a>
 
@@ -48,33 +48,60 @@
 
                 <x-dropdown label="Servicios" class="btn-ghost btn-sm flex flex-col gap-1 items-center rounded-md">
                     <div class="flex flex-col w-full gap-y-1">
-                        <a href="{{ route('servicio', ['id' => 1]) }}" class="btn-ghost btn-sm rounded-md">Buy to rent</a>
-                        <a href="{{ route('servicio', ['id' => 2]) }}" class="btn-ghost btn-sm rounded-md">Buy to sell</a>
-                        <a href="{{ route('servicio', ['id' => 3]) }}" class="btn-ghost btn-sm rounded-md">Rent to rent</a>
-                        <a href="{{ route('servicio', ['id' => 4]) }}" class="btn-ghost btn-sm rounded-md">Remodel to rent</a>
+                        <a href="{{ route('servicio', ['id' => 1]) }}" class="btn-ghost btn-sm rounded-md">Buy to
+                            rent</a>
+                        <a href="{{ route('servicio', ['id' => 2]) }}" class="btn-ghost btn-sm rounded-md">Buy to
+                            sell</a>
+                        <a href="{{ route('servicio', ['id' => 3]) }}" class="btn-ghost btn-sm rounded-md">Rent to
+                            rent</a>
+                        <a href="{{ route('servicio', ['id' => 4]) }}" class="btn-ghost btn-sm rounded-md">Remodel to
+                            rent</a>
                     </div>
                 </x-dropdown>
 
                 <x-dropdown label="Opciones de sesión" class="btn-outline">
-                    <a title="Registrarse" icon="o-user-plus" link="#"
-                        class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
-                        <x-icon name="o-user-plus" />
-                        <span>Registrase</span>
-                    </a>
 
-                    <a title="Iniciar sesión" icon="o-user-circle" link="#"
-                        class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
-                        <x-icon name="o-user-circle" />
-                        <span>Iniciar sesión</span>
-                    </a>
+                    @if ($user = auth()->user())
+                        <span>{{ $user->name }}</span>
+                        <a title="Cerrar sesión" icon="o-user-circle" href="{{ route('logout') }}"
+                            class="btn-ghost btn-sm flex gap-1 items-center rounded-md" sub-value="email">
+                            <span>{{ $user->email }}</span>
+                            <x-icon name="o-power" />
+                        </a>
 
-                    <x-menu-separator />
+                        {{-- <x-list-item :item="$user" value="name" sub-value="email" no-separator no-hover
+                            class="-mx-2 !-my-2 rounded">
+                            <x-slot:actions>
+                                <x-button icon="o-power" class="btn-circle btn-ghost btn-xs" tooltip-left="logoff"
+                                    no-wire-navigate link="/logout" />
+                            </x-slot:actions>
+                        </x-list-item> --}}
 
-                    <a title="Administración" icon="o-chart-pie" link="#"
-                        class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
-                        <x-icon name="o-chart-pie" />
-                        <span>Administración</span>
-                    </a>
+                        {{-- <x-menu-separator /> --}}
+                    @else
+                        <a title="Registrarse" icon="o-user-plus"
+                            href="{{ route('register', ['space' => 'interno', 'type' => 'interno']) }}"
+                            class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                            <x-icon name="o-user-plus" />
+                            <span>Registrase</span>
+                        </a>
+
+                        <a title="Iniciar sesión" icon="o-user-circle" href="{{ route('login') }}"
+                            class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                            <x-icon name="o-user-circle" />
+                            <span>Iniciar sesión</span>
+                        </a>
+
+                        <x-menu-separator />
+
+                        <a title="Administración" icon="o-chart-pie" link="#"
+                            class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
+                            <x-icon name="o-chart-pie" />
+                            <span>Administración</span>
+                        </a>
+                    @endif
+
+
                 </x-dropdown>
             </x-slot:actions>
         </x-nav>
@@ -84,7 +111,7 @@
         <x-slot:sidebar drawer="main-drawer" collapsible class="bg-base-100 lg:bg-inherit lg:hidden">
 
             {{-- BRAND --}}
-            <a href="{{ route('inicio') }}" class="btn-ghost btn-sm flex gap-1 items-center rounded-md mt-2 ml-3">
+            <a href="{{ route('index') }}" class="btn-ghost btn-sm flex gap-1 items-center rounded-md mt-2 ml-3">
                 <x-icon name="o-home" />
                 <span>Inicio</span></a>
 
@@ -103,23 +130,44 @@
 
                 <x-menu-sub title="Servicios" icon="o-chat-bubble-left-right">
                     <div class="flex flex-col w-full gap-y-1">
-                        <a href="{{ route('servicio', ['id' => 1]) }}" class="btn-ghost btn-sm rounded-md">Buy to rent</a>
-                        <a href="{{ route('servicio', ['id' => 2]) }}" class="btn-ghost btn-sm rounded-md">Buy to sell</a>
-                        <a href="{{ route('servicio', ['id' => 3]) }}" class="btn-ghost btn-sm rounded-md">Rent to rent</a>
-                        <a href="{{ route('servicio', ['id' => 4]) }}" class="btn-ghost btn-sm rounded-md">Remodel to rent</a>
+                        <a href="{{ route('servicio', ['id' => 1]) }}" class="btn-ghost btn-sm rounded-md">Buy to
+                            rent</a>
+                        <a href="{{ route('servicio', ['id' => 2]) }}" class="btn-ghost btn-sm rounded-md">Buy to
+                            sell</a>
+                        <a href="{{ route('servicio', ['id' => 3]) }}" class="btn-ghost btn-sm rounded-md">Rent to
+                            rent</a>
+                        <a href="{{ route('servicio', ['id' => 4]) }}" class="btn-ghost btn-sm rounded-md">Remodel to
+                            rent</a>
                     </div>
                 </x-menu-sub>
 
                 <x-menu-sub title="Opciones de sesión" icon="o-cog-6-tooth">
-                    <a title="Registrarse" icon="o-user-plus" link="#"
+
+                    @if ($user = auth()->user())
+                        <x-menu-separator />
+
+                        <x-list-item :item="$user" value="name" sub-value="email" no-separator no-hover
+                            class="-mx-2 !-my-2 rounded">
+                            <x-slot:actions>
+                                <x-button icon="o-power" class="btn-circle btn-ghost btn-xs" tooltip-left="logoff"
+                                    no-wire-navigate link="/logout" />
+                            </x-slot:actions>
+                        </x-list-item>
+
+                        <x-menu-separator />
+                    @endif
+
+
+                    <a title="Registrarse" icon="o-user-plus"
+                        href="{{ route('register', ['space' => 'interno', 'type' => 'interno']) }}"
                         class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
-                        <x-icon name="o-user-plus" />
+                        {{-- <x-icon name="o-user-plus" /> --}}
                         <span>Registrase</span>
                     </a>
 
-                    <a title="Iniciar sesión" icon="o-user-circle" link="#"
+                    <a title="Iniciar sesión" icon="o-user-circle" href="{{ route('login') }}"
                         class="btn-ghost btn-sm flex gap-1 items-center rounded-md">
-                        <x-icon name="o-user-circle" />
+                        {{-- <x-icon name="o-user-circle" /> --}}
                         <span>Iniciar sesión</span>
                     </a>
 

@@ -21,7 +21,22 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                return redirect(RouteServiceProvider::HOME);
+                // ********* Mio
+                $user = Auth::user()->propietarioarrendatario;
+                // dd($user);
+                if (!$user) {
+                    return redirect(route('servicios'));
+                }
+
+                if ($user->grupo->tipo == 'Arrendatario') {
+                    //Vista principal del Arrendatario
+                    // return redirect(route('index'));
+                }
+
+                //Vista principal del Propietario
+                return redirect(route('index'));
+
+                // return redirect(RouteServiceProvider::HOME);
             }
         }
 

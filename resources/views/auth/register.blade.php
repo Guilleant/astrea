@@ -45,10 +45,19 @@
 
         <form method="post" action="{{ route('register') }}">
             @csrf
+            @method('POST')
+
+            @isset($space)
+                <input type="hidden" name="space" value="{{ $space }}">
+            @endisset
+            @isset($type)
+                <input type="hidden" name="type" value="{{ $type }}">
+            @endisset
+
 
             <div>
                 <label for="name" class="block text-sm font-medium text-gray-800 dark:text-gray-300"> Nombre</label>
-                <input type="text" id="name" value="{{ old('name') }}"
+                <input type="text" id="name" name="name" value="{{ old('name') }}"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
 
                 @error('name')
@@ -59,7 +68,7 @@
 
             <div>
                 <label for="email" class="block text-sm font-medium text-gray-800 dark:text-gray-300"> Email</label>
-                <input type="email" id="email" value="{{ old('email') }}"
+                <input type="email" id="email" name="email" value="{{ old('email') }}"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
                     placeholder="name@company.com">
                 @error('email')
@@ -70,7 +79,7 @@
             <div>
                 <label for="password" class="block text-sm font-medium text-gray-800 dark:text-gray-300">
                     Password</label>
-                <input type="password" id="password"
+                <input type="password" id="password" name="password"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
                 @error('password')
                     <span class="error invalid-feedback">{{ $message }}</span>
@@ -80,7 +89,7 @@
             <div>
                 <label for="password_confirmation" class="block text-sm font-medium text-gray-800 dark:text-gray-300">
                     Password</label>
-                <input type="password" id="password_confirmation"
+                <input type="password" id="password_confirmation" name="password_confirmation"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
                     placeholder="Retype password">
                 @error('password_confirmation')

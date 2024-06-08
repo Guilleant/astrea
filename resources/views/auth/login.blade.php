@@ -41,21 +41,23 @@
             <img class="h-12 w-12" src="https://flowbite.com/docs/images/logo.svg" alt="Flowbite logo">
             <h1 class="text-xl font-bold text-gray-800 dark:text-gray-300">Sign in to your account</h1>
         </div>
-        <form class="space-y-4" action="#">
+        <form class="space-y-4" action="{{ route('login') }}" method="POST">
+            @method('POST')
+            @csrf
             <div>
                 <label for="email" class="block text-sm font-medium text-gray-800 dark:text-gray-300">Your
                     email</label>
-                <input type="email" id="email"
+                <input type="email" id="email" name="email"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
                     placeholder="name@company.com">
             </div>
             <div>
                 <label for="password"
                     class="block text-sm font-medium text-gray-800 dark:text-gray-300">Password</label>
-                <input type="password" id="password"
+                <input type="password" id="password" name="password"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
             </div>
-            <div class="flex items-center justify-between">
+            {{-- <div class="flex items-center justify-between">
                 <div class="flex items-center">
                     <input id="remember-me" type="checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded">
                     <label for="remember-me" class="ml-2 block text-sm text-gray-800 dark:text-gray-300">Remember
@@ -64,16 +66,17 @@
                 <div class="text-sm">
                     <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500">Forgot password?</a>
                 </div>
-            </div>
+            </div> --}}
             <div>
                 <button type="submit"
                     class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                    Log in to your account
+                    Ingresar con tu cuenta
                 </button>
             </div>
         </form>
         <p class="mt-2 text-center text-sm text-gray-600">
-            <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500">Don't have an account?</a>
+            <a href="{{ route('register') }}" class="font-medium text-indigo-600 hover:text-indigo-500">¿No tienes
+                cuenta?</a>
         </p>
     </div>
     {{-- <script src="https://cdn.jsdelivr.net/npm/flowbite@1.5.4/dist/flowbite.min.js"></script> --}}
