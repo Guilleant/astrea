@@ -17,6 +17,7 @@ return new class extends Migration
             $table->text('descripcion');
             $table->foreignId('inmueble_id')->constrained('inmuebles');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

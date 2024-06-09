@@ -2,6 +2,7 @@
 
 namespace App\Actions\Fortify;
 
+use App\Models\Propietarioarrendatario;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -31,10 +32,26 @@ class CreateNewUser implements CreatesNewUsers
             'password' => $this->passwordRules(),
         ])->validate();
 
-        return User::create([
+        $user =  User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
+            'type' => $input['type'],
         ]);
+
+        if ($input['type'] == 'externo') {
+            //Crear al arrendatario/Arrendador
+            Propietarioarrendatario::create([
+                'tipoidentificacion_id' => null,
+                'nroidentificacion' => null,
+                'razonsocial' => $input['name'],
+                'direccion' => null,
+                'telefono' => null,
+                'grupo_id' => null,
+                'user_id' => $user->id,
+            ]);
+        }
+
+        return $user;
     }
 }
