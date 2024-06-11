@@ -1,6 +1,6 @@
 <div>
     <header class="relative w-full mb-56 lg:mb-80 flex flex-col items-center">
-        <img class="aspect-video object-cover min-h-dvh w-full -z-20"
+        <img class="aspect-video object-cover max-h-[480px] w-full sm:rounded-br-[40px] md:rounded-br-[90px] lg:rounded-br-[180px]"
             src="{{ asset('img/nosotros/header-nosotros.avif') }}" alt="salón de una casa con una mesa y varias sillas">
 
         <div class="absolute bottom-1/2 lg:bottom-1/3 lg:left-32 flex flex-col items-start gap-y-2 animate-header-text">
@@ -12,7 +12,7 @@
                 Conoce mas acerca de este sueño</p>
         </div>
 
-        <x-card class="absolute -bottom-20 lg:right-32 w-[90%] max-w-[400px] min-h-80 z-20 bg-green-500/90 p-12 flex flex-col justify-center items-center animate-fadeInUp">
+        <x-card class="absolute -bottom-20 lg:right-44 w-[90%] max-w-[400px] min-h-80 bg-[#1ec1b1] p-12 flex flex-col justify-center items-center animate-header-card">
             <h2 class="text-base md:text-xl font-bold text-white mb-4">Dreamco innovación y calidad en coliving
             </h2>
 
@@ -27,7 +27,6 @@
                 officia labore natus maiores necessitatibus voluptatibus quidem in, enim dolore illo aliquid eveniet.
             </p>
         </x-card>
-
     </header>
 
     <section class="flex flex-col-reverse md:flex-row items-center gap-8 mb-24 mx-6 md:mb-56 lg:mx-32">
@@ -172,9 +171,7 @@
         }
 
         .animate-header-card {
-            animation: fadeInRight linear both;
-            animation-timeline: view();
-            animation-range: entry 30% cover 50%;
+            animation: fadeInRight 1.6s ease-in-out;
         }
 
         .animate-fadeInUp {
