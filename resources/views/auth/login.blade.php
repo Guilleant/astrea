@@ -38,22 +38,22 @@
     <div class="background-opacity"></div>
     <div class="p-6 max-w-sm mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg space-y-4">
         <div class="flex items-center space-x-4">
-            <img class="h-12 w-12" src="https://flowbite.com/docs/images/logo.svg" alt="Flowbite logo">
-            <h1 class="text-xl font-bold text-gray-800 dark:text-gray-300">Sign in to your account</h1>
+            <img class="h-12 w-12" src="{{ asset('img/logo-bluely.avif') }}" alt="bluely">
+            <h1 class="text-xl font-bold text-gray-800 dark:text-gray-300">Ingresar a tu cuenta</h1>
         </div>
         <form class="space-y-4" action="{{ route('login') }}" method="POST">
             @method('POST')
             @csrf
             <div>
-                <label for="email" class="block text-sm font-medium text-gray-800 dark:text-gray-300">Your
-                    email</label>
+                <label for="email" class="block text-sm font-medium text-gray-800 dark:text-gray-300">Correo
+                    Electrónico</label>
                 <input type="email" id="email" name="email"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
                     placeholder="name@company.com">
             </div>
             <div>
                 <label for="password"
-                    class="block text-sm font-medium text-gray-800 dark:text-gray-300">Password</label>
+                    class="block text-sm font-medium text-gray-800 dark:text-gray-300">Contraseña</label>
                 <input type="password" id="password" name="password"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
             </div>

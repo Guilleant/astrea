@@ -43,7 +43,7 @@ Route::get('/logout', function () {
 
 // Volt::route('/', 'users.index');
 
-Route::get('/', IndexComponent::class)->name('index');
+Route::get('/', IndexComponent::class)->name('inicio');
 
 Route::get('nosotros', NosotrosComponent::class)->name('nosotros');
 Route::get('comunidad', ComunidadComponent::class)->name('comunidad');
