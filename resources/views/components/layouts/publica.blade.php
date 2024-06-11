@@ -57,8 +57,7 @@
                             </button>
                             <div id="dropdownNavbarServices"
                                 class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
-                                <ul class="py-2 text-sm text-[#1EC1B1]"
-                                    aria-labelledby="dropdownLargeButton">
+                                <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
                                     <li>
                                         <a href="{{ route('servicio', ['id' => 1]) }}"
                                             class="block px-4 py-2 hover:bg-gray-100">Buy to rent</a>
@@ -80,7 +79,8 @@
                         </li>
                         <li>
                             <button id="dropdownNavbarLink" data-dropdown-toggle="dropdownNavbarSession"
-                                class="flex items-center justify-between w-full py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:border-0 md:w-auto">Opciones de sesión
+                                class="flex items-center justify-between w-full py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:border-0 md:w-auto">Opciones
+                                de sesión
                                 <svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                     fill="none" viewBox="0 0 10 6">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
@@ -89,14 +89,13 @@
                             </button>
                             <div id="dropdownNavbarSession"
                                 class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
-                                <ul class="py-2 text-sm text-[#1EC1B1]"
-                                    aria-labelledby="dropdownLargeButton">
+                                <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
                                     <li>
-                                        <a href="#"
+                                        <a href="{{ route('register', ['space' => 'interno', 'type' => 'interno']) }}"
                                             class="block px-4 py-2 hover:bg-gray-100">Registrarse</a>
                                     </li>
                                     <li>
-                                        <a href="#"
+                                        <a href="{{ route('login') }}"
                                             class="block px-4 py-2 hover:bg-gray-100">Iniciar sesión</a>
                                     </li>
                                 </ul>

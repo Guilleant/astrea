@@ -35,13 +35,13 @@
     <div class="background-opacity"></div>
     <div class="p-6 max-w-lg mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg space-y-4">
         <div class="flex items-center space-x-4">
-            <img class="h-12 w-12" src="https://flowbite.com/docs/images/logo.svg" alt="Flowbite logo">
-            <h1 class="text-xl font-bold text-gray-800 dark:text-gray-300">Sign in to your account</h1>
+            <img class="h-12 w-12" src="{{ asset('img/logo-bluely.avif') }}" alt="bluely">
+            <h1 class="text-xl font-bold text-gray-800 dark:text-gray-300">Registrar tu cuenta</h1>
         </div>
 
         {{-- <div class="card"> --}}
         {{-- <div class="card-body register-card-body"> --}}
-        <p class="login-box-msg">Register a new membership</p>
+        {{-- <p class="login-box-msg">Register a new membership</p> --}}
 
         <form method="post" action="{{ route('register') }}">
             @csrf
@@ -67,7 +67,8 @@
             </div>
 
             <div>
-                <label for="email" class="block text-sm font-medium text-gray-800 dark:text-gray-300"> Email</label>
+                <label for="email" class="block text-sm font-medium text-gray-800 dark:text-gray-300"> Correo
+                    Electrónico</label>
                 <input type="email" id="email" name="email" value="{{ old('email') }}"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
                     placeholder="name@company.com">
@@ -78,7 +79,7 @@
 
             <div>
                 <label for="password" class="block text-sm font-medium text-gray-800 dark:text-gray-300">
-                    Password</label>
+                    Contraseña</label>
                 <input type="password" id="password" name="password"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
                 @error('password')
@@ -88,24 +89,24 @@
 
             <div>
                 <label for="password_confirmation" class="block text-sm font-medium text-gray-800 dark:text-gray-300">
-                    Password</label>
+                    Repetir contraseña</label>
                 <input type="password" id="password_confirmation" name="password_confirmation"
                     class="mt-1 p-2 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
-                    placeholder="Retype password">
+                    placeholder="Repetir contraseña">
                 @error('password_confirmation')
                     <span class="error invalid-feedback">{{ $message }}</span>
                 @enderror
             </div>
 
             <div class="row">
-                <div class="col-8">
+                {{-- <div class="col-8">
                     <div class="icheck-primary">
                         <input type="checkbox" id="agreeTerms" name="terms" value="agree">
                         <label for="agreeTerms">
                             I agree to the <a href="#">terms</a>
                         </label>
                     </div>
-                </div>
+                </div> --}}
                 <!-- /.col -->
                 <div class="col-4">
                     <button type="submit" class="btn btn-primary btn-block">Register</button>
@@ -114,7 +115,7 @@
             </div>
         </form>
 
-        <a href="{{ route('login') }}" class="text-center">I already have a membership</a>
+        <a href="{{ route('login') }}" class="text-center">Ya tengo una cuenta</a>
         {{-- </div> --}}
         <!-- /.form-box -->
         {{-- </div><!-- /.card --> --}}
