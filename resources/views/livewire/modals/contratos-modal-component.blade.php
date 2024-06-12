@@ -111,7 +111,7 @@
             }
 
             .tox-tinymce {
-              /*   height: 490px !important; */
+                height: 490px !important;
                 width: 900px;
                 overflow: auto;
             }

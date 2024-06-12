@@ -35,8 +35,8 @@
                         class="btn-ghost btn-sm text-blue-500" />
                     <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})" 
                         class="btn-ghost btn-sm text-green-500" />
-                    <x-button icon="o-document-minus" @click="$wire.contrato({{ $item['id'] }})" 
-                        class="btn-ghost btn-sm text-blue-800" />
+                    <x-button icon="o-document-minus" @click="window.location.href='{{ route('pdf', $item['id']) }}'"
+                        class="btn-ghost btn-sm text-blue-800"  />
 
                     <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})" 
                         class="btn-ghost btn-sm text-red-500" />

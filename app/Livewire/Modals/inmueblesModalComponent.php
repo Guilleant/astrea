@@ -145,12 +145,10 @@ class InmueblesModalComponent extends Component
         }
     }
      public function fotos()
-    {
-     
+    {     
             if ($this->form->fotos()) {
                 $this->next();
-            }
-        
+            }        
     } 
 
     public function CargarDocumentos()

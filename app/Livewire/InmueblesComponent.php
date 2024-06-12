@@ -2,8 +2,6 @@
 
 namespace App\Livewire;
 
-use App\Models\contrato;
-use App\Models\contratoinmueble;
 use App\Models\Inmueble;
 use App\Services\inmuebleServices;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -12,7 +10,6 @@ use Livewire\WithPagination;
 use Mary\Traits\Toast;
 use Livewire\Attributes\Layout;
 use App\Utils\Globals;
-use PhpParser\Node\Stmt\Echo_;
 
 class InmueblesComponent extends Component
 {
@@ -98,81 +95,7 @@ class InmueblesComponent extends Component
         $this->idEdit = $id;
         $this->openModalCreate();
     }
-    public function contrato($id)
-    {
-        /*   $this->idEdit = $id;
-        $this->openModalContrato(); */
-
-        $this->documentocontrato = contratoinmueble::where('inmueble_id', $id)->get();
-
-        $cuerpocontrato = contrato::find($this->documentocontrato[0]->contrato_id);
-        $cuerpocontrato = $cuerpocontrato['cuerpocontrato'];
-
-        $inmueble = Inmueble::with('propietarioArrendatario')->findOrFail($id);
-
-
-        $propietario = $inmueble->propietarioArrendatario;
-
-        #  dd($propietario);
-        #dd($inmueble);
-        preg_match_all('/\[\[(.*?)\]\]/', $cuerpocontrato, $matches);
-
-        // $matches[1] contendrá las variables encontradas
-        $variables = $matches[1];
-
-        
-        foreach ($variables as $key => $variable) {
-
-            switch ($variable) {
-                case 'Nombre del inmueble':
-
-                    $replacements[$variable] = $inmueble->descripcion; 
-                    break;
-                case 'Direccion del inmueble':
-                    $replacements[$variable] = $inmueble->direccion;
-                    break;
-                case 'Numero de matricula':
-                    $replacements[$variable] = $inmueble->matricula;
-                    break;
-                case 'Arrendador':
-                    $replacements[$variable] = 'juan perez';
-                    break;
-                case 'Documento arrendador':
-                    $replacements[$variable] = '123456789';
-                    break;
-                case 'Arrendatario':
-                    $replacements[$variable] = $propietario->razonsocial;
-                    break;
-                case 'Documento arrendatario':
-                    $replacements[$variable] = $propietario->nroidentificacion;
-                    break;
-                case 'Duracion':
-                    $replacements[$variable] = '12 meses';
-                    break;
-                case 'Fecha de inicio':
-                    $replacements[$variable] = '12/12/2021';
-                    break;
-                case 'Fecha de vencimiento':
-                    $replacements[$variable] = '12/12/2022';
-                    break;
-                case 'Valor del contrato':
-                    $replacements[$variable] = $inmueble->canon;
-                    break;
-                case 'Valor de administracion':
-                    $replacements[$variable] = $inmueble->administracion;
-                    break;
-                    
-                default:
-                    $replacements[$variable] = '';
-                    break;
-            }
-            foreach ($replacements as $key => $value) {
-                $cuerpocontrato = str_replace("[[" . $key . "]]", $value, $cuerpocontrato);
-            }
-        }
-
-        dd($cuerpocontrato);
-    }
+  
 
     public function cancel()
     {
