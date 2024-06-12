@@ -57,17 +57,26 @@
                     <x-menu-separator />
                 @endif
 
-                <x-menu-item title="Dashboard" icon="o-sparkles" link="/" />
-                <x-menu-sub title="Settings" icon="o-cog-6-tooth">
+                <x-menu-item title="Dashboard" icon="o-sparkles" link="{{ route('dashboard') }}" />
+                <x-menu-sub title="Básicos" icon="o-cog-6-tooth">
                     <x-menu-item title="Servicios" icon="o-wifi" link="{{ route('servicios') }}" />
                     <x-menu-item title="Archives" icon="o-archive-box" link="####" />
                     <x-menu-item title="Grupos" icon="o-user-group" link="{{ route('grupos') }}" />
                     <x-menu-item title="Categorias" icon="o-bookmark" link="{{ route('categorias') }}" />
+                    <x-menu-item title="Preferencias" icon="o-adjustments-horizontal"
+                        link="{{ route('preferencias') }}" />
+                    <x-menu-item title="Tipo de valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
+                    <x-menu-item title="Caracteristicas" icon="o-rectangle-stack"
+                        link="{{ route('caracteristicas') }}" />
                 </x-menu-sub>
+<<<<<<< HEAD
                 <x-menu-item title="Preferencias" icon="o-adjustments-horizontal" link="{{ route('preferencias') }}" />
                 <x-menu-item title="Tipo de valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
                 <x-menu-item title="Caracteristicas" icon="o-rectangle-stack" link="{{ route('caracteristicas') }}" />
                 <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
+=======
+
+>>>>>>> f6d2b0d073cd8dae63e545edc103c4f3bedd9c13
             </x-menu>
         </x-slot:sidebar>
 

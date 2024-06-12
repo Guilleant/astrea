@@ -25,6 +25,8 @@ class CreateGaleriasTable extends Migration
             $table->id();
             $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
             $table->foreignId('habitacion_id')->nullable()->constrained('habitacions');
+            $table->foreignId('ciudad_id')->unique()->nullable()->constrained('regiondepartamentomunicipios');
+            $table->foreignId('actividad_id')->nullable()->constrained('actividads');
             $table->text('rutafoto')->nullable();
             $table->text('descripcion')->nullable();
             $table->timestamps();

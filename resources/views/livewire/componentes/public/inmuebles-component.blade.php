@@ -11,7 +11,7 @@
             @scope('cell_estado', $inmueble)
                 @php
                    
-                    $style = '';
+                    $style = 'color: #fff;';
                     switch ($inmueble->estado) {
                         case 'Disponible':
                             $style = 'background-color: #10B981; color: #fff;';

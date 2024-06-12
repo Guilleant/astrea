@@ -11,7 +11,7 @@
 
                         <div class="grid-1">
                             @if ($step == 1)
-                                <h2 class="text-2xl font-semibold mb-6">Información del inmueble imágenes</h2>
+                                <h2 class="text-2xl font-semibold mb-6">Información del inmueble</h2>
                                 <x-form wire:submit="info">
                                     <div class="grid grid-cols-1 gap-6 mb-6">
                                         <x-input label="Descripción del inmueble" class="py-2 px-4 rounded-md w-full"

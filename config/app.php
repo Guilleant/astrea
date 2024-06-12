@@ -169,7 +169,12 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         App\Providers\VoltServiceProvider::class,
+<<<<<<< HEAD
 
+=======
+        Spatie\Permission\PermissionServiceProvider::class,
+        App\Providers\FortifyServiceProvider::class,
+>>>>>>> f6d2b0d073cd8dae63e545edc103c4f3bedd9c13
     ])->toArray(),
 
     /*

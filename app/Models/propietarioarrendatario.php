@@ -6,26 +6,25 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class propietarioarrendatario extends Model
+class Propietarioarrendatario extends Model
 {
     use HasFactory;
     use SoftDeletes;
-protected $table = "propietarioarrendatarios";
-    protected $primaryKey = "id";
-    protected $fillable = [
 
+    protected $fillable = [
+        //Attributes name
         'tipoidentificacion_id',
-        'tipoidentificacion_id',
+        'nroidentificacion',
         'razonsocial',
         'direccion',
         'telefono',
         'email',
-        'grupo_id'
-
+        'grupo_id',
+        'user_id',
     ];
 
-    public function inmuebles()
+    public function grupo()
     {
-        return $this->hasMany(Inmueble::class, 'propietarioarrendatario_id');
+        return $this->belongsTo(Grupo::class);
     }
 }

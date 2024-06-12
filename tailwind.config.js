@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+    darkMode: "media",
     content: [
         // You will probably also need these lines
         "./resources/**/**/*.blade.php",
@@ -11,13 +12,16 @@ export default {
         // Add mary
         "./vendor/robsontenorio/mary/src/View/Components/**/*.php",
         "./vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php",
+
+        // Add flowbite
+        "./node_modules/flowbite/**/*.js",
     ],
     theme: {
         extend: {},
     },
 
     // Add daisyUI
-    plugins: [require("daisyui")],
+    plugins: [require("daisyui"), require("flowbite/plugin")],
 
     safelist: [
         {
