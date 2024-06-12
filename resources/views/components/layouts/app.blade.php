@@ -69,14 +69,11 @@
                     <x-menu-item title="Caracteristicas" icon="o-rectangle-stack"
                         link="{{ route('caracteristicas') }}" />
                 </x-menu-sub>
-<<<<<<< HEAD
                 <x-menu-item title="Preferencias" icon="o-adjustments-horizontal" link="{{ route('preferencias') }}" />
                 <x-menu-item title="Tipo de valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
                 <x-menu-item title="Caracteristicas" icon="o-rectangle-stack" link="{{ route('caracteristicas') }}" />
                 <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
-=======
 
->>>>>>> f6d2b0d073cd8dae63e545edc103c4f3bedd9c13
             </x-menu>
         </x-slot:sidebar>
 

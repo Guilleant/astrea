@@ -1,61 +1,54 @@
-<div>
+<div class="w-full">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <!-- HEADER -->
-  
+
 
     <!-- TABLE  -->
-    <x-card>
-        <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()" />
+    <div class="content w-full">
 
-        <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
-            @scope('cell_estado', $inmueble)
-                @php
-                   
-                    $style = 'color: #fff;';
-                    switch ($inmueble->estado) {
-                        case 'Disponible':
-                            $style = 'background-color: #10B981; color: #fff;';
-                            break;
-                        case 'No disponible':
-                            $style = 'background-color: #EF4444; color: #fff;';
-                            break;
-                        case 'En revisión':
-                            $style = 'background-color: #F59E0B; color: #fff;';
-                            break;
-                        default:
-                            $style = 'background-color: #6B7280; color: #fff;';
-                            break;
-                    }
-                @endphp
-                <x-badge :value="$inmueble->estado" style="{{$style}}" />
-            @endscope
-            @scope('actions', $item)
-                <div class="flex justify-items-end">
-                    <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})" 
-                        class="btn-ghost btn-sm text-blue-500" />
-                    <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})" 
-                        class="btn-ghost btn-sm text-green-500" />
-                    <x-button icon="o-document-minus" @click="window.location.href='{{ route('pdf', $item['id']) }}'"
-                        class="btn-ghost btn-sm text-blue-800"  />
 
-                    <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})" 
-                        class="btn-ghost btn-sm text-red-500" />
-                </div>
-            @endscope
-        </x-table>
-    </x-card>
+        <x-card>
+            <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()" />
 
-    <!-- FILTER DRAWER -->
-    <x-drawer wire:model="drawer" title="Filtros" right separator with-close-button class="lg:w-1/3">
-        <x-input placeholder="Buscar..." wire:model.live.debounce="search" icon="o-magnifying-glass"
-            @keydown.enter="$wire.drawer = false" />
+            <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
+                @scope('cell_estado', $inmueble)
+                    @php
 
-        <x-slot:actions>
-            <x-button label="Reiniciar" icon="o-x-mark" wire:click="clear" spinner />
-            <x-button label="Hecho" icon="o-check" class="btn-primary" @click="$wire.drawer = false" />
-        </x-slot:actions>
-    </x-drawer>
+                        $style = 'color: #fff;';
+                        switch ($inmueble->estado) {
+                            case 'Disponible':
+                                $style = 'background-color: #10B981; color: #fff;';
+                                break;
+                            case 'No disponible':
+                                $style = 'background-color: #EF4444; color: #fff;';
+                                break;
+                            case 'En revisión':
+                                $style = 'background-color: #F59E0B; color: #fff;';
+                                break;
+                            default:
+                                $style = 'background-color: #6B7280; color: #fff;';
+                                break;
+                        }
+                    @endphp
+                    <x-badge :value="$inmueble->estado" style="{{ $style }}" />
+                @endscope
+                @scope('actions', $item)
+                    <div class="flex justify-items-end">
+                        <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-blue-500" />
+                        <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-green-500" />
+                        <x-button icon="o-document-minus" @click="window.location.href='{{ route('pdf', $item['id']) }}'"
+                            class="btn-ghost btn-sm text-blue-800" />
 
+                        <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-red-500" />
+                    </div>
+                @endscope
+            </x-table>
+        </x-card>
+
+    </div>
 
 
     <x-modal wire:model="openmodalVer" title="Información del inmueble" personalWidth="{{ $personalWidth }}"
@@ -153,9 +146,10 @@
 
                 <br>
                 <div class="flex justify-around">
-                    <x-button @click="$wire.edit({{ $idEdit }})" spinner label="Editar"
-                        class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-green-500" style="color: aliceblue;" />
-                    <x-button label="Cancelar"  @click="$wire.cancel" />
+                    <x-button @click="$wire.edit({{ $idEdit }})" label="Editar"
+                        class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-green-500"
+                        style="color: aliceblue;" />
+                    <x-button label="Cancelar" @click="$wire.cancel" />
                 </div>
             </div>
 
