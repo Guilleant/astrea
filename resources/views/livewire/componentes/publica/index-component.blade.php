@@ -20,7 +20,7 @@
             </div>
         </div>
         <div class="absolute bottom-0 right-0 max-h-40 max-w-96 z-10 hidden md:flex flex-col">
-            <a href="#ciudad-section" class="py-4 px-6 bg-[#1ec1b1] transition-colors hover:bg-[#1ec1b1]/90"
+            <a href="{{ route('ciudades') }}" class="py-4 px-6 bg-[#1ec1b1] transition-colors hover:bg-[#1ec1b1]/90"
                 style="border-radius: 40px 0 0 0">
                 <h2
                     class="w-full h-full text-white font-bold text-sm md:text-xl lg:text-2xl text-right transition-transform hover:scale-105">

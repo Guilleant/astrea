@@ -4,6 +4,7 @@ use App\Http\Controllers\pdfController;
 use App\Livewire\CaracteristicasComponent;
 use App\Livewire\PreferenciasComponent;
 use App\Livewire\CategoriaComponent;
+use App\Livewire\Componentes\Publica\CiudadesComponent;
 use App\Livewire\InmueblesComponent;
 use App\Livewire\ContratosComponent;
 use App\Livewire\Componentes\Publica\CiudadComponent;
@@ -13,7 +14,6 @@ use App\Livewire\GrupoComponent;
 use App\Livewire\ServiciosComponent;
 use App\Livewire\TipoValoracionsComponent;
 use Illuminate\Support\Facades\Route;
-use Barryvdh\DomPDF\Facade\Pdf;
 use App\Livewire\Componentes\Publica\IndexComponent;
 use App\Livewire\Componentes\Publica\NosotrosComponent;
 use App\Livewire\Componentes\Publica\ServicioComponent;
@@ -61,6 +61,7 @@ Route::get('comunidad', ComunidadComponent::class)->name('comunidad');
 Route::get('ciudad/{id}', CiudadComponent::class)->name('ciudad');
 Route::get('servicio/{id}', ServicioComponent::class)->name('servicio');
 Route::get('habitacion/{id}', HabitacionComponent::class)->name('habitacion');
+Route::get('ciudades',CiudadesComponent::class)->name('ciudades');
 
 Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
 
