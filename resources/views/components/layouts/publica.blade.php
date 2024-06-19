@@ -15,6 +15,7 @@
     <title>{{ isset($title) ? $title . ' - ' . config('app.name') : config('app.name') }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
 </head>
 
 <body class="antialiased bg-white/90">
@@ -112,10 +113,12 @@
     </header>
 
     <main class="flex flex-col items-center" full-width>
-        {{ $slot }}
-    </main>
+      
+            {{ $slot }}
+   
+</main>
 
     @livewireScripts
 </body>
-
+<x-toast />
 </html>
