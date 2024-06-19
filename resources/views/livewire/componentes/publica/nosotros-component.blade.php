@@ -1,247 +1,161 @@
-<div>
-    <header class="relative w-full mb-56 lg:mb-80 flex flex-col items-center">
+<div class="w-full">
+    <header class="relative w-full mb-36 lg:mb-50">
         <img class="aspect-video object-cover max-h-[480px] w-full sm:rounded-br-[40px] md:rounded-br-[90px] lg:rounded-br-[180px]"
             src="{{ asset('img/nosotros/header-nosotros.avif') }}" alt="salón de una casa con una mesa y varias sillas">
 
         <div class="absolute bottom-1/2 lg:bottom-1/3 lg:left-32 flex flex-col items-start gap-y-2 animate-header-text">
             <h1 class="text-4xl lg:text-6xl font-bold lg:my-4 text-white/80 max-w-80"
-                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">¿Qué es Dreamco?
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">¿Qué es <span class="text-black/90">Blue</span><span class="text-[#1ec1b1]">ly</span><span
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);"></span>?
             </h1>
             <p class="mb-4 text-lg lg:text-xl font-medium text-white/90"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
-                Conoce mas acerca de este sueño</p>
+                Conoce mas acerca de nosotros</p>
         </div>
-
-        <x-card class="absolute -bottom-20 lg:right-44 w-[90%] max-w-[400px] min-h-80 bg-[#1ec1b1] p-12 flex flex-col justify-center items-center animate-header-card">
-            <h2 class="text-base md:text-xl font-bold text-white mb-4">Dreamco innovación y calidad en coliving
-            </h2>
-
-            <p class="text-xs md:text-sm text-white font-normal opacity-80 mb-2">Lorem ipsum dolor sit amet
-                consectetur
-                adipisicing elit. Dolorum autem, assumenda minima nulla obcaecati, qui doloribus dolor quasi doloremque
-                ab similique placeat consequatur nobis fugiat. Ad consectetur ex quis perferendis molestiae. Illo?</p>
-
-            <p class="text-xs md:text-sm text-white font-normal opacity-80 mb-2">Lorem ipsum dolor sit amet
-                consectetur
-                adipisicing elit. Impedit nostrum quae perspiciatis sint deleniti dignissimos recusandae est asperiores,
-                officia labore natus maiores necessitatibus voluptatibus quidem in, enim dolore illo aliquid eveniet.
-            </p>
-        </x-card>
     </header>
 
-    <section class="flex flex-col-reverse md:flex-row items-center gap-8 mb-24 mx-6 md:mb-56 lg:mx-32">
-        <img src="{{ asset('img/nosotros/innovacion-coliving.webp') }}"
-            class="overflow-hidden w-full max-w-[450px] md:min-h-[450px] rounded-md animate-fadeInOpacity" />
-        <div class="animate-fadeInUp">
-            <h2 class="text-2xl lg:text-4xl font-bold dark:text-white text-center md:text-left mb-4">Innovación en
-                coliving</h1>
+    <section class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-32 lg:px-32 h-screen">
+        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
+            style="background-image: url('{{ asset('img/nosotros/header-nosotros.avif') }}');">
 
-                <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem, ipsum dolor sit amet consectetur
-                    adipisicing elit. Ducimus, eaque totam. Possimus vitae eligendi libero dolores nam aliquid,
-                    accusantium consectetur maxime?</p>
+            <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
+                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
+                    Innovación
+                </h2>
+                <div
+                    class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
 
-                <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem ipsum dolor sit amet consectetur,
-                    adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
+                    <img src="{{ asset('img/nosotros/innovacion-coliving.webp') }}"
+                        class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
+
+                    <div>
+                        <h4 class="text-[#1ec1b1] text-sm md:text-xl font-bold mb-4 max-w-sm">
+                            Innovación en coliving
+                        </h4>
+                        <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">
+                            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
+                            placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
+                            Vero provident nihil odit.
+                        </p>
+
+                        <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">Lorem ipsum dolor sit
+                            amet consectetur,
+                            adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
+
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="flex flex-col md:flex-row items-center gap-8 mb-24 mx-6 md:mb-56 lg:mx-32">
-        <div class="md:max-w-[400px] animate-fadeInDown">
-            <h2 class="text-2xl lg:text-4xl font-bold dark:text-white text-center md:text-left mb-4">Mejoramiento de tus
-                procesos
-                laborales atraves de una participación en comunidad</h1>
+    <section class="relative flex flex-col md:flex-row items-center gap-8 mb-24 px-6 md:mb-32 lg:px-32 h-screen">
+        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]"
+            style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
 
-                <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem, ipsum dolor sit amet consectetur
-                    adipisicing elit. Ducimus, eaque totam. Possimus vitae eligendi libero dolores nam aliquid,
-                    accusantium consectetur maxime?</p>
+            <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
+                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-white">
+                    Comodidad
+                </h2>
+                <div
+                    class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-[#1ec1b1] rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
 
-                <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem ipsum dolor sit amet consectetur,
-                    adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
+                    <div>
+                        <h4 class="text-white text-sm md:text-xl font-bold mb-4 max-w-sm">
+                            Comodidad en tus procesos laborales
+                        </h4>
+                        <p class="text-white/90 text-xs md:text-base font-base mb-8 max-w-sm">
+                            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
+                            placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
+                            Vero provident nihil odit.
+                        </p>
+
+                        <p class="text-white/90 text-xs md:text-base font-base mb-8 max-w-sm">Lorem ipsum dolor sit
+                            amet consectetur,
+                            adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
+
+                    </div>
+
+                    <img src="{{ asset('img/nosotros/mejor-labor.webp') }}"
+                    class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
+                </div>
+            </div>
         </div>
-        <img src="{{ asset('img/nosotros/mejor-labor.webp') }}"
-            class="aspect-video overflow-hidden w-full rounded-md animate-fadeInUp" />
     </section>
 
-    <section class="flex flex-col-reverse md:flex-row items-center gap-8 mb-24 mx-6 md:mb-56 lg:mx-32">
-        <img src="{{ asset('img/nosotros/ingenieros-espacios.avif') }}"
-            class="aspect-square overflow-hidden w-full max-w-[600px] rounded-md animate-fadeInOpacity" />
-        <div class="animate-fadeInScale">
-            <h2 class="text-2xl lg:text-4xl font-bold dark:text-white text-center md:text-left mb-4">Calidad y
-                compromiso en la
-                adecuación de nuestros espacios</h1>
+    <section class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-56 lg:px-32 h-screen">
+        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
+            style="background-image: url('{{ asset('img/nosotros/ingenieros-espacios.avif') }}');">
 
-                <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem, ipsum dolor sit amet consectetur
-                    adipisicing elit. Ducimus, eaque totam. Possimus vitae eligendi libero dolores nam aliquid,
-                    accusantium consectetur maxime?</p>
+            <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
+                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
+                    Calidad
+                </h2>
+                <div class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
 
-                <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem ipsum dolor sit amet consectetur,
-                    adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
+                    <img src="{{ asset('img/nosotros/ingenieros-espacios.avif') }}"
+                    class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
+                    <div>
+
+                        <h4 class="text-[#1ec1b1] text-sm md:text-xl font-bold mb-4 max-w-sm">
+                            Calidad y compromiso en la adecuación de nuestros espacios
+                        </h4>
+                        <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">
+                            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
+                            placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
+                            Vero provident nihil odit.
+                        </p>
+
+                        <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">Lorem ipsum dolor sit
+                            amet consectetur,
+                            adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="flex flex-col items-center gap-8 mb-24 lg:mb-56">
-        <h2 class="text-xl md:text-4xl dark:text-white text-center font-bold animate-fadeInDown">Contrata
-            con
-            nuestros
-            servicios Dreamco
+    <section class="flex flex-col items-center mb-20 lg:mb-32">
+        <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
+            Contrata con nuestros servicios Bluely
         </h2>
 
-        <!--Carrusel de banner de servicios-->
-        <div class="animate-fadeInUp w-full">
-            <x-carrusel :carruselOptions="$carruselServicios" maxWidthClass="max-w-full" roundedClass="rounded-0" lazyLoad="lazy" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
+            @foreach ($servicios as $servicio)
+                <a href="{{ route('servicio', ['id' => $servicio['id']]) }}"
+                    class="relative w-[90%] max-w-72 overflow-hidden rounded-tr-[60px] md:rounded-tr-[90px] lg:rounded-tr-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
+                    <img src="{{ $servicio['imagen'] }}" class="min-h-72 rounded-md object-cover" />
+
+                    <div class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
+                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ $servicio['nombre'] }}</h3>
+                        <p class="text-white/90 text-xs md:text-sm">{{ $servicio['descripcion'] }}</p>
+                    </div>
+                </a>
+            @endforeach
         </div>
     </section>
 
-    <section class="flex flex-col items-center gap-8 mb-24 lg:mb-56 lg:mx-32">
-        <h2 class="text-xl md:text-4xl dark:text-white text-center font-bold animate-fadeInDown">¿Qué dicen
-            nuestros
-            clientes?
+    <section class="flex flex-col items-center px-3 md:px-20 lg:px-32 pb-20 lg:pb-48 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+        <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
+            ¿Qué dicen nuestros clientes?
         </h2>
 
         <!--Grid de testimonios-->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-10 justify-items-center">
-            <div class="flex items-center flex-col gap-y-4 p-4 bg-green-600/90 w-[90%] max-w-80 min-h-80 rounded-md animate-fadeInUp">
-                <header class="flex items-start self-start gap-x-8 mb-2">
-                    <img src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.jpg"
-                        class="w-12 h-12 rounded-full object-cover" />
-                    <h3 class="text-white font-bold text-xl md:text-2xl">Cliente 1</h3>
-                </header>
-                <p class="text-white/80 text-sm md:text-base font-normal">Lorem ipsum dolor sit amet,
-                    consectetur
-                    adipiscing elit.
-                    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            @foreach ($resenas as $resena)
+                <div
+                    class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
+                    <header class="flex items-start self-start gap-x-8 mb-2">
+                        <img src="{{ $resena['autor']['avatar'] }}" class="w-12 h-12 rounded-full object-cover" />
+                        <h3 class="text-white font-bold text-xl md:text-2xl">{{ $resena['autor']['nombre'] }}</h3>
+                    </header>
+                    <p class="text-white text-sm md:text-base font-normal">{{ $resena['descripcion'] }}</p>
 
-                <span class="self-start">5.0 ⭐</span>
-            </div>
-
-            <div class="flex items-center flex-col gap-y-4 p-4 bg-green-600/90 w-[90%] max-w-80 min-h-80 rounded-md animate-fadeInUp">
-                <header class="flex items-start self-start gap-x-8 mb-2">
-                    <img src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.jpg"
-                        class="w-12 h-12 rounded-full object-cover" />
-                    <h3 class="text-white text-xl md:text-2xl font-bold">Cliente 2</h3>
-                </header>
-                <p class="text-white/80 text-sm md:text-base font-normal">Lorem ipsum dolor sit amet,
-                    consectetur
-                    adipiscing elit.
-                    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-                <span class="self-start">4.5 ⭐</span>
-            </div>
-
-            <div class="flex items-center flex-col gap-y-4 p-4 bg-green-600/90 w-[90%] max-w-80 min-h-80 rounded-md animate-fadeInUp">
-                <header class="flex items-start self-start gap-x-8 mb-2">
-                    <img src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.jpg"
-                        class="w-12 h-12 rounded-full object-cover" />
-                    <h3 class="text-white text-xl md:text-2xl font-bold">Cliente 3</h3>
-                </header>
-                <p class="text-white/80 text-sm md:text-base font-normal">Lorem ipsum dolor sit amet,
-                    consectetur
-                    adipiscing elit.
-                    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-                <span class="self-start">4.8 ⭐</span>
-            </div>
+                    <div class="flex items-center justify-between mt-auto w-full">
+                        <span class="self-start text-white/90">{{ $resena['estrellas'] }} ⭐</span>
+                        <span class="self-end text-white/90">{{ $resena['fecha'] }}</span>
+                    </div>
+                </div>
+            @endforeach
         </div>
     </section>
 </div>
-
-@assets
-    <!-- Animaciones usando el viewport y el scroll (animation-timeline) -->
-    <style>
-        /* Animar elemento de abajo hacia arriba con la opacidad de 0 a 1 */
-        @keyframes fadeInUp {
-            0% {
-                opacity: 0;
-                transform: translateY(110px);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: translateY(50px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-header-text {
-            animation: fadeInUp 1.6s ease-in-out;
-        }
-
-        .animate-header-card {
-            animation: fadeInRight 1.6s ease-in-out;
-        }
-
-        .animate-fadeInUp {
-            animation: fadeInUp linear both;
-            animation-timeline: view();
-            animation-range: entry 30% cover 50%;
-        }
-
-        @keyframes fadeInDown {
-            0% {
-                opacity: 0;
-                transform: translateY(-110px);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: translateY(-50px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fadeInDown {
-            animation: fadeInDown linear both;
-            animation-timeline: view();
-            animation-range: entry 30% cover 50%;
-        }
-
-        /* Animar la opacidad y el scale */
-        @keyframes fadeInScale {
-            0% {
-                opacity: 0;
-                transform: scale(0.4);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: scale(0.7);
-            }
-
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .animate-fadeInScale {
-            animation: fadeInScale linear both;
-            animation-timeline: view();
-            animation-range: entry 30% cover 50%;
-        }
-
-        /* Animar la opacidad con el scroll */
-        @keyframes fadeInOpacity {
-            0% {
-                opacity: 0;
-            }
-
-            100% {
-                opacity: 1;
-            }
-        }
-
-        .animate-fadeInOpacity {
-            animation: fadeInOpacity linear both;
-            animation-timeline: view();
-            animation-range: entry 30% cover 50%;
-        }
-    </style>
-@endassets

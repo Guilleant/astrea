@@ -1,5 +1,5 @@
 <div>
-    <header class="relative max-h-[480px] w-full overflow-hidden mb-20">
+    <header class="relative max-h-[480px] w-full overflow-hidden mb-10 md:mb-20">
         <div class="w-full bg-white">
             <video src="{{ asset('videos/header-index.mov') }}" autoplay loop muted playsinline defaultmuted
                 class="w-full overflow-hidden rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"></video>
@@ -15,8 +15,7 @@
                 </h1>
                 <p class="text-sm md:text-xl font-medium text-white/90"
                     style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
-                    Bluely redefine el vivir en una
-                    comunidad productiva</p>
+                    Vive, Comparte, Innova</p>
             </div>
         </div>
         <div class="absolute bottom-0 right-0 max-h-40 max-w-96 z-10 hidden md:flex flex-col">
@@ -36,27 +35,7 @@
         </div>
     </header>
 
-    <section class="flex flex-col items-center mb-20 lg:mb-48">
-        <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
-            Contrata con nuestros servicios Bluely
-        </h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
-            @foreach ($servicios as $servicio)
-                <a href="{{ route('servicio', ['id' => $servicio['id']]) }}"
-                    class="relative w-[90%] max-w-72 overflow-hidden rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInUp transition-transform hover:scale-105">
-                    <img src="{{ $servicio['imagen'] }}" class="min-h-72 rounded-md object-cover" />
-
-                    <div class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                        <h3 class="text-[#1ec1b1] text-xl md:text-2xl font-bold">{{ $servicio['nombre'] }}</h3>
-                        <p class="text-[#1ec1b1]/90 text-xs md:text-sm">{{ $servicio['descripcion'] }}</p>
-                    </div>
-                </a>
-            @endforeach
-        </div>
-    </section>
-
-    <section class="flex flex-col items-center mb-20 lg:mb-48 mt-32" id="ciudad-section">
+    <section class="flex flex-col items-center mb-20 lg:mb-48 mt-10 md:mt-32" id="ciudad-section">
         <h2
             class="text-xl md:text-4xl px-3 md:px-20 lg:px-32 text-[#1ec1b1] text-center mt-12 mb-4 font-bold animate-fadeInUp">
             Conoce nuestras ubicaciones
@@ -68,25 +47,25 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
             @foreach ($ciudades as $ciudad)
                 <a href="{{ route('ciudad', ['id' => $ciudad['id']]) }}"
-                    class="relative w-[90%] max-w-72 overflow-hidden rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInOpacity transition-transform hover:scale-105">
+                    class="relative w-[90%] max-w-72 overflow-hidden rounded-tr-[60px] md:rounded-tr-[90px] lg:rounded-tr-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
                     <img src="{{ $ciudad['imagen'] }}" class="min-h-72 rounded-md object-cover" />
 
                     <div class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                        <h3 class="text-[#1ec1b1] text-xl md:text-2xl font-bold text-center">{{ $ciudad['nombre'] }}
+                        <h3 class="text-white text-xl md:text-2xl font-bold text-center">{{ $ciudad['nombre'] }}
                         </h3>
-                        <p class="text-[#1ec1b1]/90 text-xs md:text-sm truncate">{{ $ciudad['descripcion'] }}</p>
+                        <p class="text-white/90 text-xs md:text-sm truncate">{{ $ciudad['descripcion'] }}</p>
                     </div>
                 </a>
             @endforeach
         </div>
     </section>
 
-    <section class="relative flex flex-col items-center px-3 pb-16 md:px-20 lg:px-32 mb-28 lg:mb-48 h-screen">
+    <section class="relative flex flex-col items-center px-3 pb-16 md:px-20 lg:px-32 mb-28 lg:mb-32 h-screen">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
             style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
 
             <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
-                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:-mb-4 md:text-8xl font-bold text-white">
+                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
                     Comunidad
                 </h2>
                 <div
@@ -120,7 +99,27 @@
         </div>
     </section>
 
-    <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-48">
+    <section class="flex flex-col items-center mb-20 lg:mb-32">
+        <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
+            Contrata con nuestros servicios Bluely
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
+            @foreach ($servicios as $servicio)
+                <a href="{{ route('servicio', ['id' => $servicio['id']]) }}"
+                    class="relative w-[90%] max-w-72 overflow-hidden rounded-tr-[60px] md:rounded-tr-[90px] lg:rounded-tr-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
+                    <img src="{{ $servicio['imagen'] }}" class="min-h-72 rounded-md object-cover" />
+
+                    <div class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
+                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ $servicio['nombre'] }}</h3>
+                        <p class="text-white/90 text-xs md:text-sm">{{ $servicio['descripcion'] }}</p>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+    </section>
+
+    <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
         <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-4 font-bold animate-fadeInDown">
             Nuestros mejores espacios
         </h2>
@@ -136,18 +135,18 @@
                     style="border-radius: 90px 0 90px 0">
                     <img src="{{ $habitacion['imagen'] }}" class="min-h-80 rounded-md object-cover" />
 
-                    <h3 class="text-[#1ec1b1] text-xl md:text-2xl font-bold absolute top-2 right-2">
+                    <h3 class="text-white text-xl md:text-2xl font-bold absolute top-2 right-2">
                         {{ $habitacion['likes'] }}<x-icon class="size-2 md:size-6 -mt-1" name="o-heart" /></h3>
 
                     <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                        <strong class="text-[#1ec1b1]">Habitación en {{ $habitacion['ciudad'] }}</strong>
+                        <strong class="text-white">Habitación en {{ $habitacion['ciudad'] }}</strong>
                     </span>
                 </a>
             @endforeach
         </div>
     </section>
 
-    <section class="flex flex-col items-center px-3 pb-16 md:px-20 lg:px-32 mb-32 lg:mb-60 bg-[#1ec1b1] rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
+    <section class="flex flex-col items-center px-3 pb-16 md:px-20 lg:px-32 mb-32 lg:mb-32 bg-[#1ec1b1] rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
         <h2 class="text-xl md:text-4xl text-white text-center mt-12 mb-4 font-bold animate-fadeInScale">
             ¿Por qué elegir Bluely?
         </h2>
@@ -169,7 +168,7 @@
         </div>
     </section>
 
-    <section class="flex flex-col items-center px-6 pb-16 md:px-20 lg:px-32 mb-20 lg:mb-48 bg-black/90 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]">
+    <section class="flex flex-col items-center px-6 pb-16 md:px-20 lg:px-32 mb-20 lg:mb-32 bg-black/90 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]">
         <h2 class="text-2xl md:text-4xl dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInScale">
             Preguntas frecuentes
         </h2>
@@ -179,7 +178,7 @@
         </div>
     </section>
 
-    <section class="flex flex-col items-center px-3 md:px-20 lg:px-32 pb-20 lg:pb-48 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+    <section class="flex flex-col items-center px-3 md:px-20 lg:px-32 pb-20 lg:pb-32 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
         <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
             ¿Qué dicen nuestros clientes?
         </h2>
@@ -188,7 +187,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-10 justify-items-center">
             @foreach ($resenas as $resena)
                 <div
-                    class="flex items-center flex-col gap-y-4 p-6 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[90px] animate-fadeInOpacity">
+                    class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
                     <header class="flex items-start self-start gap-x-8 mb-2">
                         <img src="{{ $resena['autor']['avatar'] }}" class="w-12 h-12 rounded-full object-cover" />
                         <h3 class="text-white font-bold text-xl md:text-2xl">{{ $resena['autor']['nombre'] }}</h3>
