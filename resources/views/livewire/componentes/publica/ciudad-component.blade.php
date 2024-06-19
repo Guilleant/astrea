@@ -1,40 +1,40 @@
 <div>
-    <header class="relative w-full">
-        <img class="aspect-video object-cover min-h-dvh w-full -z-20" src="{{ asset($ciudad['ruta_imagen']) }}"
-            alt="salón de una casa con una mesa y varias sillas">
+    <header class="relative w-full mb-10 md:mb-20">
+        <img class="aspect-video object-cover w-full h-[260px] md:h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
+            src="{{ asset($ciudad['ruta_imagen']) }}" alt="salón de una casa con una mesa y varias sillas">
 
         <div
             class="absolute inset-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
             <div class="flex flex-col items-start gap-y-2 animate-header-text">
-                <h1 class="text-2xl md:text-6xl font-bold my-4 text-white/80 max-w-80"
+                <h1 class="text-2xl md:text-6xl font-bold mb-2 md:my-4 text-white max-w-96"
                     style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Habitaciones en {{ $ciudad['nombre'] }}
                 </h1>
-                <p class="text-sm md:text-xl font-medium text-white/90 max-w-[620px]"
+                <p class="text-sm md:text-xl font-medium text-white/80 w-full md:max-w-[620px]"
                     style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $ciudad['descripcion'] }}</p>
             </div>
         </div>
     </header>
 
-    <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-48 mt-32">
-        <h2 class="text-xl md:text-4xl text-blue dark:text-white text-center mt-12 mb-4 font-bold animate-fadeInUp">
+    <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-48 mt-10 md:mt-32">
+        <h2 class="text-xl md:text-4xl text-blue text-[#1ec1b1] text-center mt-12 mb-4 font-bold animate-fadeInUp">
             Colivings en {{ $ciudad['nombre'] }}
         </h2>
-        <p class="text-sm md:text-2xl opacity-80 dark:text-white/80 font-base mb-4 animate-fadeInUp">
+        <p class="text-sm md:text-2xl text-[#1ec1b1]/80 font-base mb-4 animate-fadeInUp">
             Descubre todos los espacios y experiencias unicas en nuestros colivings en {{ $ciudad['nombre'] }}
         </p>
 
         <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-items-center gap-4 my-4">
             @foreach ($ciudad['habitaciones'] as $habitacion)
                 <div
-                    class="relative w-full h-56 overflow-hidden rounded-lg min-h-80 max-w-72 sm:max-w-full animate-fadeInOpacity">
+                    class="w-full flex flex-col overflow-hidden min-h-80 max-w-72 sm:max-w-full rounded-tr-[60px] md:rounded-tr-[80px] lg:rounded-tr[100px] animate-fadeInOpacity">
                     <img src="{{ asset('img/ciudad/habitacion-1.avif') }}" loading="lazy"
-                        class="absolute block w-full h-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
-                        alt="...">
-                    <div class="absolute bottom-0 left-0 right-0 px-4 pt-2 pb-6 bg-black bg-opacity-50 text-white ">
-                        <h3 class="text-lg font-semibold sm:text-xl">{{ $habitacion['nombre'] }}</h3>
-                        <p class="text-xs sm:text-sm mb-2">{{ $habitacion['descripcion'] }}</p>
+                        class="w-full h-full object-cover object-center" alt="{{ $habitacion['nombre'] }}">
 
-                        <a class="btn-sm text-xs sm:text-sm text-white py-1 px-2 rounded-md bg-indigo-500"
+                    <div class="px-4 pt-2 pb-6 bg-white text-[#1ec1b1]">
+                        <h3 class="text-lg font-semibold sm:text-xl">{{ $habitacion['nombre'] }}</h3>
+                        <p class="text-xs sm:text-sm mb-4">{{ $habitacion['descripcion'] }}</p>
+
+                        <a class="btn-sm text-xs sm:text-sm text-white py-2 px-3 rounded-md bg-[#1ec1b1] mt-auto transition hover:brightness-110"
                             href="{{ route($habitacion['ruta_redireccion'], ['id' => $habitacion['id']]) }}">Ver mas</a>
                     </div>
                 </div>
@@ -42,192 +42,92 @@
         </div>
     </section>
 
-    <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-48 mt-32">
-        <h2 class="text-xl md:text-4xl text-blue dark:text-white text-center mt-12 mb-4 font-bold animate-fadeInScale">
-            Principales actividades
+    <section class="flex flex-col items-center mb-20 lg:mb-32 w-full">
+        <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
+            Actividades de la comunidad de colivings en {{ $ciudad['nombre'] }}
         </h2>
-        <p class="text-sm md:text-2xl opacity-80 dark:text-white/80 font-base mb-8 animate-fadeInScale">
-            Descubre las actividades que ofrecen nuestros colivings en {{ $ciudad['nombre'] }}
-        </p>
-
-        <div class="flex flex-col items-center">
-            <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8 mb-24">
-                <div class="animate-fadeInDown">
-                    <h4 class="text-lg md:text-xl">Titulo de actividad</h4>
-                    <p class="text-sm md:text-lg opacity-80 dark:text-white/80 font-base">Lorem ipsum dolor sit amet
-                        consectetur adipisicing elit. Atque molestias voluptatibus animi ea eaque!</p>
-                </div>
-                <div class="flex flex-col items-center gap-y-2 max-w-[400px] animate-fadeInUp">
-                    <img src="{{ asset('img/ciudad/actividades/actividad-1.jpg') }}" alt=""
-                        class="w-full aspect-video overflow-hidden">
-
-                    <div class="flex gap-x-2">
-                        <img src="{{ asset('img/ciudad/actividades/actividad-2.webp') }}" alt=""
-                            class="aspect-square overflow-hidden w-full max-w-[50%]">
-
-                        <img src="{{ asset('img/ciudad/actividades/actividad-3.avif') }}" alt=""
-                            class="aspect-square overflow-hidden w-full max-w-[50%]">
+        <div class="relative flex flex-col-reverse md:flex-row items-center gap-8 px-6 lg:px-32 w-full h-screen">
+            <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
+                style="background-image: url('{{ asset('img/ciudad/actividades/actividad-1.jpg') }}');">
+    
+                <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
+                    <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
+                        Titulo de actividad
+                    </h2>
+    
+                    <div
+                        class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 pt-12 pb-24 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+                        <div class="animate-fadeInDown">
+                            <p class="text-sm md:text-lg text-[#1ec1b1]/80 font-base mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem cupiditate ea praesentium soluta! Illo est esse necessitatibus aliquam! Velit earum officiis blanditiis quaerat facere.</p>
+                            <p class="text-sm md:text-lg text-[#1ec1b1]/80 font-base">Lorem ipsum dolor sit amet
+                                consectetur adipisicing elit. Atque molestias voluptatibus animi ea eaque!</p>
+                        </div>
+    
+                        <div class="flex items-center gap-x-2 max-w-[400px] animate-fadeInUp">
+                            <img src="{{ asset('img/ciudad/actividades/actividad-2.webp') }}" alt=""
+                                class="aspect-square overflow-hidden w-full max-w-[50%]">
+    
+                            <img src="{{ asset('img/ciudad/actividades/actividad-3.avif') }}" alt=""
+                                class="aspect-square overflow-hidden w-full max-w-[50%]">
+                        </div>
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="relative flex flex-col-reverse mt-24 md:mt-0 md:flex-row items-center gap-8 bg-white px-6 lg:px-32 w-full h-screen">
+            <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]"
+                style="background-image: url('{{ asset('img/ciudad/actividades/actividad-3.avif') }}');">
+    
+                <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
+                    <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-white text-right">
+                        Titulo de actividad
+                    </h2>
+    
+                    <div
+                        class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 pb-24 bg-[#1ec1b1] rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
+                        
+                        <div class="flex items-center gap-x-2 max-w-[400px] animate-fadeInUp">
+                            <img src="{{ asset('img/ciudad/actividades/actividad-2.webp') }}" alt=""
+                                class="aspect-square overflow-hidden w-full max-w-[50%]">
+    
+                            <img src="{{ asset('img/ciudad/actividades/actividad-1.jpg') }}" alt=""
+                                class="aspect-square overflow-hidden w-full max-w-[50%]">
+                        </div>
 
-            <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8 mb-24">
-                <div class="animate-fadeInDown">
-                    <h4 class="text-lg md:text-xl">Titulo de actividad</h4>
-                    <p class="text-sm md:text-lg opacity-80 dark:text-white/80 font-base">Lorem ipsum dolor sit amet
-                        consectetur adipisicing elit. Atque molestias voluptatibus animi ea eaque!</p>
-                </div>
-                <div class="flex flex-col items-center gap-y-2 max-w-[400px] animate-fadeInUp">
-                    <img src="{{ asset('img/ciudad/actividades/actividad-3.avif') }}" alt=""
-                        class="w-full aspect-video overflow-hidden">
-
-                    <div class="flex gap-x-2">
-                        <img src="{{ asset('img/ciudad/actividades/actividad-2.webp') }}" alt=""
-                            class="aspect-square overflow-hidden w-full max-w-[50%]">
-
-                        <img src="{{ asset('img/ciudad/actividades/actividad-1.jpg') }}" alt=""
-                            class="aspect-square overflow-hidden w-full max-w-[50%]">
+                        <div class="animate-fadeInDown">
+                            <p class="text-sm md:text-lg text-white/80 font-base mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem cupiditate ea praesentium soluta! Illo est esse necessitatibus aliquam! Velit earum officiis blanditiis quaerat facere.</p>
+                            <p class="text-sm md:text-lg text-white/80 font-base">Lorem ipsum dolor sit amet
+                                consectetur adipisicing elit. Atque molestias voluptatibus animi ea eaque!</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-48 mt-32">
-        <h2 class="text-xl md:text-4xl text-blue dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInScale">
-            Contactanos para mas información
+    <section
+        class="flex flex-col items-center px-3 mt-40 md:mt-0 md:px-20 lg:px-32 pb-20 lg:pb-32 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+        <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
+            Valoraciones de estos colivings
         </h2>
 
-        <x-form wire:submit.prevent="contactar"
-            class="flex flex-col items-center gap-y-4 w-full max-w-[450px] border dark:border-white/80 pt-4 pb-6 px-8 rounded-xl animate-fadeInUp">
-            <x-errors title="Ha habido un error" description="Error al contactar con nosotros, intentelo mas tarde!"
-                icon="o-face-frown" />
+        <!--Grid de testimonios-->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-10 justify-items-center">
+            @foreach ($resenas as $resena)
+                <div
+                    class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
+                    <header class="flex items-start self-start gap-x-8 mb-2">
+                        <img src="{{ $resena['autor']['avatar'] }}" class="w-12 h-12 rounded-full object-cover" />
+                        <h3 class="text-white font-bold text-xl md:text-2xl">{{ $resena['autor']['nombre'] }}</h3>
+                    </header>
+                    <p class="text-white text-sm md:text-base font-normal">{{ $resena['descripcion'] }}</p>
 
-            <x-input label="Nombre:" class="py-2 px-4 rounded-md w-full" wire:model="form.nombre" />
-
-            <x-input label="Correo:" class="py-2 px-4 rounded-md w-full" wire:model="form.correo" />
-
-            <x-input label="Teléfono" class="py-2 px-4 rounded-md w-full" wire:model="form.telefono" />
-
-            <x-textarea label="Mensaje" placeholder="Me gustaria contratar sus serv..." rows="3"
-                hint="Mandanos un mensaje con la inquietud" wire:model="form.mensaje" />
-
-            <x-button type="submit" class="btn-primary">Contactar</x-button>
-        </x-form>
+                    <div class="flex items-center justify-between mt-auto w-full">
+                        <span class="self-start text-white/90">{{ $resena['estrellas'] }} ⭐</span>
+                        <span class="self-end text-white/90">{{ $resena['fecha'] }}</span>
+                    </div>
+                </div>
+            @endforeach
+        </div>
     </section>
 </div>
-
-@assets
-    <!-- Animaciones usando el viewport y el scroll (animation-timeline) -->
-    <style>
-        /* Animar elemento para que salga desde la izquierda hacia la derecha con una opacidad de 1 a 0 */
-        @keyframes fadeInLeft {
-            0% {
-                opacity: 0;
-                transform: translateX(-110px);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: translateX(-50px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .animate-header-text {
-            animation: fadeInLeft 1.6s ease-in-out;
-        }
-
-        /* Animar elemento de abajo hacia arriba con la opacidad de 0 a 1 */
-        @keyframes fadeInUp {
-            0% {
-                opacity: 0;
-                transform: translateY(110px);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: translateY(50px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fadeInUp {
-            animation: fadeInUp linear both;
-            animation-timeline: view();
-            animation-range: entry 30% cover 50%;
-        }
-
-        @keyframes fadeInDown {
-            0% {
-                opacity: 0;
-                transform: translateY(-110px);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: translateY(-50px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fadeInDown {
-            animation: fadeInDown linear both;
-            animation-timeline: view();
-            animation-range: entry 30% cover 50%;
-        }
-
-        /* Animar la opacidad y el scale */
-        @keyframes fadeInScale {
-            0% {
-                opacity: 0;
-                transform: scale(0.4);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: scale(0.7);
-            }
-
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .animate-fadeInScale {
-            animation: fadeInScale linear both;
-            animation-timeline: view();
-            animation-range: entry 30% cover 50%;
-        }
-
-        /* Animar la opacidad con el scroll */
-        @keyframes fadeInOpacity {
-            0% {
-                opacity: 0;
-            }
-
-            100% {
-                opacity: 1;
-            }
-        }
-
-        .animate-fadeInOpacity {
-            animation: fadeInOpacity linear both;
-            animation-timeline: view();
-            animation-range: entry 30% cover 50%;
-        }
-    </style>
-@endassets
