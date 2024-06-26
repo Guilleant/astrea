@@ -9,6 +9,7 @@ use Livewire\Component;
 class ServicioComponent extends Component
 {
     public $servicio = [];
+    public $serviceId;
 
     public $form = [
         'nombre' => '',
@@ -20,11 +21,15 @@ class ServicioComponent extends Component
     public function mount($id)
     {
         $servicioSeleccionado = $this->allServices()->firstWhere('id', $id);
-        $this->servicio = [
-            'nombre' => $servicioSeleccionado->nombre,
-            'descripcion' => $servicioSeleccionado->descripcion,
-            'ruta_imagen' => 'img/servicio/header-servicio.avif',
-        ];
+        if ($servicioSeleccionado) {
+            $this->servicio = [
+                'nombre' => $servicioSeleccionado->nombre,
+                'descripcion' => $servicioSeleccionado->descripcion,
+                'ruta_imagen' => 'img/servicio/header-servicio.avif',
+            ];
+        }
+
+        $this->serviceId = $id;
     }
 
     #[Layout('components.layouts.publica')]
