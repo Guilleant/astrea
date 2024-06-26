@@ -73,6 +73,7 @@
                 <x-menu-item title="Tipo de valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
                 <x-menu-item title="Caracteristicas" icon="o-rectangle-stack" link="{{ route('caracteristicas') }}" />
                 <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
+                <x-menu-item title="inmuebles" icon="o-document-text" link="{{ route('inmuebles') }}" />
 
             </x-menu>
         </x-slot:sidebar>

@@ -1,7 +1,25 @@
 <div class="w-full">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <!-- HEADER -->
+      <!-- HEADER -->
+      <x-header title="Inmuebles" separator progress-indicator>
 
+        <x-slot:middle class="!justify-end">
+            <div class="flex flex-col gap-4 sm:flex-row justify-end">
+                <div>
+                    <x-input placeholder="Buscar..." wire:model.live.debounce="search" clearable
+                        icon="o-magnifying-glass" />
+                </div>
+
+                <div>
+                    <x-select label="" :options="$items" wire:model.live.debounce="numItems" />
+                </div>
+
+            </div>
+        </x-slot:middle>
+        <x-slot:actions>
+            <x-button label="Filtrar" @click="$wire.drawer = true" responsive icon="o-funnel" />
+        </x-slot:actions>
+    </x-header>
 
     <!-- TABLE  -->
     <div class="content w-full">
