@@ -19,7 +19,7 @@
 </head>
 
 <body class="antialiased bg-white/90">
-    <header class="mb-16">
+    <header >
         <nav class="bg-white border-gray-200 fixed top-0 right-0 left-0 z-50">
             <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-3 md:px-14">
                 <a href="{{ route('inicio') }}" class="flex items-center space-x-3 rtl:space-x-reverse">

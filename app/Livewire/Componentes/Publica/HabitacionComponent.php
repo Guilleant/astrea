@@ -2,7 +2,8 @@
 
 namespace App\Livewire\Componentes\Publica;
 
-use Countable;
+use App\Services\inmuebleServices;
+use Hashids\Hashids;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -13,6 +14,7 @@ class HabitacionComponent extends Component
 
     public function mount($id)
     {
+        $id = $this->decodificarId($id);
         $habitacionSeleccionada = $this->allHabitaciones()->firstWhere('id', $id);
         $this->habitacion = $habitacionSeleccionada;
     }
@@ -25,7 +27,8 @@ class HabitacionComponent extends Component
 
     public function allHabitaciones()
     {
-        return collect([
+        return inmuebleServices::all();
+        /*  return collect([
             [
                 'id' => 1,
                 'descripcion' => 'Habitación con baño privado, cama doble, closet, escritorio y silla.',
@@ -260,6 +263,19 @@ class HabitacionComponent extends Component
                     ],
                 ],
             ],
-        ]);
+        ]); */
+    }
+
+    public function decodificarId($encodedId)
+    {
+        $hashids = $this->getHashids();
+        $decodedValues = $hashids->decode($encodedId);
+
+        return !empty($decodedValues) ? $decodedValues[0] : null;
+    }
+
+    private function getHashids()
+    {
+        return new Hashids(env('HASHIDS_SALT'), 8);
     }
 }

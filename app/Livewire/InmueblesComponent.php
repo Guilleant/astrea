@@ -10,6 +10,7 @@ use Livewire\WithPagination;
 use Mary\Traits\Toast;
 use Livewire\Attributes\Layout;
 use App\Utils\Globals;
+use Illuminate\Support\Facades\Auth;
 
 class InmueblesComponent extends Component
 {
@@ -95,7 +96,7 @@ class InmueblesComponent extends Component
         $this->idEdit = $id;
         $this->openModalCreate();
     }
-  
+
 
     public function cancel()
     {
@@ -108,11 +109,19 @@ class InmueblesComponent extends Component
         $this->headers = $this->headers();
         $this->numItems = $this->items[0]['id'];
     }
-    #[Layout('components.layouts.publica')]
+
+    public function layout()
+    {
+        if (Auth::user()) {
+            return Auth::user()->propietarioArrendatario->grupo->tipo == 'pautar' ? 'components.layouts.publica' : 'components.layouts.app';
+        }
+        return 'components.layouts.publica';
+    }
+    
     public function render()
     {
         $rows = $this->rows();
-        return view('livewire.componentes.public.inmuebles-component', compact('rows'));
+        return view('livewire.componentes.public.inmuebles-component', compact('rows'))->layout($this->layout());
     }
 
     // Clear filters
