@@ -1,42 +1,58 @@
 <div>
+{{--     @dd($habitacion) --}}
+    @php
+
+    $imagen = $habitacion->galeria;
+    $galeria = $imagen;
+    $imagen = explode(',', $imagen);
+    $imagen = substr($imagen[0], 9, -1);
+    $nombre = substr($habitacion->descripcion, 0, 15);
+@endphp
     <header class="relative w-full overflow-hidden flex justify-center">
         <img class="aspect-video object-cover w-full max-h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
-            src="{{ asset('img/habitacion/header-habitacion.avif') }}"
+            src="{{ asset('storage/'. $imagen) }}"
             alt="salón de una casa con una mesa y varias sillas">
 
         <div class="absolute bottom-1/3 mx-3 md:mx-20 lg:mx-32">
             <h1 class="text-2xl md:text-6xl font-bold my-4 text-white/80 animate-header-text"
-                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Habitacion en {{ $habitacion['ciudad'] }}
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $habitacion->descripcion }}
             </h1>
+            <p class="text-xl md:text-4xl font-bold my-4 text-white/80 animate-header-text"
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $habitacion->ciudad->nombre }}</p>
         </div>
     </header>
 
-    <section class="flex flex-col md:flex-row items-center gap-10 md:gap-20 px-3 md:px-20 lg:px-32 my-20 lg:my-48 bg-white py-6 md:py-12 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
-        <article class="flex flex-col gap-1 animate-fadeInUp">
-            <h2 class="text-2xl md:text-4xl text-[#1ec1b1] mb-4 font-bold">
-                Habitación en {{ $habitacion['ciudad'] }}
+  
+    <section class="flex flex-col md:flex-row items-center bg-white md:py-12 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] w-full">
+        <article class="flex flex-col gap-1 animate-fadeInUp md:w-[30%]">
+            <h2 class="text-2xl md:text-4xl text-[#1ec1b1] mb-4 font-bold uppercase">
+                {{ $habitacion->descripcion }}
             </h2>
-
+    
             <p class="text-base md:text-xl text-[#1ec1b1]/80 font-base mb-4">
-                {{ $habitacion['descripcion'] }}
+                {{ $habitacion->direccion }}
             </p>
-            <span class="text-[#1ec1b1]/80 font-medium text-sm md:text-base">{{ $habitacion['ciudad'] }}</span>
-            <span class="text-[#1ec1b1]/80 font-medium text-sm md:text-base">${{ $habitacion['precio'] }} mes</span>
+            <span class="text-[#1ec1b1]/80 font-medium text-sm md:text-base">{{ $habitacion->ciudad->nombre }}</span>
+            <span class="text-[#1ec1b1]/80 font-medium text-sm md:text-base">${{ $habitacion->canon }} mes</span>
         </article>
         <div id="default-carousel"
-            class="relative w-full max-w-[420px] overflow-hidden rounded-tr-[40px] md:rounded-tr-[60px] lg:rounded-tr-[80px] animate-fadeInOpacity"
+            class="relative w-full md:w-[70%] overflow-hidden rounded-tr-[40px] md:rounded-tr-[60px] lg:rounded-tr-[80px] animate-fadeInOpacity"
             data-carousel="slide">
             <!-- Carousel wrapper -->
             <div class="h-56 rounded-lg md:h-96">
-                @foreach ($habitacion['galeria'] as $imagen)
-                    <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                        <img src="{{ asset('img/habitacion/header-habitacion.avif') }}"
-                            class="w-full h-full object-cover -z-10"
-                            alt="imagen de habitacion en {{ $habitacion['ciudad'] }}">
-                    </div>
-                @endforeach
+                @foreach ($galeria as $imagen)              
+                @php
+                     $imagen = substr($imagen, 7, );
+                 @endphp              
+              
+                     <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                         <img src="{{ asset('storage/'.$imagen) }}"
+                             class="w-full h-full object-cover -z-10"
+                             alt="imagen de habitacion en {{ $habitacion['ciudad'] }}">
+                     </div> 
+                 @endforeach
             </div>
-
+    
             <!-- Slider controls -->
             <div class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
                 data-carousel-prev>
@@ -65,7 +81,7 @@
         </div>
     </section>
 
-    <section
+   {{--  <section
         class="flex flex-col md:flex-row items-center justify-between gap-20 py-16 px-3 md:px-20 lg:px-32 mt-32 bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] animate-fadeInUp">
         <div class="flex flex-col md:flex-row self-start md:self-auto items-center gap-x-4">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB8zFRw2nmxcuH70PPqD-OHsxj6SRqVw9QYw&s"
@@ -81,7 +97,7 @@
         </div>
         <button
             class="py-2 px-4 text-white bg-[#1ec1b1] rounded-md self-end animate-fadeInUp transtion hover:scale-105 hover:brightness-105">Contactar</button>
-    </section>
+    </section> --}}
 
     <section
         class="flex flex-col md:flex-row items-center justify-between gap-10 md:gap-20 py-16 px-3 md:px-20 lg:px-32 mb-20 lg:mb-48 bg-[#1ec1b1]">
@@ -93,19 +109,28 @@
                 Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolores animi eos cumque.
             </p>
         </div>
-
+@php
+    $resenas = $habitacion['resenas'];
+    $total = 0;
+    $numresenas = 0;
+    foreach ($resenas as $resena) {
+        $total += $resena['estrellas'];
+        $numresenas++;
+    }
+    $promedio = $total / count($resenas);
+@endphp
         <article class="border rounded-xl min-w-72 flex flex-col items-center bg-white px-6 py-8 animate-fadeInOpacity">
             <div class="flex items-center p-4 text-[#1ec1b1] m-auto">
-                <span class="text-lg md:text-xl border border-y-0 border-l-0 border-r-[#1ec1b1]/80 pr-4 h-full">22
+                <span class="text-lg md:text-xl border border-y-0 border-l-0 border-r-[#1ec1b1]/80 pr-4 h-full"> {{ $numresenas }}
                     reseñas</span>
-                <span class="text-lg md:text-xl pl-4">4.8 <x-icon class="-mt-1" name="o-star" /></span>
+                <span class="text-lg md:text-xl pl-4">{{  number_format($promedio, 1, '.', '') }} <x-icon class="-mt-1" name="o-star" /></span>
             </div>
         </article>
     </section>
 
     <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-20 lg:mb-48 h-80">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
-            style="background-image: url('{{ asset('img/habitacion/habitacion-caracteristicas.avif') }}');">
+            style="background-image: url('{{ asset('storage/'. $imagen) }}');">
 
             <div class="w-full h-full absolute -bottom-24 animate-fadeInUp">
                 <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-1 md:-mb-2 md:text-8xl font-bold text-white">
@@ -135,7 +160,8 @@
 
         <div
             class="w-full grid grid-cols-1 md:grid-cols-2 gap-8 px-6 py-10 md:p-20 lg:px-32 bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
-            @foreach ($habitacion['resenas'] as $resena)
+           @foreach ($habitacion['resenas'] as $resena)
+         
                 <div
                     class="flex flex-col items-center gap-1 border py-10 px-12 bg-[#1ec1b1] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[80px] animate-fadeInUp">
                     <div class="flex items-center self-start gap-x-2 text-white">
@@ -145,7 +171,7 @@
 
                         <span>-</span>
 
-                        <span class="text-xs md:text-sm">{{ $resena['fecha'] }}</span>
+                        <span class="text-xs md:text-sm">{{ $resena['created_at'] }}</span>
                     </div>
                     <p class="text-sm md:text-base mb-7 self-start text-white">{{ $resena['descripcion'] }}</p>
                     <div class="flex flex-row-reverse items-center gap-1 md:gap-4 self-end mt-auto">
@@ -153,10 +179,9 @@
                             alt="foto de perfil de maria luisa gonzales"
                             class="rounded-full size-8 md:size-12 overflow-hidden">
 
-                        <h3 class="text-lg md:text-xl text-white">{{ $resena['autor']['nombre'] }}</h3>
+                        <h3 class="text-lg md:text-xl text-white">Autor </h3>
                     </div>
                 </div>
-            @endforeach
-        </div>
+            @endforeach 
     </section>
 </div>

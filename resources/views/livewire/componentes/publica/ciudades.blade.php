@@ -1,41 +1,110 @@
 <div>
 
-    <header class="relative w-full mb-56 lg:mb-80 flex flex-col items-center">
+    <header class="relative w-full  lg:mb-20 flex flex-col items-center">
         <img class="aspect-video object-cover max-h-[480px] w-full sm:rounded-bl-[40px] md:rounded-bl-[90px] lg:rounded-bl-[180px]"
             src="{{ asset('img/habitaciones/sala-colores.jpg') }}" alt="salón de una casa con una mesa y varias sillas">
-        <div class="absolute bottom-2/3 flex flex-col items-start gap-y-2 mx-32 animate-header-text">
-            <form>
-                <label for="city">Nuestros espacios</label>
-                <div class="custom-select">
-                    <select name="coliving_location" id="coliving_location" class="coliving_location"
-                        onchange="javascript:handleSelect(this)">
-                        <option>Choose a location</option>
-                        <option value="madrid">Madrid</option>
-                        <option value="lille">Lille</option>
-                        <option value="valencia">Valencia</option>
-                        <option value="barcelona">Barcelona</option>
-                        <option value="paris">Paris</option>
-                    </select>
-                </div>
-            </form>
+        <div class="absolute inset-0 m-auto flex flex-col items-center justify-center">
+            <div class="custom-select">
+                <x-select :options="$listaCiudades" wire:model.live="ciudad">
+                    <x-slot:prepend>
+                        <x-icon name="o-map-pin" label="Busca tu habitación ideal  . " class="w-5 h-5 text-[#1ec1b1]" />
+                    </x-slot:prepend>
+                </x-select>
 
+            </div>
         </div>
+    </header>
 
-    <section class="flex flex-col-reverse md:flex-row items-center gap-8 lg:gap-8 mb-24 mx-8 md:mb-56 lg:mx-32 ">
-        <img src="{{ asset('img/comunidad/comunidades-virtuales.webp') }}"
-            class="w-full aspect-square max-w-96 rounded-md animate-fadeInUp" />
-        <div class="animate-fadeInDown">
-            <h2 class="text-2xl lg:text-4xl font-bold dark:text-white text-center md:text-left mb-4">Unete a una
-                comunidad Dreamco</h1>
+    @if ($ciudad != 0)
 
-                <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem, ipsum dolor sit amet consectetur
-                    adipisicing elit. Ducimus, eaque totam. Possimus vitae eligendi libero dolores nam aliquid,
-                    accusantium consectetur maxime?</p>
 
-                <p class="text-base lg:text-xl dark:text-white opacity-80 mb-2">Lorem ipsum dolor sit amet consectetur,
-                    adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
-        </div>
-    </section>
+        <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
+            <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mb-4 font-bold animate-fadeInDown">
+                Nuestros mejores espacios
+            </h2>
+            <p class="text-sm md:text-2xl text-[#1ec1b1]/70 font-base mb-8 animate-fadeInDown">
+                Descubre nuestros colivings mejor valorados por nuestros clientes, rankeados usando sistema de
+                valoración
+            </p>
+
+            <!--Grid de espacios-->
+            <div
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
+
+                @foreach ($inmuebles as $inmuebleCiudad)
+                    @php
+
+                        $imagen = $inmuebleCiudad->galeria;
+                        $imagen = explode(',', $imagen);
+                        $imagen = substr($imagen[0], 9, -1);
+                        $nombre = substr($inmuebleCiudad->descripcion, 0, 15);
+
+                    @endphp
+                    <a href="{{ route('habitacion', $inmuebleCiudad->encoded_id ) }}"
+                        class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105"
+                        style="border-radius: 90px 0 90px 0">
+                        <img src=" {{ asset('storage/' . $imagen) }}" class="min-h-80 rounded-md object-cover" />
+                        <div class="flex top-0 flex-row absolute items-end right-2" style="width: 80%">
+
+                            <h3 class="text-white text-xl md:text-2xl font-bold  top-2 right-2">
+                                {{ $inmuebleCiudad->descripcion }}
+                            </h3>
+                            <x-icon class="size-2 md:size-6 -mt-1  ml-3 gap-4" name="o-heart"
+                                style="color: red; fill:red;" />
+                        </div>
+
+                        <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
+                            <strong class="text-white">{{ $inmuebleCiudad->ciudad->nombre }} </strong>
+                        </span>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+    @if ($ciudad == 0)
+        <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
+            <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mb-4 font-bold animate-fadeInDown">
+                Nuestros mejores espacios
+            </h2>
+            <p class="text-sm md:text-2xl text-[#1ec1b1]/70 font-base mb-8 animate-fadeInDown">
+                Descubre nuestros colivings mejor valorados por nuestros clientes, rankeados usando sistema de
+                valoración
+            </p>
+
+            <!--Grid de espacios-->
+            <div
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
+
+                @foreach ($inmueblesPorCiudades as $inmuebleCiudad)
+                    @php
+
+                        $imagen = $inmuebleCiudad->galeria;
+                        $imagen = explode(',', $imagen);
+                        $imagen = substr($imagen[0], 9, -1);
+                        $nombre = substr($inmuebleCiudad->descripcion, 0, 15);
+                    @endphp
+                    <a href="{{ route('habitacion', $inmuebleCiudad->encoded_id) }}"
+                        class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105"
+                        style="border-radius: 90px 0 90px 0">
+                        <img src=" {{ asset('storage/' . $imagen) }}" class="min-h-80 rounded-md object-cover" />
+                        <div class="flex top-0 flex-row absolute items-end right-2" style="width: 80%">
+
+                           {{--  <h3 class="text-white text-xl md:text-2xl font-bold  top-2 right-2">
+                                {{ $inmuebleCiudad->descripcion }}
+                            </h3> 
+                            <x-icon class="size-2 md:size-6 -mt-1  ml-3 gap-4" name="o-heart"
+                                style="color: red; fill:red;" />--}}
+                        </div>
+
+                        <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
+                            <strong class="text-white"> {{ $inmuebleCiudad->ciudad->nombre }} </strong>
+                        </span>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
 
 
 </div>
