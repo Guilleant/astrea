@@ -29,6 +29,7 @@ class CreatePropietarioarrendatariosTable extends Migration
             $table->string('direccion', 100)->nullable();
             $table->string('telefono', 20)->nullable();
             $table->string('email', 100)->nullable();
+            $table->enum('tipo', ['Arrendatario', 'Propietario', 'Pautar'])->nullable();
             $table->foreignId('grupo_id')->nullable()->constrained('grupos');
             $table->foreignId('user_id')->unique()->nullable()->constrained('users');
             $table->timestamps();

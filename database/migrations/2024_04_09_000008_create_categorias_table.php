@@ -23,7 +23,7 @@ class CreateCategoriasTable extends Migration
         Schema::create($this->tableName, function (Blueprint $table) {
             $table->engine = 'InnoDB';
             $table->id();
-            $table->string('nombre', 50)->nullable();
+            $table->string('nombre');
             $table->text('descripcion')->nullable();
             $table->foreignId('categoria_id')->nullable()->constrained('categorias');
             $table->timestamps();

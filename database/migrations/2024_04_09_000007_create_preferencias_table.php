@@ -23,7 +23,7 @@ class CreatePreferenciasTable extends Migration
         Schema::create($this->tableName, function (Blueprint $table) {
             $table->engine = 'InnoDB';
             $table->id();
-            $table->string('nombre', 50)->nullable();
+            $table->string('nombre');
             $table->text('descripcion')->nullable();
             $table->timestamps();
             $table->softDeletes();

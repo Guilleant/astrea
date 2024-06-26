@@ -92,7 +92,7 @@
                                 class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
                                 <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
                                     <li>
-                                        <a href="{{ route('register', ['space' => 'interno', 'type' => 'interno']) }}"
+                                        <a href="{{ route('register', ['space' => 'externo', 'type' => 'externo']) }}"
                                             class="block px-4 py-2 hover:bg-gray-100">Registrarse</a>
                                     </li>
                                     <li>
@@ -113,12 +113,13 @@
     </header>
 
     <main class="flex flex-col items-center" full-width>
-      
-            {{ $slot }}
-   
-</main>
+
+        {{ $slot }}
+
+    </main>
 
     @livewireScripts
 </body>
 <x-toast />
+
 </html>

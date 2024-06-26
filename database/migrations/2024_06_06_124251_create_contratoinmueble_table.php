@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('contratoinmueble', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('contrato_id')->nullable()->constrained('contrato');
+            $table->foreignId('contrato_id')->nullable()->constrained('contratos');
             $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
             $table->foreignId('arrendatario_id')->nullable()->constrained('users');
             $table->foreignId('arrendador_id')->nullable()->constrained('users');
@@ -24,15 +24,6 @@ return new class extends Migration
             $table->foreignId('fiador_id')->nullable()->constrained('users');
             $table->timestamps();
         });
-
-        Schema::table('contratoinmueble', function (Blueprint $table) {
-            $table->foreign('contrato_id')->references('id')->on('contrato');
-            $table->foreign('inmueble_id')->references('id')->on('inmuebles');
-            $table->foreign('arrendatario_id')->references('id')->on('users');
-            $table->foreign('arrendador_id')->references('id')->on('users');
-            $table->foreign('fiador_id')->references('id')->on('users');
-        });
-
     }
 
     /**
