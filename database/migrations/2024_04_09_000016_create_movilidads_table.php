@@ -24,6 +24,9 @@ class CreateMovilidadsTable extends Migration
             $table->engine = 'InnoDB';
             $table->id();
             $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
+            $table->foreignId('tipomovilidad_id')->nullable()->constrained('tipomovilidad');
+            $table->text('descripcion');
+            $table->text('ubicaciongps')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('caracteristicasservicios', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
-            $table->text('descripcion');
+            $table->text('descripcion')->nullable();
             $table->foreignId('servicio_id')->constrained('servicios');
             $table->timestamps();
             $table->softDeletes();

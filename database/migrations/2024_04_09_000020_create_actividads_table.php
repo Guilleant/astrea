@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('actividads', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
-            $table->text('descripcion');
+            $table->text('descripcion')->nullable();
             $table->foreignId('inmueble_id')->constrained('inmuebles');
             $table->timestamps();
             $table->softDeletes();

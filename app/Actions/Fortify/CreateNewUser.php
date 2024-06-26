@@ -36,10 +36,10 @@ class CreateNewUser implements CreatesNewUsers
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'type' => $input['type'],
+            'type' => $input['space'],
         ]);
 
-        if ($input['type'] == 'externo') {
+        if ($input['space'] == 'externo') {
             //Crear al arrendatario/Arrendador
             Propietarioarrendatario::create([
                 'tipoidentificacion_id' => null,
@@ -47,6 +47,7 @@ class CreateNewUser implements CreatesNewUsers
                 'razonsocial' => $input['name'],
                 'direccion' => null,
                 'telefono' => null,
+                'tipo' => $input['type'],
                 'grupo_id' => null,
                 'user_id' => $user->id,
             ]);

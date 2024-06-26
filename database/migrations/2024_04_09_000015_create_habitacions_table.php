@@ -27,6 +27,7 @@ class CreateHabitacionsTable extends Migration
             $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
             $table->double('precio');
             $table->integer('likes')->nullable();
+            $table->enum('estado', ['Disponible', 'Ocupado'])->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
