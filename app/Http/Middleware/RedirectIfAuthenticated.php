@@ -25,16 +25,18 @@ class RedirectIfAuthenticated
                 $user = Auth::user()->propietarioarrendatario;
                 // dd($user);
                 if (!$user) {
-                    return redirect(route('servicios'));
+                    return redirect(route('dashboard'));
                 }
 
-                if ($user->grupo->tipo == 'Arrendatario') {
+                dd('Redirect ');
+
+                if ($user->tipo == 'Pautar') {
                     //Vista principal del Arrendatario
-                    // return redirect(route('index'));
+                    return redirect()->intended(route('inicio'));
                 }
 
                 //Vista principal del Propietario
-                return redirect(route('index'));
+                return redirect()->intended(route('inicio'));
 
                 // return redirect(RouteServiceProvider::HOME);
             }

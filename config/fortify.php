@@ -79,16 +79,13 @@ return [
         $user = Auth::user();
         if ($user) {
             $userpa = $user->propietarioarrendatario;
-
             if (!$userpa) {
                 return '/dashboard';
-            } else if ($userpa->grupo->tipo == 'Propietario') {
-                return '/';
-            } else if ($userpa->grupo->tipo == 'Arrendatario') {
-                return '/';
+            } else {
+                return session()->get('url.intended', route('inicio'));
             }
 
-            return '/';
+            return session()->get('url.intended', route('inicio'));
         }
     },
 

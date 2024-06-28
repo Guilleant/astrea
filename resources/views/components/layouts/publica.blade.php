@@ -19,7 +19,7 @@
 </head>
 
 <body class="antialiased bg-white/90">
-    <header >
+    <header>
         <nav class="bg-white border-gray-200 fixed top-0 right-0 left-0 z-50">
             <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-3 md:px-14">
                 <a href="{{ route('inicio') }}" class="flex items-center space-x-3 rtl:space-x-reverse">
@@ -63,20 +63,37 @@
                             </button>
                             <div id="dropdownNavbarSession"
                                 class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
-                                <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
-                                    <li>
-                                        <a href="{{ route('register', ['space' => 'externo', 'type' => 'externo']) }}"
-                                            class="block px-4 py-2 hover:bg-gray-100">Registrarse</a>
-                                    </li>
-                                    <li>
-                                        <a href="{{ route('login') }}" class="block px-4 py-2 hover:bg-gray-100">Iniciar
-                                            sesión</a>
-                                    </li>
-                                </ul>
-                                <div class="py-1">
-                                    <a href="/"
-                                        class="block px-4 py-2 text-sm text-[#1EC1B1] hover:bg-gray-100">Administrador</a>
-                                </div>
+                                @if (!Auth::user())
+                                    <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
+                                        <li>
+                                            <a href="{{ route('register', ['space' => 'externo', 'type' => 'Arrendatario']) }}"
+                                                class="block px-4 py-2 hover:bg-gray-100">Registrarse para arrendar</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('register', ['space' => 'externo', 'type' => 'Pautar']) }}"
+                                                class="block px-4 py-2 hover:bg-gray-100">Registrarse para pautar</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('login') }}"
+                                                class="block px-4 py-2 hover:bg-gray-100">Iniciar
+                                                sesión</a>
+                                        </li>
+                                    </ul>
+                                @else
+                                    <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
+                                        <li>
+                                            <div class="flex">
+                                                <div class="grow">
+                                                    {{ Auth::user()->name }}
+                                                </div>
+                                                <div class="flex-none">
+                                                    <x-button icon="o-power" class="btn-circle btn-ghost btn-xs"
+                                                        tooltip-left="logoff" no-wire-navigate link="/logout" />
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                @endif
                             </div>
                         </li>
                     </ul>
