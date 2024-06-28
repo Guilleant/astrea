@@ -4,6 +4,8 @@ namespace App\Actions\Fortify;
 
 use App\Models\Propietarioarrendatario;
 use App\Models\User;
+use Exception;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -20,39 +22,49 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
-        Validator::make($input, [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => [
-                'required',
-                'string',
-                'email',
-                'max:255',
-                Rule::unique(User::class),
-            ],
-            'password' => $this->passwordRules(),
-        ])->validate();
+        try {
+            DB::beginTransaction();
+            Validator::make($input, [
+                'name' => ['required', 'string', 'max:255'],
+                'email' => [
+                    'required',
+                    'string',
+                    'email',
+                    'max:255',
+                    Rule::unique(User::class),
+                ],
+                'password' => $this->passwordRules(),
+                'space' => ['required', Rule::in(['interno', 'externo'])],
+                'type' => ['required', Rule::in(['interno', 'Arrendatario', 'Propietario', 'Pautar'])],
+            ])->validate();
 
-        $user =  User::create([
-            'name' => $input['name'],
-            'email' => $input['email'],
-            'password' => Hash::make($input['password']),
-            'type' => $input['space'],
-        ]);
-
-        if ($input['space'] == 'externo') {
-            //Crear al arrendatario/Arrendador
-            Propietarioarrendatario::create([
-                'tipoidentificacion_id' => null,
-                'nroidentificacion' => null,
-                'razonsocial' => $input['name'],
-                'direccion' => null,
-                'telefono' => null,
-                'tipo' => $input['type'],
-                'grupo_id' => null,
-                'user_id' => $user->id,
+            $user =  User::create([
+                'name' => $input['name'],
+                'email' => $input['email'],
+                'password' => Hash::make($input['password']),
+                'type' => $input['space'],
             ]);
-        }
 
-        return $user;
+            if ($input['space'] == 'externo') {
+                //Crear al arrendatario/Arrendador
+                Propietarioarrendatario::create([
+                    'tipoidentificacion_id' => null,
+                    'nroidentificacion' => null,
+                    'razonsocial' => $input['name'],
+                    'direccion' => null,
+                    'telefono' => null,
+                    'tipo' => $input['type'],
+                    'grupo_id' => null,
+                    'user_id' => $user->id,
+                ]);
+            }
+
+            DB::commit();
+            return $user;
+        } catch (Exception $e) {
+            DB::rollback();
+            dd($e);
+            return null;
+        }
     }
 }

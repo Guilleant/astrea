@@ -75,8 +75,10 @@
             </div>
         </form>
         <p class="mt-2 text-center text-sm text-gray-600">
-            <a href="{{ route('register') }}" class="font-medium text-indigo-600 hover:text-indigo-500">¿No tienes
-                cuenta?</a>
+            <a href="{{ route('register', ['space' => 'externo', 'type' => 'Arrendatario']) }}"
+                class="font-medium text-indigo-600 hover:text-indigo-500">¿Quieres arrendar?</a>
+            <a href="{{ route('register', ['space' => 'externo', 'type' => 'Pautar']) }}"
+                class="font-medium text-indigo-600 hover:text-indigo-500">¿Quieres pautar?</a>
         </p>
     </div>
     {{-- <script src="https://cdn.jsdelivr.net/npm/flowbite@1.5.4/dist/flowbite.min.js"></script> --}}

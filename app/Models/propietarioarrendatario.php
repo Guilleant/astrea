@@ -19,6 +19,7 @@ class Propietarioarrendatario extends Model
         'direccion',
         'telefono',
         'email',
+        'tipo',
         'grupo_id',
         'user_id',
     ];
