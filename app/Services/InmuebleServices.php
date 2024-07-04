@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 
 
-class inmuebleServices
+class InmuebleServices
 {
     use WithPagination;
 
@@ -18,31 +18,31 @@ class inmuebleServices
      *
      * @return void
      */
-    
-     public static function upsert($data)
+
+    public static function upsert($data)
     {
         DB::beginTransaction();
-        
+
         try {
-            
+
             $registro = Inmueble::updateOrCreate(
                 [
                     'id' => $data['id']
                 ],
                 $data,
             );
-          
+
             $documentos = documentoInmueble::updateOrCreate(
                 ['inmueble_id' => $registro->id],
                 ['rutadocumentos' => implode(',', $data['documentos'])]
             );
-            
+
             $galeria = Galeria::updateOrCreate(
-                  ['inmueble_id' => $registro->id],
-                  ['rutafoto' =>  $data['galeria']]
-              );
+                ['inmueble_id' => $registro->id],
+                ['rutafoto' =>  $data['galeria']]
+            );
             DB::commit();
-                   
+
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
             DB::rollBack();
@@ -65,9 +65,9 @@ class inmuebleServices
             }
             if ($data['galeria']) {
                 $galeria = Galeria::updateOrCreate(
-                      ['inmueble_id' => $registro->id],
-                      ['rutafoto' =>  $data['galeria']]
-                  );
+                    ['inmueble_id' => $registro->id],
+                    ['rutafoto' =>  $data['galeria']]
+                );
             }
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
@@ -91,7 +91,7 @@ class inmuebleServices
     {
         return Inmueble::first();
     }
-  
+
 
     public static function delete($id)
     {
@@ -104,7 +104,6 @@ class inmuebleServices
             DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
-
     }
 
     public static function paginate($search, $sortBy, $numItems = 5)
@@ -114,5 +113,4 @@ class inmuebleServices
             ->orWhere('direccion', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }
-
 }

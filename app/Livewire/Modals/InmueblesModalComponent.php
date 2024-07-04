@@ -4,7 +4,7 @@ namespace App\Livewire\Modals;
 
 use App\Livewire\Forms\InmuebleForm;
 use App\Models\Caracteristica;
-use App\Models\ciudad;
+use App\Models\Ciudad;
 use App\Models\Inmueble;
 use App\Models\Servicio;
 use App\Services\InmuebleServices;
@@ -27,7 +27,7 @@ class InmueblesModalComponent extends Component
     public InmuebleForm $form;
     public ?Inmueble $modelItem = null;
     public Inmueble $inmueble;
-    public ciudad $ciudad;
+    public Ciudad $ciudad;
 
     public $galeria = [];
     public $imagen;
@@ -104,7 +104,7 @@ class InmueblesModalComponent extends Component
     }
     private function ciudades()
     {
-        $data = Ciudad::all();
+        $data = ciudad::all();
 
         return collect($data->toArray())
             ->map(function ($item) {
@@ -155,7 +155,7 @@ class InmueblesModalComponent extends Component
     {
         $resp = $this->form->save();
 
-      
+
         if ($resp->getStatusCode() == 200) {
             $this->success("Guardado", position: 'toast-bottom');
         } else {
@@ -166,7 +166,7 @@ class InmueblesModalComponent extends Component
         $this->reset(['openmodalcreate']);
     }
 
-   
+
     public function cancel()
     {
         $this->reset(['openmodalcreate']);

@@ -26,13 +26,13 @@ class Inmueble extends Model
         'likes',
         'matricula',
         'canon',
-        'administracion',        
+        'administracion',
     ];
     protected $casts = [
-        'likes' => 'integer', 
+        'likes' => 'integer',
         'galeria' => AsCollection::class,
     ];
-  
+
     public function propietarioArrendatario()
     {
         return $this->belongsTo(PropietarioArrendatario::class, 'propietarioarrendatario_id');
@@ -70,11 +70,8 @@ class Inmueble extends Model
         return $this->hasMany(Habitacion::class, 'inmueble_id');
     }
 
-    public function galerias()
+    public function galeria()
     {
         return $this->hasMany(Galeria::class, 'inmueble_id');
     }
-
 }
-
-

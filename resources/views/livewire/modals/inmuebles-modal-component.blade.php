@@ -1,5 +1,5 @@
 <div>
-    <x-modal wire:model="openmodalcreate" personalWidth="{{ $personalWidth }}" class="backdrop-blur">
+    <x-modal wire:model="openmodalcreate" personalWidth="7xl" class="backdrop-blur">
 
         <div class="flex justify-center items-center">
 
@@ -8,6 +8,7 @@
 
                 <div class="grid">
 
+<<<<<<< Updated upstream
                     <div class="grid-1">
                         @if ($step == 1)
                             <x-form wire:submit="info">
@@ -28,21 +29,40 @@
                                     <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" />
                                     {{--     <x-select label="Categoría" :options="$categorias" wire:model="form.categoria" />
                                   <div class="flex mx-auto gap-4">
+=======
+                    @if ($step == 1)
+                        <h2 class="text-2xl font-semibold mb-6">Información del inmueble</h2>
+                        <x-form wire:submit="info">
+                            <div class="grid grid-cols-1 gap-6 mb-6">
+                                <x-input label="Descripción del inmueble" class="py-2 px-4 rounded-md w-full"
+                                    wire:model="form.descripcion" />
+                                <x-input label="Dirección del inmueble" class="py-2 px-4 rounded-md w-full"
+                                    wire:model="form.direccion" />
+                                <x-input label="Número de matricula" class="py-2 px-4 rounded-md w-full"
+                                    wire:model="form.matricula" />
+                                <x-input label="Canon de arrendamiento" class="py-2 px-4 rounded-md w-full"
+                                    wire:model="form.canon" />
+                                <x-input label="Canon de administración" class="py-2 px-4 rounded-md w-full"
+                                    wire:model="form.administracion" />
+                                <x-select label="Tipo de servicio" :options="$servicios" wire:model="form.servicio" />
+                                <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" />
+                                <x-select label="Categoría" :options="$categorias" wire:model="form.categoria" />
+                                {{-- <div class="flex mx-auto gap-4">
+>>>>>>> Stashed changes
 
                                     @foreach ($caracteristicas as $item)
                                         <x-input label="{{ $item->nombre }}" wire:model="form.caracteristicas" class="w-32 mx-2" />
                                     @endforeach
                                 </div> --}}
-                                    <x-slot:actions>
-                                        <x-button
-                                            class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                            label="Cancelar" @click="$wire.cancel" />
-                                        <x-button
-                                            class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                            label="Siguiente" type="submit" />
-                                    </x-slot:actions>
-                            </x-form>
-                    </div>
+                                <x-slot:actions>
+                                    <x-button
+                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Cancelar" @click="$wire.cancel" />
+                                    <x-button
+                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Siguiente" type="submit" />
+                                </x-slot:actions>
+                        </x-form>
                     @endif
 
                     @if ($step == 2)
