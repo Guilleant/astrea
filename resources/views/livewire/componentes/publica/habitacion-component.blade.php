@@ -1,6 +1,6 @@
 <div>
     @php
-        $galeria = $habitacion->galeria->pluck('rutafoto');
+        $galeria = $habitacion->galerias->pluck('rutafoto');
         $imagen = substr($galeria[0], 7);
     @endphp
     <header class="relative w-full overflow-hidden flex justify-center my-[72px]">

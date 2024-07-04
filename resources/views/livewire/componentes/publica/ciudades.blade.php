@@ -24,6 +24,7 @@
         </div>
     </header>
 
+
     @if ($ciudad != 0)
 
 
@@ -41,10 +42,8 @@
                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
 
                 @foreach ($listahabitaciones as $item)
-
                     @foreach ($item['habitaciones'] as $habitacion)
-
-                   {{--  @dd($habitacion) --}}
+                        {{--  @dd($habitacion) --}}
                         <a href="{{ route('habitacion', $habitacion['hashed_id']) }}"
                             class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105"
                             style="border-radius: 0 0 90px 0">
@@ -77,7 +76,7 @@
             </div>
         </section>
     @endif
-    
+
     @if ($ciudad == 0)
         <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
             <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mb-4 font-bold animate-fadeInDown">
@@ -92,31 +91,26 @@
             <div
                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
 
-                @foreach ($inmueblesPorCiudades as $inmuebleCiudad)
+                @foreach ($habitacionesPorCiudad as $Habitacion)
+                    {{--  @dd($Habitacion) --}}
                     @php
+                        $galeria = $Habitacion['galerias'];
+                        foreach ($galeria as $key => $imagen) {
+                            $imagen = explode(',', $imagen);
+                            $imagen = substr($imagen[0], 7);
+                        }
 
-                        $imagen = $inmuebleCiudad->galeria;
-                        $imagen = explode(',', $imagen);
-                        $imagen = substr($imagen[0], 9, -1);
-                        $nombre = substr($inmuebleCiudad->descripcion, 0, 15);
                     @endphp
-                    <a href="{{ route('habitacion', $inmuebleCiudad->encoded_id) }}"
-                        class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105"
+                   <a  wire:click="cuidadId('{{ $Habitacion['hashed_id'] }}')"
+                        class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105 cursor-pointer"
                         style="border-radius: 90px 0 90px 0">
-                        <img src=" {{ asset('storage/' . $imagen) }}" class="min-h-80 rounded-md object-cover" />
-                        <div class="flex top-0 flex-row absolute items-end right-2" style="width: 80%">
-
-                            {{--  <h3 class="text-white text-xl md:text-2xl font-bold  top-2 right-2">
-                                {{ $inmuebleCiudad->descripcion }}
-                            </h3> 
-                            <x-icon class="size-2 md:size-6 -mt-1  ml-3 gap-4" name="o-heart"
-                                style="color: red; fill:red;" /> --}}
-                        </div>
-
-                        <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                            <strong class="text-white"> {{ $inmuebleCiudad->ciudad->nombre }} </strong>
+                        <img src=" {{ asset('storage/'.$imagen  ) }}" class="min-h-80 rounded-md object-cover  " />
+                       <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
+                            <strong class="text-white"> {{  $Habitacion['ciudad_nombre'] }} </strong>
                         </span>
-                    </a>
+                    </a>  
+                  
+                  
                 @endforeach
             </div>
         </section>

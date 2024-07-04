@@ -46,48 +46,71 @@
                     @endif
 
                     @if ($step == 2)
-                        <x-form wire:submit.prevent="fotos">
+                        @if ($modelItem)
                             <div class="grid grid-cols-1 gap-6 mb-6">
-                                <div>
-                                    <input type="file" wire:model="imagen" accept="image/*">
-                                    @error('imagen')
-                                        <span class="error">{{ $message }}</span>
-                                    @enderror
-                                </div>
-
-                                <div class="mt-4">
-                                    @if ($imagen)
-                                        <h3>Vista previa:</h3>
-                                        <img src="{{ $imagen->temporaryUrl() }}" alt="Image Preview" class="max-w-xs">
-                                        <button type="button" wire:click="removeImage"
-                                            class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
-                                            Eliminar imagen
-                                        </button>
-                                    @elseif ($imagenGuardada)
-                                        {{ $imagenGuardada }}
-                                        <h3>Imagen actual:</h3>
-                                        <img src="{{ Storage::url($imagenGuardada) }}" alt="Stored Image"
-                                            class="max-w-xs">
-                                        <button type="button" wire:click="removeStoredImage"
-                                            class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
-                                            Eliminar imagen guardada
-                                        </button>
-                                    @endif
+                                <h2 class="text-2xl font-semibold mb-6">Fotos cargadas</h2>
+                                <div class="custom-grid">
+                                  
+                                    <img src="{{ asset('storage/'. substr($modelItem->galerias[0]['rutafoto'],7)) }}" alt="Stored Image" class="w-full">
+                                   
                                 </div>
                             </div>
-
                             <x-slot:actions>
-                                <x-button
-                                    class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                    label="Cancelar" @click="$wire.cancel" />
-                                <x-button
-                                    class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                    label="Anterior" wire:click="prev" />
-                                <x-button
-                                    class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                    label="Siguiente" type="submit" />
-                            </x-slot:actions>
-                        </x-form>
+                                    <x-button
+                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Cancelar" @click="$wire.cancel" />
+                                    <x-button
+                                        class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Anterior" wire:click="prev" />
+                                    <x-button
+                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Siguiente" wire:click="next" />
+                                </x-slot:actions>
+                        @else
+                            <x-form wire:submit.prevent="fotos">
+                                <div class="grid grid-cols-1 gap-6 mb-6">
+                                    <div>
+                                        <input type="file" wire:model="imagen" accept="image/*">
+                                        @error('imagen')
+                                            <span class="error">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+
+                                    <div class="mt-4">
+                                        @if ($imagen)
+                                            <h3>Vista previa:</h3>
+                                            <img src="{{ $imagen->temporaryUrl() }}" alt="Image Preview"
+                                                class="max-w-xs">
+                                            <button type="button" wire:click="removeImage"
+                                                class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
+                                                Eliminar imagen
+                                            </button>
+                                        @elseif ($imagenGuardada)
+                                            {{ $imagenGuardada }}
+                                            <h3>Imagen actual:</h3>
+                                            <img src="{{ Storage::url($imagenGuardada) }}" alt="Stored Image"
+                                                class="max-w-xs">
+                                            <button type="button" wire:click="removeStoredImage"
+                                                class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
+                                                Eliminar imagen guardada
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <x-slot:actions>
+                                    <x-button
+                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Cancelar" @click="$wire.cancel" />
+                                    <x-button
+                                        class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Anterior" wire:click="prev" />
+                                    <x-button
+                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Siguiente" type="submit" />
+                                </x-slot:actions>
+                            </x-form>
+                        @endif
                     @endif
                     @if ($step == 3)
 
@@ -107,10 +130,10 @@
                                             $item = str_replace('public/', '', $item);
                                         @endphp
                                         <div class="flex items-center justify-between">
-                                            <a href="{{ asset('storage/' . $item) }}" target="blank">Documento
+                                            <a href="{{ asset('storage/' . $item) }}" target="blank">Ver documento
                                                 {{ $key + 1 }}</a>
-                                            <x-file wire:model="form.documentosModificados"
-                                                label="Documento {{ $key + 1 }}" accept="application/pdf" />
+                                           {{--  <x-file wire:model="form.documentosModificados"
+                                                label="Remplazar {{ $key + 1 }}" accept="application/pdf" /> --}}
                                         </div>
                                     @endforeach
                                 </div>
@@ -128,7 +151,7 @@
                                 </x-slot:actions>
                             </x-form>
                         @else
-                            <h2 class="text-2xl font-semibold ">Documentación del inmueble </h2>
+                            <h2 class="text-2xl font-semibold mb-6">Documentación del inmueble </h2>
                             <x-form wire:submit="save">
                                 <div class="grid grid-cols-1 gap-2 ">
                                     <x-file wire:model="form.documentos" label="Documento 1" accept="application/pdf" />

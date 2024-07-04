@@ -17,7 +17,7 @@ class HabitacionComponent extends Component
     public $hashIdHabitacion;
     public $OpenModalArrendar = false;
     public $personalWidth = Globals::W_7XL;
-    
+
 
     public function mount($id)
     {

@@ -139,7 +139,7 @@ class InmueblesComponent extends Component
     {
         $rows = $this->rows();
         return view('livewire.componentes.public.inmuebles-component', compact('rows'));
-        # return view('livewire.componentes.public.inmuebles-component', compact('rows'))->layout($this->layout());
+       
     }
 
     // Clear filters

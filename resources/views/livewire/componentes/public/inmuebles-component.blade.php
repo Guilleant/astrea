@@ -74,7 +74,6 @@
     <x-modal wire:model="openmodalVer" title="Información del inmueble" personalWidth="{{ $personalWidth }}"
         class="backdrop-blur">
 
-
         <div class="flex md:grid-cols-2 gap-4">
             <div
                 class="w-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden flex flex-col md:flex-row">
@@ -84,9 +83,10 @@
 
                     <div class="carousel-inner relative overflow-hidden w-full">
                         <section>
-                            {{$inmueble}}
-                            @if ($inmueble?->galeria)
-                            <img src="{{ asset('storage/'. $inmueble->galeria) }}" alt="Stored Image" class="max-w-xs">
+                           {{--  {{$inmueble}} --}}
+                            @if ($inmueble?->galerias)
+                           
+                            <img src="{{ asset('storage/'. substr($inmueble?->galerias[0]['rutafoto'],7)) }}" alt="Stored Image" class="w-full">
                                
                             @endif
                         </section>
@@ -124,10 +124,10 @@
                     {{ $item }}
                 @endforeach
                 <!-- Descripción -->
-                <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
+                <h3 class="text-2xl font-semibold mb-2 text-gray-800 dark:text-white">
                     {{ $inmueble?->descripcion }}</h3>
                 <!-- Dirección -->
-                <p class="text-gray-600 dark:text-gray-300 mb-2 flex items-center">
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-2 flex items-center">
                     <i class="fas fa-map-pin mr-2 text-gray-500 dark:text-gray-400"></i>
                     {{ $inmueble?->direccion }}
                 </p>
@@ -142,7 +142,7 @@
                     <span class="text-gray-600 dark:text-gray-300">3 habitaciones</span>
                 </div>
                 <!-- Baños -->
-                <div class="flex items-center mb-4">
+                <div class="flex items-center mb-2">
                     <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1"
                         xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
@@ -151,17 +151,23 @@
                     </svg>
                     <span class="text-gray-600 dark:text-gray-300">2 Baños</span>
                 </div>
-                <!-- Likes -->
-                <div class="flex items-center mb-4">
-                    <i class="fas fa-heart mr-2 text-red-500 dark:text-red-400"></i>
-                    <span class="text-gray-600 dark:text-gray-300"> {{ $inmueble?->likes }}</span>
-                </div>
+              
                 <!-- Precio -->
-                <div class="flex items-center mb-4">
+                <div class="flex items-center ">
 
-                    <span class="text-2xl font-bold text-gray-800 dark:text-white">
-                        <p class="text-gray-600 dark:text-gray-300 mb-2 flex items-center">
-                            $850,000
+                    <span class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
+                        <p class="text-gray-600 dark:text-gray-300 flex items-center">
+                            Precio: {{ $inmueble?->canon }}
+                        </p>
+                    </span>
+                   
+                </div>
+                <!-- Administración -->
+                <div class="flex items-center mb-2">
+
+                    <span class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
+                        <p class="text-gray-600 dark:text-gray-300 flex items-center">
+                            Administración: {{ $inmueble?->administracion }}
                         </p>
                     </span>
                 </div>
