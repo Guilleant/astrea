@@ -31,14 +31,6 @@ class CreateInmueblesTable extends Migration
             $table->text('ubicaciongps')->nullable();
             $table->foreignId('servicio_id')->nullable()->constrained('servicios');
             $table->foreignId('categoria_id')->nullable()->constrained('categorias');
-            $table->string('numerocuentabancaria', 100)->nullable();
-            $table->foreignId('banco_id')->nullable()->constrained('bancos');
-            $table->double('precio');
-            $table->integer('likes')->nullable();
-            $table->json('library')->nullable();            
-            $table->decimal('canon', 10, 2)->nullable();
-            $table->decimal('administracion', 10, 2)->nullable();
-            $table->string('matricula', 100)->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

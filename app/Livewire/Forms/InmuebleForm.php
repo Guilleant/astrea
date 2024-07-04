@@ -1,7 +1,9 @@
 <?php
+
 namespace App\Livewire\Forms;
 
 use App\Models\documentoInmueble;
+use App\Models\Galeria;
 use App\Models\Inmueble;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -10,6 +12,8 @@ use Mary\Traits\WithMediaSync;
 use App\Services\InmuebleServices;
 use Livewire\Attributes\Rule;
 use Illuminate\Support\Facades\Storage;
+
+use function Livewire\Volt\rules;
 
 class InmuebleForm extends Form
 {
@@ -22,19 +26,31 @@ class InmuebleForm extends Form
     #[Validate('required', as: 'ciudad ',  message: 'La :attribute es obligatorio')]
     public $ciudad;
     #[Validate('required', as: 'servicio',  message: 'El :attribute es obligatorio')]
+    public $matricula;
+    #[Validate('required', as: 'matricula',  message: 'El número de :attribute es obligatorio')]
     public $servicio;
+    #[Validate('required', as: 'canon',  message: 'El valor del :attribute es obligatorio')]
+    public $canon;
+    #[Validate('required', as: 'administracion',  message: 'El valor de :attribute es obligatorio')]
+    public $administracion;
+
+
+    /*    #[Validate('required', as: 'categoría',  message: 'La :attribute es obligatorio')]
+   public $categoria;
     #[Validate('required', as: 'categoría',  message: 'La :attribute es obligatorio')]
-    public $categoria;
-  
-    
+    public $descripcionHabitacion;
+    #[Validate('required', as: 'categoría',  message: 'La :attribute es obligatorio')] */
 
-    #[Rule(['imagenes.*' => 'image|max:5000'])]
-    public array $imagenes = [];
 
-    #[Rule('required|max:2000')]
+
+
+    public $imagen;
+    public $imagenGuardada;
+
+
     public $documentos = [];
 
-    public array $galeria = [];
+    public  $galeria;
     public array $docs = [];
 
     public $caracteristicas = [];
@@ -42,13 +58,68 @@ class InmuebleForm extends Form
     public $data = [];
     public $editId = null;
     public ?Inmueble $modelItem = null;
+    public $documentosModificados = [];
 
-    public function save()
+    /*  public function save()
     {
         $this->validate();
+
+        if ($this->imagen) {
+            $path = $this->imagen->store('public/inmuebles/' . $this->directorio . '/galeria');
+            $this->data['galeria'] = $path;
+        }
+
+        $this->documentos();
+
         $resp = InmuebleServices::upsert($this->data);
         $this->reset();
         return $resp;
+    } */
+
+    public function save()
+    {
+
+
+        if ($this->imagen) {
+            $path = $this->imagen->store('public/inmuebles/' . $this->directorio . '/galeria');
+            $this->data['galeria'] = $path;
+        }
+
+        $this->documentos();
+
+        
+        if ($this->documentosModificados) {
+            $resp = InmuebleServices::update($this->data);
+           
+            return $resp;
+        }else{
+            $resp = InmuebleServices::upsert($this->data);
+           return $resp;
+        }
+
+
+        # $this->reset();
+      #   return $resp;
+    }
+
+    public function actualizarDocumentos()
+    {
+        $documentosActualizados = [];
+        foreach ($this->documentos as $key => $documento) {
+            if ($documento instanceof \Illuminate\Http\UploadedFile) {
+                $path = $documento->store('public/inmuebles/' . $this->directorio . '/documentos');
+                $documentosActualizados[] = $path;
+            } else {
+                $documentosActualizados[] = $documento;
+            }
+        }
+        return  $this->data['documentos'] = implode(',', $documentosActualizados);
+    }
+
+    public function reemplazarDocumento($index)
+    {
+        $this->documentosModificados = true;
+        dd($this->documentos);
     }
 
     public function info()
@@ -60,50 +131,59 @@ class InmuebleForm extends Form
             'direccion' => $this->direccion,
             'ciudad_id' => $this->ciudad,
             'servicio_id' => $this->servicio,
-            'categoria_id' => $this->categoria,
-        ];
+            'matricula' => $this->matricula,
+            'canon' => $this->canon,
+            'administracion' => $this->administracion,
 
+            /* 
+            'categoria_id' => $this->categoria, */
+        ];
+        $this->directorio = uniqid();
         return $this->data;
     }
 
-    public function fotos()
+
+
+    public function guardarFoto($imagen)
     {
-            
-
-        $this->directorio = uniqid();
-
-        foreach ($this->imagenes as $key => $imagen) {
-
-            if ($imagen instanceof \Illuminate\Http\UploadedFile) {
-                $path = $imagen->store('public/inmuebles/' . $this->directorio);
-                $this->galeria[$key] = $path;
-            } else {
-                $this->galeria[$key] = $imagen; // Asumir que ya es una ruta de almacenamiento
-            }
-
-        }
-      
-        $this->data['galeria'] = $this->galeria;
-        return $this->galeria;
+        $this->imagen = $imagen;
+        return $this->imagen;
     }
 
     public function documentos()
     {
-        foreach ($this->documentos as $key => $documento) {
-            $path = $documento->store('public/inmuebles/' . $this->directorio . '/documentos');
-            $this->docs[$key] = $path;
+
+        if ($this->documentosModificados) {
+
+            foreach ($this->documentos as $key => $value) {
+
+                dump($value->rutadocumentos);
+                $dir = substr($value->rutadocumentos, 0, 7);
+            }
+
+
+            /*  foreach ($this->documentosModificados as $key => $documento) {
+                $path = $documento->store('public/inmuebles/' . $this->directorio . '/documentos');
+                $this->docs[$key] = $path;
+                $this->data['documentos'] = $this->docs;
+            } */
+        } else {
+            rules([
+                'documentos.*' => 'required|mimes:pdf,doc,docx|max:10240',
+            ]);
+            if ($this->validate()) {
+
+                foreach ($this->documentos as $key => $documento) {
+                    $path = $documento->store('public/inmuebles/' . $this->directorio . '/documentos');
+                    $this->docs[$key] = $path;
+                    $this->data['documentos'] = $this->docs;
+                }
+            }
         }
-        $this->data['documentos'] = $this->docs;
-        return $this->save();
     }
 
-    public function deleteImage($key)
-    {
-        if (isset($this->imagenes[$key])) {
-            unset($this->imagenes[$key]);
-            $this->imagenes = array_values($this->imagenes);
-        }
-    }
+
+
 
     public function setInmueble(?Inmueble $modelItem = null)
     {
@@ -113,8 +193,14 @@ class InmuebleForm extends Form
         $this->direccion = $modelItem->direccion;
         $this->ciudad = $modelItem->ciudad_id;
         $this->servicio = $modelItem->servicio_id;
-        $this->categoria = $modelItem->categoria_id;
-        $this->imagenes = $modelItem->galeria->toArray();
+        $this->matricula = $modelItem->matricula;
+        $this->canon = $modelItem->canon;
+        $this->administracion = $modelItem->administracion;
+        $this->imagenGuardada = Galeria::where('inmueble_id', $modelItem->id)->get();
+
+        /* 
+        $this->categoria = $modelItem->categoria_id; 
+        $this->imagenes = $modelItem->galeria->toArray();*/
         $this->documentos = documentoInmueble::where('inmueble_id', $modelItem->id)->get();
     }
 }

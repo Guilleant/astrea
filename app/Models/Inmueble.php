@@ -24,7 +24,9 @@ class Inmueble extends Model
         'servicio_id',
         'categoria_id',
         'likes',
-        'galeria',
+        'matricula',
+        'canon',
+        'administracion',        
     ];
     protected $casts = [
         'likes' => 'integer', 
@@ -36,10 +38,10 @@ class Inmueble extends Model
         return $this->belongsTo(PropietarioArrendatario::class, 'propietarioarrendatario_id');
     }
 
-   /*  public function ciudad()
+    public function ciudad()
     {
-        return $this->belongsTo(Ciudad::class);
-    } */
+        return $this->belongsTo(Ciudad::class, 'ciudad_id');
+    }
 
     public function servicio()
     {
@@ -54,4 +56,25 @@ class Inmueble extends Model
     {
         return $this->hasMany(documentoInmueble::class);
     }
+    public function resenas()
+    {
+        return $this->hasMany(Resena::class, 'inmueble_id');
+    }
+    public function caracteristicas()
+    {
+        return $this->hasMany(caracteristicasinmueblehabitacion::class, 'inmueble_id');
+    }
+
+    public function habitaciones()
+    {
+        return $this->hasMany(Habitacion::class, 'inmueble_id');
+    }
+
+    public function galerias()
+    {
+        return $this->hasMany(Galeria::class, 'inmueble_id');
+    }
+
 }
+
+
