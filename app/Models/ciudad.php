@@ -22,6 +22,7 @@ class ciudad extends Model
     {
         return $this->hasMany(Inmueble::class, 'ciudad_id');
     }
+   
 
     
 

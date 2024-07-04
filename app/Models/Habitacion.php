@@ -44,4 +44,6 @@ class Habitacion extends Model
         return $this->hasMany(Resena::class, 'habitacion_id');
     }
 
+ 
+
 }

@@ -120,24 +120,22 @@
                                     @error('imagenes.*')
                                         <span class="error">{{ $message }}</span>
                                     @enderror
-                                    <div class="mt-4 custom-grid">
+                                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mt-4">
                                         @foreach ($galeria as $index => $image)
-                                            <div>
+                                            <div class="flex flex-col items-center">
                                                 @if ($image instanceof \Illuminate\Http\UploadedFile)
-                                                    <img src="{{ $image->temporaryUrl() }}" alt="Image Preview">
+                                                    <img src="{{ $image->temporaryUrl() }}" alt="Image Preview" class="w-full h-40 object-cover rounded">
                                                 @else
-                                                    <img src="{{ Storage::url($image) }}" alt="Stored Image">
+                                                    <img src="{{ Storage::url($image) }}" alt="Stored Image" class="w-full h-40 object-cover rounded">
                                                 @endif
                                                 <button type="button" wire:click="removeImage({{ $index }})"
-                                                    class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
-                                                    Eliminar imagen
+                                                    class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded text-sm">
+                                                    Eliminar
                                                 </button>
-
                                             </div>
                                         @endforeach
                                     </div>
                                 </div>
-
                                 <x-slot:actions>
                                     <x-button
                                         class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
@@ -235,10 +233,10 @@
 
 
                     <br>
-                    <div class="flex justify-around">
-                        <x-button @click="$wire.edit({{ $idEdit }})" label="Editar"
+                    <div class="flex justify-start">
+                     {{--    <x-button @click="$wire.edit({{ $habitacion->id }})" label="Editar"
                             class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-green-500"
-                            style="color: aliceblue;" />
+                            style="color: aliceblue;" /> --}}
                         <x-button label="Cancelar" @click="$wire.cancel" />
                     </div>
                 </div>
