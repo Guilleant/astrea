@@ -11,28 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('contratoinmueble', function (Blueprint $table) {
+        Schema::create('contratoinmueblehabitacions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('contrato_id')->nullable()->constrained('contrato');
             $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
-            $table->foreignId('arrendatario_id')->nullable()->constrained('users');
-            $table->foreignId('arrendador_id')->nullable()->constrained('users');
+            $table->foreignId('habitacion_id')->nullable()->constrained('habitacions');
+            $table->foreignId('arrendatario_id')->nullable()->constrained('propietarioarrendatarios');
             $table->string('fechainicio')->nullable();
             $table->string('fechafin')->nullable();
-            $table->string('valorcanon')->nullable();
-            $table->string('valoradministracion')->nullable();
-            $table->foreignId('fiador_id')->nullable()->constrained('users');
+            $table->foreignId('fiador_id')->nullable()->constrained('fiadors');
             $table->timestamps();
         });
 
-        Schema::table('contratoinmueble', function (Blueprint $table) {
-            $table->foreign('contrato_id')->references('id')->on('contrato');
-            $table->foreign('inmueble_id')->references('id')->on('inmuebles');
-            $table->foreign('arrendatario_id')->references('id')->on('users');
-            $table->foreign('arrendador_id')->references('id')->on('users');
-            $table->foreign('fiador_id')->references('id')->on('users');
-        });
-
+        
     }
 
     /**
@@ -40,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('contratoinmueble');
+        Schema::dropIfExists('contratoinmueblehabitacions');
     }
 };

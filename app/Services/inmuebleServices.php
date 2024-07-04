@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\documentoInmueble;
+use App\Models\Galeria;
 use App\Models\Inmueble;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
@@ -17,32 +18,61 @@ class inmuebleServices
      *
      * @return void
      */
-    public function __construct()
-    {
-        //
-    }
-
+    
      public static function upsert($data)
     {
         DB::beginTransaction();
+        
         try {
-
+            
             $registro = Inmueble::updateOrCreate(
                 [
                     'id' => $data['id']
                 ],
                 $data,
             );
+          
             $documentos = documentoInmueble::updateOrCreate(
                 ['inmueble_id' => $registro->id],
                 ['rutadocumentos' => implode(',', $data['documentos'])]
             );
-          
+            
+            $galeria = Galeria::updateOrCreate(
+                  ['inmueble_id' => $registro->id],
+                  ['rutafoto' =>  $data['galeria']]
+              );
             DB::commit();
                    
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
+            DB::rollBack();
             dd($th);
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+    }
+
+    public static function update($data)
+    {
+        DB::beginTransaction();
+        try {
+            $registro = Inmueble::find($data['id']);
+            $registro->update($data);
+            if ($data['documentos']) {
+                $documentos = documentoInmueble::updateOrCreate(
+                    ['inmueble_id' => $registro->id],
+                    ['rutadocumentos' => implode(',', $data['documentos'])]
+                );
+            }
+            if ($data['galeria']) {
+                $galeria = Galeria::updateOrCreate(
+                      ['inmueble_id' => $registro->id],
+                      ['rutafoto' =>  $data['galeria']]
+                  );
+            }
+            DB::commit();
+            return response()->json(['message' => 'OK'], 200);
+        } catch (\Throwable $th) {
+            DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
@@ -61,6 +91,7 @@ class inmuebleServices
     {
         return Inmueble::first();
     }
+  
 
     public static function delete($id)
     {

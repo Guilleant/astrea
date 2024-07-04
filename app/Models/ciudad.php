@@ -11,7 +11,7 @@ class ciudad extends Model
     use HasFactory;
     use SoftDeletes;
     protected $primaryKey = "id";
-    protected $table = "ciudad";
+    protected $table = "regiondepartamentomunicipios";
     
     protected $fillable = [
         'nombre'
@@ -22,5 +22,7 @@ class ciudad extends Model
     {
         return $this->hasMany(Inmueble::class, 'ciudad_id');
     }
+
+    
 
 }

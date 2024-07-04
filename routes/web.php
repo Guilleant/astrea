@@ -18,6 +18,7 @@ use App\Livewire\Componentes\Publica\IndexComponent;
 use App\Livewire\Componentes\Publica\NosotrosComponent;
 use App\Livewire\Componentes\Publica\ServicioComponent;
 use App\Livewire\DashboardComponent;
+use App\Livewire\HabitacionesComponent;
 
 // Users will be redirected to this route if not logged in
 // Volt::route('/login', 'login')->name('login');
@@ -63,6 +64,7 @@ Route::get('servicio/{id}', ServicioComponent::class)->name('servicio');
 Route::get('habitacion/{id}', HabitacionComponent::class)->name('habitacion');
 Route::get('ciudades',CiudadesComponent::class)->name('ciudades');
 Route::get('ciudades/{ciudad}',CiudadesComponent::class)->name('habitaciones-por-ciudad');
+Route::get('habitaciones',HabitacionesComponent::class)->name('habitaciones');
 
 Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
 
@@ -72,12 +74,12 @@ Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', DashboardComp
 // })->middleware(['auth'])->name('dashboard');
 
 Route::group(['middleware' => ['auth', 'role:administrador']], function () {
-    Route::get('servicios', ServiciosComponent::class)->name('servicios');
-    Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
-    Route::get('tipovaloraciones', TipoValoracionsComponent::class)->name('tipovaloraciones');
-    Route::get('caracteristicas', CaracteristicasComponent::class)->name('caracteristicas');
-    Route::get('grupos', GrupoComponent::class)->name('grupos');
-    Route::get('categorias', CategoriaComponent::class)->name('categorias');
 });
+Route::get('servicios', ServiciosComponent::class)->name('servicios');
+Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
+Route::get('tipovaloraciones', TipoValoracionsComponent::class)->name('tipovaloraciones');
+Route::get('caracteristicas', CaracteristicasComponent::class)->name('caracteristicas');
+Route::get('grupos', GrupoComponent::class)->name('grupos');
+Route::get('categorias', CategoriaComponent::class)->name('categorias');
 // Asegúrate de que esta línea esté al final para evitar conflictos
 // require __DIR__ . '/auth.php';

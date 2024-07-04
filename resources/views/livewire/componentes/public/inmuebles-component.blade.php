@@ -1,7 +1,7 @@
 <div class="w-full">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-      <!-- HEADER -->
-      <x-header title="Inmuebles" separator progress-indicator>
+    <!-- HEADER -->
+    <x-header title="Inmuebles" separator progress-indicator>
 
         <x-slot:middle class="!justify-end">
             <div class="flex flex-col gap-4 sm:flex-row justify-end">
@@ -56,8 +56,10 @@
                             class="btn-ghost btn-sm text-blue-500" />
                         <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
                             class="btn-ghost btn-sm text-green-500" />
-                        <x-button icon="o-document-minus" @click="window.location.href='{{ route('pdf', $item['id']) }}'"
-                            class="btn-ghost btn-sm text-blue-800" />
+                        {{-- <x-button icon="o-document-minus" @click="window.location.href='{{ route('pdf', $item['id']) }}'"
+                            class="btn-ghost btn-sm text-blue-800" /> 
+                        <x-button icon="o-squares-plus" @click="$wire.openModalAddHabitacion({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-blue-800" />--}}
 
                         <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
                             class="btn-ghost btn-sm text-red-500" />
@@ -82,13 +84,10 @@
 
                     <div class="carousel-inner relative overflow-hidden w-full">
                         <section>
-                            @if ($inmueble)
-                                @foreach ($inmueble->galeria as $item)
-                                    @php
-                                        $item = substr($item, 7);
-                                    @endphp
-                                    <img src="{{ asset('storage/' . $item) }}" alt="room-image">
-                                @endforeach
+                            {{$inmueble}}
+                            @if ($inmueble?->galeria)
+                            <img src="{{ asset('storage/'. $inmueble->galeria) }}" alt="Stored Image" class="max-w-xs">
+                               
                             @endif
                         </section>
                     </div>
@@ -117,12 +116,16 @@
 
                 </div>
             </div>
-
+            
             <!-- DATOS DEL INMUEBLE -->
             <div class="md:w-1/2 p-4">
-                {{--   {{ $inmueble}} --}}
+              
+                @foreach ($caracteristicas as $item)
+                    {{ $item }}
+                @endforeach
                 <!-- Descripción -->
-                <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">{{ $inmueble?->descripcion }}</h3>
+                <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
+                    {{ $inmueble?->descripcion }}</h3>
                 <!-- Dirección -->
                 <p class="text-gray-600 dark:text-gray-300 mb-2 flex items-center">
                     <i class="fas fa-map-pin mr-2 text-gray-500 dark:text-gray-400"></i>
@@ -130,8 +133,9 @@
                 </p>
                 <!-- Habitaciones -->
                 <div class="flex items-center mb-2">
-                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1" xmlns="http://www.w3.org/2000/svg"
-                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
@@ -139,8 +143,9 @@
                 </div>
                 <!-- Baños -->
                 <div class="flex items-center mb-4">
-                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1" xmlns="http://www.w3.org/2000/svg"
-                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
@@ -175,6 +180,7 @@
 
 
     </x-modal>
+
 
     <x-modal wire:model="openmodaldelete" title="¿Desea Eliminar?" class="backdrop-blur">
         <div>Click "Cancelar" or presione ESC para salir.
@@ -230,6 +236,20 @@
             top: 50%;
             transform: translateY(-50%);
         }
+
+        .custom-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .custom-grid img {
+            height: 150px;
+            width: 250px;
+        }
     </style>
 
 </div>
+
+
+
