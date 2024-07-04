@@ -23,10 +23,10 @@ class CreateGruposTable extends Migration
         Schema::create($this->tableName, function (Blueprint $table) {
             $table->engine = 'InnoDB';
             $table->id();
-            $table->string('nombre', 45)->nullable();
+            $table->string('nombre');
             $table->text('descripcion')->nullable();
             $table->foreignId('grupo_id')->nullable()->constrained('grupos');
-            $table->enum('tipo', ['Arrendatario', 'Propietario'])->nullable();
+            $table->enum('tipo', ['Arrendatario', 'Propietario', 'Pautar'])->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

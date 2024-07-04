@@ -198,7 +198,7 @@
         </x-slot:actions>
     </x-modal>
 
-    @livewire('modals.inmuebles-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
+    @livewire('modals.inmuebles-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit, 'personalWidth' => $personalWidth], key($idmodalcreate))
 
     <style>
         section {

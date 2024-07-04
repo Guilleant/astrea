@@ -66,7 +66,7 @@ Route::get('ciudades',CiudadesComponent::class)->name('ciudades');
 Route::get('ciudades/{ciudad}',CiudadesComponent::class )->name('habitaciones-por-ciudad');
 Route::get('habitaciones',HabitacionesComponent::class)->name('habitaciones');
 
-Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
+Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
 
 // Ruta para el dashboard
 // Route::get('/dashboard', function () {
