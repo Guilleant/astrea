@@ -17,9 +17,9 @@
     </header>
 
     <section
-        class="flex flex-col md:flex-row items-center bg-white md:py-12 px-3 md:px-20 lg:px-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] w-full">
-        <article class="flex flex-col gap-1 animate-fadeInUp md:w-[30%]">
-            <h2 class="text-2xl md:text-4xl text-[#1ec1b1] mb-2 font-bold uppercase">
+        class="flex flex-col md:flex-row items-center gap-3 bg-white md:py-12 px-3 md:px-20 lg:px-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] w-full">
+        <article class="flex flex-col gap-1 animate-fadeInUp md:w-[40%]">
+            <h2 class="text-2xl md:text-3xl text-[#1ec1b1] mb-2 font-bold uppercase">
                 {{ $habitacion->descripcion }}
             </h2>
 
@@ -32,7 +32,7 @@
             </p>
             <span
                 class="text-[#1ec1b1]/80 font-base text-sm md:text-base">{{ $habitacion->inmueble->ciudad->nombre }}</span>
-            <span class="text-[#1ec1b1]/80 font-base text-sm md:text-base">${{ $habitacion->inmueble->canon }}
+            <span class="text-[#1ec1b1]/80 font-base text-sm md:text-base">${{ $habitacion->precio }}
                 mes</span>
         </article>
         <div id="default-carousel"
@@ -132,9 +132,11 @@
 
                     @foreach ($caracteristicas as $caracteriristica)
                         @foreach ($habitacion->caracteristicas as $item)
-                            @if ($caracteriristica->id == $item->id)
-                                <p class="text-sm md:text-base px-3 md:px-20 lg:px-32 py-2">
-                                    <strong>{{ $caracteriristica->nombre }}: </strong>{{ $item->descripcion }}
+                            @if ($caracteriristica->id == $item->caracteristica_id)
+                                {{-- {{ dd($item) }} --}}
+                                <p class="text-sm md:text-base px-3 md:px-20 lg:px-32 py-2 text-white flex flex-col">
+                                    <strong>{{ $caracteriristica->nombre }}: </strong>
+                                    <span>{{ $item->descripcion }}</span>
                                 </p>
                             @endif
                         @endforeach
@@ -158,30 +160,6 @@
                     adipisicing elit. Quisquam, voluptates.</p>
             </div>
 
-            <div class="w-full grid grid-cols-1 lg:grid-cols-2  gap-8 py-10 ">
-                @foreach ($habitacion->resenas as $resena)
-                    <div
-                        class="flex flex-col items-center gap-1 border py-10 px-12 bg-[#1ec1b1] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[80px] animate-fadeInUp">
-                        <div class="flex items-center self-start gap-x-2 text-white">
-                            <span class="text-sm md:text-lg">
-                                {{ $resena['estrellas'] }}<x-icon name="o-star" class="-mt-1" />
-                            </span>
-
-                            <span>-</span>
-
-                            <span class="text-xs md:text-sm">{{ substr($resena['created_at'], 0, -8) }}</span>
-                        </div>
-                        <p class="text-sm md:text-base mb-7 self-start text-white">{{ $resena['descripcion'] }}</p>
-                        <div class="flex flex-row-reverse items-center gap-1 md:gap-4 self-end mt-auto">
-                            <img src="https://w7.pngwing.com/pngs/527/663/png-transparent-logo-person-user-person-icon-rectangle-photography-computer-wallpaper.png"
-                                alt="foto de perfil de maria luisa gonzales"
-                                class="rounded-full size-8 md:size-12 overflow-hidden">
-
-                            <h3 class="text-lg md:text-xl text-white">Autor </h3>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
             @if (count($habitacion->resenas) == 0)
                 <div class="w-full flex justify-center">
                     <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4">
@@ -190,6 +168,31 @@
                             experiencias</p>
                     </article>
                 </div>
+            @else
+                <div class="w-full grid grid-cols-1 lg:grid-cols-2  gap-8 py-10 ">
+                    @foreach ($habitacion->resenas->take(4) as $resena)
+                        <div
+                            class="flex flex-col items-center gap-1 border py-10 px-12 bg-[#1ec1b1] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[80px] animate-fadeInUp">
+                            <div class="flex items-center self-start gap-x-2 text-white">
+                                <span class="text-sm md:text-lg">
+                                    {{ $resena['estrellas'] }}<x-icon name="o-star" class="-mt-1" />
+                                </span>
+
+                                <span>-</span>
+
+                                <span class="text-xs md:text-sm">{{ substr($resena['created_at'], 0, -8) }}</span>
+                            </div>
+                            <p class="text-sm md:text-base mb-7 self-start text-white">{{ $resena['descripcion'] }}</p>
+                            <div class="flex flex-row-reverse items-center gap-1 md:gap-4 self-end mt-auto">
+                                <img src="https://w7.pngwing.com/pngs/527/663/png-transparent-logo-person-user-person-icon-rectangle-photography-computer-wallpaper.png"
+                                    alt="foto de perfil de maria luisa gonzales"
+                                    class="rounded-full size-8 md:size-12 overflow-hidden">
+
+                                <h3 class="text-lg md:text-xl text-white">Autor </h3>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
             @endif
         </div>
     </section>
@@ -197,10 +200,17 @@
     <footer
         class="w-full flex flex-col md:flex-row justify-between gap-x-5 px-3 md:px-20 lg:px-32 bg-white border-t-2 border-t-[#1ec1b1] fixed bottom-0 right-0 left-0 py-8">
         <div class="flex flex-col">
-            <h3 class="text-xl md:text-2xl text-[#1ec1b1] font-bold">{{ $habitacion->descripcion }}</h3>
-            <p class="text-sm font-medium md:text-base text-[#1ec1b1]">{{ $habitacion->inmueble->canon }} mes</p>
+            <h3 class="text-base md:text-xl text-[#1ec1b1] font-bold">{{ $habitacion->descripcion }}</h3>
+            <p class="text-sm font-medium md:text-base text-[#1ec1b1]">{{ $habitacion->precio }} mes</p>
         </div>
-        <button wire:click="modalArrendar" class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Arrendar</button>
+        @if ($habitacion->estado == 'Disponible')
+            <button wire:click="modalArrendar" class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Arrendar</button>
+        @else
+            <button
+                class="pointer-events-none px-6 py-1 bg-[#1ec1b1] opacity-60 text-white rounded-xl flex items-center gap-x-2"
+                disabled><x-icon name="o-face-frown" class="w-8 h-8" />No
+                disponible</button>
+        @endif
     </footer>
 
     <x-modal wire:model="OpenModalArrendar" title="Información de la habitación" personalWidth="{{ $personalWidth }}"
@@ -223,7 +233,7 @@
                             </section>
                         </div>
 
-                        @switch($habitacion['estado'])
+                        @switch($habitacion->estado)
                             @case('Disponible')
                                 <div class="absolute top-2 left-2 bg-green-500 text-white px-2 py-1 rounded-full">
                                     {{ $habitacion->estado }}

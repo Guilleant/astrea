@@ -3,6 +3,7 @@
 namespace App\Livewire\Componentes\Publica;
 
 use App\Models\Caracteristica;
+use App\Models\Habitacion;
 use App\Services\HabitacionesServices;
 use Hashids\Hashids;
 use Livewire\Attributes\Layout;
@@ -23,18 +24,19 @@ class HabitacionComponent extends Component
         // $this->hashIdHabitacion = $id;
         // $id = $this->decodificarId($id);
 
-        $this->habitacion = $this->allHabitaciones()->find($id);
+        $this->habitacion = $this->findHabitacion($id);
     }
 
-    public function allHabitaciones()
+    public function findHabitacion($id)
     {
-        return HabitacionesServices::all();
+        return HabitacionesServices::getById($id);
     }
 
     #[Layout('components.layouts.publica')]
     public function render()
     {
         $caracteristicas = Caracteristica::all();
+        // dd($caracteristicas);
         return view('livewire.componentes.publica.habitacion-component', ['habitacion' => $this->habitacion, 'caracteristicas' => $caracteristicas]);
     }
 

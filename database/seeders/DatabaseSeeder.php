@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+
+use App\Models\Caracteristicasinmueblehabitacion;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -24,5 +26,8 @@ class DatabaseSeeder extends Seeder
         $this->call(InmuebleSeeder::class);
         $this->call(HabitacionSeeder::class);
         $this->call(GaleriaSeeder::class);
+        $this->call(CaracteristicainmueblehabitacionsSeeder::class);
+
+        \App\Models\Resena::factory(30)->create();
     }
 }

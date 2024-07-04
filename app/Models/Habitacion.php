@@ -25,7 +25,7 @@ class Habitacion extends Model
 
     public function caracteristicas()
     {
-        return $this->hasMany(CaracteristicasInmuebleHabitacion::class, 'habitacion_id');
+        return $this->hasMany(Caracteristicasinmueblehabitacion::class, 'habitacion_id');
     }
 
     public function getInmuebleDescripcionAttribute()
