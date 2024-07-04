@@ -23,8 +23,6 @@ return new class extends Migration
             $table->foreignId('fiador_id')->nullable()->constrained('fiadors');
             $table->timestamps();
         });
-
-        
     }
 
     /**

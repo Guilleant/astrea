@@ -88,6 +88,8 @@
                                             placeholder="" hint="" rows="2" inline />
                                     </div>
 
+                                    <x-input label="Precio" wire:model="precio" />
+
 
                                     @foreach ($caracteristicas as $caracteristica)
                                         <x-input
@@ -179,7 +181,7 @@
                         <div class="carousel-inner relative overflow-hidden w-full">
                             <section>
                                 @if ($habitacion)
-                                    @foreach ($habitacion?->galerias as $item)
+                                    @foreach ($habitacion?->galeria as $item)
                                         @php
                                             $item = substr($item->rutafoto, 7);
                                         @endphp

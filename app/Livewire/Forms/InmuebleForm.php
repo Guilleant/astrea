@@ -131,7 +131,7 @@ class InmuebleForm extends Form
             'direccion' => $this->direccion,
             'ciudad_id' => $this->ciudad,
             'servicio_id' => $this->servicio,
-            'matricula' => $this->matricula,
+            'matriculainmobiliaria' => $this->matricula,
             'canon' => $this->canon,
             'administracion' => $this->administracion,
 

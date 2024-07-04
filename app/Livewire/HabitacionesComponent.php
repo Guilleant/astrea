@@ -70,6 +70,9 @@ class HabitacionesComponent extends Component
     public $habitacion;
     public $galeria = [];
     public $directorio = [];
+    
+    #[Rule('required|numeric', as: 'precio',  message: 'El :attribute es obligatorio')]
+    public $precio ;
 
     #[Rule(['imagenes.*' => 'image|max:5000'])]
     public $imagenes = [];
@@ -101,7 +104,7 @@ class HabitacionesComponent extends Component
     public function openModalVer($id)
     {
 
-        $this->habitacion =  Habitacion::with(['inmueble', 'caracteristicas', 'galerias'])->find($id);
+        $this->habitacion =  Habitacion::with(['inmueble', 'caracteristicas', 'galeria'])->find($id);
         $this->openmodalVer = true;
         $this->idmodalcreate = rand();
         
@@ -130,12 +133,10 @@ class HabitacionesComponent extends Component
             'inmueble_id' => $this->inmueble_id,
             'descripcion' => $this->descripcionHabitacion,
             'caracteristicas' => $this->caracteristicasHabitacion,
+            'precio' => $this->precio,
         ];
 
-        $this->validate();
-       # dd($this->data);
-
-        $this->next();
+         $this->next();
         # return $this->data;
     }
 
@@ -158,14 +159,14 @@ class HabitacionesComponent extends Component
     {
         $this->step = 1;
         $this->idEdit = $id;
-        $this->data = Habitacion::with(['inmueble', 'caracteristicas', 'galerias'])->find($id);
+        $this->data = Habitacion::with(['inmueble', 'caracteristicas', 'galeria'])->find($id);
         $this->descripcionHabitacion = $this->data->descripcion;
         $this->inmueble_id = $this->data->inmueble_id;
         $this->caracteristicasHabitacion = [];
         foreach ($this->data->caracteristicas as $caracteristica) {
           $this->caracteristicasHabitacion[$caracteristica->caracteristica_id] = $caracteristica->descripcion;
         }
-        $this->galeria = $this->data->galerias->pluck('rutafoto')->toArray();
+        $this->galeria = $this->data->galeria->pluck('rutafoto')->toArray();
 
         
         $this->openModalAddHabitacion();

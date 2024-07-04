@@ -1,5 +1,5 @@
 <div>
-    <x-modal wire:model="openmodalcreate" personalWidth="{{ $personalWidth }}" class="backdrop-blur">
+    <x-modal wire:model="openmodalcreate" personalWidth="7xl" class="backdrop-blur">
 
         <div class="flex justify-center items-center">
 
@@ -33,16 +33,15 @@
                                         <x-input label="{{ $item->nombre }}" wire:model="form.caracteristicas" class="w-32 mx-2" />
                                     @endforeach
                                 </div> --}}
-                                    <x-slot:actions>
-                                        <x-button
-                                            class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                            label="Cancelar" @click="$wire.cancel" />
-                                        <x-button
-                                            class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                            label="Siguiente" type="submit" />
-                                    </x-slot:actions>
-                            </x-form>
-                    </div>
+                                <x-slot:actions>
+                                    <x-button
+                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Cancelar" @click="$wire.cancel" />
+                                    <x-button
+                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Siguiente" type="submit" />
+                                </x-slot:actions>
+                        </x-form>
                     @endif
 
                     @if ($step == 2)

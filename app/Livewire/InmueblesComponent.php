@@ -4,7 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Caracteristica;
 use App\Models\Inmueble;
-use App\Services\inmuebleServices;
+use App\Services\InmuebleServices;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -104,6 +104,7 @@ class InmueblesComponent extends Component
     {
         $this->idEdit = $id;
         $this->inmueble = Inmueble::find($id);
+        dd($this->inmueble->galeria);
         $this->openmodalVer = true;
         $this->idmodalVer = rand();
     }
@@ -165,7 +166,7 @@ class InmueblesComponent extends Component
   
     public function confirmDelete(): void
     {
-        $resp = inmuebleServices::delete($this->idDelete);
+        $resp = InmuebleServices::delete($this->idDelete);
 
         if ($resp->getStatusCode() == 200) {
             $this->warning("Eliminado", position: 'toast-bottom');
@@ -191,7 +192,7 @@ class InmueblesComponent extends Component
      */
     public function rows(): LengthAwarePaginator
     {
-        return  inmuebleServices::paginate($this->search, $this->sortBy, $this->numItems);
+        return  InmuebleServices::paginate($this->search, $this->sortBy, $this->numItems);
     }
 
     public function updatedSortBy()

@@ -21,21 +21,22 @@ class HabitacionComponent extends Component
 
     public function mount($id)
     {
-        $this->hashIdHabitacion = $id;
-        $id = $this->decodificarId($id);
+        // $this->hashIdHabitacion = $id;
+        // $id = $this->decodificarId($id);
 
-        $this->habitacion = $this->allHabitaciones()->firstWhere('id', $id);
+        $this->habitacion = $this->findHabitacion($id);
     }
 
-    public function allHabitaciones()
+    public function findHabitacion($id)
     {
-        return HabitacionesServices::all();
+        return HabitacionesServices::getById($id);
     }
 
     #[Layout('components.layouts.publica')]
     public function render()
     {
         $caracteristicas = Caracteristica::all();
+        // dd($caracteristicas);
         return view('livewire.componentes.publica.habitacion-component', ['habitacion' => $this->habitacion, 'caracteristicas' => $caracteristicas]);
     }
 

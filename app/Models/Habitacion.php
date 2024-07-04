@@ -11,22 +11,22 @@ class Habitacion extends Model
     use HasFactory;
     use SoftDeletes;
 
-    protected $table = 'habitacions';
     protected $primaryKey = 'id';
     protected $fillable = [
         'descripcion',
         'inmueble_id',
-        'likes'
+        'likes',
+        'precio'
     ];
 
     public function inmueble()
     {
         return $this->belongsTo(Inmueble::class, 'inmueble_id');
     }
-   
+
     public function caracteristicas()
     {
-        return $this->hasMany(CaracteristicasInmuebleHabitacion::class, 'habitacion_id');
+        return $this->hasMany(Caracteristicasinmueblehabitacion::class, 'habitacion_id');
     }
 
     public function getInmuebleDescripcionAttribute()
@@ -34,16 +34,14 @@ class Habitacion extends Model
         return $this->inmueble->descripcion ?? 'N/A';
     }
 
-    public function galerias()
+    public function galeria()
     {
-        return $this->hasMany(Galeria::class );
+        return $this->hasMany(Galeria::class);
     }
 
     public function resenas()
     {
         return $this->hasMany(Resena::class, 'habitacion_id');
     }
-
- 
 
 }

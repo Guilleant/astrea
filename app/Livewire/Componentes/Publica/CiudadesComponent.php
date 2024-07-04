@@ -28,6 +28,8 @@ class CiudadesComponent extends Component
             $this->ciudad = $this->decodificarId($this->ciudad);
             $habitacionesPorCiudad = $this->habitacionesCiudad($this->ciudad);
         }
+
+        
         return view('livewire.componentes.publica.ciudades', compact('habitacionesPorCiudad', 'listaCiudades'));
     }
 
@@ -50,7 +52,7 @@ class CiudadesComponent extends Component
 
                     'hashed_id' => $hashids->encode($inmueble->ciudad_id),
                     'ciudad_nombre' => $inmueble->ciudad->nombre_municipio,
-                    'galerias' => $habitacion->galerias->pluck('rutafoto'),
+                    'galerias' => $habitacion->galeria->pluck('rutafoto'),
                 ];
             });
         });
@@ -59,27 +61,27 @@ class CiudadesComponent extends Component
     }
 
 
-   public function listaciudades()
-{
-    $ciudadesConHabitaciones = Ciudad::whereHas('inmuebles.habitaciones')
-        ->distinct()
-        ->get(['id', 'nombre_municipio']);
+    public function listaciudades()
+    {
+        $ciudadesConInmuebles = Ciudad::whereHas('inmuebles')
+            ->distinct()
+            ->get(['id', 'nombre_municipio']);
 
-    $hashids = $this->getHashids();
+        $hashids = $this->getHashids();
 
-    return collect($ciudadesConHabitaciones->toArray())
-        ->map(function ($item) use ($hashids) {
-            return [
-                'id' => $hashids->encode($item['id']),
-                'name' => $item['nombre_municipio']
-            ];
-        })
-        ->prepend([
-            'id' => 0,
-            'name' => 'Todas las ciudades'
-        ])
-        ->toArray();
-}
+        return collect($ciudadesConInmuebles->toArray())
+            ->map(function ($item) use ($hashids) {
+                return [
+                    'id' => $hashids->encode($item['id']),
+                    'name' => $item['nombre_municipio']
+                ];
+            })
+            ->prepend([
+                'id' => $hashids->encode(0),
+                'name' => 'Todas las ciudades'
+            ])
+            ->toArray();
+    }
 
 
     private function getHashids()
@@ -91,7 +93,7 @@ class CiudadesComponent extends Component
     {
         $hashids = $this->getHashids();
 
-        $this->listahabitaciones = Inmueble::with(['habitaciones', 'galerias'])
+        $this->listahabitaciones = Inmueble::with(['habitaciones', 'galeria'])
             ->where('ciudad_id', $ciudad)
             ->get()
             ->map(function ($inmueble) use ($hashids) {
@@ -107,7 +109,7 @@ class CiudadesComponent extends Component
 
                         ];
                     }),
-                    'galerias' => $inmueble->galerias->pluck('rutafoto'),
+                    'galerias' => $inmueble->galeria->pluck('rutafoto'),
                     'ciudad' => $inmueble->ciudad->nombre_municipio,
                 ];
             });

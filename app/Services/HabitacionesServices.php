@@ -26,20 +26,21 @@ class HabitacionesServices
         DB::beginTransaction();
         try {
 
-          #  dd($data);
+            #  dd($data);
             // Crear o actualizar la habitación
             $Habitacion = Habitacion::updateOrCreate(
                 ['id' => $data['id'] ?? null],
                 [
                     'inmueble_id' => $data['inmueble_id'],
-                    'descripcion' => $data['descripcion']
+                    'descripcion' => $data['descripcion'],
+                    'precio'=>$data['precio'],
                 ]
             );
 
             // Manejar las características
             $caracteristicasIds = [];
             foreach ($data['caracteristicas'] as $caracteristicaId => $descripcion) {
-                
+
                 CaracteristicasinmuebleHabitacion::updateOrCreate(
                     [
                         'inmueble_id' => $data['inmueble_id'],
