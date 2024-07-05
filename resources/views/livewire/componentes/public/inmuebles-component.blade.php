@@ -83,9 +83,9 @@
 
                     <div class="carousel-inner relative overflow-hidden w-full">
                         <section>
-                            {{$inmueble}}
-                            @if ($inmueble?->galeria)
                            
+                            @if ($inmueble?->galeria)
+                           @dd($inmueble?->galeria)
                             <img src="{{ asset('storage/'. substr($inmueble?->galeria[0]['rutafoto'],7)) }}" alt="Stored Image" class="w-full">
                                
                             @endif
@@ -153,7 +153,7 @@
                 </div>
               
                 <!-- Precio -->
-                <div class="flex items-center ">
+               {{--  <div class="flex items-center ">
 
                     <span class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
                         <p class="text-gray-600 dark:text-gray-300 flex items-center">
@@ -171,13 +171,13 @@
                         </p>
                     </span>
                 </div>
-
+ --}}
 
                 <br>
-                <div class="flex justify-around">
-                    <x-button @click="$wire.edit({{ $idEdit }})" label="Editar"
+                <div class="flex justify-start">
+                  {{--   <x-button @click="$wire.edit({{ $idEdit }})" label="Editar"
                         class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-green-500"
-                        style="color: aliceblue;" />
+                        style="color: aliceblue;" /> --}}
                     <x-button label="Cancelar" @click="$wire.cancel" />
                 </div>
             </div>

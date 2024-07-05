@@ -10,6 +10,7 @@
 
                     <div class="grid-1">
                         @if ($step == 1)
+                      
                             <x-form wire:submit="info">
 
                                 <h2 class="text-2xl font-semibold mb-6">Información del inmueble</h2>
@@ -22,17 +23,9 @@
                                     </div>
                                     <x-input label="Dirección del inmueble" wire:model="form.direccion" />
                                     <x-input label="Número de matricula" wire:model="form.matricula" />
-                                    <x-input label="Canon de arrendamiento" wire:model="form.canon" />
-                                    <x-input label="Canon de administración" wire:model="form.administracion" />
                                     <x-select label="Tipo de servicio" :options="$servicios" wire:model="form.servicio" />
                                     <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" />
-                                    {{--     <x-select label="Categoría" :options="$categorias" wire:model="form.categoria" />
-                                  <div class="flex mx-auto gap-4">
-
-                                    @foreach ($caracteristicas as $item)
-                                        <x-input label="{{ $item->nombre }}" wire:model="form.caracteristicas" class="w-32 mx-2" />
-                                    @endforeach
-                                </div> --}}
+                                   
                                 <x-slot:actions>
                                     <x-button
                                         class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
@@ -46,11 +39,12 @@
 
                     @if ($step == 2)
                         @if ($modelItem)
+                       
                             <div class="grid grid-cols-1 gap-6 mb-6">
                                 <h2 class="text-2xl font-semibold mb-6">Fotos cargadas</h2>
                                 <div class="custom-grid">
-                                  
-                                    <img src="{{ asset('storage/'. substr($modelItem->galerias[0]['rutafoto'],7)) }}" alt="Stored Image" class="w-full">
+                               
+                                    <img src="{{ asset('storage/'. substr($imagen,7)) }}" alt="Stored Image" class="w-full">
                                    
                                 </div>
                             </div>

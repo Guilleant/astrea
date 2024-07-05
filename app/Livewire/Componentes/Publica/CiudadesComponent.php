@@ -3,6 +3,7 @@
 namespace App\Livewire\Componentes\Publica;
 
 use App\Models\ciudad;
+use App\Models\Habitacion;
 use App\Models\Inmueble;
 use Hashids\Hashids;
 use Livewire\Component;
@@ -11,7 +12,10 @@ use Livewire\Attributes\Layout;
 class CiudadesComponent extends Component
 {
 
-    public $ciudad = 0;
+    public $ciudad;
+    public $idCero;
+    public $ciudadSeleccionada;
+
 
     public $imagenes = [];
     public $listahabitaciones = [];
@@ -21,55 +25,69 @@ class CiudadesComponent extends Component
 
     public function render()
     {
-        $habitacionesPorCiudad = $this->habitacionesPorCiudad();
         $listaCiudades = $this->listaciudades();
 
-        if ($this->ciudad != 0) {
-            $this->ciudad = $this->decodificarId($this->ciudad);
-            $habitacionesPorCiudad = $this->habitacionesCiudad($this->ciudad);
+        if ($this->ciudad == $this->idCero) {
+            $this->ciudadSeleccionada = null;
+            $habitacionesPorCiudad = $this->habitacionesPorCiudad();
+        }else {
+            $this->ciudadSeleccionada = $this->decodificarId($this->ciudad);
+            $habitacionesPorCiudad = $this->habitacionesCiudad($this->ciudadSeleccionada);
         }
 
-        
         return view('livewire.componentes.publica.ciudades', compact('habitacionesPorCiudad', 'listaCiudades'));
     }
-
-    public function cuidadId($id)
+    public function mount()
     {
-        $this->ciudad = $id;
+        $this->idCero = $this->encodedId(0);
+        $this->ciudad = $this->encodedId(0);
     }
 
     public function habitacionesPorCiudad()
     {
-        // Obtener inmuebles que pertenecen a la ciudad especificada
-        $inmuebles = Inmueble::with('habitaciones', 'ciudad')->get();
 
         $hashids = $this->getHashids();
 
-        // Mapea los inmuebles para obtener las habitaciones y la ciudad
-        $habitacionesPorCiudad = $inmuebles->flatMap(function ($inmueble) use ($hashids) {
-            return $inmueble->habitaciones->map(function ($habitacion) use ($inmueble, $hashids) {
-                return [
+        $ciudadesConInmuebles = Ciudad::whereHas('inmuebles.habitaciones.galeria')
+            ->with(['inmuebles' => function ($query) {
+                $query->whereHas('habitaciones.galeria')
+                    ->with(['habitaciones' => function ($q) {
+                        $q->with('galeria');
+                    }]);
+            }])
+            ->get(['id', 'nombre_municipio']);
 
-                    'hashed_id' => $hashids->encode($inmueble->ciudad_id),
-                    'ciudad_nombre' => $inmueble->ciudad->nombre_municipio,
-                    'galerias' => $habitacion->galeria->pluck('rutafoto'),
-                ];
+        return $ciudadesConInmuebles->map(function ($ciudad) use ($hashids) {
+            $inmueble = $ciudad->inmuebles->first(function ($inmueble) {
+                return $inmueble->habitaciones->isNotEmpty() &&
+                    $inmueble->habitaciones->first()->galeria->isNotEmpty();
             });
-        });
 
-        return $habitacionesPorCiudad;
+            $habitacion = $inmueble ? $inmueble->habitaciones->first() : null;
+            $imagen = null;
+
+            if ($habitacion && $habitacion->galeria->isNotEmpty()) {
+                $imagen = $habitacion->galeria->first()->rutafoto;
+            }
+
+            return [
+                'id' => $hashids->encode($ciudad->id),
+                'ciudad_nombre' => $ciudad->nombre_municipio,
+                'imagen' => $imagen,
+            ];
+        })->values()->toArray();
     }
 
 
     public function listaciudades()
     {
-        $ciudadesConInmuebles = Ciudad::whereHas('inmuebles')
+        $ciudades = Ciudad::whereHas('inmuebles')
             ->distinct()
             ->get(['id', 'nombre_municipio']);
 
         $hashids = $this->getHashids();
 
-        return collect($ciudadesConInmuebles->toArray())
+        return collect($ciudades->toArray())
             ->map(function ($item) use ($hashids) {
                 return [
                     'id' => $hashids->encode($item['id']),
@@ -93,26 +111,24 @@ class CiudadesComponent extends Component
     {
         $hashids = $this->getHashids();
 
-        $this->listahabitaciones = Inmueble::with(['habitaciones', 'galeria'])
-            ->where('ciudad_id', $ciudad)
+        $this->listahabitaciones = Habitacion::with(['inmueble', 'galeria'])
+            ->whereHas('inmueble', function ($query) use ($ciudad) {
+                $query->where('ciudad_id', $ciudad);
+            })
             ->get()
-            ->map(function ($inmueble) use ($hashids) {
+            ->map(function ($habitacion) use ($hashids) {
                 return [
-                    'id' => $hashids->encode($inmueble->id),
-                    'habitaciones' => $inmueble->habitaciones->map(function ($habitacion) use ($hashids) {
-                        return [
-                            'id' => $habitacion->id,
-                            'hashed_id' => $hashids->encode($habitacion->id),
-                            'descripcion' => $habitacion->descripcion,
-                            'inmueble_id' => $habitacion->inmueble_id,
-                            'likes' => $habitacion->likes
-
-                        ];
-                    }),
-                    'galerias' => $inmueble->galeria->pluck('rutafoto'),
-                    'ciudad' => $inmueble->ciudad->nombre_municipio,
+                    'id' => $habitacion->id,
+                    'hashed_id' => $hashids->encode($habitacion->id),
+                    'descripcion' => $habitacion->descripcion,
+                    'inmueble_id' => $habitacion->inmueble_id,
+                    'likes' => $habitacion->likes,
+                    'galerias' => $habitacion->galeria->pluck('rutafoto'),
+                    'ciudad' => $habitacion->inmueble->ciudad->nombre_municipio,
                 ];
             });
+
+        return $this->listahabitaciones;
     }
 
     public function decodificarId($encodedId)
@@ -121,5 +137,14 @@ class CiudadesComponent extends Component
         $decodedValues = $hashids->decode($encodedId);
 
         return !empty($decodedValues) ? $decodedValues[0] : null;
+    }
+    public function encodedId($id)
+    {
+        $hashids = $this->getHashids();
+        return $hashids->encode($id);
+    }
+    public function cuidadId($id)
+    {
+        $this->ciudad = $id;
     }
 }

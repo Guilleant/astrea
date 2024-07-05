@@ -21,8 +21,8 @@ class HabitacionComponent extends Component
 
     public function mount($id)
     {
-        // $this->hashIdHabitacion = $id;
-        // $id = $this->decodificarId($id);
+        $this->hashIdHabitacion = $id;
+        $id = $this->decodificarId($id);
 
         $this->habitacion = $this->findHabitacion($id);
     }

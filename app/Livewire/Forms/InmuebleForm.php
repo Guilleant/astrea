@@ -29,10 +29,10 @@ class InmuebleForm extends Form
     public $matricula;
     #[Validate('required', as: 'matricula',  message: 'El número de :attribute es obligatorio')]
     public $servicio;
-    #[Validate('required', as: 'canon',  message: 'El valor del :attribute es obligatorio')]
+  /*   #[Validate('required', as: 'canon',  message: 'El valor del :attribute es obligatorio')]
     public $canon;
     #[Validate('required', as: 'administracion',  message: 'El valor de :attribute es obligatorio')]
-    public $administracion;
+    public $administracion; */
 
 
     /*    #[Validate('required', as: 'categoría',  message: 'La :attribute es obligatorio')]
@@ -45,7 +45,6 @@ class InmuebleForm extends Form
 
 
     public $imagen;
-    public $imagenGuardada;
 
 
     public $documentos = [];
@@ -131,10 +130,10 @@ class InmuebleForm extends Form
             'direccion' => $this->direccion,
             'ciudad_id' => $this->ciudad,
             'servicio_id' => $this->servicio,
-            'matriculainmobiliaria' => $this->matricula,
+            'matriculainmobiliaria' => $this->matricula,/* 
             'canon' => $this->canon,
             'administracion' => $this->administracion,
-
+ */
             /* 
             'categoria_id' => $this->categoria, */
         ];
@@ -193,11 +192,11 @@ class InmuebleForm extends Form
         $this->direccion = $modelItem->direccion;
         $this->ciudad = $modelItem->ciudad_id;
         $this->servicio = $modelItem->servicio_id;
-        $this->matricula = $modelItem->matricula;
-        $this->canon = $modelItem->canon;
-        $this->administracion = $modelItem->administracion;
-        $this->imagenGuardada = Galeria::where('inmueble_id', $modelItem->id)->get();
-
+        $this->matricula = $modelItem->matriculainmobiliaria;
+      /*   $this->canon = $modelItem->canon;
+        $this->administracion = $modelItem->administracion; */
+        $this->galeria = $modelItem->galeria->toArray();
+        
         /* 
         $this->categoria = $modelItem->categoria_id; 
         $this->imagenes = $modelItem->galeria->toArray();*/

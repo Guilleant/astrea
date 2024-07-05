@@ -31,7 +31,6 @@ class InmueblesModalComponent extends Component
 
     public $galeria = [];
     public $imagen;
-    public $imagenGuardada;
 
 
 
@@ -52,6 +51,7 @@ class InmueblesModalComponent extends Component
 
             if ($this->modelItem &&  $this->modelItem->exists) {
                 $this->form->setInmueble($this->modelItem);
+                $this->imagen = $this->modelItem->galeria[0]['rutafoto'];
             }
         }
     }
@@ -71,19 +71,6 @@ class InmueblesModalComponent extends Component
     private function caracteristicas()
     {
         return  Caracteristica::all();
-
-        /* return collect($data->toArray())
-            ->map(function ($item) {
-                return [
-                    'id' => $item['id'],
-                    'name' => $item['nombre']
-                ];
-            })
-            ->prepend([
-                'id' => 0,
-                'name' => 'Seleccione categoría'
-            ])
-            ->toArray(); */
     }
     private function categorias()
     {

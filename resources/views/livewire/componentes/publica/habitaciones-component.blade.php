@@ -84,24 +84,18 @@
 
 
                                     <div class="col-span-2">
-                                        <x-textarea label="Descripción de la habitación" wire:model="descripcionHabitacion"
-                                            placeholder="" hint="" rows="2" inline />
+                                        <x-textarea label="Descripción de la habitación"
+                                            wire:model="descripcionHabitacion" placeholder="" hint=""
+                                            rows="2" inline />
                                     </div>
 
                                     <x-input label="Precio" wire:model="precio" />
-
-
                                     @foreach ($caracteristicas as $caracteristica)
-                                        <x-input
-                                            label="{{ $caracteristica->nombre }}"
+                                        <x-input label="{{ $caracteristica->nombre }}"
                                             wire:model="caracteristicasHabitacion.{{ $caracteristica->id }}"
                                             placeholder="{{ $idEdit ? $data->caracteristicas->firstWhere('id', $caracteristica->id)->pivot->descripcion ?? '' : '' }}" />
                                     @endforeach
                                 </div>
-
-
-
-
                                 <x-slot:actions>
                                     <x-button
                                         class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
@@ -113,7 +107,6 @@
                             </x-form>
                         @endif
                         @if ($step == 2)
-
                             <h2 class="text-2xl font-semibold mb-6">Galería de imágenes</h2>
 
                             <x-form wire:submit.prevent="guardarFotos">
@@ -122,13 +115,16 @@
                                     @error('imagenes.*')
                                         <span class="error">{{ $message }}</span>
                                     @enderror
-                                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mt-4">
+                                    <div
+                                        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mt-4">
                                         @foreach ($galeria as $index => $image)
                                             <div class="flex flex-col items-center">
                                                 @if ($image instanceof \Illuminate\Http\UploadedFile)
-                                                    <img src="{{ $image->temporaryUrl() }}" alt="Image Preview" class="w-full h-40 object-cover rounded">
+                                                    <img src="{{ $image->temporaryUrl() }}" alt="Image Preview"
+                                                        class="w-full h-40 object-cover rounded">
                                                 @else
-                                                    <img src="{{ Storage::url($image) }}" alt="Stored Image" class="w-full h-40 object-cover rounded">
+                                                    <img src="{{ Storage::url($image) }}" alt="Stored Image"
+                                                        class="w-full h-40 object-cover rounded">
                                                 @endif
                                                 <button type="button" wire:click="removeImage({{ $index }})"
                                                     class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded text-sm">
@@ -153,17 +149,7 @@
                         @endif
 
                     </div>
-
-
-
-
-
-
                 </div>
-
-
-
-
             </div>
         </div>
 
@@ -181,6 +167,7 @@
                         <div class="carousel-inner relative overflow-hidden w-full">
                             <section>
                                 @if ($habitacion)
+                                    {{--   @dd($habitacion) --}}
                                     @foreach ($habitacion?->galeria as $item)
                                         @php
                                             $item = substr($item->rutafoto, 7);
@@ -207,19 +194,17 @@
                         <span> <strong>Dirección: </strong> {{ $habitacion?->inmueble->direccion }}</span>
                     </p>
 
-                    @foreach ($habitacion?->caracteristicas as $item)
-                        @foreach ($caracteristicas as $caracteristica)
-                            @if ($item->id == $caracteristica->id)
+                    @foreach ($caracteristicas as $caracteriristica)
+                        @foreach ($habitacion->caracteristicas as $item)
+                            @if ($caracteriristica->id == $item->caracteristica_id)
                                 <div class="flex items-center mb-2">
-
                                     <img class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1"
                                         src="{{ asset('icons/item.svg') }}" alt="item-bluely">
-                                    <span class="text-gray-600 dark:text-gray-300"> <strong>
-                                            {{ $caracteristica->nombre }}:</strong> {{ $item->descripcion }}</span>
+                                    <strong>{{ $caracteriristica->nombre }}: </strong>
+                                    <span>{{ $item->descripcion }}</span>
                                 </div>
                             @endif
                         @endforeach
-                        {{--   {{ $item->id }}: {{ $item->descripcion }} --}}
                     @endforeach
                     <!-- Habitaciones -->
 
@@ -228,7 +213,7 @@
 
                         <span class="text-2xl font-bold text-gray-800 dark:text-white">
                             <p class="text-gray-600 dark:text-gray-300 mb-2 flex items-center">
-                                ${{ $habitacion?->inmueble->canon }}
+                                ${{ $habitacion->precio }}
                             </p>
                         </span>
                     </div>
@@ -236,9 +221,7 @@
 
                     <br>
                     <div class="flex justify-start">
-                     {{--    <x-button @click="$wire.edit({{ $habitacion->id }})" label="Editar"
-                            class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-green-500"
-                            style="color: aliceblue;" /> --}}
+
                         <x-button label="Cancelar" @click="$wire.cancel" />
                     </div>
                 </div>
@@ -288,7 +271,7 @@
 
         .carousel-inner {
             height: 50vh;
-        } 
+        }
     </style>
 
 </div>

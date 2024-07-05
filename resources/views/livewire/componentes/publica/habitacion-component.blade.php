@@ -5,14 +5,13 @@
     @endphp
     <header class="relative w-full overflow-hidden flex justify-center my-[72px]">
         <img class="aspect-video object-cover w-full max-h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
-            src="{{ asset('storage/' . $galeria[0]) }}" alt="salón de una casa con una mesa y varias sillas">
+            src="{{ asset('storage/' . $imagen) }}" alt="salón de una casa con una mesa y varias sillas">
 
         <div class="absolute bottom-1/3 mx-3 md:mx-20 lg:mx-32">
             <h1 class="text-2xl md:text-6xl font-bold my-4 text-white/80 animate-header-text"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $habitacion->descripcion }}
             </h1>
-            {{--      <p class="text-xl md:text-2xl font-bold my-4 text-white/80 animate-header-text"
-                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $habitacion->descripcion }}</p> --}}
+            
         </div>
     </header>
 
@@ -23,9 +22,6 @@
                 {{ $habitacion->descripcion }}
             </h2>
 
-            {{-- <p class="text-base md:text-xl text-[#1ec1b1]/80 font-base mb-4">
-                {{ $habitacion->descripcion }}
-            </p> --}}
 
             <p class="text-base md:text-xl text-[#1ec1b1]/80 font-base mb-2">
                 {{ $habitacion->inmueble->direccion }}
@@ -46,7 +42,7 @@
                     @endphp
 
                     <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                        <img src="{{ asset('storage/public/' . $imagen) }}" class="w-full h-full object-cover -z-10"
+                        <img src="{{ asset('storage/' . $imagen) }}" class="w-full h-full object-cover -z-10"
                             alt="imagen de habitacion en {{ $habitacion['ciudad'] }}">
                     </div>
                 @endforeach

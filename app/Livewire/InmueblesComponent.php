@@ -103,8 +103,7 @@ class InmueblesComponent extends Component
     public function openModalVer($id)
     {
         $this->idEdit = $id;
-        $this->inmueble = Inmueble::find($id);
-        dd($this->inmueble->galeria);
+        $this->inmueble = InmuebleServices::getById($id);          
         $this->openmodalVer = true;
         $this->idmodalVer = rand();
     }
