@@ -1,4 +1,5 @@
 <div>
+    @dd($ciudades)
     <header class="relative max-h-[480px] w-full overflow-hidden my-[72px]">
         <div class="w-full bg-white">
             <video src="{{ asset('videos/header-index.mov') }}" autoplay loop muted playsinline defaultmuted
@@ -203,18 +204,19 @@
         </p>
 
         <!--Grid de espacios-->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
+        <div
+            class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
             @foreach ($habitaciones as $habitacion)
                 <a href="{{ route('habitacion', ['id' => $habitacion['id']]) }}"
-                    class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105"
-                    style="border-radius: 90px 0 90px 0">
-                    <img src="{{ $habitacion['imagen'] }}" class="min-h-80 rounded-md object-cover" />
+                    class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[60px] md:rounded-tl-[90px] lg:rounded-tl-[120px] rounded-br-[60px] md:rounded-br-[90px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
+                    <img src="{{ 'storage/' . $habitacion->galeria[0]->rutafoto }}"
+                        class="min-h-80 rounded-md object-cover" />
 
                     <h3 class="text-white text-xl md:text-2xl font-bold absolute top-2 right-2">
                         {{ $habitacion['likes'] }}<x-icon class="size-2 md:size-6 -mt-1" name="o-heart" /></h3>
 
-                    <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                        <strong class="text-white">Habitación en {{ $habitacion['ciudad'] }}</strong>
+                    <span class="absolute bottom-0 py-4 px-6 bg-black bg-opacity-60 w-full">
+                        <strong class="text-white">{{ $habitacion->descripcion }}</strong>
                     </span>
                 </a>
             @endforeach

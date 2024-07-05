@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Componentes\Publica;
 
-use App\Models\Habitacion;
+use App\Services\HabitacionesServices;
 use App\Services\InmuebleServices;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
@@ -130,16 +130,7 @@ class IndexComponent extends Component
     public function mount()
     {
         $inmuebles = $this->allInmuebles();
-        $habitacionesBd = $this->allHabitaciones();
-
-        $habitaciones = $habitacionesBd->map(function ($habitacion) {
-            return [
-                'id' => $habitacion->id,
-                'ciudad' => $habitacion->inmueble->ciudad->nombre,
-                'imagen' => 'storage/' . $habitacion->galeria[0]->rutafoto,
-                'likes' => $habitacion->likes,
-            ];
-        });
+        $habitaciones = $this->allHabitaciones();
 
         $this->habitaciones = $habitaciones->sortByDesc('likes')->take(6);
 
@@ -166,7 +157,7 @@ class IndexComponent extends Component
 
     public function allHabitaciones()
     {
-        return Habitacion::all();
+        return HabitacionesServices::all();
     }
 
     public function allInmuebles()
