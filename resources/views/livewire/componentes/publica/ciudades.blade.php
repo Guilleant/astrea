@@ -43,7 +43,7 @@
 
                 @foreach ($habitacionesPorCiudad as $ciudad)
                  
-                    <a href="{{ route('ciudad', $ciudad['hashed_id']) }}"
+                    <a href="{{ route('habitacion', $ciudad['hashed_id']) }}"
                         class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105"
                         style="border-radius: 0 0 90px 0">
                         @foreach ($ciudad['galerias'] as $imagen)

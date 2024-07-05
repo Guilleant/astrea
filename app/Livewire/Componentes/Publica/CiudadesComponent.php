@@ -29,7 +29,7 @@ class CiudadesComponent extends Component
 
         if ($this->ciudad == $this->idCero) {
             $this->ciudadSeleccionada = null;
-            $habitacionesPorCiudad = $this->habitacionesPorCiudad();
+            $habitacionesPorCiudad = $this->ciudades();
         }else {
             $this->ciudadSeleccionada = $this->decodificarId($this->ciudad);
             $habitacionesPorCiudad = $this->habitacionesCiudad($this->ciudadSeleccionada);
@@ -43,7 +43,7 @@ class CiudadesComponent extends Component
         $this->ciudad = $this->encodedId(0);
     }
 
-    public function habitacionesPorCiudad()
+    public function ciudades()
     {
 
         $hashids = $this->getHashids();
