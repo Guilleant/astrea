@@ -6,13 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ isset($title) ? $title . ' - ' . config('app.name') : config('app.name') }}</title>
-    <meta name="csrf-token" content="{{ csrf_token() }}"> 
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     {{-- EasyMDE --}}
     <link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css">
     <script src="https://unpkg.com/easymde/dist/easymde.min.js"></script>
- 
+
     {{-- TinyMCE --}}
-    <script src="https://cdn.tiny.cloud/1/hpvyxk6z0j9660ho971v45jg1x9l6zlre26ixpo12uxh2xkq/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="https://cdn.tiny.cloud/1/hpvyxk6z0j9660ho971v45jg1x9l6zlre26ixpo12uxh2xkq/tinymce/6/tinymce.min.js"
+        referrerpolicy="origin"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -58,22 +59,31 @@
                 @endif
 
                 <x-menu-item title="Dashboard" icon="o-sparkles" link="{{ route('dashboard') }}" />
-                <x-menu-sub title="Básicos" icon="o-cog-6-tooth">
-                    <x-menu-item title="Servicios" icon="o-wifi" link="{{ route('servicios') }}" />
-                    <x-menu-item title="Archives" icon="o-archive-box" link="####" />
-                    <x-menu-item title="Grupos" icon="o-user-group" link="{{ route('grupos') }}" />
-                    <x-menu-item title="Categorias" icon="o-bookmark" link="{{ route('categorias') }}" />
-                    <x-menu-item title="Preferencias" icon="o-adjustments-horizontal"
-                        link="{{ route('preferencias') }}" />
-                    <x-menu-item title="Tipo de valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
+                <x-menu-sub title="Usuarios" icon="o-user-group">
+                    <x-menu-item title="Roles" icon="o-square-3-stack-3d" link="{{ route('roles') }}" />
+                    <x-menu-item title="Usuarios" icon="o-user" link="{{ route('users') }}" />
+                </x-menu-sub>
+                <x-menu-sub title="Básicos" icon="o-cog">
                     <x-menu-item title="Caracteristicas" icon="o-rectangle-stack"
                         link="{{ route('caracteristicas') }}" />
+                    <x-menu-item title="Servicios" icon="o-calculator" link="{{ route('servicios') }}" />
+                    <x-menu-item title="Grupos" icon="o-rectangle-group" link="{{ route('grupos') }}" />
+                    <x-menu-item title="Categorias Inmuebles" icon="o-bookmark" link="{{ route('categorias') }}" />
+                    <x-menu-item title="Tipo Valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
+                    <x-menu-item title="Tipo Movilidad" icon="o-map-pin" link="{{ route('tipomovilidad') }}" />
+                    <x-menu-item title="Planes" icon="o-megaphone" link="{{ route('planes') }}" />
+                    {{-- <x-menu-item title="Preferencias" icon="o-adjustments-horizontal"
+                        link="{{ route('preferencias') }}" /> --}}
                 </x-menu-sub>
-                <x-menu-item title="Preferencias" icon="o-adjustments-horizontal" link="{{ route('preferencias') }}" />
-                <x-menu-item title="Tipo de valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
-                <x-menu-item title="Caracteristicas" icon="o-rectangle-stack" link="{{ route('caracteristicas') }}" />
+                <x-menu-sub title="Inmuebles" icon="o-building-office">
+                    <x-menu-item title="Inmuebles" icon="o-building-office" link="{{ route('inmuebles') }}" />
+                    <x-menu-sub title="Habitaciones" icon="o-building-office-2">
+                        <x-menu-item title="Valoraciones" icon="o-presentation-chart-line"
+                            link="{{ route('valoraciones') }}" />
+                    </x-menu-sub>
+                </x-menu-sub>
                 <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
-                <x-menu-item title="inmuebles" icon="o-document-text" link="{{ route('inmuebles') }}" />
+
 
             </x-menu>
         </x-slot:sidebar>

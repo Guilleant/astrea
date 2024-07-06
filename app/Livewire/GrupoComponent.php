@@ -51,16 +51,11 @@ class GrupoComponent extends Component
     public $idEdit = null;
     public $idmodalcreate;
 
-    public function openModalCreate()
-    {
-        $this->openmodalcreate = true;
-        $this->idmodalcreate = rand();
-    }
-
-    public function edit($id)
+    public function openModalCreate($id = null)
     {
         $this->idEdit = $id;
-        $this->openModalCreate();
+        $this->openmodalcreate = true;
+        $this->idmodalcreate = uniqid();
     }
     //Fin Para controlar el modal de creación y edición
 
@@ -117,7 +112,7 @@ class GrupoComponent extends Component
             ['key' => 'nombre', 'label' => 'Nombre', 'class' => 'w-24'],
             ['key' => 'descripcion', 'label' => 'Descripción', 'class' => 'w-64'],
             ['key' => 'tipo', 'label' => 'Tipo', 'class' => 'w-20'],
-            ['key' => 'grupo_id', 'label' => 'Subgrupo de', 'class' => 'w-20']
+            ['key' => 'grupopadre.nombre', 'label' => 'Subgrupo de', 'class' => 'w-20']
         ];
     }
 
@@ -127,11 +122,12 @@ class GrupoComponent extends Component
     public function rows(): LengthAwarePaginator
     {
         $rows = GrupoServices::paginate($this->search, $this->sortBy, $this->numItems);
-        collect(
-            $rows->items()
-        )->map(function ($row) {
-            $row->grupo_id = $row->grupo_id != null ? $row->grupo_id : 'N/A';
-        })->toArray();
+        // collect(
+        //     $rows->items()
+        // )
+        //     ->map(function ($row) {
+        //         $row->grupo_id = $row->grupo_id != null ? $row->grupopadre->nombre : 'N/A';
+        //     })->toArray();
 
         return $rows;
     }

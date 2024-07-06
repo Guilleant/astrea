@@ -1,7 +1,7 @@
 <div class="w-full">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-      <!-- HEADER -->
-      <x-header title="Inmuebles" separator progress-indicator>
+    <!-- HEADER -->
+    <x-header title="Inmuebles" separator progress-indicator>
 
         <x-slot:middle class="!justify-end">
             <div class="flex flex-col gap-4 sm:flex-row justify-end">
@@ -26,7 +26,8 @@
 
 
         <x-card>
-            <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()" />
+            <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()"
+                spinner="openModalCreate()" />
 
             <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
                 @scope('cell_estado', $inmueble)

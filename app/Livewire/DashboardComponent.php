@@ -50,16 +50,11 @@ class DashboardComponent extends Component
     public $idEdit = null;
     public $idmodalcreate;
 
-    public function openModalCreate()
-    {
-        $this->openmodalcreate = true;
-        $this->idmodalcreate = rand();
-    }
-
-    public function edit($id)
+    public function openModalCreate($id = null)
     {
         $this->idEdit = $id;
-        $this->openModalCreate();
+        $this->openmodalcreate = true;
+        $this->idmodalcreate = uniqid();
     }
     //Fin Para controlar el modal de creación y edición
 

@@ -98,7 +98,7 @@
                 @enderror
             </div>
 
-            <div class="row">
+            <div class="row mt-4">
                 {{-- <div class="col-8">
                     <div class="icheck-primary">
                         <input type="checkbox" id="agreeTerms" name="terms" value="agree">

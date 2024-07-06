@@ -10,9 +10,9 @@ use Livewire\Form;
 class GrupoForm extends Form
 {
     #[Validate('required', as: 'Nombre del Grupo',  message: 'El :attribute Es Obligatorio')]
+    public $nombre;
     public $descripcion;
     public $grupo_id;
-    public $nombre;
     public $tipo = "Arrendatario";
 
     public $editId = null;

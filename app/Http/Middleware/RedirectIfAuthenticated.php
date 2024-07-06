@@ -28,8 +28,6 @@ class RedirectIfAuthenticated
                     return redirect(route('dashboard'));
                 }
 
-                dd('Redirect ');
-
                 if ($user->tipo == 'Pautar') {
                     //Vista principal del Arrendatario
                     return redirect()->intended(route('inicio'));

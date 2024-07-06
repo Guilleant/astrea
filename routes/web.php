@@ -16,8 +16,14 @@ use App\Livewire\TipoValoracionsComponent;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Componentes\Publica\IndexComponent;
 use App\Livewire\Componentes\Publica\NosotrosComponent;
+use App\Livewire\Componentes\Publica\PlanesComponent;
 use App\Livewire\Componentes\Publica\ServicioComponent;
 use App\Livewire\DashboardComponent;
+use App\Livewire\PlansComponent;
+use App\Livewire\RoleComponent;
+use App\Livewire\TipomovilidadsComponent;
+use App\Livewire\UsersComponent;
+use App\Livewire\ValoracionsComponent;
 
 // Users will be redirected to this route if not logged in
 // Volt::route('/login', 'login')->name('login');
@@ -63,6 +69,7 @@ Route::get('servicio/{id}', ServicioComponent::class)->name('servicio');
 Route::get('habitacion/{id}', HabitacionComponent::class)->name('habitacion');
 Route::get('ciudades', CiudadesComponent::class)->name('ciudades');
 Route::get('ciudades/{ciudad}', CiudadesComponent::class)->name('habitaciones-por-ciudad');
+Route::get('showplanes', PlanesComponent::class)->name('showplanes');
 
 Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
 
@@ -71,13 +78,18 @@ Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponen
 //     return view('dashboard');
 // })->middleware(['auth'])->name('dashboard');
 
-Route::group(['middleware' => ['auth', 'role:administrador']], function () {
-    Route::get('servicios', ServiciosComponent::class)->name('servicios');
-    Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
-    Route::get('tipovaloraciones', TipoValoracionsComponent::class)->name('tipovaloraciones');
+Route::group(['middleware' => ['auth', 'role:Administrador']], function () {
+    Route::get('roles', RoleComponent::class)->name('roles');
+    Route::get('users', UsersComponent::class)->name('users');
     Route::get('caracteristicas', CaracteristicasComponent::class)->name('caracteristicas');
+    Route::get('servicios', ServiciosComponent::class)->name('servicios');
     Route::get('grupos', GrupoComponent::class)->name('grupos');
     Route::get('categorias', CategoriaComponent::class)->name('categorias');
+    Route::get('tipovaloraciones', TipoValoracionsComponent::class)->name('tipovaloraciones');
+    Route::get('tipomovilidad', TipomovilidadsComponent::class)->name('tipomovilidad');
+    Route::get('planes', PlansComponent::class)->name('planes');
+    Route::get('valoraciones', ValoracionsComponent::class)->name('valoraciones');
+    Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
 });
 // Asegúrate de que esta línea esté al final para evitar conflictos
 // require __DIR__ . '/auth.php';

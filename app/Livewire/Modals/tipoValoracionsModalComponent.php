@@ -3,7 +3,7 @@
 namespace App\Livewire\Modals;
 
 use App\Livewire\Forms\TipoValoracionForm;
-use App\Models\TipoValoracion;
+use App\Models\Tipovaloracion;
 use App\Services\TipoValoracionServices;
 use App\Utils\Globals;
 use Livewire\Component;
@@ -15,10 +15,10 @@ class TipoValoracionsModalComponent extends Component
     use Toast;
 
     public $openmodalcreate = false;
-    public $personalWidth = Globals::W_MD;
+    public $personalWidth = Globals::W_XL;
 
     public TipoValoracionForm $form;
-    public ?TipoValoracion $modelItem = null;
+    public ?Tipovaloracion $modelItem = null;
 
     public function mount($openmodalcreate, $idEdit = null): void
     {
