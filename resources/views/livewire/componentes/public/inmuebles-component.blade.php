@@ -85,8 +85,8 @@
                         <section>
                            
                             @if ($inmueble?->galeria)
-                           @dd($inmueble?->galeria)
-                            <img src="{{ asset('storage/'. substr($inmueble?->galeria[0]['rutafoto'],7)) }}" alt="Stored Image" class="w-full">
+
+                            <img src="{{ asset('storage/'. $inmueble?->galeria[0]['rutafoto']) }}" alt="Stored Image" class="w-full">
                                
                             @endif
                         </section>
