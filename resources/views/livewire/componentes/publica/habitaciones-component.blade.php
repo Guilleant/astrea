@@ -185,11 +185,11 @@
 
 
                     <!-- Descripción -->
-                    <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
+                    <h3 class="text-xl font-semibold mb-2">
                         {{ $habitacion?->descripcion }}</h3>
                     <!-- Dirección -->
-                    <p class="text-gray-600 dark:text-gray-300 mb-2 flex items-center">
-                        <img class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1" src="{{ asset('icons/item.svg') }}"
+                    <p class=" mb-2 flex items-center">
+                        <img class="w-4 h-4  mr-1" src="{{ asset('icons/item.svg') }}"
                             alt="item-bluely">
                         <span> <strong>Dirección: </strong> {{ $habitacion?->inmueble->direccion }}</span>
                     </p>
@@ -198,7 +198,7 @@
                         @foreach ($habitacion->caracteristicas as $item)
                             @if ($caracteriristica->id == $item->caracteristica_id)
                                 <div class="flex items-center mb-2">
-                                    <img class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1"
+                                    <img class="w-4 h-4  mr-1"
                                         src="{{ asset('icons/item.svg') }}" alt="item-bluely">
                                     <strong>{{ $caracteriristica->nombre }}: </strong>
                                     <span>{{ $item->descripcion }}</span>
@@ -211,8 +211,8 @@
                     <!-- Precio -->
                     <div class="flex items-center mb-4">
 
-                        <span class="text-2xl font-bold text-gray-800 dark:text-white">
-                            <p class="text-gray-600 dark:text-gray-300 mb-2 flex items-center">
+                        <span class="text-2xl font-bold ">
+                            <p class=" mb-2 flex items-center">
                                 ${{ $habitacion->precio }}
                             </p>
                         </span>
