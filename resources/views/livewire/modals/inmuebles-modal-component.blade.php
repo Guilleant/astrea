@@ -78,15 +78,6 @@
                                                 class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
                                                 Eliminar imagen
                                             </button>
-                                        @elseif ($imagenGuardada)
-                                            {{ $imagenGuardada }}
-                                            <h3>Imagen actual:</h3>
-                                            <img src="{{ Storage::url($imagenGuardada) }}" alt="Stored Image"
-                                                class="max-w-xs">
-                                            <button type="button" wire:click="removeStoredImage"
-                                                class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
-                                                Eliminar imagen guardada
-                                            </button>
                                         @endif
                                     </div>
                                 </div>
