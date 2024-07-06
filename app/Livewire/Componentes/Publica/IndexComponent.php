@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Componentes\Publica;
 
+use App\Models\Resena;
 use App\Services\HabitacionesServices;
 use App\Services\InmuebleServices;
 use Livewire\Component;
@@ -70,52 +71,7 @@ class IndexComponent extends Component
         ],
     ];
 
-    public $resenas = [
-        [
-            'id' => 1,
-            'estrellas' => 5,
-            'fecha' => '2023-05-15',
-            'descripcion' => 'Excelente lugar, muy limpio y cómodo. Altamente recomendado. La ubicación es perfecta para quienes desean estar cerca del centro de la ciudad. El personal fue muy atento y servicial durante toda nuestra estancia.',
-            'autor' => [
-                'avatar' => 'https://ui-avatars.com/api/?name=Andrea+Lopez&background=0D8ABC&color=fff',
-                'nombre' => 'Andrea López Pumarejo',
-                'ciudad' => 'Cali',
-            ],
-        ],
-        [
-            'id' => 2,
-            'estrellas' => 4,
-            'fecha' => '2023-05-15',
-            'descripcion' => 'Muy buena experiencia. El personal es muy amable y servicial. Las habitaciones son cómodas y limpias. La ubicación es excelente, cerca de restaurantes y tiendas. Lo recomiendo.',
-            'autor' => [
-                'avatar' => 'https://ui-avatars.com/api/?name=Camilo+Gómez&background=0D8ABC&color=fff',
-                'nombre' => 'Camilo Gómez García',
-                'ciudad' => 'Medellín',
-            ],
-        ],
-        [
-            'id' => 3,
-            'estrellas' => 3.8,
-            'fecha' => '2023-05-15',
-            'descripcion' => 'Bastante bien. El personal es amable y servicial. Las habitaciones son cómodas y limpias. La ubicación es excelente, cerca de restaurantes y tiendas. pero el desayuno podría mejorar.',
-            'autor' => [
-                'avatar' => 'https://ui-avatars.com/api/?name=Maria+Luisa&background=0D8ABC&color=fff',
-                'nombre' => 'María Luisa González',
-                'ciudad' => 'Bogotá',
-            ],
-        ],
-        [
-            'id' => 4,
-            'estrellas' => 4,
-            'fecha' => '2023-05-15',
-            'descripcion' => 'Muy buena experiencia. El personal es muy amable y servicial. Las habitaciones son cómodas y limpias. La ubicación es excelente, cerca de restaurantes y tiendas. Lo recomiendo.',
-            'autor' => [
-                'avatar' => 'https://ui-avatars.com/api/?name=Juan+Carlos&background=0D8ABC&color=fff',
-                'nombre' => 'Juan Carlos Pérez',
-                'ciudad' => 'Barranquilla',
-            ],
-        ],
-    ];
+    public $resenas = [];
 
     public $habitaciones = [];
 
@@ -131,6 +87,8 @@ class IndexComponent extends Component
     {
         $inmuebles = $this->allInmuebles();
         $habitaciones = $this->allHabitaciones();
+
+        $this->resenas = $this->allResenas();
 
         $this->habitaciones = $habitaciones->sortByDesc('likes')->take(6);
 
@@ -163,5 +121,10 @@ class IndexComponent extends Component
     public function allInmuebles()
     {
         return InmuebleServices::all();
+    }
+
+    public function allResenas()
+    {
+        return Resena::all();
     }
 }

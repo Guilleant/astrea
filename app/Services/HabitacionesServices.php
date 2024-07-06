@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\CaracteristicasinmuebleHabitacion;
+use App\Models\Caracteristicasinmueblehabitacion;
 use App\Models\Galeria;
 use App\Models\Habitacion;
 use Illuminate\Support\Facades\DB;
@@ -41,7 +41,7 @@ class HabitacionesServices
             $caracteristicasIds = [];
             foreach ($data['caracteristicas'] as $caracteristicaId => $descripcion) {
 
-                CaracteristicasinmuebleHabitacion::updateOrCreate(
+                Caracteristicasinmueblehabitacion::updateOrCreate(
                     [
                         'inmueble_id' => $data['inmueble_id'],
                         'habitacion_id' => $Habitacion->id,
@@ -52,7 +52,7 @@ class HabitacionesServices
                 $caracteristicasIds[] = $caracteristicaId;
             }
             // Eliminar características que ya no están presentes
-            CaracteristicasinmuebleHabitacion::where('habitacion_id', $Habitacion->id)
+            Caracteristicasinmueblehabitacion::where('habitacion_id', $Habitacion->id)
                 ->whereNotIn('caracteristica_id', $caracteristicasIds)
                 ->delete();
 

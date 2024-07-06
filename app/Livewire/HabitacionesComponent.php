@@ -70,9 +70,9 @@ class HabitacionesComponent extends Component
     public $habitacion;
     public $galeria = [];
     public $directorio = [];
-    
+
     #[Rule('required|numeric', as: 'precio',  message: 'El :attribute es obligatorio')]
-    public $precio ;
+    public $precio;
 
     #[Rule(['imagenes.*' => 'image|max:5000'])]
     public $imagenes = [];
@@ -107,12 +107,11 @@ class HabitacionesComponent extends Component
         $this->habitacion =  Habitacion::with(['inmueble', 'caracteristicas', 'galeria'])->find($id);
         $this->openmodalVer = true;
         $this->idmodalcreate = rand();
-        
     }
 
     public function mount()
     {
-        
+
         $this->caracteristicas = Caracteristica::all();
         $this->headers = $this->headers();
         $this->numItems = $this->items[0]['id'];
@@ -136,7 +135,7 @@ class HabitacionesComponent extends Component
             'precio' => $this->precio,
         ];
 
-         $this->next();
+        $this->next();
         # return $this->data;
     }
 
@@ -144,9 +143,9 @@ class HabitacionesComponent extends Component
     {
         $this->validate();
 
-     # dd($this->data);
+        # dd($this->data);
         $resp = HabitacionesServices::upsert($this->data);
-      
+
         if ($resp['success']) {
             $this->reset(['openmodaladdhabitacion', 'openmodalVer']);
             $this->success("Guardado", position: 'toast-bottom');
@@ -164,11 +163,11 @@ class HabitacionesComponent extends Component
         $this->inmueble_id = $this->data->inmueble_id;
         $this->caracteristicasHabitacion = [];
         foreach ($this->data->caracteristicas as $caracteristica) {
-          $this->caracteristicasHabitacion[$caracteristica->caracteristica_id] = $caracteristica->descripcion;
+            $this->caracteristicasHabitacion[$caracteristica->caracteristica_id] = $caracteristica->descripcion;
         }
         $this->galeria = $this->data->galeria->pluck('rutafoto')->toArray();
 
-        
+
         $this->openModalAddHabitacion();
     }
 
@@ -315,7 +314,7 @@ class HabitacionesComponent extends Component
             ])
             ->toArray();
     }
-    
+
     public function cancel()
     {
         $this->reset(['openmodaladdhabitacion', 'openmodalVer']);
