@@ -1,5 +1,5 @@
 <div>
-    <header class="relative w-full">
+    <header class="relative w-full my-[72px]">
         <img class="aspect-video object-cover w-full h-[260px] md:h-[480px] -z-20 rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[180px]"
             src="{{ asset('img/servicio/header-servicio.avif') }}" alt="salón de una casa con una mesa y varias sillas">
 
@@ -19,101 +19,185 @@
     </header>
 
     <section
-        class="flex flex-col items-center px-3 md:px-20 lg:px-32 mt-20 lg:mt-48 bg-white pb-8 md:pb-14 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
-        <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-4 font-bold animate-fadeInUp">
-            ¿Por qué contratar con Bluely?
+        class="flex flex-col items-center bg-top my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[800px]"
+        style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
+        <h2
+            class="text-4xl md:text-8xl text-white mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 lg:-mb-4 font-bold animate-fadeInScale">
+            Convive en comunidad
         </h2>
-        <p class="text-sm md:text-2xl text-[#1ec1b1]/80 font-base mb-4 animate-fadeInUp">
-            Explora todos los beneficios que te brindamos al contratar con nosotros.
-        </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 mt-8">
-            <div class="flex flex-col items-center max-w-80 gap-4 animate-fadeInUp">
-                <h3 class="text-lg md:text-xl font-bold text-[#1ec1b1] flex items-center gap-x-2"><x-icon
-                        name="o-shopping-bag" class="w-6 h-6" /><span>Inversión sin preocupaciones</span></h3>
-                <p class="text-sm md:text-base text-[#1ec1b1]/80">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia labore nihil possimus mollitia
-                    perspiciatis, voluptas sint sit dolorum fugit aspernatur aliquid, itaque voluptatem.
-                </p>
-                <p class="text-sm md:text-base text-[#1ec1b1]/80">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, ea voluptatem labore asperiores
-                    ipsa nam enim placeat repellat libero dolor!
-                </p>
+        <div
+            class="flex flex-col md:flex-row items-center justify-between px-3 md:px-20 lg:px-32 py-10 w-full bg-[#1ec1b1]">
+            <div class="py-6 md:py-10 max-w-96">
+                <h4 class="text-white text-xl md:text-3xl">¿Tienes una casa grande que quieras arrendar?</h4>
+                <p class="text-white/80 text-xs md:text-lg mb-4">Lorem ipsum dolor sit amet consectetur adipisicing
+                    elit.
+                    Optio ipsa quos ut
+                    magnam beatae, in sint ad
+                    ullam nostrum dignissimos a sequi quam?</p>
+                <a href="{{ route('comunidad') }}"
+                    class="bg-white text-[#1ec1b1] px-4 py-2 rounded-lg transition-colors hover:bg-white/90">
+                    unete
+                </a>
             </div>
-
-            <div class="flex flex-col items-center max-w-80 gap-4 animate-fadeInUp">
-                <h3 class="text-lg md:text-xl font-bold text-[#1ec1b1] flex items-center gap-x-2"><x-icon
-                        name="o-currency-dollar" class="w-6 h-6" /><span>Maximización de ganancias</span></h3>
-                <p class="text-sm md:text-base text-[#1ec1b1]/80">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia labore nihil possimus mollitia
-                    perspiciatis, voluptas sint sit dolorum fugit aspernatur aliquid, itaque voluptatem.
-                </p>
-                <p class="text-sm md:text-base text-[#1ec1b1]/80">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, ea voluptatem labore asperiores
-                    ipsa nam enim placeat repellat libero dolor!
-                </p>
-            </div>
-            <div class="flex flex-col items-center max-w-80 gap-4 animate-fadeInUp">
-                <h3 class="text-lg md:text-xl font-bold text-[#1ec1b1] flex items-center gap-x-2"><x-icon
-                        name="o-chat-bubble-left-right" class="w-6 h-6" /><span>Asesoramiento profesional</span></h3>
-                <p class="text-sm md:text-base text-[#1ec1b1]/80">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia labore nihil possimus mollitia
-                    perspiciatis, voluptas sint sit dolorum fugit aspernatur aliquid, itaque voluptatem.
-                </p>
-                <p class="text-sm md:text-base text-[#1ec1b1]/80">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, ea voluptatem labore asperiores
-                    ipsa nam enim placeat repellat libero dolor!
-                </p>
-            </div>
+            <x-carrusel :carruselOptions="$carruselOptionsComunidad" maxWidthClass="max-w-[400px]" lazyLoad=""
+                roundedClass="rounded-tr-[90px] md:rounded-tr-[120pxx] lg:rounded-tr-[180px]" />
+        </div>
     </section>
 
-    @if ($serviceId == 1)
-        <section class="border border-x-0 border-y-white bg-[#1ec1b1] cursor-pointer mb-20 md:mb-32 overflow-hidden">
+    <section class="flex flex-col items-center mb-20 lg:mb-32">
+        <h2
+            class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto mr-3 md:mr-20 lg:mr-32 self-end -mb-2 font-bold animate-fadeInScale">
+            Puntuaciónes
+        </h2>
 
-            <!-- Calendly link widget begin -->
-            <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-            <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-            <a href=""
-                onclick="Calendly.initPopupWidget({url: 'https://calendly.com/jhobahego23/30min'});return false;"
-                class="w-full flex items-center justify-between py-12 px-3 lg:px-32 transition-transform hover:scale-105">
-                <div>
-                    <h3 class="text-left text-lg md:text-xl font-bold text-white">Agendar una llamada</h3>
-                    <p class="text-sm md:text-base text-white/80">Agenda una llamada para ser atendido por
-                        nuestro equipo especializado</p>
+        <div
+            class="flex flex-col items-center gap-y-8 w-full bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
+            <div
+                class="flex flex-col md:flex-row items-center justify-between gap-4 py-10 w-full px-3 md:px-20 lg:px-32">
+                <div class="text-[#1ec1b1] max-w-[460px] animate-fadeInDown">
+                    <h3 class="text-sm md:text-xl font-bold mb-2">Puedes puntuar los inmuebles</h3>
+                    <p class="text-xs md:text-base font-normal text-opacity-80">Lorem ipsum dolor sit amet consectetur
+                        adipisicing elit. Aperiam fuga sit quia deserunt debitis
+                        exercitationem asperiores rem. Dolores earum maiores fugiat, maxime sunt magni.</p>
                 </div>
-                <div class="bg-white rounded-full p-6 lg:p-8"><x-icon name="o-phone-arrow-up-right"
-                        class="text-[#1ec1b1] w-8 lg:w-12 h-8 lg:h-12" /></div>
-            </a>
-            <!-- Calendly link widget end -->
 
-        </section>
-    @else
-        <section
-            class="flex flex-col md:flex-row items-center gap-8 md:gap-14 border border-x-0 border-y-white p-3 md:p-20 lg:p-32 bg-[#1ec1b1] overflow-hidden">
-            <div class="w-[90%] max-w-[480px] animate-fadeInUp">
-                <h3 class="text-white text-2xl md:text-4xl font-bold">Bluely, Convive, Innova, Comparte</h3>
-                <p class="text-white/80 font-normal text-xs md:text-base mb-4">
-                    Si quieres vender tu casa, nosotros te la compramos con la mejor oferta del mercado.
-                </p>
-                <p class="text-white/80 font-normal text-xs md:text-base mb-4">
-                    Descubre la facilidad de vender tu casa con nosotros, contacta con uno de nuestros asesores ya!.
-                </p>
+                <img src="{{ asset('img/servicio/puntuacion-arrendador.avif') }}"
+                    class="rounded-lg object-cover aspect-video w-[90%] max-w-[420px] animate-fadeInOpacity"
+                    alt="hombre con un marcador con el numero 1 de puntuacion">
             </div>
-            <article
-                class="flex flex-col items-center gap-y-4 w-[90%] max-w-96 lg:max-w-full mx-auto self-start bg-white border border-white/80 pt-4 pb-6 px-8 rounded-xl transition-transform hover:scale-105">
-                <div class="flex items-center gap-x-3">
-                    <img src="https://ui-avatars.com/api/?name=Asesor&background=1ec1b1&color=fff"
-                        class="size-6 md:size-12 rounded-full" alt="Foto de avatar asesor de Bluely">
-                    <h3 class="text-[#1ec1b1] text-2xl md:text-4xl font-bold">Asesor</h3>
+
+            <div
+                class="flex flex-col-reverse md:flex-row items-center justify-between gap-4 py-10 w-full px-3 md:px-20 lg:px-32 bg-[#1ec1b1] rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+                <img src="{{ asset('img/servicio/puntuaciones.avif') }}"
+                    class="rounded-lg object-cover aspect-video w-[90%] max-w-[420px] animate-fadeInOpacity"
+                    alt="hombre con un marcador con el numero 1 de puntuacion">
+
+                <div class="text-white max-w-[460px] animate-fadeInUp">
+                    <h3 class="text-sm md:text-xl font-bold mb-2">Puedes puntuar los arrendadores</h3>
+                    <p class="text-xs md:text-base font-normal text-opacity-80">Puedes dejar tu valoracion sobre los
+                        servicios de los arrendadores de nuestros colivings y ver
+                        las valoraciones de los demas</p>
                 </div>
-                <p class="text-[#1ec1b1]/80 flex items-center gap-x-2 self-start"><x-icon name="o-at-symbol"
-                        class="mx-2 mb-1 bg-[#1ec1b1] text-white p-2 rounded-full size-5 md:size-10" /> <strong>Correo:
-                    </strong>asesor@contacme.com</p>
-                <p class="text-[#1ec1b1]/80 flex items-center gap-x-2 self-start"><x-icon name="o-phone"
-                        class="mx-2 mb-1 bg-[#1ec1b1] text-white p-2 rounded-full size-5 md:size-10" /><strong>WhatsApp:
-                    </strong>300 123 4567
-                </p>
-            </article>
-        </section>
-    @endif
+            </div>
+        </div>
+    </section>
+
+    <section class="flex flex-col items-center mb-20 lg:mb-32">
+        <h2
+            class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInOpacity">
+            PQRS
+        </h2>
+
+        <div
+            class="flex flex-col items-center gap-y-8 w-full bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+            <div
+                class="flex flex-col md:flex-row items-center justify-between gap-4 py-4 w-full px-3 md:px-20 lg:px-32">
+                <div class="text-[#1ec1b1] max-w-[460px] animate-fadeInUp">
+                    <h3 class="text-sm md:text-xl font-bold mb-2">Deja tus quejas</h3>
+                    <p class="text-xs md:text-base font-normal text-opacity-80">Cuentanos tus quejas y sugerencias sobre
+                        problemas relacionados con nuestros servicios e inmuebles a traves de nuestros medios de quejas
+                        y sugerencias</p>
+                </div>
+
+                <img src="{{ asset('img/servicio/pqrs.avif') }}"
+                    class="rounded-lg object-contain aspect-video w-[90%] max-w-[420px] animate-fadeInOpacity"
+                    alt="hombre con un marcador con el numero 1 de puntuacion">
+            </div>
+
+            <div
+                class="flex flex-col-reverse md:flex-row items-center justify-between gap-4 pt-12 pb-14 w-full px-3 md:px-20 lg:px-32 bg-[#1ec1b1] rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
+                <img src="{{ asset('img/servicio/faq.avif') }}"
+                    class="rounded-lg object-cover object-top aspect-video w-[90%] max-w-[420px] animate-fadeInOpacity"
+                    alt="hombre con un marcador con el numero 1 de puntuacion">
+
+                <div class="text-white max-w-[460px] animate-fadeInDown">
+                    <h3 class="text-sm md:text-xl font-bold mb-2">Resuelve tus dudas con las preguntas frequentes</h3>
+                    <p class="text-xs md:text-base font-normal text-opacity-80">Lorem ipsum dolor sit amet consectetur
+                        adipisicing elit. Eaque deleniti voluptatibus error cumque dolorem adipisci quaerat quis iste
+                        sed beatae dolores, id aut qui laborum!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section
+        class="flex flex-col items-center bg-center my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[960px]"
+        style="background-image: url('{{ asset('img/servicio/man-card.jpg') }}');">
+        <h2
+            class="text-4xl md:text-8xl text-white mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInScale">
+            Pagos y contratos
+        </h2>
+
+        <div
+            class="flex flex-col items-center gap-y-8 w-full bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+
+            <div
+                class="flex flex-col md:flex-row items-center justify-between px-3 md:px-20 lg:px-32 py-10 w-full bg-[#1ec1b1] rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+                <div class="py-6 md:py-10 max-w-96">
+                    <h4 class="text-white text-sm md:text-xl font-bold mb-2">Realiza tus pagos de forma segura</h4>
+                    <p class="text-white text-xs md:text-lg mb-4">Lorem ipsum dolor sit amet consectetur adipisicing
+                        elit.
+                        Optio ipsa quos ut
+                        magnam beatae, in sint ad
+                        ullam nostrum dignissimos a sequi quam?</p>
+                </div>
+
+                <img src="{{ asset('img/servicio/pagos.webp') }}"
+                    class="rounded-lg object-cover aspect-video w-[90%] max-w-[420px] animate-fadeInOpacity"
+                    alt="imagen ilustrativa de dos ordenadores y dos manos con una tarjeta y bolsa de compras">
+            </div>
+
+            <div
+                class="flex flex-col md:flex-row items-center justify-between px-3 md:px-20 lg:px-32 py-4 w-full bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
+                <div class="flex items-center gap-x-8">
+                    <img src="{{ asset('img/servicio/contrato-virtual.avif') }}" alt="Imagen superior"
+                        class="w-80 object-cover rounded-lg transition-transform duration-600 ease-in-out hover:scale-105">
+
+                    <img src="{{ asset('img/servicio/olvida-uso-papel.webp') }}" alt="Imagen inferior"
+                        class="size-56 object-cover rounded-lg transition-transform duration-600 ease-in-out hover:scale-105">
+                </div>
+
+                <div class="py-6 md:py-10 max-w-96 text-[#1ec1b1]">
+                    <h4 class="text-sm md:text-xl font-bold mb-2">Contratos totalmente virtualizados</h4>
+                    <p class="text-xs md:text-lg mb-4 text-opacity-80">Todos los contratos y papeleos se hacen de forma
+                        virtual a traves de la plataforma, con los mejores estandares de seguridad y con la mejor
+                        experiencia de usuario</p>
+                    <p class="text-xs md:text-lg mb-4 text-opacity-80">
+                        Olvidate de los papeles y tener que guardar tus documentos en un sitio fisico seguro, hazlo todo
+                        desde nuestra plataforma
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="flex flex-col items-center pb-32 bg-white">
+        <img src="{{ asset('img/servicio/seccion-accesibilidad.avif') }}"
+            class="w-full max-h-96 object-cover rounded-br-[90px] md:rounded-br-[120pxx] lg:rounded-br-[180px]"
+            alt="grupo de amigos jugando en un reunion con cervezas sobre una mesa" loading="lazy">
+
+        <div class="animate-fadeInUp w-full">
+            <h2
+                class="text-4xl md:text-8xl text-[#1ec1b1] mt-20 ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInUp">
+                Accesibilidad
+            </h2>
+
+            <div class="w-full flex flex-col md:flex-row items-center justify-between px-3 md:px-20 lg:px-32">
+                <div class="text-[#1ec1b1] max-w-[460px] animate-fadeInLeft">
+                    <h3 class="text-sm md:text-xl font-bold mb-2">Zonas comunes</h3>
+                    <p class="text-xs md:text-base font-normal text-opacity-80">Lorem ipsum dolor sit amet consectetur
+                        adipisicing elit. Aperiam fuga sit quia deserunt debitis
+                        exercitationem asperiores rem. Dolores earum maiores fugiat, maxime sunt magni.</p>
+
+                    <h3 class="text-sm md:text-xl font-bold mt-4 mb-2">Huella de carbono</h3>
+                    <p class="text-xs md:text-base font-normal text-opacity-80">Lorem ipsum dolor sit amet consectetur
+                        adipisicing elit. Aperiam fuga sit quia deserunt debitis
+                        exercitationem asperiores rem. Dolores earum maiores fugiat, maxime sunt magni.</p>
+                </div>
+                <x-carrusel :carruselOptions="$carruselOptionsAccesibilidad" maxWidthClass="max-w-[480px]" lazyLoad=""
+                    roundedClass="rounded-br-[90px] md:rounded-br-[120pxx] lg:rounded-br-[180px]" />
+            </div>
+        </div>
+    </section>
 </div>

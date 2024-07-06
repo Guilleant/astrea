@@ -1,0 +1,551 @@
+From 94d13e8b240f3274b8dc2dc3b80ad2f3c152525f Mon Sep 17 00:00:00 2001
+From: Guilleant <inguillermo.gonzalez@gmail.com>
+Date: Wed, 26 Jun 2024 16:56:40 -0500
+Subject: [PATCH 02/10] Agreagados migraciones para pqr, planes y pautas,
+ modificaciones de tablas base.
+
+---
+ app/Actions/Fortify/CreateNewUser.php         |  5 ++-
+ ...09_000005_create_tipovaloracions_table.php |  2 +-
+ ...09_000006_create_caracteristicas_table.php |  2 +-
+ ...04_09_000007_create_preferencias_table.php |  2 +-
+ ...4_04_09_000008_create_categorias_table.php |  2 +-
+ ...24_04_09_000009_create_servicios_table.php |  2 +-
+ .../2024_04_09_000010_create_grupos_table.php |  4 +-
+ ...00011_create_tipoidentificacions_table.php |  2 +-
+ ..._create_propietarioarrendatarios_table.php |  1 +
+ ..._04_09_000015_create_habitacions_table.php |  1 +
+ ..._09_000015_create_tipomovilidads_table.php | 42 +++++++++++++++++++
+ ...4_04_09_000016_create_movilidads_table.php |  3 ++
+ ...4_04_09_000020_create_actividads_table.php |  2 +-
+ ...24_04_09_000021_create_contratos_table.php |  5 +--
+ ..._create_caracteristicasservicios_table.php |  2 +-
+ ...6_124251_create_contratoinmueble_table.php | 11 +----
+ .../2024_06_26_143447_create_pqrs_table.php   | 30 +++++++++++++
+ ...6_26_143640_create_respuestapqrs_table.php | 29 +++++++++++++
+ ...6_26_143644_create_evidenciapqrs_table.php | 32 ++++++++++++++
+ .../2024_06_26_144119_create_plans_table.php  | 34 +++++++++++++++
+ .../2024_06_26_144930_create_pautas_table.php | 32 ++++++++++++++
+ .../components/layouts/publica.blade.php      | 11 ++---
+ 22 files changed, 225 insertions(+), 31 deletions(-)
+ create mode 100644 database/migrations/2024_04_09_000015_create_tipomovilidads_table.php
+ create mode 100644 database/migrations/2024_06_26_143447_create_pqrs_table.php
+ create mode 100644 database/migrations/2024_06_26_143640_create_respuestapqrs_table.php
+ create mode 100644 database/migrations/2024_06_26_143644_create_evidenciapqrs_table.php
+ create mode 100644 database/migrations/2024_06_26_144119_create_plans_table.php
+ create mode 100644 database/migrations/2024_06_26_144930_create_pautas_table.php
+
+diff --git a/app/Actions/Fortify/CreateNewUser.php b/app/Actions/Fortify/CreateNewUser.php
+index 8f5f0ac..a0fd601 100644
+--- a/app/Actions/Fortify/CreateNewUser.php
++++ b/app/Actions/Fortify/CreateNewUser.php
+@@ -36,10 +36,10 @@ public function create(array $input): User
+             'name' => $input['name'],
+             'email' => $input['email'],
+             'password' => Hash::make($input['password']),
+-            'type' => $input['type'],
++            'type' => $input['space'],
+         ]);
+ 
+-        if ($input['type'] == 'externo') {
++        if ($input['space'] == 'externo') {
+             //Crear al arrendatario/Arrendador
+             Propietarioarrendatario::create([
+                 'tipoidentificacion_id' => null,
+@@ -47,6 +47,7 @@ public function create(array $input): User
+                 'razonsocial' => $input['name'],
+                 'direccion' => null,
+                 'telefono' => null,
++                'tipo' => $input['type'],
+                 'grupo_id' => null,
+                 'user_id' => $user->id,
+             ]);
+diff --git a/database/migrations/2024_04_09_000005_create_tipovaloracions_table.php b/database/migrations/2024_04_09_000005_create_tipovaloracions_table.php
+index cf1c65e..163ae06 100644
+--- a/database/migrations/2024_04_09_000005_create_tipovaloracions_table.php
++++ b/database/migrations/2024_04_09_000005_create_tipovaloracions_table.php
+@@ -23,7 +23,7 @@ public function up()
+         Schema::create($this->tableName, function (Blueprint $table) {
+             $table->engine = 'InnoDB';
+             $table->id();
+-            $table->string('nombre', 50)->nullable();
++            $table->string('nombre');
+             $table->text('descripcion')->nullable();
+             $table->timestamps();
+             $table->softDeletes();
+diff --git a/database/migrations/2024_04_09_000006_create_caracteristicas_table.php b/database/migrations/2024_04_09_000006_create_caracteristicas_table.php
+index e91c7f3..4703152 100644
+--- a/database/migrations/2024_04_09_000006_create_caracteristicas_table.php
++++ b/database/migrations/2024_04_09_000006_create_caracteristicas_table.php
+@@ -23,7 +23,7 @@ public function up()
+         Schema::create($this->tableName, function (Blueprint $table) {
+             $table->engine = 'InnoDB';
+             $table->id();
+-            $table->string('nombre', 50)->nullable();
++            $table->string('nombre');
+             $table->text('descripcion')->nullable();
+             $table->timestamps();
+             $table->softDeletes();
+diff --git a/database/migrations/2024_04_09_000007_create_preferencias_table.php b/database/migrations/2024_04_09_000007_create_preferencias_table.php
+index 9b0e188..1e2bae5 100644
+--- a/database/migrations/2024_04_09_000007_create_preferencias_table.php
++++ b/database/migrations/2024_04_09_000007_create_preferencias_table.php
+@@ -23,7 +23,7 @@ public function up()
+         Schema::create($this->tableName, function (Blueprint $table) {
+             $table->engine = 'InnoDB';
+             $table->id();
+-            $table->string('nombre', 50)->nullable();
++            $table->string('nombre');
+             $table->text('descripcion')->nullable();
+             $table->timestamps();
+             $table->softDeletes();
+diff --git a/database/migrations/2024_04_09_000008_create_categorias_table.php b/database/migrations/2024_04_09_000008_create_categorias_table.php
+index 20edca6..79663ed 100644
+--- a/database/migrations/2024_04_09_000008_create_categorias_table.php
++++ b/database/migrations/2024_04_09_000008_create_categorias_table.php
+@@ -23,7 +23,7 @@ public function up()
+         Schema::create($this->tableName, function (Blueprint $table) {
+             $table->engine = 'InnoDB';
+             $table->id();
+-            $table->string('nombre', 50)->nullable();
++            $table->string('nombre');
+             $table->text('descripcion')->nullable();
+             $table->foreignId('categoria_id')->nullable()->constrained('categorias');
+             $table->timestamps();
+diff --git a/database/migrations/2024_04_09_000009_create_servicios_table.php b/database/migrations/2024_04_09_000009_create_servicios_table.php
+index 6fed3fd..c4270cf 100644
+--- a/database/migrations/2024_04_09_000009_create_servicios_table.php
++++ b/database/migrations/2024_04_09_000009_create_servicios_table.php
+@@ -23,7 +23,7 @@ public function up()
+         Schema::create($this->tableName, function (Blueprint $table) {
+             $table->engine = 'InnoDB';
+             $table->id();
+-            $table->string('nombre', 45)->nullable();
++            $table->string('nombre');
+             $table->text('descripcion')->nullable();
+             $table->timestamps();
+             $table->softDeletes();
+diff --git a/database/migrations/2024_04_09_000010_create_grupos_table.php b/database/migrations/2024_04_09_000010_create_grupos_table.php
+index 1bbaf7d..b144b6b 100644
+--- a/database/migrations/2024_04_09_000010_create_grupos_table.php
++++ b/database/migrations/2024_04_09_000010_create_grupos_table.php
+@@ -23,10 +23,10 @@ public function up()
+         Schema::create($this->tableName, function (Blueprint $table) {
+             $table->engine = 'InnoDB';
+             $table->id();
+-            $table->string('nombre', 45)->nullable();
++            $table->string('nombre');
+             $table->text('descripcion')->nullable();
+             $table->foreignId('grupo_id')->nullable()->constrained('grupos');
+-            $table->enum('tipo', ['Arrendatario', 'Propietario'])->nullable();
++            $table->enum('tipo', ['Arrendatario', 'Propietario', 'Pautar'])->nullable();
+             $table->timestamps();
+             $table->softDeletes();
+         });
+diff --git a/database/migrations/2024_04_09_000011_create_tipoidentificacions_table.php b/database/migrations/2024_04_09_000011_create_tipoidentificacions_table.php
+index f7f8437..1242996 100644
+--- a/database/migrations/2024_04_09_000011_create_tipoidentificacions_table.php
++++ b/database/migrations/2024_04_09_000011_create_tipoidentificacions_table.php
+@@ -14,7 +14,7 @@ public function up(): void
+         Schema::create('tipoidentificacions', function (Blueprint $table) {
+             $table->id();
+             $table->string('nombre');
+-            $table->text('descripcion');
++            $table->text('descripcion')->nullable();
+             $table->timestamps();
+         });
+     }
+diff --git a/database/migrations/2024_04_09_000012_create_propietarioarrendatarios_table.php b/database/migrations/2024_04_09_000012_create_propietarioarrendatarios_table.php
+index 4de04bf..8b00f28 100644
+--- a/database/migrations/2024_04_09_000012_create_propietarioarrendatarios_table.php
++++ b/database/migrations/2024_04_09_000012_create_propietarioarrendatarios_table.php
+@@ -29,6 +29,7 @@ public function up()
+             $table->string('direccion', 100)->nullable();
+             $table->string('telefono', 20)->nullable();
+             $table->string('email', 100)->nullable();
++            $table->enum('tipo', ['Arrendatario', 'Propietario', 'Pautar'])->nullable();
+             $table->foreignId('grupo_id')->nullable()->constrained('grupos');
+             $table->foreignId('user_id')->unique()->nullable()->constrained('users');
+             $table->timestamps();
+diff --git a/database/migrations/2024_04_09_000015_create_habitacions_table.php b/database/migrations/2024_04_09_000015_create_habitacions_table.php
+index 91104e4..34f6fb8 100644
+--- a/database/migrations/2024_04_09_000015_create_habitacions_table.php
++++ b/database/migrations/2024_04_09_000015_create_habitacions_table.php
+@@ -27,6 +27,7 @@ public function up()
+             $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
+             $table->double('precio');
+             $table->integer('likes')->nullable();
++            $table->enum('estado', ['Disponible', 'Ocupado'])->nullable();
+             $table->timestamps();
+             $table->softDeletes();
+         });
+diff --git a/database/migrations/2024_04_09_000015_create_tipomovilidads_table.php b/database/migrations/2024_04_09_000015_create_tipomovilidads_table.php
+new file mode 100644
+index 0000000..0af91f9
+--- /dev/null
++++ b/database/migrations/2024_04_09_000015_create_tipomovilidads_table.php
+@@ -0,0 +1,42 @@
++<?php
++
++use Illuminate\Support\Facades\Schema;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Database\Migrations\Migration;
++
++class CreateTipomovilidadsTable extends Migration
++{
++    /**
++     * Schema table name to migrate
++     * @var string
++     */
++    public $tableName = 'tipomovilidads';
++
++    /**
++     * Run the migrations.
++     * @table movilidads
++     *
++     * @return void
++     */
++    public function up()
++    {
++        Schema::create($this->tableName, function (Blueprint $table) {
++            $table->engine = 'InnoDB';
++            $table->id();
++            $table->string('nombre');
++            $table->text('descripcion')->nullable();
++            $table->timestamps();
++            $table->softDeletes();
++        });
++    }
++
++    /**
++     * Reverse the migrations.
++     *
++     * @return void
++     */
++    public function down()
++    {
++        Schema::dropIfExists($this->tableName);
++    }
++}
+diff --git a/database/migrations/2024_04_09_000016_create_movilidads_table.php b/database/migrations/2024_04_09_000016_create_movilidads_table.php
+index 54617d8..f898e22 100644
+--- a/database/migrations/2024_04_09_000016_create_movilidads_table.php
++++ b/database/migrations/2024_04_09_000016_create_movilidads_table.php
+@@ -24,6 +24,9 @@ public function up()
+             $table->engine = 'InnoDB';
+             $table->id();
+             $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
++            $table->foreignId('tipomovilidad_id')->nullable()->constrained('tipomovilidad');
++            $table->text('descripcion');
++            $table->text('ubicaciongps')->nullable();
+             $table->timestamps();
+             $table->softDeletes();
+         });
+diff --git a/database/migrations/2024_04_09_000020_create_actividads_table.php b/database/migrations/2024_04_09_000020_create_actividads_table.php
+index c2366d6..5f3ebf7 100644
+--- a/database/migrations/2024_04_09_000020_create_actividads_table.php
++++ b/database/migrations/2024_04_09_000020_create_actividads_table.php
+@@ -14,7 +14,7 @@ public function up(): void
+         Schema::create('actividads', function (Blueprint $table) {
+             $table->id();
+             $table->string('nombre');
+-            $table->text('descripcion');
++            $table->text('descripcion')->nullable();
+             $table->foreignId('inmueble_id')->constrained('inmuebles');
+             $table->timestamps();
+             $table->softDeletes();
+diff --git a/database/migrations/2024_04_09_000021_create_contratos_table.php b/database/migrations/2024_04_09_000021_create_contratos_table.php
+index 026fbbe..f48b3b3 100644
+--- a/database/migrations/2024_04_09_000021_create_contratos_table.php
++++ b/database/migrations/2024_04_09_000021_create_contratos_table.php
+@@ -10,7 +10,7 @@ class CreateContratosTable extends Migration
+      * Schema table name to migrate
+      * @var string
+      */
+-    public $tableName = 'contrato';
++    public $tableName = 'contratos';
+ 
+     /**
+      * Run the migrations.
+@@ -23,18 +23,15 @@ public function up()
+         Schema::create($this->tableName, function (Blueprint $table) {
+             $table->engine = 'InnoDB';
+             $table->id();
+-<<<<<<< HEAD
+             $table->string('nombrecontrato', 100)->nullable();
+             $table->text('descripcion')->nullable();
+             $table->text('cuerpocontrato')->nullable();
+-=======
+             $table->foreignId('propietarioarrendatario_id')->nullable()->constrained('propietarioarrendatarios');
+             $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
+             $table->foreignId('habitacion_id')->nullable()->constrained('habitacions');
+             $table->integer('meses')->default(1);
+             $table->date('fechainicio')->nullable();
+             $table->date('fechafin')->nullable();
+->>>>>>> f6d2b0d073cd8dae63e545edc103c4f3bedd9c13
+             $table->timestamps();
+             $table->softDeletes();
+         });
+diff --git a/database/migrations/2024_05_29_213920_create_caracteristicasservicios_table.php b/database/migrations/2024_05_29_213920_create_caracteristicasservicios_table.php
+index 1e734ca..22f6efb 100644
+--- a/database/migrations/2024_05_29_213920_create_caracteristicasservicios_table.php
++++ b/database/migrations/2024_05_29_213920_create_caracteristicasservicios_table.php
+@@ -14,7 +14,7 @@ public function up(): void
+         Schema::create('caracteristicasservicios', function (Blueprint $table) {
+             $table->id();
+             $table->string('nombre');
+-            $table->text('descripcion');
++            $table->text('descripcion')->nullable();
+             $table->foreignId('servicio_id')->constrained('servicios');
+             $table->timestamps();
+             $table->softDeletes();
+diff --git a/database/migrations/2024_06_06_124251_create_contratoinmueble_table.php b/database/migrations/2024_06_06_124251_create_contratoinmueble_table.php
+index 81c8e52..2515601 100644
+--- a/database/migrations/2024_06_06_124251_create_contratoinmueble_table.php
++++ b/database/migrations/2024_06_06_124251_create_contratoinmueble_table.php
+@@ -13,7 +13,7 @@ public function up(): void
+     {
+         Schema::create('contratoinmueble', function (Blueprint $table) {
+             $table->id();
+-            $table->foreignId('contrato_id')->nullable()->constrained('contrato');
++            $table->foreignId('contrato_id')->nullable()->constrained('contratos');
+             $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
+             $table->foreignId('arrendatario_id')->nullable()->constrained('users');
+             $table->foreignId('arrendador_id')->nullable()->constrained('users');
+@@ -24,15 +24,6 @@ public function up(): void
+             $table->foreignId('fiador_id')->nullable()->constrained('users');
+             $table->timestamps();
+         });
+-
+-        Schema::table('contratoinmueble', function (Blueprint $table) {
+-            $table->foreign('contrato_id')->references('id')->on('contrato');
+-            $table->foreign('inmueble_id')->references('id')->on('inmuebles');
+-            $table->foreign('arrendatario_id')->references('id')->on('users');
+-            $table->foreign('arrendador_id')->references('id')->on('users');
+-            $table->foreign('fiador_id')->references('id')->on('users');
+-        });
+-
+     }
+ 
+     /**
+diff --git a/database/migrations/2024_06_26_143447_create_pqrs_table.php b/database/migrations/2024_06_26_143447_create_pqrs_table.php
+new file mode 100644
+index 0000000..1279619
+--- /dev/null
++++ b/database/migrations/2024_06_26_143447_create_pqrs_table.php
+@@ -0,0 +1,30 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration
++{
++    /**
++     * Run the migrations.
++     */
++    public function up(): void
++    {
++        Schema::create('pqrs', function (Blueprint $table) {
++            $table->id();
++            $table->text('descripcion');
++            $table->foreignId('contrato_id')->constrained('contratos');
++            $table->timestamps();
++            $table->softDeletes();
++        });
++    }
++
++    /**
++     * Reverse the migrations.
++     */
++    public function down(): void
++    {
++        Schema::dropIfExists('pqrs');
++    }
++};
+diff --git a/database/migrations/2024_06_26_143640_create_respuestapqrs_table.php b/database/migrations/2024_06_26_143640_create_respuestapqrs_table.php
+new file mode 100644
+index 0000000..55f89cd
+--- /dev/null
++++ b/database/migrations/2024_06_26_143640_create_respuestapqrs_table.php
+@@ -0,0 +1,29 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration
++{
++    /**
++     * Run the migrations.
++     */
++    public function up(): void
++    {
++        Schema::create('respuestapqrs', function (Blueprint $table) {
++            $table->id();
++            $table->text('descripcion');
++            $table->timestamps();
++            $table->softDeletes();
++        });
++    }
++
++    /**
++     * Reverse the migrations.
++     */
++    public function down(): void
++    {
++        Schema::dropIfExists('respuestapqrs');
++    }
++};
+diff --git a/database/migrations/2024_06_26_143644_create_evidenciapqrs_table.php b/database/migrations/2024_06_26_143644_create_evidenciapqrs_table.php
+new file mode 100644
+index 0000000..c071877
+--- /dev/null
++++ b/database/migrations/2024_06_26_143644_create_evidenciapqrs_table.php
+@@ -0,0 +1,32 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration
++{
++    /**
++     * Run the migrations.
++     */
++    public function up(): void
++    {
++        Schema::create('evidenciapqrs', function (Blueprint $table) {
++            $table->id();
++            $table->foreignId('pqr_id')->nullable()->constrained('pqrs');
++            $table->foreignId('respuestapqr_id')->nullable()->constrained('respuestapqrs');
++            $table->text('ruta');
++            $table->string('tipoarchivo');
++            $table->timestamps();
++            $table->softDeletes();
++        });
++    }
++
++    /**
++     * Reverse the migrations.
++     */
++    public function down(): void
++    {
++        Schema::dropIfExists('evidenciapqrs');
++    }
++};
+diff --git a/database/migrations/2024_06_26_144119_create_plans_table.php b/database/migrations/2024_06_26_144119_create_plans_table.php
+new file mode 100644
+index 0000000..796aa62
+--- /dev/null
++++ b/database/migrations/2024_06_26_144119_create_plans_table.php
+@@ -0,0 +1,34 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration
++{
++    /**
++     * Run the migrations.
++     */
++    public function up(): void
++    {
++        Schema::create('plans', function (Blueprint $table) {
++            $table->id();
++            $table->string('nombre');
++            $table->text('descripcion')->nullable();
++            $table->double('valor15dias')->default(0);
++            $table->double('valormes')->default(0);
++            $table->integer('minhabitaciones')->default(0);
++            $table->integer('maxhabitaciones')->default(9999);
++            $table->timestamps();
++            $table->softDeletes();
++        });
++    }
++
++    /**
++     * Reverse the migrations.
++     */
++    public function down(): void
++    {
++        Schema::dropIfExists('plans');
++    }
++};
+diff --git a/database/migrations/2024_06_26_144930_create_pautas_table.php b/database/migrations/2024_06_26_144930_create_pautas_table.php
+new file mode 100644
+index 0000000..e78c2eb
+--- /dev/null
++++ b/database/migrations/2024_06_26_144930_create_pautas_table.php
+@@ -0,0 +1,32 @@
++<?php
++
++use Illuminate\Database\Migrations\Migration;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++
++return new class extends Migration
++{
++    /**
++     * Run the migrations.
++     */
++    public function up(): void
++    {
++        Schema::create('pautas', function (Blueprint $table) {
++            $table->id();
++            $table->dateTime('fechaInicio');
++            $table->dateTime('fechaFin');
++            $table->foreignId('plan_id')->constrained('plans');
++            $table->foreignId('habitacion_id')->constrained('habitacions');
++            $table->timestamps();
++            $table->softDeletes();
++        });
++    }
++
++    /**
++     * Reverse the migrations.
++     */
++    public function down(): void
++    {
++        Schema::dropIfExists('pautas');
++    }
++};
+diff --git a/resources/views/components/layouts/publica.blade.php b/resources/views/components/layouts/publica.blade.php
+index 5793f2e..ee877ce 100644
+--- a/resources/views/components/layouts/publica.blade.php
++++ b/resources/views/components/layouts/publica.blade.php
+@@ -92,7 +92,7 @@ class="flex items-center justify-between w-full py-2 px-3 text-[#1EC1B1] rounded
+                                 class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
+                                 <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
+                                     <li>
+-                                        <a href="{{ route('register', ['space' => 'interno', 'type' => 'interno']) }}"
++                                        <a href="{{ route('register', ['space' => 'externo', 'type' => 'externo']) }}"
+                                             class="block px-4 py-2 hover:bg-gray-100">Registrarse</a>
+                                     </li>
+                                     <li>
+@@ -113,12 +113,13 @@ class="block px-4 py-2 text-sm text-[#1EC1B1] hover:bg-gray-100">Administrador</
+     </header>
+ 
+     <main class="flex flex-col items-center" full-width>
+-      
+-            {{ $slot }}
+-   
+-</main>
++
++        {{ $slot }}
++
++    </main>
+ 
+     @livewireScripts
+ </body>
+ <x-toast />
++
+ </html>
+-- 
+2.43.0.windows.1
+
