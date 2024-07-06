@@ -5,8 +5,8 @@
 
         <div class="absolute bottom-1/2 lg:bottom-1/3 lg:left-32 flex flex-col items-start gap-y-2 animate-header-text">
             <h1 class="text-4xl lg:text-6xl font-bold lg:my-4 text-white/80 max-w-80"
-                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">¿Qué es <span class="text-black/90">Blue</span><span class="text-[#1ec1b1]">ly</span><span
-                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);"></span>?
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">¿Qué es <span class="text-black/90">Blue</span><span
+                    class="text-[#1ec1b1]">ly</span><span style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);"></span>?
             </h1>
             <p class="mb-4 text-lg lg:text-xl font-medium text-white/90"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
@@ -14,7 +14,8 @@
         </div>
     </header>
 
-    <section class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-32 lg:px-32 h-screen">
+    <section
+        class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-32 lg:px-32 h-screen">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
             style="background-image: url('{{ asset('img/nosotros/header-nosotros.avif') }}');">
 
@@ -76,13 +77,14 @@
                     </div>
 
                     <img src="{{ asset('img/nosotros/mejor-labor.webp') }}"
-                    class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
+                        class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-56 lg:px-32 h-screen">
+    <section
+        class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-56 lg:px-32 h-screen">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
             style="background-image: url('{{ asset('img/nosotros/ingenieros-espacios.avif') }}');">
 
@@ -90,10 +92,11 @@
                 <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
                     Calidad
                 </h2>
-                <div class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+                <div
+                    class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
 
                     <img src="{{ asset('img/nosotros/ingenieros-espacios.avif') }}"
-                    class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
+                        class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
                     <div>
 
                         <h4 class="text-[#1ec1b1] text-sm md:text-xl font-bold mb-4 max-w-sm">
@@ -114,27 +117,101 @@
         </div>
     </section>
 
-    <section class="flex flex-col items-center mb-20 lg:mb-32">
-        <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
-            Contrata con nuestros servicios Bluely
+    <section
+        class="flex flex-col items-center mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[700px]"
+        style="background-image: url('{{ asset('img/servicio/header-servicio.avif') }}');">
+        <h2
+            class="text-4xl md:text-8xl text-white mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInScale">
+            Contrata con Bluely
         </h2>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
-            @foreach ($servicios as $servicio)
-                <a href="{{ route('servicio', ['id' => $servicio['id']]) }}"
-                    class="relative w-[90%] max-w-72 overflow-hidden rounded-tr-[60px] md:rounded-tr-[90px] lg:rounded-tr-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
-                    <img src="{{ $servicio['imagen'] }}" class="min-h-72 rounded-md object-cover" />
+        <div class="flex flex-col items-center w-full">
+            <a href="{{ route('inmuebles') }}"
+                class="bg-[#1ec1b1] w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
+                <h4 class="text-white text-xl md:text-3xl">¿Tienes una casa grande que quieras arrendar?</h4>
+                <p class="text-white/80 text-xs md:text-lg">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Optio ipsa quos ut
+                    magnam beatae, in sint ad
+                    ullam nostrum dignissimos a sequi quam?</p>
+            </a>
+            <button data-modal-target="default-modal" data-modal-toggle="default-modal"
+                class="bg-white w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
+                <h4 class="text-[#1ec1b1] text-xl md:text-3xl text-left">¿Eres dueño de una casa que quieres vender?
+                </h4>
+                <p class="text-[#1ec1b1]/80 text-xs md:text-lg">Lorem ipsum dolor sit amet consectetur adipisicing
+                    elit.
+                    Delectus sint
+                    ipsam
+                    nobis facere facilis
+                    eveniet sapiente illo quae itaque eligendi.</p>
+            </button>
 
-                    <div class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                        <h3 class="text-white text-xl md:text-2xl font-bold">{{ $servicio['nombre'] }}</h3>
-                        <p class="text-white/90 text-xs md:text-sm">{{ $servicio['descripcion'] }}</p>
+
+            <!-- Main modal -->
+            <div id="default-modal" tabindex="-1" aria-hidden="true"
+                class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                <div class="relative p-4 w-[90%] max-w-6xl max-h-full">
+                    <!-- Modal content -->
+                    <div class="relative bg-[#1ec1b1] rounded-lg shadow pb-8">
+                        <!-- Modal header -->
+                        <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t border-gray-200">
+                            <h3 class="text-xl font-semibold text-white">
+                                Bluely, Convive, Innova, Comparte.
+                            </h3>
+                            <button type="button"
+                                class="text-white bg-transparent hover:bg-white hover:text-[#1ec1b1] rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center"
+                                data-modal-hide="default-modal">
+                                <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 14 14">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                                </svg>
+                                <span class="sr-only">Close modal</span>
+                            </button>
+                        </div>
+                        <!-- Modal body -->
+                        <div class="p-4 md:p-5 space-y-4 flex flex-col md:flex-row items-center gap-8 md:gap-14">
+                            <div>
+                                <p class="text-base leading-relaxed text-white/80">
+                                    Si quieres vender tu casa, nosotros te la compramos con la mejor oferta del mercado.
+                                </p>
+                                <p class="text-base leading-relaxed text-white/80">
+                                    Descubre la facilidad de vender tu casa con nosotros, contacta con uno de nuestros
+                                    asesores ya!.
+                                </p>
+                            </div>
+
+                            <article
+                                class="flex flex-col items-center gap-y-4 w-[90%] max-w-96 lg:max-w-full mx-auto self-start bg-white border border-white/80 pt-4 pb-6 px-3 md:px-8 rounded-xl">
+                                <div class="flex items-center gap-x-3">
+                                    <img src="https://ui-avatars.com/api/?name=Asesor&background=1ec1b1&color=fff"
+                                        class="size-8 md:size-12 rounded-full" alt="Foto de avatar asesor de Bluely">
+                                    <h3 class="text-[#1ec1b1] text-2xl md:text-4xl font-bold">Asesor</h3>
+                                </div>
+                                <p class="text-[#1ec1b1]/80 flex flex-col md:flex-row items-center gap-x-2 self-start">
+                                    <x-icon name="o-at-symbol"
+                                        class="mx-0 md:mx-2 mb-1 bg-[#1ec1b1] text-white p-2 rounded-full self-start w-8 h-8" />
+                                    <span>
+                                        <strong>Correo: </strong>asesor@contacme.com
+                                    </span>
+                                </p>
+                                <p class="text-[#1ec1b1]/80 flex flex-col md:flex-row items-center gap-x-2 self-start">
+                                    <x-icon name="o-phone"
+                                        class="mx-0 md:mx-2 mb-1 bg-[#1ec1b1] text-white p-2 rounded-full self-start w-8 h-8" />
+                                    <span>
+                                        <strong>WhatsApp: </strong>300 123 4567
+                                    </span>
+                                </p>
+                            </article>
+                        </div>
                     </div>
-                </a>
-            @endforeach
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="flex flex-col items-center px-3 md:px-20 lg:px-32 pb-20 lg:pb-48 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+    <section
+        class="flex flex-col items-center px-3 md:px-20 lg:px-32 pb-20 lg:pb-48 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
         <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
             ¿Qué dicen nuestros clientes?
         </h2>

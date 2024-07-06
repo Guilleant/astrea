@@ -48,7 +48,7 @@
                                 class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Comunidad</a>
                         </li>
                         <li>
-                            <a href="#"
+                            <a href="{{ route('servicio') }}"
                                 class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Servicios</a>
                         </li>
                         <li>
@@ -96,13 +96,18 @@
                                 @endif
                             </div>
                         </li>
+                        <li class="mt-2">
+                            <x-theme-toggle />
+                        </li>
                     </ul>
+
                 </div>
+
             </div>
         </nav>
     </header>
 
-    <main class="flex flex-col items-center" full-width>
+    <main>
 
         {{ $slot }}
 

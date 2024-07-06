@@ -11,17 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('contratoinmueble', function (Blueprint $table) {
+        Schema::create('contratoinmueblehabitacions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('contrato_id')->nullable()->constrained('contratos');
-            $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
-            $table->foreignId('arrendatario_id')->nullable()->constrained('users');
-            $table->foreignId('arrendador_id')->nullable()->constrained('users');
+            $table->foreignId('habitacion_id')->nullable()->constrained('habitacions');
+            $table->foreignId('arrendatario_id')->nullable()->constrained('propietarioarrendatarios');
             $table->string('fechainicio')->nullable();
             $table->string('fechafin')->nullable();
             $table->string('valorcanon')->nullable();
             $table->string('valoradministracion')->nullable();
-            $table->foreignId('fiador_id')->nullable()->constrained('users');
+            $table->foreignId('fiador_id')->nullable()->constrained('fiadors');
             $table->timestamps();
         });
     }
@@ -31,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('contratoinmueble');
+        Schema::dropIfExists('contratoinmueblehabitacions');
     }
 };

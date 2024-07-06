@@ -1,0 +1,308 @@
+From b8e5451409b569bfe1794288875e4bafa3293af0 Mon Sep 17 00:00:00 2001
+From: Guilleant <inguillermo.gonzalez@gmail.com>
+Date: Fri, 28 Jun 2024 01:57:51 -0500
+Subject: [PATCH 04/10] =?UTF-8?q?Actualizada=20autenticaci=C3=B3n?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ app/Actions/Fortify/CreateNewUser.php         | 74 +++++++++++--------
+ .../Middleware/RedirectIfAuthenticated.php    | 10 ++-
+ app/Models/User.php                           |  1 +
+ app/Models/propietarioarrendatario.php        |  1 +
+ config/auth.php                               |  5 ++
+ config/fortify.php                            |  9 +--
+ resources/views/auth/login.blade.php          |  6 +-
+ .../components/layouts/publica.blade.php      | 47 ++++++++----
+ routes/web.php                                |  6 +-
+ 9 files changed, 98 insertions(+), 61 deletions(-)
+
+diff --git a/app/Actions/Fortify/CreateNewUser.php b/app/Actions/Fortify/CreateNewUser.php
+index a0fd601..2b67497 100644
+--- a/app/Actions/Fortify/CreateNewUser.php
++++ b/app/Actions/Fortify/CreateNewUser.php
+@@ -4,6 +4,8 @@
+ 
+ use App\Models\Propietarioarrendatario;
+ use App\Models\User;
++use Exception;
++use Illuminate\Support\Facades\DB;
+ use Illuminate\Support\Facades\Hash;
+ use Illuminate\Support\Facades\Validator;
+ use Illuminate\Validation\Rule;
+@@ -20,39 +22,49 @@ class CreateNewUser implements CreatesNewUsers
+      */
+     public function create(array $input): User
+     {
+-        Validator::make($input, [
+-            'name' => ['required', 'string', 'max:255'],
+-            'email' => [
+-                'required',
+-                'string',
+-                'email',
+-                'max:255',
+-                Rule::unique(User::class),
+-            ],
+-            'password' => $this->passwordRules(),
+-        ])->validate();
++        try {
++            DB::beginTransaction();
++            Validator::make($input, [
++                'name' => ['required', 'string', 'max:255'],
++                'email' => [
++                    'required',
++                    'string',
++                    'email',
++                    'max:255',
++                    Rule::unique(User::class),
++                ],
++                'password' => $this->passwordRules(),
++                'space' => ['required', Rule::in(['interno', 'externo'])],
++                'type' => ['required', Rule::in(['interno', 'Arrendatario', 'Propietario', 'Pautar'])],
++            ])->validate();
+ 
+-        $user =  User::create([
+-            'name' => $input['name'],
+-            'email' => $input['email'],
+-            'password' => Hash::make($input['password']),
+-            'type' => $input['space'],
+-        ]);
+-
+-        if ($input['space'] == 'externo') {
+-            //Crear al arrendatario/Arrendador
+-            Propietarioarrendatario::create([
+-                'tipoidentificacion_id' => null,
+-                'nroidentificacion' => null,
+-                'razonsocial' => $input['name'],
+-                'direccion' => null,
+-                'telefono' => null,
+-                'tipo' => $input['type'],
+-                'grupo_id' => null,
+-                'user_id' => $user->id,
++            $user =  User::create([
++                'name' => $input['name'],
++                'email' => $input['email'],
++                'password' => Hash::make($input['password']),
++                'type' => $input['space'],
+             ]);
+-        }
+ 
+-        return $user;
++            if ($input['space'] == 'externo') {
++                //Crear al arrendatario/Arrendador
++                Propietarioarrendatario::create([
++                    'tipoidentificacion_id' => null,
++                    'nroidentificacion' => null,
++                    'razonsocial' => $input['name'],
++                    'direccion' => null,
++                    'telefono' => null,
++                    'tipo' => $input['type'],
++                    'grupo_id' => null,
++                    'user_id' => $user->id,
++                ]);
++            }
++
++            DB::commit();
++            return $user;
++        } catch (Exception $e) {
++            DB::rollback();
++            dd($e);
++            return null;
++        }
+     }
+ }
+diff --git a/app/Http/Middleware/RedirectIfAuthenticated.php b/app/Http/Middleware/RedirectIfAuthenticated.php
+index 14b7031..a24c852 100644
+--- a/app/Http/Middleware/RedirectIfAuthenticated.php
++++ b/app/Http/Middleware/RedirectIfAuthenticated.php
+@@ -25,16 +25,18 @@ public function handle(Request $request, Closure $next, string ...$guards): Resp
+                 $user = Auth::user()->propietarioarrendatario;
+                 // dd($user);
+                 if (!$user) {
+-                    return redirect(route('servicios'));
++                    return redirect(route('dashboard'));
+                 }
+ 
+-                if ($user->grupo->tipo == 'Arrendatario') {
++                dd('Redirect ');
++
++                if ($user->tipo == 'Pautar') {
+                     //Vista principal del Arrendatario
+-                    // return redirect(route('index'));
++                    return redirect()->intended(route('inicio'));
+                 }
+ 
+                 //Vista principal del Propietario
+-                return redirect(route('index'));
++                return redirect()->intended(route('inicio'));
+ 
+                 // return redirect(RouteServiceProvider::HOME);
+             }
+diff --git a/app/Models/User.php b/app/Models/User.php
+index 8988963..308b064 100644
+--- a/app/Models/User.php
++++ b/app/Models/User.php
+@@ -22,6 +22,7 @@ class User extends Authenticatable
+         'name',
+         'email',
+         'password',
++        'type',
+     ];
+ 
+     /**
+diff --git a/app/Models/propietarioarrendatario.php b/app/Models/propietarioarrendatario.php
+index af19cd7..1407118 100644
+--- a/app/Models/propietarioarrendatario.php
++++ b/app/Models/propietarioarrendatario.php
+@@ -19,6 +19,7 @@ class Propietarioarrendatario extends Model
+         'direccion',
+         'telefono',
+         'email',
++        'tipo',
+         'grupo_id',
+         'user_id',
+     ];
+diff --git a/config/auth.php b/config/auth.php
+index 9548c15..f2d0259 100644
+--- a/config/auth.php
++++ b/config/auth.php
+@@ -40,6 +40,11 @@
+             'driver' => 'session',
+             'provider' => 'users',
+         ],
++
++        'sanctum' => [
++            'driver' => 'sanctum',
++            'provider' => 'users',
++        ],
+     ],
+ 
+     /*
+diff --git a/config/fortify.php b/config/fortify.php
+index c13f052..6636f86 100644
+--- a/config/fortify.php
++++ b/config/fortify.php
+@@ -79,16 +79,13 @@
+         $user = Auth::user();
+         if ($user) {
+             $userpa = $user->propietarioarrendatario;
+-
+             if (!$userpa) {
+                 return '/dashboard';
+-            } else if ($userpa->grupo->tipo == 'Propietario') {
+-                return '/';
+-            } else if ($userpa->grupo->tipo == 'Arrendatario') {
+-                return '/';
++            } else {
++                return session()->get('url.intended', route('inicio'));
+             }
+ 
+-            return '/';
++            return session()->get('url.intended', route('inicio'));
+         }
+     },
+ 
+diff --git a/resources/views/auth/login.blade.php b/resources/views/auth/login.blade.php
+index 474ea8a..efc2f0e 100644
+--- a/resources/views/auth/login.blade.php
++++ b/resources/views/auth/login.blade.php
+@@ -75,8 +75,10 @@ class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md
+             </div>
+         </form>
+         <p class="mt-2 text-center text-sm text-gray-600">
+-            <a href="{{ route('register') }}" class="font-medium text-indigo-600 hover:text-indigo-500">¿No tienes
+-                cuenta?</a>
++            <a href="{{ route('register', ['space' => 'externo', 'type' => 'Arrendatario']) }}"
++                class="font-medium text-indigo-600 hover:text-indigo-500">¿Quieres arrendar?</a>
++            <a href="{{ route('register', ['space' => 'externo', 'type' => 'Pautar']) }}"
++                class="font-medium text-indigo-600 hover:text-indigo-500">¿Quieres pautar?</a>
+         </p>
+     </div>
+     {{-- <script src="https://cdn.jsdelivr.net/npm/flowbite@1.5.4/dist/flowbite.min.js"></script> --}}
+diff --git a/resources/views/components/layouts/publica.blade.php b/resources/views/components/layouts/publica.blade.php
+index ba1fb6c..4fd6522 100644
+--- a/resources/views/components/layouts/publica.blade.php
++++ b/resources/views/components/layouts/publica.blade.php
+@@ -19,7 +19,7 @@
+ </head>
+ 
+ <body class="antialiased bg-white/90">
+-    <header >
++    <header>
+         <nav class="bg-white border-gray-200 fixed top-0 right-0 left-0 z-50">
+             <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-3 md:px-14">
+                 <a href="{{ route('inicio') }}" class="flex items-center space-x-3 rtl:space-x-reverse">
+@@ -63,20 +63,37 @@ class="flex items-center justify-between w-full py-2 px-3 text-[#1EC1B1] rounded
+                             </button>
+                             <div id="dropdownNavbarSession"
+                                 class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
+-                                <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
+-                                    <li>
+-                                        <a href="{{ route('register', ['space' => 'externo', 'type' => 'externo']) }}"
+-                                            class="block px-4 py-2 hover:bg-gray-100">Registrarse</a>
+-                                    </li>
+-                                    <li>
+-                                        <a href="{{ route('login') }}" class="block px-4 py-2 hover:bg-gray-100">Iniciar
+-                                            sesión</a>
+-                                    </li>
+-                                </ul>
+-                                <div class="py-1">
+-                                    <a href="/"
+-                                        class="block px-4 py-2 text-sm text-[#1EC1B1] hover:bg-gray-100">Administrador</a>
+-                                </div>
++                                @if (!Auth::user())
++                                    <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
++                                        <li>
++                                            <a href="{{ route('register', ['space' => 'externo', 'type' => 'Arrendatario']) }}"
++                                                class="block px-4 py-2 hover:bg-gray-100">Registrarse para arrendar</a>
++                                        </li>
++                                        <li>
++                                            <a href="{{ route('register', ['space' => 'externo', 'type' => 'Pautar']) }}"
++                                                class="block px-4 py-2 hover:bg-gray-100">Registrarse para pautar</a>
++                                        </li>
++                                        <li>
++                                            <a href="{{ route('login') }}"
++                                                class="block px-4 py-2 hover:bg-gray-100">Iniciar
++                                                sesión</a>
++                                        </li>
++                                    </ul>
++                                @else
++                                    <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
++                                        <li>
++                                            <div class="flex">
++                                                <div class="grow">
++                                                    {{ Auth::user()->name }}
++                                                </div>
++                                                <div class="flex-none">
++                                                    <x-button icon="o-power" class="btn-circle btn-ghost btn-xs"
++                                                        tooltip-left="logoff" no-wire-navigate link="/logout" />
++                                                </div>
++                                            </div>
++                                        </li>
++                                    </ul>
++                                @endif
+                             </div>
+                         </li>
+                     </ul>
+diff --git a/routes/web.php b/routes/web.php
+index 425cf2b..eebcf2c 100644
+--- a/routes/web.php
++++ b/routes/web.php
+@@ -61,10 +61,10 @@
+ Route::get('ciudad/{id}', CiudadComponent::class)->name('ciudad');
+ Route::get('servicio/{id}', ServicioComponent::class)->name('servicio');
+ Route::get('habitacion/{id}', HabitacionComponent::class)->name('habitacion');
+-Route::get('ciudades',CiudadesComponent::class)->name('ciudades');
+-Route::get('ciudades/{ciudad}',CiudadesComponent::class)->name('habitaciones-por-ciudad');
++Route::get('ciudades', CiudadesComponent::class)->name('ciudades');
++Route::get('ciudades/{ciudad}', CiudadesComponent::class)->name('habitaciones-por-ciudad');
+ 
+-Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
++Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
+ 
+ // Ruta para el dashboard
+ // Route::get('/dashboard', function () {
+-- 
+2.43.0.windows.1
+

@@ -83,7 +83,8 @@
                     </x-menu-sub>
                 </x-menu-sub>
                 <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
-
+                <x-menu-item title="Inmuebles" icon="o-home-modern" link="{{ route('inmuebles') }}" />
+                <x-menu-item title="Habitaciones" icon="s-home" link="{{ route('habitaciones') }}" />
 
             </x-menu>
         </x-slot:sidebar>

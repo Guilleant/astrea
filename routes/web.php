@@ -24,6 +24,7 @@ use App\Livewire\RoleComponent;
 use App\Livewire\TipomovilidadsComponent;
 use App\Livewire\UsersComponent;
 use App\Livewire\ValoracionsComponent;
+use App\Livewire\HabitacionesComponent;
 
 // Users will be redirected to this route if not logged in
 // Volt::route('/login', 'login')->name('login');
@@ -37,14 +38,10 @@ Route::get('login', function () {
 
 // Route::post('/custom-login', [LoginController::class, 'authenticated'])->middleware('auth');
 
-Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
-Route::get('tipovaloraciones', TipoValoracionsComponent::class)->name('tipovaloraciones');
-Route::get('caracteristicas', CaracteristicasComponent::class)->name('caracteristicas');
-Route::get('grupos', GrupoComponent::class)->name('grupos');
-Route::get('categorias', CategoriaComponent::class)->name('categorias');
 Route::get('contratos', ContratosComponent::class)->name('contratos');
 Route::get('inmuebles', InmueblesComponent::class)->name('inmuebles');
 Route::get('pdf/{id}', [pdfController::class, 'contrato'])->name('pdf');
+
 Route::get('register/{space?}/{type?}', function (?string $space = 'interno', ?string $type = 'interno') {
     return view('auth.register', compact('space', 'type'));
 })->name('register');
@@ -65,11 +62,14 @@ Route::get('/', IndexComponent::class)->name('inicio');
 Route::get('nosotros', NosotrosComponent::class)->name('nosotros');
 Route::get('comunidad', ComunidadComponent::class)->name('comunidad');
 Route::get('ciudad/{id}', CiudadComponent::class)->name('ciudad');
-Route::get('servicio/{id}', ServicioComponent::class)->name('servicio');
+Route::get('servicios-arrendatario', ServicioComponent::class)->name('servicio');
 Route::get('habitacion/{id}', HabitacionComponent::class)->name('habitacion');
 Route::get('ciudades', CiudadesComponent::class)->name('ciudades');
 Route::get('ciudades/{ciudad}', CiudadesComponent::class)->name('habitaciones-por-ciudad');
 Route::get('showplanes', PlanesComponent::class)->name('showplanes');
+Route::get('ciudades',CiudadesComponent::class)->name('ciudades');
+Route::get('ciudades/{ciudad}',CiudadesComponent::class )->name('habitaciones-por-ciudad');
+Route::get('habitaciones',HabitacionesComponent::class)->name('habitaciones');
 
 Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
 
@@ -91,5 +91,6 @@ Route::group(['middleware' => ['auth', 'role:Administrador']], function () {
     Route::get('valoraciones', ValoracionsComponent::class)->name('valoraciones');
     Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
 });
+  
 // Asegúrate de que esta línea esté al final para evitar conflictos
 // require __DIR__ . '/auth.php';

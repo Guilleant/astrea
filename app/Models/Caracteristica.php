@@ -15,4 +15,6 @@ class Caracteristica extends Model
         'nombre',
         'descripcion'
     ];
+
+
 }

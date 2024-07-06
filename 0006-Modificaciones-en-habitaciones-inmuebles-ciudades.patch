@@ -1,0 +1,516 @@
+From 0150dcfaee2dae39d03707c429fa37cbc6e8c1eb Mon Sep 17 00:00:00 2001
+From: luisklcs <116687735+luisklcs@users.noreply.github.com>
+Date: Thu, 4 Jul 2024 11:24:53 -0500
+Subject: [PATCH 06/10] Modificaciones en habitaciones, inmuebles, ciudades
+
+---
+ .../Componentes/Publica/CiudadesComponent.php |  91 ++++++++-------
+ .../Publica/HabitacionComponent.php           |   2 +-
+ app/Livewire/InmueblesComponent.php           |   2 +-
+ ...024_07_03_205527_create_fiadors_table.php} |   0
+ .../public/inmuebles-component.blade.php      |  38 ++++---
+ .../componentes/publica/ciudades.blade.php    |  42 +++----
+ .../publica/habitacion-component.blade.php    |   2 +-
+ .../inmuebles-modal-component.blade.php       | 105 +++++++++++-------
+ routes/web.php                                |   2 +-
+ 9 files changed, 158 insertions(+), 126 deletions(-)
+ rename database/migrations/{2024_06_06_124200_create_fiadors_table.php => 2024_07_03_205527_create_fiadors_table.php} (100%)
+
+diff --git a/app/Livewire/Componentes/Publica/CiudadesComponent.php b/app/Livewire/Componentes/Publica/CiudadesComponent.php
+index 2001594..820ee7b 100644
+--- a/app/Livewire/Componentes/Publica/CiudadesComponent.php
++++ b/app/Livewire/Componentes/Publica/CiudadesComponent.php
+@@ -12,7 +12,7 @@ class CiudadesComponent extends Component
+ {
+ 
+     public $ciudad = 0;
+-    public $inmuebles;
++
+     public $imagenes = [];
+     public $listahabitaciones = [];
+ 
+@@ -21,32 +21,41 @@ class CiudadesComponent extends Component
+ 
+     public function render()
+     {
+-        $inmueblesPorCiudades = $this->inmueblesPorCiudad();
++        $habitacionesPorCiudad = $this->habitacionesPorCiudad();
+         $listaCiudades = $this->listaciudades();
+ 
+-        $inmuebles = $this->inmuebles;
+-
+         if ($this->ciudad != 0) {
+             $this->ciudad = $this->decodificarId($this->ciudad);
+-            $this->inmuebles = $this->inmueblesCiudad($this->ciudad);
++            $habitacionesPorCiudad = $this->habitacionesCiudad($this->ciudad);
+         }
+-
+-
+-        return view('livewire.componentes.publica.ciudades', compact('inmueblesPorCiudades', 'listaCiudades', 'inmuebles'));
++        return view('livewire.componentes.publica.ciudades', compact('habitacionesPorCiudad', 'listaCiudades'));
+     }
+ 
++    public function cuidadId($id)
++    {
++        $this->ciudad = $id;
++    }
+ 
+-    public function inmueblesPorCiudad()
++    public function habitacionesPorCiudad()
+     {
+-        $inmuebles = Inmueble::whereHas('ciudad')->get()->unique('ciudad_id');
+-        $hashids = new Hashids();
++        // Obtener inmuebles que pertenecen a la ciudad especificada
++        $inmuebles = Inmueble::with('habitaciones', 'ciudad')->get();
+ 
+         $hashids = $this->getHashids();
+ 
+-        return $inmuebles->map(function ($inmueble) use ($hashids) {
+-            $inmueble->encoded_id = $hashids->encode($inmueble->id);
+-            return $inmueble;
++        // Mapea los inmuebles para obtener las habitaciones y la ciudad
++        $habitacionesPorCiudad = $inmuebles->flatMap(function ($inmueble) use ($hashids) {
++            return $inmueble->habitaciones->map(function ($habitacion) use ($inmueble, $hashids) {
++                return [
++
++                    'hashed_id' => $hashids->encode($inmueble->ciudad_id),
++                    'ciudad_nombre' => $inmueble->ciudad->nombre_municipio,
++                    'galerias' => $habitacion->galerias->pluck('rutafoto'),
++                ];
++            });
+         });
++
++        return $habitacionesPorCiudad;
+     }
+ 
+ 
+@@ -54,7 +63,7 @@ public function listaciudades()
+     {
+         $ciudadesConInmuebles = Ciudad::whereHas('inmuebles')
+             ->distinct()
+-            ->get(['id', 'nombre']); // Asegúrate de que 'nombre' es el campo correcto en tu modelo
++            ->get(['id', 'nombre_municipio']);
+ 
+         $hashids = $this->getHashids();
+ 
+@@ -62,7 +71,7 @@ public function listaciudades()
+             ->map(function ($item) use ($hashids) {
+                 return [
+                     'id' => $hashids->encode($item['id']),
+-                    'name' => $item['nombre']
++                    'name' => $item['nombre_municipio']
+                 ];
+             })
+             ->prepend([
+@@ -78,31 +87,31 @@ private function getHashids()
+         return new Hashids(env('HASHIDS_SALT'), 8);
+     }
+ 
+-    public function inmueblesCiudad($ciudad)
+-{
+-    $hashids = $this->getHashids();
+-
+-    $this->listahabitaciones = Inmueble::with(['habitaciones', 'galerias'])
+-        ->where('ciudad_id', $ciudad)
+-        ->get()
+-        ->map(function ($inmueble) use ($hashids) {
+-            return [
+-                'id' => $hashids->encode($inmueble->id),
+-                'habitaciones' => $inmueble->habitaciones->map(function ($habitacion) use ($hashids) {
+-                    return [
+-                        'id' => $habitacion->id,
+-                        'hashed_id' => $hashids->encode($habitacion->id),
+-                        'descripcion' => $habitacion->descripcion,
+-                        'inmueble_id' => $habitacion->inmueble_id,
+-                        'likes' => $habitacion->likes
+-                        
+-                    ];
+-                }),
+-                'galerias' => $inmueble->galerias->pluck('rutafoto'),
+-                'ciudad' => $inmueble->ciudad->nombre,
+-            ];
+-        });
+-}
++    public function habitacionesCiudad($ciudad)
++    {
++        $hashids = $this->getHashids();
++
++        $this->listahabitaciones = Inmueble::with(['habitaciones', 'galerias'])
++            ->where('ciudad_id', $ciudad)
++            ->get()
++            ->map(function ($inmueble) use ($hashids) {
++                return [
++                    'id' => $hashids->encode($inmueble->id),
++                    'habitaciones' => $inmueble->habitaciones->map(function ($habitacion) use ($hashids) {
++                        return [
++                            'id' => $habitacion->id,
++                            'hashed_id' => $hashids->encode($habitacion->id),
++                            'descripcion' => $habitacion->descripcion,
++                            'inmueble_id' => $habitacion->inmueble_id,
++                            'likes' => $habitacion->likes
++
++                        ];
++                    }),
++                    'galerias' => $inmueble->galerias->pluck('rutafoto'),
++                    'ciudad' => $inmueble->ciudad->nombre_municipio,
++                ];
++            });
++    }
+ 
+     public function decodificarId($encodedId)
+     {
+diff --git a/app/Livewire/Componentes/Publica/HabitacionComponent.php b/app/Livewire/Componentes/Publica/HabitacionComponent.php
+index 6908b41..3de25e0 100644
+--- a/app/Livewire/Componentes/Publica/HabitacionComponent.php
++++ b/app/Livewire/Componentes/Publica/HabitacionComponent.php
+@@ -17,7 +17,7 @@ class HabitacionComponent extends Component
+     public $hashIdHabitacion;
+     public $OpenModalArrendar = false;
+     public $personalWidth = Globals::W_7XL;
+-    
++
+ 
+     public function mount($id)
+     {
+diff --git a/app/Livewire/InmueblesComponent.php b/app/Livewire/InmueblesComponent.php
+index 00908f1..beffac2 100644
+--- a/app/Livewire/InmueblesComponent.php
++++ b/app/Livewire/InmueblesComponent.php
+@@ -139,7 +139,7 @@ public function render()
+     {
+         $rows = $this->rows();
+         return view('livewire.componentes.public.inmuebles-component', compact('rows'));
+-        # return view('livewire.componentes.public.inmuebles-component', compact('rows'))->layout($this->layout());
++       
+     }
+ 
+     // Clear filters
+diff --git a/database/migrations/2024_06_06_124200_create_fiadors_table.php b/database/migrations/2024_07_03_205527_create_fiadors_table.php
+similarity index 100%
+rename from database/migrations/2024_06_06_124200_create_fiadors_table.php
+rename to database/migrations/2024_07_03_205527_create_fiadors_table.php
+diff --git a/resources/views/livewire/componentes/public/inmuebles-component.blade.php b/resources/views/livewire/componentes/public/inmuebles-component.blade.php
+index 9c3eed6..928c8dd 100644
+--- a/resources/views/livewire/componentes/public/inmuebles-component.blade.php
++++ b/resources/views/livewire/componentes/public/inmuebles-component.blade.php
+@@ -74,7 +74,6 @@ class="btn-ghost btn-sm text-red-500" />
+     <x-modal wire:model="openmodalVer" title="Información del inmueble" personalWidth="{{ $personalWidth }}"
+         class="backdrop-blur">
+ 
+-
+         <div class="flex md:grid-cols-2 gap-4">
+             <div
+                 class="w-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden flex flex-col md:flex-row">
+@@ -84,9 +83,10 @@ class="w-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden fle
+ 
+                     <div class="carousel-inner relative overflow-hidden w-full">
+                         <section>
+-                            {{$inmueble}}
+-                            @if ($inmueble?->galeria)
+-                            <img src="{{ asset('storage/'. $inmueble->galeria) }}" alt="Stored Image" class="max-w-xs">
++                           {{--  {{$inmueble}} --}}
++                            @if ($inmueble?->galerias)
++                           
++                            <img src="{{ asset('storage/'. substr($inmueble?->galerias[0]['rutafoto'],7)) }}" alt="Stored Image" class="w-full">
+                                
+                             @endif
+                         </section>
+@@ -124,10 +124,10 @@ class="w-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden fle
+                     {{ $item }}
+                 @endforeach
+                 <!-- Descripción -->
+-                <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
++                <h3 class="text-2xl font-semibold mb-2 text-gray-800 dark:text-white">
+                     {{ $inmueble?->descripcion }}</h3>
+                 <!-- Dirección -->
+-                <p class="text-gray-600 dark:text-gray-300 mb-2 flex items-center">
++                <p class="text-xl text-gray-600 dark:text-gray-300 mb-2 flex items-center">
+                     <i class="fas fa-map-pin mr-2 text-gray-500 dark:text-gray-400"></i>
+                     {{ $inmueble?->direccion }}
+                 </p>
+@@ -142,7 +142,7 @@ class="w-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden fle
+                     <span class="text-gray-600 dark:text-gray-300">3 habitaciones</span>
+                 </div>
+                 <!-- Baños -->
+-                <div class="flex items-center mb-4">
++                <div class="flex items-center mb-2">
+                     <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1"
+                         xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                         stroke="currentColor">
+@@ -151,17 +151,23 @@ class="w-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden fle
+                     </svg>
+                     <span class="text-gray-600 dark:text-gray-300">2 Baños</span>
+                 </div>
+-                <!-- Likes -->
+-                <div class="flex items-center mb-4">
+-                    <i class="fas fa-heart mr-2 text-red-500 dark:text-red-400"></i>
+-                    <span class="text-gray-600 dark:text-gray-300"> {{ $inmueble?->likes }}</span>
+-                </div>
++              
+                 <!-- Precio -->
+-                <div class="flex items-center mb-4">
++                <div class="flex items-center ">
++
++                    <span class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
++                        <p class="text-gray-600 dark:text-gray-300 flex items-center">
++                            Precio: {{ $inmueble?->canon }}
++                        </p>
++                    </span>
++                   
++                </div>
++                <!-- Administración -->
++                <div class="flex items-center mb-2">
+ 
+-                    <span class="text-2xl font-bold text-gray-800 dark:text-white">
+-                        <p class="text-gray-600 dark:text-gray-300 mb-2 flex items-center">
+-                            $850,000
++                    <span class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
++                        <p class="text-gray-600 dark:text-gray-300 flex items-center">
++                            Administración: {{ $inmueble?->administracion }}
+                         </p>
+                     </span>
+                 </div>
+diff --git a/resources/views/livewire/componentes/publica/ciudades.blade.php b/resources/views/livewire/componentes/publica/ciudades.blade.php
+index 3b6d6ea..cd3bf24 100644
+--- a/resources/views/livewire/componentes/publica/ciudades.blade.php
++++ b/resources/views/livewire/componentes/publica/ciudades.blade.php
+@@ -24,6 +24,7 @@
+         </div>
+     </header>
+ 
++
+     @if ($ciudad != 0)
+ 
+ 
+@@ -41,10 +42,8 @@
+                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
+ 
+                 @foreach ($listahabitaciones as $item)
+-
+                     @foreach ($item['habitaciones'] as $habitacion)
+-
+-                   {{--  @dd($habitacion) --}}
++                        {{--  @dd($habitacion) --}}
+                         <a href="{{ route('habitacion', $habitacion['hashed_id']) }}"
+                             class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105"
+                             style="border-radius: 0 0 90px 0">
+@@ -77,7 +76,7 @@ class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl
+             </div>
+         </section>
+     @endif
+-    
++
+     @if ($ciudad == 0)
+         <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
+             <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mb-4 font-bold animate-fadeInDown">
+@@ -92,31 +91,26 @@ class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl
+             <div
+                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
+ 
+-                @foreach ($inmueblesPorCiudades as $inmuebleCiudad)
++                @foreach ($habitacionesPorCiudad as $Habitacion)
++                    {{--  @dd($Habitacion) --}}
+                     @php
++                        $galeria = $Habitacion['galerias'];
++                        foreach ($galeria as $key => $imagen) {
++                            $imagen = explode(',', $imagen);
++                            $imagen = substr($imagen[0], 7);
++                        }
+ 
+-                        $imagen = $inmuebleCiudad->galeria;
+-                        $imagen = explode(',', $imagen);
+-                        $imagen = substr($imagen[0], 9, -1);
+-                        $nombre = substr($inmuebleCiudad->descripcion, 0, 15);
+                     @endphp
+-                    <a href="{{ route('habitacion', $inmuebleCiudad->encoded_id) }}"
+-                        class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105"
++                   <a  wire:click="cuidadId('{{ $Habitacion['hashed_id'] }}')"
++                        class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105 cursor-pointer"
+                         style="border-radius: 90px 0 90px 0">
+-                        <img src=" {{ asset('storage/' . $imagen) }}" class="min-h-80 rounded-md object-cover" />
+-                        <div class="flex top-0 flex-row absolute items-end right-2" style="width: 80%">
+-
+-                            {{--  <h3 class="text-white text-xl md:text-2xl font-bold  top-2 right-2">
+-                                {{ $inmuebleCiudad->descripcion }}
+-                            </h3> 
+-                            <x-icon class="size-2 md:size-6 -mt-1  ml-3 gap-4" name="o-heart"
+-                                style="color: red; fill:red;" /> --}}
+-                        </div>
+-
+-                        <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
+-                            <strong class="text-white"> {{ $inmuebleCiudad->ciudad->nombre }} </strong>
++                        <img src=" {{ asset('storage/'.$imagen  ) }}" class="min-h-80 rounded-md object-cover  " />
++                       <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
++                            <strong class="text-white"> {{  $Habitacion['ciudad_nombre'] }} </strong>
+                         </span>
+-                    </a>
++                    </a>  
++                  
++                  
+                 @endforeach
+             </div>
+         </section>
+diff --git a/resources/views/livewire/componentes/publica/habitacion-component.blade.php b/resources/views/livewire/componentes/publica/habitacion-component.blade.php
+index f787d34..412cfb2 100644
+--- a/resources/views/livewire/componentes/publica/habitacion-component.blade.php
++++ b/resources/views/livewire/componentes/publica/habitacion-component.blade.php
+@@ -1,6 +1,6 @@
+ <div>
+     @php
+-        $galeria = $habitacion->galeria->pluck('rutafoto');
++        $galeria = $habitacion->galerias->pluck('rutafoto');
+         $imagen = substr($galeria[0], 7);
+     @endphp
+     <header class="relative w-full overflow-hidden flex justify-center my-[72px]">
+diff --git a/resources/views/livewire/modals/inmuebles-modal-component.blade.php b/resources/views/livewire/modals/inmuebles-modal-component.blade.php
+index 0bab2ea..b8fd3c0 100644
+--- a/resources/views/livewire/modals/inmuebles-modal-component.blade.php
++++ b/resources/views/livewire/modals/inmuebles-modal-component.blade.php
+@@ -46,48 +46,71 @@ class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4
+                     @endif
+ 
+                     @if ($step == 2)
+-                        <x-form wire:submit.prevent="fotos">
++                        @if ($modelItem)
+                             <div class="grid grid-cols-1 gap-6 mb-6">
+-                                <div>
+-                                    <input type="file" wire:model="imagen" accept="image/*">
+-                                    @error('imagen')
+-                                        <span class="error">{{ $message }}</span>
+-                                    @enderror
++                                <h2 class="text-2xl font-semibold mb-6">Fotos cargadas</h2>
++                                <div class="custom-grid">
++                                  
++                                    <img src="{{ asset('storage/'. substr($modelItem->galerias[0]['rutafoto'],7)) }}" alt="Stored Image" class="w-full">
++                                   
+                                 </div>
++                            </div>
++                            <x-slot:actions>
++                                    <x-button
++                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
++                                        label="Cancelar" @click="$wire.cancel" />
++                                    <x-button
++                                        class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
++                                        label="Anterior" wire:click="prev" />
++                                    <x-button
++                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
++                                        label="Siguiente" wire:click="next" />
++                                </x-slot:actions>
++                        @else
++                            <x-form wire:submit.prevent="fotos">
++                                <div class="grid grid-cols-1 gap-6 mb-6">
++                                    <div>
++                                        <input type="file" wire:model="imagen" accept="image/*">
++                                        @error('imagen')
++                                            <span class="error">{{ $message }}</span>
++                                        @enderror
++                                    </div>
+ 
+-                                <div class="mt-4">
+-                                    @if ($imagen)
+-                                        <h3>Vista previa:</h3>
+-                                        <img src="{{ $imagen->temporaryUrl() }}" alt="Image Preview" class="max-w-xs">
+-                                        <button type="button" wire:click="removeImage"
+-                                            class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
+-                                            Eliminar imagen
+-                                        </button>
+-                                    @elseif ($imagenGuardada)
+-                                        {{ $imagenGuardada }}
+-                                        <h3>Imagen actual:</h3>
+-                                        <img src="{{ Storage::url($imagenGuardada) }}" alt="Stored Image"
+-                                            class="max-w-xs">
+-                                        <button type="button" wire:click="removeStoredImage"
+-                                            class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
+-                                            Eliminar imagen guardada
+-                                        </button>
+-                                    @endif
++                                    <div class="mt-4">
++                                        @if ($imagen)
++                                            <h3>Vista previa:</h3>
++                                            <img src="{{ $imagen->temporaryUrl() }}" alt="Image Preview"
++                                                class="max-w-xs">
++                                            <button type="button" wire:click="removeImage"
++                                                class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
++                                                Eliminar imagen
++                                            </button>
++                                        @elseif ($imagenGuardada)
++                                            {{ $imagenGuardada }}
++                                            <h3>Imagen actual:</h3>
++                                            <img src="{{ Storage::url($imagenGuardada) }}" alt="Stored Image"
++                                                class="max-w-xs">
++                                            <button type="button" wire:click="removeStoredImage"
++                                                class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
++                                                Eliminar imagen guardada
++                                            </button>
++                                        @endif
++                                    </div>
+                                 </div>
+-                            </div>
+ 
+-                            <x-slot:actions>
+-                                <x-button
+-                                    class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+-                                    label="Cancelar" @click="$wire.cancel" />
+-                                <x-button
+-                                    class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+-                                    label="Anterior" wire:click="prev" />
+-                                <x-button
+-                                    class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+-                                    label="Siguiente" type="submit" />
+-                            </x-slot:actions>
+-                        </x-form>
++                                <x-slot:actions>
++                                    <x-button
++                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
++                                        label="Cancelar" @click="$wire.cancel" />
++                                    <x-button
++                                        class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
++                                        label="Anterior" wire:click="prev" />
++                                    <x-button
++                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
++                                        label="Siguiente" type="submit" />
++                                </x-slot:actions>
++                            </x-form>
++                        @endif
+                     @endif
+                     @if ($step == 3)
+ 
+@@ -107,10 +130,10 @@ class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4
+                                             $item = str_replace('public/', '', $item);
+                                         @endphp
+                                         <div class="flex items-center justify-between">
+-                                            <a href="{{ asset('storage/' . $item) }}" target="blank">Documento
++                                            <a href="{{ asset('storage/' . $item) }}" target="blank">Ver documento
+                                                 {{ $key + 1 }}</a>
+-                                            <x-file wire:model="form.documentosModificados"
+-                                                label="Documento {{ $key + 1 }}" accept="application/pdf" />
++                                           {{--  <x-file wire:model="form.documentosModificados"
++                                                label="Remplazar {{ $key + 1 }}" accept="application/pdf" /> --}}
+                                         </div>
+                                     @endforeach
+                                 </div>
+@@ -128,7 +151,7 @@ class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4
+                                 </x-slot:actions>
+                             </x-form>
+                         @else
+-                            <h2 class="text-2xl font-semibold ">Documentación del inmueble </h2>
++                            <h2 class="text-2xl font-semibold mb-6">Documentación del inmueble </h2>
+                             <x-form wire:submit="save">
+                                 <div class="grid grid-cols-1 gap-2 ">
+                                     <x-file wire:model="form.documentos" label="Documento 1" accept="application/pdf" />
+diff --git a/routes/web.php b/routes/web.php
+index 9833509..f3cf3ae 100644
+--- a/routes/web.php
++++ b/routes/web.php
+@@ -63,7 +63,7 @@
+ Route::get('servicio/{id}', ServicioComponent::class)->name('servicio');
+ Route::get('habitacion/{id}', HabitacionComponent::class)->name('habitacion');
+ Route::get('ciudades',CiudadesComponent::class)->name('ciudades');
+-Route::get('ciudades/{ciudad}',CiudadesComponent::class)->name('habitaciones-por-ciudad');
++Route::get('ciudades/{ciudad}',CiudadesComponent::class )->name('habitaciones-por-ciudad');
+ Route::get('habitaciones',HabitacionesComponent::class)->name('habitaciones');
+ 
+ Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
+-- 
+2.43.0.windows.1
+

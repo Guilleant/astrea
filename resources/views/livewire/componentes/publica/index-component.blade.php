@@ -1,5 +1,5 @@
 <div>
-    <header class="relative max-h-[480px] w-full overflow-hidden mb-10 md:mb-20">
+    <header class="relative max-h-[480px] w-full overflow-hidden my-[72px]">
         <div class="w-full bg-white">
             <video src="{{ asset('videos/header-index.mov') }}" autoplay loop muted playsinline defaultmuted
                 class="w-full overflow-hidden rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"></video>
@@ -61,29 +61,14 @@
     </section>
 
     <section
-        class="flex flex-col items-center bg-top mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[420px]"
+        class="flex flex-col items-center mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[700px]"
         style="background-image: url('{{ asset('img/servicio/header-servicio.avif') }}');">
         <h2
-            class="text-4xl md:text-8xl text-white mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 lg:-mb-4 font-bold animate-fadeInScale">
+            class="text-4xl md:text-8xl text-white mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInScale">
             Contrata con Bluely
         </h2>
 
-        {{-- <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
-        @foreach ($servicios as $servicio)
-            <a href="{{ route('servicio', ['id' => $servicio['id']]) }}"
-                class="relative w-[90%] max-w-72 overflow-hidden rounded-tr-[60px] md:rounded-tr-[90px] lg:rounded-tr-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
-                <img src="{{ $servicio['imagen'] }}" class="min-h-72 rounded-md object-cover" />
-
-                <div class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                    <h3 class="text-white text-xl md:text-2xl font-bold">{{ $servicio['nombre'] }}</h3>
-                    <p class="text-white/90 text-xs md:text-sm">{{ $servicio['descripcion'] }}</p>
-                </div>
-            </a>
-        @endforeach
-        </div> --}}
-
         <div class="flex flex-col items-center w-full">
-            {{-- <a href="{{ route('servicio', ['id' => 1]) }}" --}}
             <a href="{{ route('inmuebles') }}"
                 class="bg-[#1ec1b1] w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
                 <h4 class="text-white text-xl md:text-3xl">¿Tienes una casa grande que quieras arrendar?</h4>
@@ -170,13 +155,12 @@
         </div>
     </section>
 
-
     <section class="relative flex flex-col items-center px-3 pb-16 md:px-20 lg:px-32 mb-28 lg:mb-32 h-screen">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
             style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
 
             <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
-                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:-mb-4 md:text-8xl font-bold text-[#1ec1b1]">
+                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
                     Comunidad
                 </h2>
                 <div
@@ -219,18 +203,19 @@
         </p>
 
         <!--Grid de espacios-->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
+        <div
+            class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
             @foreach ($habitaciones as $habitacion)
                 <a href="{{ route('habitacion', ['id' => $habitacion['id']]) }}"
-                    class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105"
-                    style="border-radius: 90px 0 90px 0">
-                    <img src="{{ $habitacion['imagen'] }}" class="min-h-80 rounded-md object-cover" />
+                    class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[60px] md:rounded-tl-[90px] lg:rounded-tl-[120px] rounded-br-[60px] md:rounded-br-[90px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
+                    <img src="{{ 'storage/' . $habitacion->galeria[0]->rutafoto }}"
+                        class="min-h-80 rounded-md object-cover" />
 
                     <h3 class="text-white text-xl md:text-2xl font-bold absolute top-2 right-2">
                         {{ $habitacion['likes'] }}<x-icon class="size-2 md:size-6 -mt-1" name="o-heart" /></h3>
 
-                    <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                        <strong class="text-white">Habitación en {{ $habitacion['ciudad'] }}</strong>
+                    <span class="absolute bottom-0 py-4 px-6 bg-black bg-opacity-60 w-full">
+                        <strong class="text-white">{{ $habitacion->descripcion }}</strong>
                     </span>
                 </a>
             @endforeach
@@ -282,15 +267,11 @@
             @foreach ($resenas as $resena)
                 <div
                     class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
-                    <header class="flex items-start self-start gap-x-8 mb-2">
-                        <img src="{{ $resena['autor']['avatar'] }}" class="w-12 h-12 rounded-full object-cover" />
-                        <h3 class="text-white font-bold text-xl md:text-2xl">{{ $resena['autor']['nombre'] }}</h3>
-                    </header>
-                    <p class="text-white text-sm md:text-base font-normal">{{ $resena['descripcion'] }}</p>
+                    <p class="text-white text-sm md:text-base font-normal mt-6 mb-2">{{ $resena['descripcion'] }}</p>
 
                     <div class="flex items-center justify-between mt-auto w-full">
                         <span class="self-start text-white/90">{{ $resena['estrellas'] }} ⭐</span>
-                        <span class="self-end text-white/90">{{ $resena['fecha'] }}</span>
+                        <span class="self-end text-white/90">{{ substr($resena['created_at'], 0, -8) }}</span>
                     </div>
                 </div>
             @endforeach
