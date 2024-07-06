@@ -1,6 +1,6 @@
 <div>
     <!-- HEADER -->
-    <x-header title="Categorias" separator progress-indicator>
+    <x-header title="Categorias de inmuebles" separator progress-indicator>
         <x-slot:middle class="!justify-end">
             <div class="flex flex-col gap-4 sm:flex-row justify-end">
                 <div>
@@ -21,13 +21,14 @@
 
     <!-- TABLE  -->
     <x-card>
-        <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()" />
+        <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()"
+            wire:loading.attr="disabled" />
 
         <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
             @scope('actions', $item)
                 <div class="flex justify-items-end">
-                    <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})" spinner
-                        class="btn-ghost btn-sm text-green-500" />
+                    <x-button icon="o-pencil-square" @click="$wire.openModalCreate({{ $item['id'] }})"
+                        class="btn-ghost btn-sm text-green-500" wire:loading.attr="disabled" />
 
                     <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})" spinner
                         class="btn-ghost btn-sm text-red-500" />

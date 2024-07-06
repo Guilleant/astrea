@@ -16,7 +16,7 @@ return new class extends Migration
             $table->dateTime('fechaInicio');
             $table->dateTime('fechaFin');
             $table->foreignId('plan_id')->constrained('plans');
-            $table->foreignId('habitacion_id')->constrained('habitacions');
+            $table->double('valorPagado');
             $table->timestamps();
             $table->softDeletes();
         });

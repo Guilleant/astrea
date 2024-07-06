@@ -34,8 +34,8 @@ class CreateNewUser implements CreatesNewUsers
                     Rule::unique(User::class),
                 ],
                 'password' => $this->passwordRules(),
-                'space' => ['required', Rule::in(['interno', 'externo'])],
-                'type' => ['required', Rule::in(['interno', 'Arrendatario', 'Propietario', 'Pautar'])],
+                'space' => ['required', Rule::in(['Interno', 'Externo'])],
+                'type' => ['required', Rule::in(['Externo', 'Interno', 'Arrendatario', 'Propietario', 'Pautar'])],
             ])->validate();
 
             $user =  User::create([
@@ -45,7 +45,7 @@ class CreateNewUser implements CreatesNewUsers
                 'type' => $input['space'],
             ]);
 
-            if ($input['space'] == 'externo') {
+            if ($input['space'] == 'Externo') {
                 //Crear al arrendatario/Arrendador
                 Propietarioarrendatario::create([
                     'tipoidentificacion_id' => null,
@@ -63,7 +63,6 @@ class CreateNewUser implements CreatesNewUsers
             return $user;
         } catch (Exception $e) {
             DB::rollback();
-            dd($e);
             return null;
         }
     }

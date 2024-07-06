@@ -44,23 +44,18 @@ class [class] extends Component
     public $openmodaldelete = false;
     public $idDelete = null;
 
-    protected $listeners = ['resetComponent'];
+    protected $listeners = ['resetComponent', 'cancelModal'];
 
     //Para controlar el modal de creación y edición
     public $openmodalcreate = false;
     public $idEdit = null;
     public $idmodalcreate;
 
-    public function openModalCreate()
-    {
-        $this->openmodalcreate = true;
-        $this->idmodalcreate = rand();
-    }
-
-    public function edit($id)
+    public function openModalCreate($id = null)
     {
         $this->idEdit = $id;
-        $this->openModalCreate();
+        $this->openmodalcreate = true;
+        $this->idmodalcreate = uniqid();
     }
     //Fin Para controlar el modal de creación y edición
 
@@ -148,5 +143,10 @@ class [class] extends Component
     {
         $this->openmodalcreate = false;
         $this->render();
+    }
+
+    public function cancelModal()
+    {
+        $this->idEdit = null;
     }
 }

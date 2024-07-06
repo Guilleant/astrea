@@ -1,0 +1,23 @@
+<div>
+    <x-modal wire:model="openmodalcreate" title="Users" personalWidth="{{ $personalWidth }}" class="backdrop-blur">
+        <div class="m-4">
+            <x-form wire:submit="save">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <x-input label="Name" wire:model="form.name" />
+                    <x-input label="Email" wire:model="form.email" />
+                    <x-input label="Password" wire:model="form.password" />
+                    <x-input label="Confirmar Password" wire:model="form.password_confirmation" />
+                    <x-select label="Entorno" icon="o-user" :options="$entornos" wire:model.live="form.space" />
+                    @if ($form->space === 'Externo')
+                        <x-select label="Tipo" icon="o-user" :options="$tipos" wire:model="form.type" />
+                    @endif
+                </div>
+
+                <x-slot:actions>
+                    <x-button label="Cancelar" @click="$wire.cancel" spinner="save, cancel" />
+                    <x-button label="Guardar" class="btn-primary" type="submit" spinner="save, form.space" />
+                </x-slot:actions>
+            </x-form>
+        </div>
+    </x-modal>
+</div>

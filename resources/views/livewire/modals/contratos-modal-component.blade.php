@@ -6,7 +6,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                     <x-input label="Nombre del contrato" wire:model="form.nombrecontrato" inline />
-                    <x-input label="Descripcion" wire:model="form.descripcion" inline />
+                    <x-input label="Descripción" wire:model="form.descripcion" inline />
 
                 </div>
                 <div>
@@ -16,15 +16,15 @@
 
                         @php
                             $config = [
-                                'plugins' => 'autoresize', 'entity_encoding' => 'raw',
+                                'plugins' => 'autoresize',
+                                'entity_encoding' => 'raw',
                                 'statusbar' => true,
                                 'toolbar' =>
                                     'undo redo | quickimage quicktable | styles | bold italic | alignleft aligncenter alignright alignjustify ',
                             ];
-                            
+
                         @endphp
-                        <x-editor wire:model="form.cuerpocontrato" :config="$config" label="Cuerpo del contrato"
-                           />
+                        <x-editor wire:model="form.cuerpocontrato" :config="$config" label="Cuerpo del contrato" />
 
                         <div id="partes-container" class="mx-6">
                             <div id="partes mx-8">
@@ -54,7 +54,8 @@
                                             value="Arrendatario" onchange="insert('Arrendatario')">
                                         Arrendatario</li>
                                     <li> <input type="checkbox" wire:model="form.detalles" id="Documento arrendatario"
-                                            value="Documento arrendatario" onchange="insert('Documento arrendatario')"> Documento
+                                            value="Documento arrendatario" onchange="insert('Documento arrendatario')">
+                                        Documento
                                         arrendatario</li>
                                     <li> <input type="checkbox" wire:model="form.detalles" id="Duración"
                                             value="Duración" onchange="insert('Duración')"> Duración
@@ -68,8 +69,9 @@
                                         Fecha de vencimiento</li>
 
 
-                                    <li> <input type="checkbox" wire:model="form.detalles" id="Valor del contrato" value="Valor del contrato"
-                                            onchange="insert('Valor del contrato')"> Valor del
+                                    <li> <input type="checkbox" wire:model="form.detalles" id="Valor del contrato"
+                                            value="Valor del contrato" onchange="insert('Valor del contrato')"> Valor
+                                        del
                                         contrato</li>
                                     <li> <input type="checkbox" wire:model="form.detalles" id="Valor de administración"
                                             value="Valor de administración"
@@ -111,7 +113,7 @@
             }
 
             .tox-tinymce {
-                height: 490px !important; 
+                height: 490px !important;
                 width: 900px;
                 overflow-y: scroll;
             }

@@ -26,7 +26,8 @@
 
 
         <x-card>
-            <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()" />
+            <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()"
+                spinner="openModalCreate()" />
 
             <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
                 @scope('cell_estado', $inmueble)

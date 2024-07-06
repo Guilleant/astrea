@@ -11,7 +11,6 @@ class CaracteristicaForm extends Form
 {
     #[Validate('required', as: 'nombre de la caracteristica',  message: 'El :attribute es obligatorio')]
     public $nombre;
-    #[Validate('required', as: 'nombre de la caracteristica',  message: 'El :attribute es obligatorio')]
     public $descripcion;
 
     public $editId = null;

@@ -15,18 +15,22 @@ class GrupoModalComponent extends Component
     use Toast;
 
     public $openmodalcreate = false;
-    public $personalWidth = Globals::W_LG;
+    public $personalWidth = Globals::W_3XL;
 
     public GrupoForm $form;
     public ?Grupo $modelItem = null;
     public $tipos_grupo = [
         [
-            'id' => 1,
+            'id' => 'Arrendatario',
             'name' => 'Arrendatario',
         ],
         [
-            'id' => 2,
+            'id' => 'Propietario',
             'name' => 'Propietario'
+        ],
+        [
+            'id' => 'Pautar',
+            'name' => 'Pautar'
         ],
     ];
 

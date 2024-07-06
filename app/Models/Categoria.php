@@ -12,4 +12,19 @@ class Categoria extends Model
     use SoftDeletes;
 
     protected $fillable = ['nombre', 'descripcion', 'categoria_id'];
+
+    public function categoriapadre()
+    {
+        return $this->belongsTo(Categoria::class, 'categoria_id');
+    }
+
+    public function subcategorias()
+    {
+        return $this->hasMany(Categoria::class);
+    }
+
+    public function inmuebles()
+    {
+        return $this->hasMany(Inmueble::class);
+    }
 }

@@ -15,7 +15,7 @@ class CategoriaModalComponent extends Component
     use Toast;
 
     public $openmodalcreate = false;
-    public $personalWidth = Globals::W_MD;
+    public $personalWidth = Globals::W_XL;
 
     public CategoriaForm $form;
     public ?Categoria $modelItem = null;
@@ -36,7 +36,6 @@ class CategoriaModalComponent extends Component
     public function render()
     {
         $categorias = $this->categorias();
-
         return view('livewire.modals.categoria-modal-component', compact('categorias'));
     }
 
@@ -60,7 +59,6 @@ class CategoriaModalComponent extends Component
 
     public function save()
     {
-
         $resp = $this->form->save();
 
         if ($resp->getStatusCode() == 200) {

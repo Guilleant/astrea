@@ -21,7 +21,7 @@ class GrupoServices
         //
     }
 
-     public static function upsert($data)
+    public static function upsert($data)
     {
         DB::beginTransaction();
         try {
@@ -66,7 +66,6 @@ class GrupoServices
             DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
-
     }
 
     public static function paginate($search, $sortBy, $numItems = 5)
@@ -76,5 +75,4 @@ class GrupoServices
             ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }
-
 }

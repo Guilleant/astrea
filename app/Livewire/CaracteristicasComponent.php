@@ -44,23 +44,18 @@ class CaracteristicasComponent extends Component
     public $openmodaldelete = false;
     public $idDelete = null;
 
-    protected $listeners = ['resetComponent'];
+    protected $listeners = ['resetComponent',  'cancelModal'];
 
     //Para controlar el modal de creación y edición
     public $openmodalcreate = false;
     public $idEdit = null;
     public $idmodalcreate;
 
-    public function openModalCreate()
-    {
-        $this->openmodalcreate = true;
-        $this->idmodalcreate = rand();
-    }
-
-    public function edit($id)
+    public function openModalCreate($id = null)
     {
         $this->idEdit = $id;
-        $this->openModalCreate();
+        $this->openmodalcreate = true;
+        $this->idmodalcreate = uniqid();
     }
     //Fin Para controlar el modal de creación y edición
 
@@ -113,7 +108,7 @@ class CaracteristicasComponent extends Component
     public function headers(): array
     {
         return [
-           ['key' => 'nombre', 'label' => 'Nombre', 'class' => 'w-64'],
+            ['key' => 'nombre', 'label' => 'Nombre', 'class' => 'w-64'],
             ['key' => 'descripcion', 'label' => 'Descripción', 'class' => 'w-20']
         ];
     }
@@ -146,5 +141,10 @@ class CaracteristicasComponent extends Component
     {
         $this->openmodalcreate = false;
         $this->render();
+    }
+
+    public function cancelModal()
+    {
+        $this->idEdit = null;
     }
 }
