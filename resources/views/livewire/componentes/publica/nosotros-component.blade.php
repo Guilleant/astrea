@@ -211,28 +211,34 @@
     </section>
 
     <section
-        class="flex flex-col items-center px-3 md:px-20 lg:px-32 pb-20 lg:pb-48 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+        class="flex flex-col items-center px-3 md:px-20 lg:px-32 pb-20 lg:pb-32 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
         <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
             ¿Qué dicen nuestros clientes?
         </h2>
 
-        <!--Grid de testimonios-->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-10 justify-items-center">
-            @foreach ($resenas as $resena)
-                <div
-                    class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
-                    <header class="flex items-start self-start gap-x-8 mb-2">
-                        <img src="{{ $resena['autor']['avatar'] }}" class="w-12 h-12 rounded-full object-cover" />
-                        <h3 class="text-white font-bold text-xl md:text-2xl">{{ $resena['autor']['nombre'] }}</h3>
-                    </header>
-                    <p class="text-white text-sm md:text-base font-normal">{{ $resena['descripcion'] }}</p>
+        @if ($resenas->count() > 0)
+            <!--Grid de testimonios-->
+            <div
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-10 justify-items-center">
+                @foreach ($resenas as $resena)
+                    <div
+                        class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
+                        <p class="text-white text-sm md:text-base font-normal mt-6 mb-2">{{ $resena['descripcion'] }}
+                        </p>
 
-                    <div class="flex items-center justify-between mt-auto w-full">
-                        <span class="self-start text-white/90">{{ $resena['estrellas'] }} ⭐</span>
-                        <span class="self-end text-white/90">{{ $resena['fecha'] }}</span>
+                        <div class="flex items-center justify-between mt-auto w-full">
+                            <span class="self-start text-white/90">{{ $resena['estrellas'] }} ⭐</span>
+                            <span class="self-end text-white/90">{{ substr($resena['created_at'], 0, -8) }}</span>
+                        </div>
                     </div>
-                </div>
-            @endforeach
-        </div>
+                @endforeach
+            </div>
+        @else
+            <article class="bg-[#1ec1b1] text-white rounded-xl px-8 py-10 mx-auto col-span-3">
+                <h3 class="text-xl md:text-2xl font-bold mb-1">No hay reseñas actualmente</h3>
+                <p class="text-base md:text-lg font-base text-opacity-80">Sigue explorando nuestro pagina, no te
+                    arrepentiras...</p>
+            </article>
+        @endif
     </section>
 </div>

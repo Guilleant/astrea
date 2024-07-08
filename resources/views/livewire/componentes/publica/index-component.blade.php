@@ -81,7 +81,8 @@
                 class="bg-white w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
                 <h4 class="text-[#1ec1b1] text-xl md:text-3xl text-left">¿Eres dueño de una casa que quieres vender?
                 </h4>
-                <p class="text-[#1ec1b1]/80 text-xs md:text-lg">Lorem ipsum dolor sit amet consectetur adipisicing
+                <p class="text-[#1ec1b1]/80 text-xs md:text-lg text-left">Lorem ipsum dolor sit amet consectetur
+                    adipisicing
                     elit.
                     Delectus sint
                     ipsam
@@ -194,33 +195,36 @@
         </div>
     </section>
 
-    <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
-        <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-4 font-bold animate-fadeInDown">
-            Nuestros mejores espacios
-        </h2>
-        <p class="text-sm md:text-2xl text-[#1ec1b1]/70 font-base mb-8 animate-fadeInDown">
-            Descubre nuestros colivings mejor valorados por nuestros clientes, rankeados usando sistema de valoración
-        </p>
+    @if ($habitaciones->count() > 0)
+        <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
+            <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-4 font-bold animate-fadeInDown">
+                Nuestros mejores espacios
+            </h2>
+            <p class="text-sm md:text-2xl text-[#1ec1b1]/70 font-base mb-8 animate-fadeInDown">
+                Descubre nuestros colivings mejor valorados por nuestros clientes, rankeados usando sistema de
+                valoración
+            </p>
 
-        <!--Grid de espacios-->
-        <div
-            class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
-            @foreach ($habitaciones as $habitacion)
-                <a href="{{ route('habitacion', ['id' => $habitacion['id']]) }}"
-                    class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[60px] md:rounded-tl-[90px] lg:rounded-tl-[120px] rounded-br-[60px] md:rounded-br-[90px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
-                    <img src="{{ 'storage/' . $habitacion->galeria[0]->rutafoto }}"
-                        class="min-h-80 rounded-md object-cover" />
+            <!--Grid de espacios-->
+            <div
+                class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
+                @foreach ($habitaciones as $habitacion)
+                    <a href="{{ route('habitacion', ['id' => $habitacion['id']]) }}"
+                        class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[60px] md:rounded-tl-[90px] lg:rounded-tl-[120px] rounded-br-[60px] md:rounded-br-[90px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
+                        <img src="{{ 'storage/' . $habitacion->galeria[0]->rutafoto }}"
+                            class="min-h-80 rounded-md object-cover" />
 
-                    <h3 class="text-white text-xl md:text-2xl font-bold absolute top-2 right-2">
-                        {{ $habitacion['likes'] }}<x-icon class="size-2 md:size-6 -mt-1" name="o-heart" /></h3>
+                        <h3 class="text-white text-xl md:text-2xl font-bold absolute top-2 right-2">
+                            {{ $habitacion['likes'] }}<x-icon class="size-2 md:size-6 -mt-1" name="o-heart" /></h3>
 
-                    <span class="absolute bottom-0 py-4 px-6 bg-black bg-opacity-60 w-full">
-                        <strong class="text-white">{{ $habitacion->descripcion }}</strong>
-                    </span>
-                </a>
-            @endforeach
-        </div>
-    </section>
+                        <span class="absolute bottom-0 py-4 px-6 bg-black bg-opacity-60 w-full">
+                            <strong class="text-white">{{ $habitacion->descripcion }}</strong>
+                        </span>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
 
     <section
         class="flex flex-col items-center px-3 pb-16 md:px-20 lg:px-32 mb-32 lg:mb-32 bg-[#1ec1b1] rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
@@ -262,20 +266,30 @@
             ¿Qué dicen nuestros clientes?
         </h2>
 
-        <!--Grid de testimonios-->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-10 justify-items-center">
-            @foreach ($resenas as $resena)
-                <div
-                    class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
-                    <p class="text-white text-sm md:text-base font-normal mt-6 mb-2">{{ $resena['descripcion'] }}</p>
+        @if ($resenas->count() > 0)
+            <!--Grid de testimonios-->
+            <div
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-10 justify-items-center">
+                @foreach ($resenas as $resena)
+                    <div
+                        class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
+                        <p class="text-white text-sm md:text-base font-normal mt-6 mb-2">{{ $resena['descripcion'] }}
+                        </p>
 
-                    <div class="flex items-center justify-between mt-auto w-full">
-                        <span class="self-start text-white/90">{{ $resena['estrellas'] }} ⭐</span>
-                        <span class="self-end text-white/90">{{ substr($resena['created_at'], 0, -8) }}</span>
+                        <div class="flex items-center justify-between mt-auto w-full">
+                            <span class="self-start text-white/90">{{ $resena['estrellas'] }} ⭐</span>
+                            <span class="self-end text-white/90">{{ substr($resena['created_at'], 0, -8) }}</span>
+                        </div>
                     </div>
-                </div>
-            @endforeach
-        </div>
+                @endforeach
+            </div>
+        @else
+            <article class="bg-[#1ec1b1] text-white rounded-xl px-8 py-10 mx-auto col-span-3">
+                <h3 class="text-xl md:text-2xl font-bold mb-1">No hay reseñas actualmente</h3>
+                <p class="text-base md:text-lg font-base text-opacity-80">Sigue explorando nuestro pagina, no te
+                    arrepentiras...</p>
+            </article>
+        @endif
     </section>
 
     <section class="flex flex-col items-center bg-white">

@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use Carbon\Carbon;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -17,211 +16,66 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
     {
         try {
             Schema::disableForeignKeyConstraints();
+
+            DB::table('caracteristicas')->truncate();
+
+            $caracteristicas = array(
+                [
+                    "id" => 1,
+                    "nombre" => "Internet",
+                    "descripcion" => "Conexión a internet",
+                    "created_at" => Carbon::now(),
+                    "updated_at" => Carbon::now(),
+                    "deleted_at" => null
+                ],
+                [
+                    "id" => 2,
+                    "nombre" => "Baños",
+                    "descripcion" => "Cantidad de baños",
+                    "created_at" => Carbon::now(),
+                    "updated_at" => Carbon::now(),
+                    "deleted_at" => null
+                ],
+                [
+                    "id" => 3,
+                    "nombre" => "Habitaciones",
+                    "descripcion" => "Cantidad de habitaciones",
+                    "created_at" => Carbon::now(),
+                    "updated_at" => Carbon::now(),
+                    "deleted_at" => null
+                ],
+                [
+                    "id" => 4,
+                    "nombre" => "Tamaño",
+                    "descripcion" => "Tamaño de la habitación",
+                    "created_at" => Carbon::now(),
+                    "updated_at" => Carbon::now(),
+                    "deleted_at" => null
+                ],
+                [
+                    "id" => 5,
+                    "nombre" => "Aire acondicionado",
+                    "descripcion" => "Aire acondicionado",
+                    "created_at" => Carbon::now(),
+                    "updated_at" => Carbon::now(),
+                    "deleted_at" => null
+                ],
+                [
+                    "id" => 6,
+                    "nombre" => "Balcón",
+                    "descripcion" => "Balcón",
+                    "created_at" => Carbon::now(),
+                    "updated_at" => Carbon::now(),
+                    "deleted_at" => null
+                ]
+            );
+
+            DB::table('caracteristicas')->insert($caracteristicas);
+
+
             DB::table('caracteristicainmueblehabitacions')->truncate();
 
-            // $data = array(
-            //     [
-            //         'id' => 1,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 1,
-            //         'caracteristica_id' => 1,
-            //         'descripcion' => 'Fibra optica',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 2,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 1,
-            //         'caracteristica_id' => 2,
-            //         'descripcion' => '1',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 3,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 1,
-            //         'caracteristica_id' => 3,
-            //         'descripcion' => '2',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 4,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 1,
-            //         'caracteristica_id' => 4,
-            //         'descripcion' => '3x5 metros',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 5,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 1,
-            //         'caracteristica_id' => 5,
-            //         'descripcion' => 'Aire acondicionado',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 6,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 1,
-            //         'caracteristica_id' => 6,
-            //         'descripcion' => 'Balcón',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 7,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 2,
-            //         'caracteristica_id' => 1,
-            //         'descripcion' => 'Fibra optica',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 8,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 2,
-            //         'caracteristica_id' => 2,
-            //         'descripcion' => '1',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 9,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 2,
-            //         'caracteristica_id' => 3,
-            //         'descripcion' => '2',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 10,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 2,
-            //         'caracteristica_id' => 4,
-            //         'descripcion' => '3x5 metros',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 13,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 4,
-            //         'caracteristica_id' => 1,
-            //         'descripcion' => 'Fibra optica',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 14,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 4,
-            //         'caracteristica_id' => 2,
-            //         'descripcion' => '1',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 15,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 4,
-            //         'caracteristica_id' => 3,
-            //         'descripcion' => '2',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 16,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 4,
-            //         'caracteristica_id' => 4,
-            //         'descripcion' => '3x5 metros',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 17,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 4,
-            //         'caracteristica_id' => 5,
-            //         'descripcion' => 'Aire acondicionado',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 18,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 4,
-            //         'caracteristica_id' => 6,
-            //         'descripcion' => 'Balcón',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 19,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 5,
-            //         'caracteristica_id' => 1,
-            //         'descripcion' => 'Fibra optica',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 20,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 5,
-            //         'caracteristica_id' => 2,
-            //         'descripcion' => '1',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 21,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 5,
-            //         'caracteristica_id' => 3,
-            //         'descripcion' => '2',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            //     [
-            //         'id' => 22,
-            //         'inmueble_id' => 4,
-            //         'habitacion_id' => 5,
-            //         'caracteristica_id' => 4,
-            //         'descripcion' => '3x5 metros',
-            //         'created_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'updated_at' => Carbon::parse('2024-07-04 01:08:24'),
-            //         'deleted_at' => null,
-            //     ],
-            // );
-            $data = array(
+            $carasteristicasInmuebleHabitacion = array(
                 [
                     "id" => 1,
                     "inmueble_id" => 4,
@@ -925,8 +779,9 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
             );
 
-            DB::table('caracteristicainmueblehabitacions')->insert($data);
+            DB::table('caracteristicainmueblehabitacions')->insert($carasteristicasInmuebleHabitacion);
         } catch (\Throwable $th) {
+            DB::rollBack();
             dd($th);
         } finally {
             Schema::enableForeignKeyConstraints();
