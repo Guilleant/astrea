@@ -25,7 +25,7 @@ class NosotrosComponent extends Component
 
     public function mount()
     {
-        $this->resenas = $this->allResenas();
+        $this->resenas = $this->allResenas()->take(6);
     }
 
     #[Layout('components.layouts.publica')]

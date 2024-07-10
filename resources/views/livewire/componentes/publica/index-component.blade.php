@@ -36,10 +36,12 @@
     </header>
 
     <section class="flex flex-col items-center mb-20 lg:mb-48 mt-10 md:mt-32" id="ciudad-section">
-        <h2
-            class="text-xl md:text-4xl px-3 md:px-20 lg:px-32 text-[#1ec1b1] text-center mt-12 mb-4 font-bold animate-fadeInUp">
-            Conoce nuestras ubicaciones
-        </h2>
+        <header class="mt-12 mb-4 flex items-center gap-6 animate-fadeInUp">
+            <h2 class="text-xl md:text-4xl px-3 md:px-20 lg:px-32 text-[#1ec1b1] text-center font-bold">
+                Principales ubicaciones
+            </h2>
+            <a href="{{ route('ciudades') }}" class="bg-[#1ec1b1] text-white py-1 px-4 rounded-md">Ver todas</a>
+        </header>
         <p class="text-sm md:text-2xl px-3 md:px-20 lg:px-32 text-[#1ec1b1]/80 font-base mb-4 animate-fadeInOpacity">
             Descubre todos los espacios y experiencias unicas que te ofrece Bluely en todo el territorio colombiano
         </p>
@@ -197,9 +199,12 @@
 
     @if ($habitaciones->count() > 0)
         <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
-            <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-4 font-bold animate-fadeInDown">
-                Nuestros mejores espacios
-            </h2>
+            <header class="flex items-center mt-12 mb-4 gap-2 md:gap-6 md:gap-x-10 animate-fadeInDown">
+                <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center font-bold">
+                    Nuestros mejores espacios
+                </h2>
+                <a href="{{ route('ciudades') }}" class="bg-[#1ec1b1] text-white py-1 px-4 rounded-md">Ver todas</a>
+            </header>
             <p class="text-sm md:text-2xl text-[#1ec1b1]/70 font-base mb-8 animate-fadeInDown">
                 Descubre nuestros colivings mejor valorados por nuestros clientes, rankeados usando sistema de
                 valoración

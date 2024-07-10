@@ -29,6 +29,7 @@ class CreateGaleriasTable extends Migration
             $table->foreignId('actividad_id')->nullable()->constrained('actividads');
             $table->text('rutafoto')->nullable();
             $table->text('descripcion')->nullable();
+            $table->text('retribucion')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
