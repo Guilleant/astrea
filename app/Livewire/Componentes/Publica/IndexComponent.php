@@ -2,14 +2,20 @@
 
 namespace App\Livewire\Componentes\Publica;
 
+use App\Mail\ContactUsMail;
+use App\Models\Ciudad;
 use App\Models\Resena;
 use App\Services\HabitacionesServices;
 use App\Services\InmuebleServices;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
+use Mary\Traits\Toast;
 
 class IndexComponent extends Component
 {
+    use Toast;
+
     public $servicios = [
         [
             'id' => 1,
@@ -78,33 +84,108 @@ class IndexComponent extends Component
     // formulario de contacto
     public $form = [
         'nombre' => '',
-        'email' => '',
+        'correo' => '',
         'telefono' => '',
         'mensaje' => '',
     ];
 
     public function mount()
     {
+        $ciudadesPrincipales = [
+            [
+                'id' => 1,
+                'nombre' => 'Medellín',
+                'imagen' => 'img/ciudad/medellin.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Medellín, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
+            ],
+            [
+                'id' => 122,
+                'nombre' => 'Barraquilla',
+                'imagen' => 'img/ciudad/barranquilla.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Barranquilla, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
+            ],
+            [
+                'id' => 1011,
+                'nombre' => 'Calí',
+                'imagen' => 'img/ciudad/cali.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Calí, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
+            ],
+            [
+                'id' => 1081,
+                'nombre' => 'Cartagena',
+                'imagen' => 'img/ciudad/cartagena.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Cartagena, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
+            ],
+            [
+                'id' => 948,
+                'nombre' => 'Bogotá',
+                'imagen' => 'img/ciudad/bogota.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Bogotá, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
+            ],
+        ];
+
         $inmuebles = $this->allInmuebles();
         $habitaciones = $this->allHabitaciones();
 
-        $this->resenas = $this->allResenas();
+        $this->resenas = $this->allResenas()->take(6);
 
         $this->habitaciones = $habitaciones->sortByDesc('likes')->take(6);
 
-        $this->ciudades = $inmuebles->map(function ($inmueble) {
-            return [
-                'id' => $inmueble->ciudad->id,
-                'imagen' => $inmueble->ciudad->galeria[0]->rutafoto,
-                'nombre' => $inmueble->ciudad->nombre_municipio,
-                'descripcion' => 'Vive la experiencia de co-living en ' . $inmueble->ciudad->nombre_municipio . ', la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.',
-            ];
-        })->unique('id')->values(); // Asegura que las ciudades sean únicas por 'id'
+        if ($inmuebles->count() == 0) {
+            $this->ciudades = $ciudadesPrincipales;
+        } else {
+            $this->ciudades = $inmuebles->map(function ($inmueble) {
+                return [
+                    'id' => $inmueble->ciudad->id,
+                    'imagen' => $inmueble->ciudad->galeria->count() > 0 ? $inmueble->ciudad->galeria[0]->rutafoto : 'img/ciudad/default.avif',
+                    'nombre' => $inmueble->ciudad->nombre_municipio,
+                    'descripcion' => 'Vive la experiencia de co-living en ' . $inmueble->ciudad->nombre_municipio . ', la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.',
+                ];
+            })->unique('id')->values();
+        }
     }
 
     public function contactar()
     {
-        // enviar correo
+        $this->validate(
+            [
+                'form.nombre' => 'required|string',
+                'form.correo' => 'required|email',
+                'form.telefono' => 'required|string',
+                'form.mensaje' => 'required|string',
+            ],
+            [
+                'form.nombre.required' => 'El campo nombre es requerido',
+                'form.correo.required' => 'El campo email es requerido',
+                'form.correo.email' => 'El campo email debe ser un correo válido',
+                'form.telefono.required' => 'El campo teléfono es requerido',
+                'form.mensaje.required' => 'El campo mensaje es requerido',
+            ]
+        );
+        try {
+            Mail::to(env('MAIL_FROM_ADDRESS', 'jhobahego23@gmail.com'))
+                ->send(new ContactUsMail(
+                    $this->form['nombre'],
+                    $this->form['correo'],
+                    $this->form['telefono'],
+                    $this->form['mensaje']
+                ));
+
+            $this->reset('form');
+
+            $this->success(
+                'Mensaje enviado correctamente',
+                'Gracias por contactarnos, en breve nos pondremos en contacto contigo.',
+                css: 'text-white bg-[#1ec1b1] border border-[#1ec1b1]/50',
+            );
+        } catch (\Exception $e) {
+            dd($e);
+            $this->error(
+                'Error al enviar el mensaje',
+                'Por favor intenta de nuevo más tarde.',
+                css: 'text-white bg-[#f44336] border border-[#f44336]/50',
+            );
+        }
     }
 
     #[Layout('components.layouts.publica')]

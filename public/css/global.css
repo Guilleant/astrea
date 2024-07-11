@@ -117,3 +117,13 @@
     animation-timeline: view();
     animation-range: entry 20% cover 40%;
 }
+
+/* Galeria de imagenes en modal */
+.galeria img {
+    flex-grow: 1;
+    transition: .5s ease;
+}
+
+.galeria img:hover {
+    filter: contrast(120%);
+}

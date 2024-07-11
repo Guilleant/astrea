@@ -4,12 +4,17 @@ namespace App\Livewire\Componentes\Publica;
 
 use App\Models\Ciudad;
 use App\Models\Habitacion;
+use App\Models\Resena;
+use App\Services\HabitacionesServices;
+use App\Utils\Globals;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
 class CiudadComponent extends Component
 {
     public $modalHabitacion = false;
+    public $personalWidth = Globals::W_6XL;
+    public $habitacionSeleccionada = [];
 
     public $ciudad = [];
 
@@ -30,52 +35,7 @@ class CiudadComponent extends Component
         ]
     ];
 
-    public $resenas = [
-        [
-            'id' => 1,
-            'estrellas' => 5,
-            'fecha' => '2023-05-15',
-            'descripcion' => 'Excelente lugar, muy limpio y cómodo. Altamente recomendado. La ubicación es perfecta para quienes desean estar cerca del centro de la ciudad. El personal fue muy atento y servicial durante toda nuestra estancia.',
-            'autor' => [
-                'avatar' => 'https://ui-avatars.com/api/?name=Andrea+Lopez&background=0D8ABC&color=fff',
-                'nombre' => 'Andrea López Pumarejo',
-                'ciudad' => 'Cali',
-            ],
-        ],
-        [
-            'id' => 2,
-            'estrellas' => 4,
-            'fecha' => '2023-05-15',
-            'descripcion' => 'Muy buena experiencia. El personal es muy amable y servicial. Las habitaciones son cómodas y limpias. La ubicación es excelente, cerca de restaurantes y tiendas. Lo recomiendo.',
-            'autor' => [
-                'avatar' => 'https://ui-avatars.com/api/?name=Camilo+Gómez&background=0D8ABC&color=fff',
-                'nombre' => 'Camilo Gómez García',
-                'ciudad' => 'Medellín',
-            ],
-        ],
-        [
-            'id' => 3,
-            'estrellas' => 3.8,
-            'fecha' => '2023-05-15',
-            'descripcion' => 'Bastante bien. El personal es amable y servicial. Las habitaciones son cómodas y limpias. La ubicación es excelente, cerca de restaurantes y tiendas. pero el desayuno podría mejorar.',
-            'autor' => [
-                'avatar' => 'https://ui-avatars.com/api/?name=Maria+Luisa&background=0D8ABC&color=fff',
-                'nombre' => 'María Luisa González',
-                'ciudad' => 'Bogotá',
-            ],
-        ],
-        [
-            'id' => 4,
-            'estrellas' => 4,
-            'fecha' => '2023-05-15',
-            'descripcion' => 'Muy buena experiencia. El personal es muy amable y servicial. Las habitaciones son cómodas y limpias. La ubicación es excelente, cerca de restaurantes y tiendas. Lo recomiendo.',
-            'autor' => [
-                'avatar' => 'https://ui-avatars.com/api/?name=Juan+Carlos&background=0D8ABC&color=fff',
-                'nombre' => 'Juan Carlos Pérez',
-                'ciudad' => 'Barranquilla',
-            ],
-        ],
-    ];
+    public $resenas = [];
 
     public $form = [
         'nombre' => '',
@@ -87,18 +47,68 @@ class CiudadComponent extends Component
     public function mount($id)
     {
         $ciudadSeleccionada = $this->allCities()->where('id', $id)->first();
+
+        $ciudadesPrincipales = [
+            [
+                'id' => 1,
+                'nombre' => 'Medellín',
+                'imagen' => 'img/ciudad/medellin.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Medellín, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
+            ],
+            [
+                'id' => 122,
+                'nombre' => 'Barranquilla',
+                'imagen' => 'img/ciudad/barranquilla.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Barranquilla, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
+            ],
+            [
+                'id' => 1011,
+                'nombre' => 'Cali',
+                'imagen' => 'img/ciudad/cali.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Cali, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
+            ],
+            [
+                'id' => 1081,
+                'nombre' => 'Cartagena',
+                'imagen' => 'img/ciudad/cartagena.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Cartagena, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
+            ],
+            [
+                'id' => 948,
+                'nombre' => 'Bogotá',
+                'imagen' => 'img/ciudad/bogota.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Bogotá, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
+            ],
+        ];
+
+        // Si la ciudad no está en la base de datos, buscar en las ciudades principales
+        if (!$ciudadSeleccionada) {
+            $ciudadSeleccionada = collect($ciudadesPrincipales)->firstWhere('id', $id);
+
+            // Si no se encuentra ni en la base de datos ni en las ciudades principales, redirigir
+            if (!$ciudadSeleccionada) {
+                return redirect()->route('inicio');
+            }
+
+            // Convertir el array a un objeto para usar notación de flecha
+            $ciudadSeleccionada = (object) $ciudadSeleccionada;
+        }
+
         $habitaciones = Habitacion::whereHas('inmueble', function ($query) use ($ciudadSeleccionada) {
             $query->where('ciudad_id', $ciudadSeleccionada->id);
         })->get();
+
         $this->ciudad = [
             'id' => $ciudadSeleccionada->id,
-            'ruta_imagen' => $ciudadSeleccionada->galeria[0]->rutafoto,
-            'nombre' => $ciudadSeleccionada->nombre_municipio,
-            'descripcion' => 'Disfruta de ' . $this->parseName($ciudadSeleccionada->nombre_municipio) . ' una ciudad con muy linda gente y sitios espectaculares',
+            'ruta_imagen' => isset($ciudadSeleccionada->galeria) && $ciudadSeleccionada->galeria->count() > 0 ? $ciudadSeleccionada->galeria[0]->rutafoto : 'img/ciudad/default.avif',
+            'nombre' => isset($ciudadSeleccionada->nombre) ? $ciudadSeleccionada->nombre : $ciudadSeleccionada->nombre_municipio,
+            'descripcion' => 'Disfruta de ' . $this->parseName($ciudadSeleccionada->nombre) . ' una ciudad con muy linda gente y sitios espectaculares',
             'habitaciones' => $habitaciones,
         ];
-        // dd($this->ciudad);
+
+        $this->resenas = Resena::all()->take(6);
     }
+
 
     public function parseName($name)
     {
@@ -106,7 +116,8 @@ class CiudadComponent extends Component
             'medellÍn' => 'medellin',
             'bogotÁ d.c' => 'bogota',
             'barranquilla' => 'barranquilla',
-            'calÍ' => 'cali'
+            'calÍ' => 'cali',
+            'cartagena' => 'cartagena',
         ];
 
         $lowerName = strtolower($name);
@@ -124,15 +135,16 @@ class CiudadComponent extends Component
         return Ciudad::all();
     }
 
-    // public function arrendar($id)
-    // {
-    //     $habitacion = Habitacion::find($id);
-    //     if ($habitacion) {
-    //         $this->modalHabitacion = true;
-    //     } else {
-    //         $this->modalHabitacion = false;
-    //     }
-    // }
+    public function abrirModalHabitacion($id)
+    {
+        $habitacion = HabitacionesServices::getById($id);
+        if ($habitacion) {
+            $this->habitacionSeleccionada = $habitacion;
+            $this->modalHabitacion = true;
+        } else {
+            $this->modalHabitacion = false;
+        }
+    }
 
     public function contactar()
     {

@@ -49,7 +49,7 @@
                         @foreach ($ciudad['galerias'] as $imagen)
                             @php
                                 $imagen = explode(',', $imagen);
-                                $imagen = substr($imagen[0], 7);
+                                $imagen = str_replace('public/', '', $imagen[0]);
                             @endphp
                         @endforeach
                         <img src="{{ asset('storage/' . $imagen) }}" class="min-h-80 rounded-md object-cover" />

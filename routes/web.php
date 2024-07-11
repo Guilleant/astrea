@@ -40,7 +40,7 @@ Route::get('login', function () {
 // Route::post('/custom-login', [LoginController::class, 'authenticated'])->middleware('auth');
 
 Route::get('contratos', ContratosComponent::class)->name('contratos');
-Route::get('inmuebles', InmueblesComponent::class)->name('inmuebles');
+
 Route::get('pdf/{id}', [pdfController::class, 'contrato'])->name('pdf');
 
 Route::get('register/{space?}/{type?}', function (?string $space = 'interno', ?string $type = 'interno') {
@@ -104,5 +104,9 @@ Route::group(['middleware' => ['auth', 'role:Administrador|Arrendatario']], func
     Route::get('pautas/{planId}', PautasComponent::class)->name('pautas');
 });
   
+Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {
+    Route::get('inmuebles', InmueblesComponent::class)->name('inmuebles');
+});
+
 // Asegúrate de que esta línea esté al final para evitar conflictos
 // require __DIR__ . '/auth.php';
