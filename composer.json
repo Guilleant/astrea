@@ -16,7 +16,7 @@
         "laravel/tinker": "^2.8",
         "livewire/livewire": "^3.4",
         "livewire/volt": "^1.6",
-        "robsontenorio/mary": "dev-guilleant-dev",
+        "robsontenorio/mary": "dev-main",
         "spatie/laravel-permission": "^6.7",
         "spatie/laravel-sluggable": "^3.6",
         "vinkla/hashids": "^11.0",

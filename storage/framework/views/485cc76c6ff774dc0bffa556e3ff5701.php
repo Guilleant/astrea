@@ -289,10 +289,8 @@
                     <div class="carousel-inner relative overflow-hidden w-full">
                         <section>
                            
-                            <!--[if BLOCK]><![endif]--><?php if($inmueble?->galeria): ?>
-                        
-                            <img src="<?php echo e(asset('storage/'. substr($inmueble?->galeria[0]['rutafoto'],7))); ?>" alt="Stored Image" class="w-full">
-                               
+                            <!--[if BLOCK]><![endif]--><?php if($inmueble?->galeria): ?>    
+                                                        <img src="<?php echo e(asset('storage/'. substr($inmueble?->galeria[0]['rutafoto'],7))); ?>" alt="Stored Image" class="w-full">
                             <?php endif; ?><!--[if ENDBLOCK]><![endif]-->
                         </section>
                     </div>
