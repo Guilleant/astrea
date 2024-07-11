@@ -25,6 +25,7 @@ use App\Livewire\TipomovilidadsComponent;
 use App\Livewire\UsersComponent;
 use App\Livewire\ValoracionsComponent;
 use App\Livewire\HabitacionesComponent;
+use App\Livewire\PautasComponent;
 
 // Users will be redirected to this route if not logged in
 // Volt::route('/login', 'login')->name('login');
@@ -55,6 +56,13 @@ Route::get('/logout', function () {
     return redirect('/');
 });
 
+Route::get('/forgot-password', function () {
+    return view('auth.forgot-password');
+})->middleware('guest')->name('password.request');
+
+Route::get('/reset-password/{token}', function ($token) {
+    return view('auth.reset-password', ['token' => $token]);
+})->middleware('guest')->name('password.reset');
 // Volt::route('/', 'users.index');
 
 Route::get('/', IndexComponent::class)->name('inicio');
@@ -67,9 +75,9 @@ Route::get('habitacion/{id}', HabitacionComponent::class)->name('habitacion');
 Route::get('ciudades', CiudadesComponent::class)->name('ciudades');
 Route::get('ciudades/{ciudad}', CiudadesComponent::class)->name('habitaciones-por-ciudad');
 Route::get('showplanes', PlanesComponent::class)->name('showplanes');
-Route::get('ciudades',CiudadesComponent::class)->name('ciudades');
-Route::get('ciudades/{ciudad}',CiudadesComponent::class )->name('habitaciones-por-ciudad');
-Route::get('habitaciones',HabitacionesComponent::class)->name('habitaciones');
+Route::get('ciudades', CiudadesComponent::class)->name('ciudades');
+Route::get('ciudades/{ciudad}', CiudadesComponent::class)->name('habitaciones-por-ciudad');
+Route::get('habitaciones', HabitacionesComponent::class)->name('habitaciones');
 
 Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
 
@@ -90,6 +98,10 @@ Route::group(['middleware' => ['auth', 'role:Administrador']], function () {
     Route::get('planes', PlansComponent::class)->name('planes');
     Route::get('valoraciones', ValoracionsComponent::class)->name('valoraciones');
     Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
+});
+
+Route::group(['middleware' => ['auth', 'role:Administrador|Arrendatario']], function () {
+    Route::get('pautas/{planId}', PautasComponent::class)->name('pautas');
 });
   
 // Asegúrate de que esta línea esté al final para evitar conflictos

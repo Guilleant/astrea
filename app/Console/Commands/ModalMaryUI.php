@@ -47,7 +47,7 @@ class ModalMaryUI extends Command
                 ->where('cl.TABLE_NAME', '=', $this->argument('name'))
                 ->whereRaw('cl.COLUMN_NAME NOT IN("id", "created_at", "updated_at", "deleted_at")')
                 ->selectRaw('group_concat("public $", cl.COLUMN_NAME, ";" SEPARATOR "\n") AS ATTRIBUTES_TABLE, ' .
-                    'group_concat("<x-input label=\"", concat(UCASE(LEFT(cl.COLUMN_NAME, 1)), LCASE(SUBSTRING(cl.COLUMN_NAME, 2))), "\" wire:model=\"form.", cl.COLUMN_NAME, "\" />" SEPARATOR "\n") AS INPUTS_TABLE, ' .
+                    'group_concat("<x-input inline label=\"", concat(UCASE(LEFT(cl.COLUMN_NAME, 1)), LCASE(SUBSTRING(cl.COLUMN_NAME, 2))), "\" wire:model=\"form.", cl.COLUMN_NAME, "\" />" SEPARATOR "\n") AS INPUTS_TABLE, ' .
                     'group_concat("\'", cl.COLUMN_NAME, "\' => $this->", cl.COLUMN_NAME, "," SEPARATOR "\n") AS DATA_TABLE, ' .
                     'group_concat("$this->", cl.COLUMN_NAME, " = $",  "modelItem->", cl.COLUMN_NAME, ";" SEPARATOR "\n") AS ASSIGN_TABLE')
                 ->get();

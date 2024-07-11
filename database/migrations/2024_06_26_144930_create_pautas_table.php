@@ -13,10 +13,12 @@ return new class extends Migration
     {
         Schema::create('pautas', function (Blueprint $table) {
             $table->id();
-            $table->dateTime('fechaInicio');
-            $table->dateTime('fechaFin');
+            $table->enum('estado', ['Inicial', 'Proceso', 'Terminado'])->default('Inicial');
             $table->foreignId('plan_id')->constrained('plans');
-            $table->double('valorPagado');
+            $table->integer('dias')->default(15);
+            $table->dateTime('fechaInicio')->comment('Cuando inicia la pauta');
+            $table->dateTime('fechaFin')->comment('Se calcula desde la fecha de inicio más días.');
+            $table->double('valorPagado')->comment('Total pagado por el número de habitaciones');
             $table->timestamps();
             $table->softDeletes();
         });

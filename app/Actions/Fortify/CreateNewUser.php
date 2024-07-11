@@ -53,6 +53,7 @@ class CreateNewUser implements CreatesNewUsers
                     'razonsocial' => $input['name'],
                     'direccion' => null,
                     'telefono' => null,
+                    'email' => $input['email'],
                     'tipo' => $input['type'],
                     'grupo_id' => null,
                     'user_id' => $user->id,
