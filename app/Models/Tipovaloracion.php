@@ -13,6 +13,6 @@ class Tipovaloracion extends Model
 
     protected $fillable = [
         'nombre',
-        'descripcion'
+        'descripcion',
     ];
 }
