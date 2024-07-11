@@ -39,9 +39,9 @@
                                 href="{{ route('habitacion', ['id' => $habitacion['id']]) }}">Ver
                                 mas</a>
 
-                            <button data-modal-target="modal-habitacion-{{ $habitacion['id'] }}"
+                            {{-- <button data-modal-target="modal-habitacion-{{ $habitacion['id'] }}"
                                 data-modal-hide="modal-habitacion-{{ $habitacion['id'] }}"
-                                class="btn-sm text-xs sm:text-sm px-6 py-1 bg-[#1ec1b1] text-white rounded-md transition hover:brightness-110">Arrendar</button>
+                                class="btn-sm text-xs sm:text-sm px-6 py-1 bg-[#1ec1b1] text-white rounded-md transition hover:brightness-110">Arrendar</button> --}}
                         </div>
                     </div>
                 </div>

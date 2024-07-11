@@ -1,7 +1,7 @@
 <div>
     @php
         $galeria = $habitacion->galeria->pluck('rutafoto');
-        $imagen = substr($galeria[0], 7);
+         $imagen = str_replace('public/', '', $galeria[0]);
     @endphp
     <header class="relative w-full overflow-hidden flex justify-center my-[72px]">
         <img class="aspect-video object-cover w-full max-h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
@@ -11,7 +11,7 @@
             <h1 class="text-2xl md:text-6xl font-bold my-4 text-white/80 animate-header-text"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $habitacion->descripcion }}
             </h1>
-            
+
         </div>
     </header>
 
@@ -38,7 +38,7 @@
             <div class="h-56 rounded-lg md:h-96">
                 @foreach ($galeria as $imagen)
                     @php
-                        $imagen = substr($imagen, 7);
+                         $imagen = str_replace('public/', '', $imagen);
                     @endphp
 
                     <div class="hidden duration-700 ease-in-out" data-carousel-item>
@@ -143,7 +143,7 @@
         </div>
     </section>
 
-    <section class="flex flex-col gap-y-0 items-center gap-8 my-20 md:my-56 lg:y-80">
+    <section class="flex flex-col gap-y-0 items-center gap-8 my-20 md:my-30">
         <h2 class="text-4xl md:text-8xl font-bold -mb-1 md:-mb-2 text-[#1ec1b1] self-end px-3 md:px-20 lg:px-32">
             Reseñas
         </h2>
@@ -301,10 +301,10 @@
 
                     <br>
                     <div class="flex justify-around">
-                        <x-button label="Arrendar" class="px-4 py-2 rounded text-white bg-[#1ec1b1]"
-                            style="color: aliceblue;" />
-                        <x-button label="Cancelar" wire:click="OpenModalArrendar = false"
-                            class="text-white bg-[#1ec1b1]" />
+                        <button onclick="alert('Coming soon')"
+                            class="px-4 py-2 rounded text-white bg-[#1ec1b1] transition-transform hover:scale-110">Arrendar</button>
+                        <button wire:click="OpenModalArrendar = false"
+                            class="px-4 py-2 rounded text-white bg-[#1ec1b1] transition-transform hover:scale-110">Cancelar</button>
                     </div>
                 </div>
 

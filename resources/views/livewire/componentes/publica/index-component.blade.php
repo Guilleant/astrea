@@ -1,5 +1,4 @@
 <div>
-    @dd($ciudades)
     <header class="relative max-h-[480px] w-full overflow-hidden my-[72px]">
         <div class="w-full bg-white">
             <video src="{{ asset('videos/header-index.mov') }}" autoplay loop muted playsinline defaultmuted
@@ -268,15 +267,11 @@
             @foreach ($resenas as $resena)
                 <div
                     class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
-                    <header class="flex items-start self-start gap-x-8 mb-2">
-                        <img src="{{ $resena['autor']['avatar'] }}" class="w-12 h-12 rounded-full object-cover" />
-                        <h3 class="text-white font-bold text-xl md:text-2xl">{{ $resena['autor']['nombre'] }}</h3>
-                    </header>
-                    <p class="text-white text-sm md:text-base font-normal">{{ $resena['descripcion'] }}</p>
+                    <p class="text-white text-sm md:text-base font-normal mt-6 mb-2">{{ $resena['descripcion'] }}</p>
 
                     <div class="flex items-center justify-between mt-auto w-full">
                         <span class="self-start text-white/90">{{ $resena['estrellas'] }} ⭐</span>
-                        <span class="self-end text-white/90">{{ $resena['fecha'] }}</span>
+                        <span class="self-end text-white/90">{{ substr($resena['created_at'], 0, -8) }}</span>
                     </div>
                 </div>
             @endforeach

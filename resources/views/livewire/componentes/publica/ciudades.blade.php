@@ -26,7 +26,7 @@
     </header>
 
 
-    <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
+    <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 pb-20 lg:pb-32">
         <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mb-4 font-bold animate-fadeInDown">
             Nuestros mejores espacios
         </h2>
@@ -49,7 +49,7 @@
                         @foreach ($ciudad['galerias'] as $imagen)
                             @php
                                 $imagen = explode(',', $imagen);
-                                $imagen = substr($imagen[0], 7);
+                                $imagen = str_replace('public/', '', $imagen[0]);
                             @endphp
                         @endforeach
                         <img src="{{ asset('storage/' . $imagen) }}" class="min-h-80 rounded-md object-cover" />
@@ -72,28 +72,27 @@
                     </a>
                 @endforeach
             </div>
-    </section>
+        
    
   
-    @else
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
-            @foreach ($habitacionesPorCiudad as $ciudad)
-                <a wire:click="cuidadId('{{ $ciudad['id'] }}')"
-                    class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105 cursor-pointer"
-                    style="border-radius: 90px 0 90px 0">
-                    <img src=" {{ asset('storage/' . str_replace('public/', '', $ciudad['imagen'])) }}"
-                        class="min-h-80 rounded-md object-cover  " />
-                    <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                        <strong class="text-white"> {{ $ciudad['ciudad_nombre'] }} </strong>
-                    </span>
-                </a>
-            @endforeach
-        </div>
-        </section>
+        @else
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
+                @foreach ($habitacionesPorCiudad as $ciudad)
+                    <a wire:click="cuidadId('{{ $ciudad['id'] }}')"
+                        class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105 cursor-pointer"
+                        style="border-radius: 90px 0 90px 0">
+                        <img src=" {{ asset('storage/' . str_replace('public/', '', $ciudad['imagen'])) }}"
+                            class="min-h-80 rounded-md object-cover  " />
+                        <span class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
+                            <strong class="text-white"> {{ $ciudad['ciudad_nombre'] }} </strong>
+                        </span>
+                    </a>
+                @endforeach
+            </div>
 
-    @endif
+        @endif
 
-  
+    </section>
 
 </div>
 

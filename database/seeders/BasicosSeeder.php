@@ -2,9 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 use Spatie\Permission\Models\Role;
 
@@ -78,18 +80,76 @@ class BasicosSeeder extends Seeder
             );
             DB::table('bancos')->insert($data);
 
+            DB::table('caracteristicas')->truncate();
+            $data = array(
+                ['id' => 1, 'nombre' => 'Caracerística 1', 'descripcion' => 'Caracteristica 1', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 2, 'nombre' => 'Caracerística 2', 'descripcion' => 'Caracteristica 2', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 3, 'nombre' => 'Caracerística 3', 'descripcion' => 'Caracteristica 3', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 4, 'nombre' => 'Caracerística 4', 'descripcion' => 'Caracteristica 4', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+
+            );
+            DB::table('caracteristicas')->insert($data);
+
+            DB::table('categorias')->truncate();
+            $data = array(
+                ['id' => 1, 'nombre' => 'Categoria 1', 'descripcion' => 'Categoria 1', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 2, 'nombre' => 'Categoria 2', 'descripcion' => 'Categoria 2', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 3, 'nombre' => 'Categoria 3', 'descripcion' => 'Categoria 3', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 4, 'nombre' => 'Categoria 4', 'descripcion' => 'Categoria 4', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+
+            );
+            DB::table('categorias')->insert($data);
+
+            DB::table('tipovaloracions')->truncate();
+            $data = array(
+                ['id' => 1, 'nombre' => 'Huella de carbono', 'descripcion' => 'Huella de carbono', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 2, 'nombre' => 'Servicios', 'descripcion' => 'Servicios', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 3, 'nombre' => 'Seguridad', 'descripcion' => 'Seguridad', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 4, 'nombre' => 'Calidad transporte', 'descripcion' => 'Calidad transporte', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+
+            );
+            DB::table('tipovaloracions')->insert($data);
+
+            DB::table('tipomovilidads')->truncate();
+            $data = array(
+                ['id' => 1, 'nombre' => 'Transporte', 'descripcion' => 'Transporte', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 2, 'nombre' => 'Gimnasios', 'descripcion' => 'Gimnasios', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 3, 'nombre' => 'Restaurantes', 'descripcion' => 'Restaurantes', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 4, 'nombre' => 'Parques', 'descripcion' => 'Parques', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+
+            );
+            DB::table('tipomovilidads')->insert($data);
+
+            DB::table('plans')->truncate();
+            $data = array(
+                ['id' => 1, 'nombre' => 'Iniciando', 'descripcion' => '1 publicación grátis por 15 días', 'valor15dias' => 0, 'valormes' => 0, 'minhabitaciones' => 1, 'maxhabitaciones' => 1, 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 2, 'nombre' => 'Basico', 'descripcion' => 'De 1 a 2 habitaciones', 'valor15dias' => 9000, 'valormes' => 16000, 'minhabitaciones' => 1, 'maxhabitaciones' => 2, 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 3, 'nombre' => 'Premiun', 'descripcion' => 'Pautar 3 o más habitaciones', 'valor15dias' => 7000, 'valormes' => 12000, 'minhabitaciones' => 1, 'maxhabitaciones' => 9999, 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+            );
+            DB::table('plans')->insert($data);
+
             DB::table('roles')->truncate();
             Role::create(
-                ['name' => 'administrador']
+                ['name' => 'Administrador']
             );
 
             Role::create(
-                ['name' => 'arrendatario']
+                ['name' => 'Arrendatario']
             );
 
             Role::create(
-                ['name' => 'arrendador']
+                ['name' => 'Arrendador']
             );
+
+            Role::create(
+                ['name' => 'Pautar']
+            );
+
+            User::create([
+                'name' => 'Administrador',
+                'email' => 'Administrador@pssucre.com',
+                'password' => Hash::make('password')
+            ])->assignRole('Administrador');
 
             DB::commit();
         } catch (\Throwable $th) {

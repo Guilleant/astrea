@@ -2,15 +2,21 @@
     <x-modal wire:model="openmodalcreate" title="Categorías" personalWidth="{{ $personalWidth }}" class="backdrop-blur">
         <div class="m-4">
             <x-form wire:submit="save">
-                <div grid grid-cols-1 md: grid-cols-2>
-                    <x-input label="Nombre" wire:model="form.nombre" />
-                    <x-input label="Descripcion" wire:model="form.descripcion" />
-                    {{-- <x-choices label="Categoria" wire:model.live.debounce="form.categoria_id" :options="$categorias" single /> --}}
-                    <x-select label="Categoria_id" :options="$categorias" wire:model.live.debounnce="form.categoria_id" />
+                <div class="grid grid-cols-1 md: grid-cols-2 gap-2">
+                    <div class="col-span-2">
+                        <x-input label="Nombre" wire:model="form.nombre" />
+                    </div>
+                    <div class="col-span-2">
+                        <x-textarea label="Descripción" wire:model="form.descripcion" placeholder="" hint=""
+                            rows="4" inline />
+                    </div>
+                    <div class="col-span-2">
+                        <x-select label="Categoria padre" :options="$categorias" wire:model.live="form.categoria_id" />
+                    </div>
                 </div>
                 <x-slot:actions>
-                    <x-button label="Cancelar" @click="$wire.cancel" />
-                    <x-button label="Guardar" class="btn-primary" type="submit" spinner="save" />
+                    <x-button label="Cancelar" @click="$wire.cancel" spinner="save, cancel" />
+                    <x-button label="Guardar" class="btn-primary" type="submit" spinner="save, cancel" />
                 </x-slot:actions>
             </x-form>
         </div>

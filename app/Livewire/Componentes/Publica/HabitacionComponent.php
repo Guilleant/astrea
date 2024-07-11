@@ -3,7 +3,6 @@
 namespace App\Livewire\Componentes\Publica;
 
 use App\Models\Caracteristica;
-use App\Models\Habitacion;
 use App\Services\HabitacionesServices;
 use Hashids\Hashids;
 use Livewire\Attributes\Layout;
@@ -16,13 +15,16 @@ class HabitacionComponent extends Component
     public $cantidadResenas = 12;
     public $hashIdHabitacion;
     public $OpenModalArrendar = false;
-    public $personalWidth = Globals::W_7XL;
+    public $personalWidth = Globals::W_5XL;
 
 
     public function mount($id)
     {
-        $this->hashIdHabitacion = $id;
-        $id = $this->decodificarId($id);
+        // Aun no hasheo los ids al mandarlos por la url (jhon)
+        if (!is_numeric($id)) {
+            $this->hashIdHabitacion = $id;
+            $id = $this->decodificarId($id);
+        }
 
         $this->habitacion = $this->findHabitacion($id);
     }

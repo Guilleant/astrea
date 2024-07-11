@@ -2,8 +2,8 @@
 
 namespace App\Livewire\Modals;
 
+use App\Livewire\CaracteristicasComponent;
 use App\Livewire\Forms\CaracteristicaForm;
-use App\Models\Caracteristica;
 use App\Services\CaracteristicaServices;
 use App\Utils\Globals;
 use Livewire\Component;
@@ -18,7 +18,7 @@ class CaracteristicasModalComponent extends Component
     public $personalWidth = Globals::W_MD;
 
     public CaracteristicaForm $form;
-    public ?Caracteristica $modelItem = null;
+    // public ?Caracteristica $modelItem = null;
 
     public function mount($openmodalcreate, $idEdit = null): void
     {
@@ -56,5 +56,6 @@ class CaracteristicasModalComponent extends Component
     public function cancel()
     {
         $this->reset(['openmodalcreate']);
+        $this->dispatch(['cancelModal'])->to(CaracteristicasComponent::class);
     }
 }

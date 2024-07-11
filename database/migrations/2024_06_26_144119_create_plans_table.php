@@ -19,6 +19,7 @@ return new class extends Migration
             $table->double('valormes')->default(0);
             $table->integer('minhabitaciones')->default(0);
             $table->integer('maxhabitaciones')->default(9999);
+            $table->enum('retomar', ['Si', 'No'])->default('Si');
             $table->timestamps();
             $table->softDeletes();
         });

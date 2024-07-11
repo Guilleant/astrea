@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Forms;
 
-use App\Models\TipoValoracion;
+use App\Models\Tipovaloracion;
 use App\Services\TipoValoracionServices;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
@@ -15,7 +15,7 @@ class TipoValoracionForm extends Form
     public $descripcion;
 
     public $editId = null;
-    public ?TipoValoracion $modelItem = null;
+    public ?Tipovaloracion $modelItem = null;
 
     public function save()
     {
@@ -24,7 +24,7 @@ class TipoValoracionForm extends Form
         $data = [
             'id' => $this->editId,
             'nombre' => $this->nombre,
-'descripcion' => $this->descripcion,
+            'descripcion' => $this->descripcion,
         ];
 
         $resp = TipoValoracionServices::upsert($data);
@@ -39,6 +39,6 @@ class TipoValoracionForm extends Form
         $this->modelItem = $modelItem;
         $this->editId = $modelItem->id;
         $this->nombre = $modelItem->nombre;
-$this->descripcion = $modelItem->descripcion;
+        $this->descripcion = $modelItem->descripcion;
     }
 }

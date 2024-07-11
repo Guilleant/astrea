@@ -26,7 +26,8 @@
 
 
         <x-card>
-            <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()" />
+            <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()"
+                spinner="openModalCreate()" />
 
             <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
                 @scope('cell_estado', $inmueble)
@@ -83,8 +84,13 @@
                         <section>
                            
                             @if ($inmueble?->galeria)
+<<<<<<< HEAD
                           {{--  @dd($inmueble?->galeria) --}}
                             <img src="{{ asset('storage/'. substr($inmueble?->galeria[0]['rutafoto'],7)) }}" alt="Stored Image" class="w-full">
+=======
+
+                            <img src="{{ asset('storage/'. $inmueble?->galeria[0]['rutafoto']) }}" alt="Stored Image" class="w-full">
+>>>>>>> 559f2cae945fc5b15fd5803ec73e6b4cbad950cb
                                
                             @endif
                         </section>
@@ -254,6 +260,5 @@
     </style>
 
 </div>
-
 
 

@@ -15,10 +15,10 @@ class $CLASS_NAME$sModalComponent extends Component
     use Toast;
 
     public $openmodalcreate = false;
-    public $personalWidth = Globals::W_MD;
+    public $personalWidth = Globals::W_XL;
 
     public $CLASS_NAME$Form $form;
-    public ?$CLASS_NAME$ $modelItem = null;
+    //public ?$CLASS_NAME$ $modelItem = null;
 
     public function mount($openmodalcreate, $idEdit = null): void
     {
@@ -31,6 +31,8 @@ class $CLASS_NAME$sModalComponent extends Component
                 $this->form->set$CLASS_NAME$($modelItem);
             }
         }
+
+        //Iniciar valores por defecto de los campos del form
     }
 
     public function render()
@@ -56,5 +58,6 @@ class $CLASS_NAME$sModalComponent extends Component
     public function cancel()
     {
         $this->reset(['openmodalcreate']);
+        $this->dispatch(['cancelModal'])->to($CLASS_NAME$Component::class);
     }
 }

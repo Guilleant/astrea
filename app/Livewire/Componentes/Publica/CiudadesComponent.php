@@ -2,9 +2,8 @@
 
 namespace App\Livewire\Componentes\Publica;
 
-use App\Models\ciudad;
+use App\Models\Ciudad;
 use App\Models\Habitacion;
-use App\Models\Inmueble;
 use Hashids\Hashids;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
@@ -30,7 +29,7 @@ class CiudadesComponent extends Component
         if ($this->ciudad == $this->idCero) {
             $this->ciudadSeleccionada = null;
             $habitacionesPorCiudad = $this->ciudades();
-        }else {
+        } else {
             $this->ciudadSeleccionada = $this->decodificarId($this->ciudad);
             $habitacionesPorCiudad = $this->habitacionesCiudad($this->ciudadSeleccionada);
         }

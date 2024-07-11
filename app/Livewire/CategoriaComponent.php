@@ -51,16 +51,11 @@ class CategoriaComponent extends Component
     public $idEdit = null;
     public $idmodalcreate;
 
-    public function openModalCreate()
-    {
-        $this->openmodalcreate = true;
-        $this->idmodalcreate = rand();
-    }
-
-    public function edit($id)
+    public function openModalCreate($id = null)
     {
         $this->idEdit = $id;
-        $this->openModalCreate();
+        $this->openmodalcreate = true;
+        $this->idmodalcreate = uniqid();
     }
     //Fin Para controlar el modal de creación y edición
 
@@ -116,7 +111,7 @@ class CategoriaComponent extends Component
             ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
             ['key' => 'nombre', 'label' => 'Nombre', 'class' => 'w-30'],
             ['key' => 'descripcion', 'label' => 'Descripción', 'class' => 'w-64'],
-            ['key' => 'categoria_id', 'label' => 'Subcategoría de', 'sortable' => false]
+            ['key' => 'categoriapadre.nombre', 'label' => 'Subcategoría de', 'sortable' => false]
         ];
     }
 
@@ -126,12 +121,6 @@ class CategoriaComponent extends Component
     public function rows(): LengthAwarePaginator
     {
         $rows = CategoriaServices::paginate($this->search, $this->sortBy, $this->numItems);
-        collect(
-            $rows->items()
-        )->map(function ($row) {
-            $row->categoria_id = $row->categoria_id != null ? $row->categoria_id : 'N/A';
-        })->toArray();
-
         return $rows;
     }
 
