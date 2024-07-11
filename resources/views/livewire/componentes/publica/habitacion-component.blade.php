@@ -1,7 +1,7 @@
 <div>
     @php
         $galeria = $habitacion->galeria->pluck('rutafoto');
-        $imagenHeader = $galeria[0];
+         $imagen = str_replace('public/', '', $galeria[0]);
     @endphp
     <header class="relative w-full overflow-hidden flex justify-center my-[72px]">
         <img class="aspect-video object-cover w-full max-h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
@@ -37,6 +37,10 @@
             <!-- Carousel wrapper -->
             <div class="h-56 rounded-lg md:h-96">
                 @foreach ($galeria as $imagen)
+                    @php
+                         $imagen = str_replace('public/', '', $imagen);
+                    @endphp
+                    
                     <div class="hidden duration-700 ease-in-out" data-carousel-item>
                         <img src="{{ asset('storage/' . $imagen) }}" class="w-full h-full object-cover -z-10"
                             alt="imagen de habitacion en {{ $habitacion['ciudad'] }}">

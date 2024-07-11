@@ -79,16 +79,12 @@
             <div
                 class="w-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden flex flex-col md:flex-row">
                 <div class="relative w-full">
-                    <!-- Carrusel -->
-                    {{--     <x-image-gallery :images="$images" class="h-40 rounded-box" />  --}}
-
+                  
                     <div class="carousel-inner relative overflow-hidden w-full">
                         <section>
                            
                             @if ($inmueble?->galeria)
-
                             <img src="{{ asset('storage/'. $inmueble?->galeria[0]['rutafoto']) }}" alt="Stored Image" class="w-full">
-                               
                             @endif
                         </section>
                     </div>
@@ -125,11 +121,11 @@
                     {{ $item }}
                 @endforeach
                 <!-- Descripción -->
-                <h3 class="text-2xl font-semibold mb-2 text-gray-800 dark:text-white">
+                <h3 class="text-2xl font-semibold mb-6">
                     {{ $inmueble?->descripcion }}</h3>
                 <!-- Dirección -->
-                <p class="text-xl text-gray-600 dark:text-gray-300 mb-2 flex items-center">
-                    <i class="fas fa-map-pin mr-2 text-gray-500 dark:text-gray-400"></i>
+                <p class="text-xlmb-2 flex items-center">
+                    <i class="fas fa-map-pin mr-2"></i>
                     {{ $inmueble?->direccion }}
                 </p>
                 <!-- Habitaciones -->
