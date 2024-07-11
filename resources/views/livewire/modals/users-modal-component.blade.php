@@ -3,13 +3,13 @@
         <div class="m-4">
             <x-form wire:submit="save">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <x-input label="Name" wire:model="form.name" />
-                    <x-input label="Email" wire:model="form.email" />
-                    <x-input label="Password" wire:model="form.password" />
-                    <x-input label="Confirmar Password" wire:model="form.password_confirmation" />
-                    <x-select label="Entorno" icon="o-user" :options="$entornos" wire:model.live="form.space" />
+                    <x-input inline label="Name" wire:model="form.name" />
+                    <x-input inline label="Email" wire:model="form.email" />
+                    <x-input inline label="Password" wire:model="form.password" />
+                    <x-input inline label="Confirmar Password" wire:model="form.password_confirmation" />
+                    <x-select inline label="Entorno" icon="o-user" :options="$entornos" wire:model.live="form.space" />
                     @if ($form->space === 'Externo')
-                        <x-select label="Tipo" icon="o-user" :options="$tipos" wire:model="form.type" />
+                        <x-select inline label="Tipo" icon="o-user" :options="$tipos" wire:model="form.type" />
                     @endif
                 </div>
 

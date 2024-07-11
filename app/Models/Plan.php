@@ -21,4 +21,9 @@ class Plan extends Model
         'maxhabitaciones',
         'retomar',
     ];
+
+    public function pautas()
+    {
+        return $this->hasMany(Pauta::class, 'plan_id');
+    }
 }

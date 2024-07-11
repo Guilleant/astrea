@@ -3,7 +3,7 @@
         <div class="m-4">
             <x-form wire:submit="save">
                 <div class="grid grid-cols-1 md: grid-cols-2 gap-4">
-                    <x-input label="Nombre de la preferencia" wire:model="form.nombre" />
+                    <x-input inline label="Nombre de la preferencia" wire:model="form.nombre" />
                     <x-textarea label="Descripción" wire:model="form.descripcion" placeholder="" hint=""
                         rows="4" />
                 </div>

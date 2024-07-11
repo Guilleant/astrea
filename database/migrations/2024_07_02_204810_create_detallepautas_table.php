@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('pauta_id')->constrained('pautas');
             $table->foreignId('habitacion_id')->constrained('habitacions');
+            $table->double('valorPagado')->default(0);
+            $table->double('valorPaginaPrincipal')->default(0);
             $table->timestamps();
             $table->softDeletes();
         });

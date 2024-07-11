@@ -4,14 +4,15 @@
             <x-form wire:submit="save">
                 <div class="grid grid-cols-1 md: grid-cols-2 gap-2">
                     <div class="col-span-2">
-                        <x-input label="Nombre" wire:model="form.nombre" />
+                        <x-input inline label="Nombre" wire:model="form.nombre" />
                     </div>
                     <div class="col-span-2">
                         <x-textarea label="Descripción" wire:model="form.descripcion" placeholder="" hint=""
                             rows="4" inline />
                     </div>
                     <div class="col-span-2">
-                        <x-select label="Categoria padre" :options="$categorias" wire:model.live="form.categoria_id" />
+                        <x-select inline label="Categoria padre" :options="$categorias"
+                            wire:model.live="form.categoria_id" />
                     </div>
                 </div>
                 <x-slot:actions>

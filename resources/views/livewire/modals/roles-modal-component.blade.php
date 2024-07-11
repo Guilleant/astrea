@@ -3,7 +3,7 @@
         <div class="m-4">
             <x-form wire:submit="save">
                 <div class="grid grid-cols-1 gap-4">
-                    <x-input label="Nombre" wire:model="form.name" />
+                    <x-input inline label="Nombre" wire:model="form.name" inline />
                 </div>
 
                 <x-slot:actions>
