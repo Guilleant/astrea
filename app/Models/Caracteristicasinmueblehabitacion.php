@@ -32,4 +32,8 @@ class Caracteristicasinmueblehabitacion extends Model
         return $this->belongsTo(Habitacion::class, 'habitacion_id');
     }
 
+    public function caracteristica()
+    {
+        return $this->belongsTo(Caracteristica::class, 'caracteristica_id');
+    }
 }

@@ -33,7 +33,7 @@ class HabitacionesServices
                 [
                     'inmueble_id' => $data['inmueble_id'],
                     'descripcion' => $data['descripcion'],
-                    'precio'=>$data['precio'],
+                    'precio' => $data['precio'],
                 ]
             );
 
@@ -88,7 +88,7 @@ class HabitacionesServices
             ];
         }
     }
-    public static function getById(int $id): Habitacion
+    public static function getById(int $id)
     {
         return Habitacion::find($id);
     }
