@@ -15,7 +15,7 @@ class HabitacionComponent extends Component
     public $cantidadResenas = 12;
     public $hashIdHabitacion;
     public $OpenModalArrendar = false;
-    public $personalWidth = Globals::W_5XL;
+    public $personalWidth = Globals::W_6XL;
 
 
     public function mount($id)
@@ -27,6 +27,9 @@ class HabitacionComponent extends Component
         }
 
         $this->habitacion = $this->findHabitacion($id);
+        if (empty($this->habitacion)) {
+            return redirect()->route('ciudades');
+        }
     }
 
     public function findHabitacion($id)
