@@ -290,13 +290,8 @@
                         <section>
                            
                             <!--[if BLOCK]><![endif]--><?php if($inmueble?->galeria): ?>
-<<<<<<< HEAD
-                          
+                        
                             <img src="<?php echo e(asset('storage/'. substr($inmueble?->galeria[0]['rutafoto'],7))); ?>" alt="Stored Image" class="w-full">
-=======
-
-                            <img src="<?php echo e(asset('storage/'. $inmueble?->galeria[0]['rutafoto'])); ?>" alt="Stored Image" class="w-full">
->>>>>>> 559f2cae945fc5b15fd5803ec73e6b4cbad950cb
                                
                             <?php endif; ?><!--[if ENDBLOCK]><![endif]-->
                         </section>
