@@ -143,7 +143,7 @@
                                         label="Anterior" wire:click="prev" />
                                     <x-button
                                         class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="{{ $idEdit ? 'Guardar cambios' : 'Siguiente' }}" type="submit" />
+                                        label="{{ $idEdit ? 'Guardar cambios' : 'Finalizar' }}" type="submit" />
                                 </x-slot:actions>
                             </x-form>
                         @endif

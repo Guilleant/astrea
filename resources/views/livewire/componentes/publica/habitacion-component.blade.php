@@ -2,10 +2,11 @@
     @php
         $galeria = $habitacion->galeria->pluck('rutafoto');
          $imagen = str_replace('public/', '', $galeria[0]);
+
     @endphp
     <header class="relative w-full overflow-hidden flex justify-center my-[72px]">
         <img class="aspect-video object-cover w-full max-h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
-            src="{{ asset('storage/' . $imagenHeader) }}" alt="salón de una casa con una mesa y varias sillas">
+            src="{{ asset('storage/' . $imagen) }}" alt="salón de una casa con una mesa y varias sillas">
 
         <div class="absolute bottom-1/3 mx-3 md:mx-20 lg:mx-32">
             <h1 class="text-2xl md:text-6xl font-bold my-4 text-white/80 animate-header-text"
