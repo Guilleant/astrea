@@ -60,6 +60,8 @@ class CreateNewUser implements CreatesNewUsers
                 ]);
             }
 
+            $user->assignRole($input['type']);
+
             DB::commit();
             return $user;
         } catch (Exception $e) {

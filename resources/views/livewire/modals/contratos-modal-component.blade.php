@@ -29,56 +29,82 @@
                         <div id="partes-container" class="mx-6">
                             <div id="partes mx-8">
                                 <p><b>Partes del contrato:</b></p>
-                                <ul>
-                                    <li> <input type="checkbox" id="Nombre del inmueble" wire:model="form.detalles"
-                                            value="Nombre del inmueble" onchange="insert('Nombre del inmueble')"> Nombre
-                                        del inmueble
-                                    </li>
-                                    <li> <input type="checkbox" id="Dirección del inmueble" wire:model="form.detalles"
-                                            value="Dirección del inmueble" onchange="insert('Dirección del inmueble')">
-                                        Dirección del inmueble
-                                    </li>
 
-                                    <li> <input type="checkbox" id="Número de matrícula" wire:model="form.detalles"
-                                            value="Número de matrícula" onchange="insert('Número de matrícula')"> Número
-                                        de matrícula
-                                    </li>
-                                    <li> <input type="checkbox" id="Arrendador" wire:model="form.detalles"
-                                            value="Arrendador" onchange="insert('Arrendador')"> Arrendador
-                                    </li>
-                                    <li> <input type="checkbox" id="Documento arrendador" wire:model="form.detalles"
-                                            value="Documento arrendador" onchange="insert('Documento arrendador')">
-                                        Documento arrendador
-                                    </li>
-                                    <li> <input type="checkbox" wire:model="form.detalles" id="Arrendatario"
-                                            value="Arrendatario" onchange="insert('Arrendatario')">
-                                        Arrendatario</li>
-                                    <li> <input type="checkbox" wire:model="form.detalles" id="Documento arrendatario"
-                                            value="Documento arrendatario" onchange="insert('Documento arrendatario')">
-                                        Documento
-                                        arrendatario</li>
-                                    <li> <input type="checkbox" wire:model="form.detalles" id="Duración"
-                                            value="Duración" onchange="insert('Duración')"> Duración
-                                        del contrato</li>
-                                    <li> <input type="checkbox" wire:model="form.detalles" id="Fecha de inicio"
-                                            value="Fecha de inicio" onchange="insert('Fecha de inicio')">
-                                        Fecha de inicio</li>
+                                @if ($form->modelItem)
+                                    @php
 
-                                    <li> <input type="checkbox" wire:model="form.detalles" id="Fecha de vencimiento"
-                                            value="Fecha de vencimiento" onchange="insert('Fecha de vencimiento')">
-                                        Fecha de vencimiento</li>
+                                        $cuerpoContrato = $form->modelItem->cuerpocontrato;
+                                        preg_match_all('/\[\[(.*?)\]\]/', $cuerpoContrato, $matches);
+                                        $variables = $matches[1];
+
+                                        echo '<ul>';
+
+                                        foreach ($variables as $variable) {
+                                            echo '
+                                            <li> <input type="checkbox" id="'.
+                                                $variable.'" wire:model="form.detalles"value="'.$variable.'" 
+                                                onchange="insert('. $variable.')" checked>'.
+                                                $variable.'
+                                            </li>';
+                                        }
+                                        echo '</ul>';
+                                    @endphp
+                                @else
+                                    <ul>
+                                        <li> <input type="checkbox" id="Nombre del inmueble" wire:model="form.detalles"
+                                                value="Nombre del inmueble" onchange="insert('Nombre del inmueble')"  >
+                                            Nombre del inmueble
+                                        </li>
+                                        <li> <input type="checkbox" id="Dirección del inmueble"
+                                                wire:model="form.detalles" value="Dirección del inmueble"
+                                                onchange="insert('Dirección del inmueble')">
+                                            Dirección del inmueble
+                                        </li>
+
+                                        <li> <input type="checkbox" id="Número de matrícula" wire:model="form.detalles"
+                                                value="Número de matrícula" onchange="insert('Número de matrícula')">
+                                            Número
+                                            de matrícula
+                                        </li>
+                                        <li> <input type="checkbox" id="Arrendador" wire:model="form.detalles"
+                                                value="Arrendador" onchange="insert('Arrendador')"> Arrendador
+                                        </li>
+                                        <li> <input type="checkbox" id="Documento arrendador" wire:model="form.detalles"
+                                                value="Documento arrendador" onchange="insert('Documento arrendador')">
+                                            Documento arrendador
+                                        </li>
+                                        <li> <input type="checkbox" wire:model="form.detalles" id="Arrendatario"
+                                                value="Arrendatario" onchange="insert('Arrendatario')">
+                                            Arrendatario</li>
+                                        <li> <input type="checkbox" wire:model="form.detalles"
+                                                id="Documento arrendatario" value="Documento arrendatario"
+                                                onchange="insert('Documento arrendatario')">
+                                            Documento
+                                            arrendatario</li>
+                                        <li> <input type="checkbox" wire:model="form.detalles" id="Duración"
+                                                value="Duración" onchange="insert('Duración')"> Duración
+                                            del contrato</li>
+                                        <li> <input type="checkbox" wire:model="form.detalles" id="Fecha de inicio"
+                                                value="Fecha de inicio" onchange="insert('Fecha de inicio')">
+                                            Fecha de inicio</li>
+
+                                        <li> <input type="checkbox" wire:model="form.detalles" id="Fecha de vencimiento"
+                                                value="Fecha de vencimiento" onchange="insert('Fecha de vencimiento')">
+                                            Fecha de vencimiento</li>
 
 
-                                    <li> <input type="checkbox" wire:model="form.detalles" id="Valor del contrato"
-                                            value="Valor del contrato" onchange="insert('Valor del contrato')"> Valor
-                                        del
-                                        contrato</li>
-                                    <li> <input type="checkbox" wire:model="form.detalles" id="Valor de administración"
-                                            value="Valor de administración"
-                                            onchange="insert('Valor de administración')"> Valor de
-                                        administración</li>
+                                        <li> <input type="checkbox" wire:model="form.detalles" id="Valor del contrato"
+                                                value="Valor del contrato" onchange="insert('Valor del contrato')">
+                                            Valor
+                                            del
+                                            contrato</li>
+                                        <li> <input type="checkbox" wire:model="form.detalles"
+                                                id="Valor de administración" value="Valor de administración"
+                                                onchange="insert('Valor de administración')"> Valor de
+                                            administración</li>
 
-                                </ul>
+                                    </ul>
+                                @endif
                             </div>
                         </div>
                     </div>

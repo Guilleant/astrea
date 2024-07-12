@@ -7,9 +7,8 @@
 
 
                 <div class="grid">
-
-                    <div class="grid-1">
-                        @if ($step == 1)
+                    @if ($step == 1)
+                        <div class="grid-1">
                             <x-form wire:submit="info">
 
                                 <h2 class="text-2xl font-semibold mb-6">Información del inmueble</h2>
@@ -20,33 +19,32 @@
                                         <x-textarea label="Descripción del inmueble" wire:model="form.descripcion"
                                             placeholder="" hint="" rows="2" inline />
                                     </div>
-                                    <x-input inline label="Dirección del inmueble" wire:model="form.direccion" />
-                                    <x-input inline label="Número de matricula" wire:model="form.matricula" />
-                                    <x-select inline label="Tipo de servicio" :options="$servicios"
-                                        wire:model="form.servicio" />
-                                    <x-select inline label="Ciudad" :options="$ciudades" wire:model="form.ciudad" />
+                                    <x-input label="Dirección del inmueble" wire:model="form.direccion" />
+                                    <x-input label="Número de matricula" wire:model="form.matricula" />
+                                    <x-select label="Tipo de servicio" :options="$servicios" wire:model="form.servicio" />
+                                    <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" />
 
-                                    <x-slot:actions>
-                                        <x-button
-                                            class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                            label="Cancelar" @click="$wire.cancel" />
-                                        <x-button
-                                            class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                            label="Siguiente" type="submit" />
-                                    </x-slot:actions>
+                                </div>
+                                <x-slot:actions>
+                                    <x-button
+                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Cancelar" @click="$wire.cancel" />
+                                    <x-button
+                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Siguiente" type="submit" />
+                                </x-slot:actions>
                             </x-form>
-                        @endif
+                        </div>
+                    @endif
 
-                        @if ($step == 2)
-                            @if ($modelItem)
-
+                    @if ($step == 2)
+                        @if ($modelItem)
+                            <div class="grid-1">
                                 <div class="grid grid-cols-1 gap-6 mb-6">
                                     <h2 class="text-2xl font-semibold mb-6">Fotos cargadas</h2>
                                     <div class="custom-grid">
-
                                         <img src="{{ asset('storage/' . substr($imagen, 7)) }}" alt="Stored Image"
                                             class="w-full">
-
                                     </div>
                                 </div>
                                 <x-slot:actions>
@@ -60,7 +58,9 @@
                                         class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
                                         label="Siguiente" wire:click="next" />
                                 </x-slot:actions>
-                            @else
+                            </div>
+                        @else
+                            <div class="grid-1">
                                 <x-form wire:submit.prevent="fotos">
                                     <div class="grid grid-cols-1 gap-6 mb-6">
                                         <div>
@@ -82,7 +82,6 @@
                                             @endif
                                         </div>
                                     </div>
-
                                     <x-slot:actions>
                                         <x-button
                                             class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
@@ -95,11 +94,12 @@
                                             label="Siguiente" type="submit" />
                                     </x-slot:actions>
                                 </x-form>
-                            @endif
+                            </div>
                         @endif
-                        @if ($step == 3)
-
-                            @if ($modelItem)
+                    @endif
+                    @if ($step == 3)
+                        @if ($modelItem)
+                            <div class="grid-1">
                                 <x-form wire:submit="save">
 
                                     <div class="grid grid-cols-1 gap-2 ">
@@ -135,7 +135,9 @@
                                             label="Finalizar" type="submit" />
                                     </x-slot:actions>
                                 </x-form>
-                            @else
+                            </div>
+                        @else
+                            <div class="grid-1">
                                 <h2 class="text-2xl font-semibold mb-6">Documentación del inmueble </h2>
                                 <x-form wire:submit="save">
                                     <div class="grid grid-cols-1 gap-2 ">
@@ -158,13 +160,9 @@
                                             label="Finalizar" type="submit" />
                                     </x-slot:actions>
                                 </x-form>
-                            @endif
+                            </div>
                         @endif
                     </div>
-
-
-
-
                 </div>
             </div>
 
