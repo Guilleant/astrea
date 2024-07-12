@@ -1,11 +1,7 @@
 <div>
     <x-modal wire:model="openmodalcreate" personalWidth="7xl" class="backdrop-blur">
-
         <div class="flex justify-center items-center">
-
             <div class="w-full max-w-3xl">
-
-
                 <div class="grid">
                     @if ($step == 1)
                         <div class="grid-1">
@@ -19,10 +15,11 @@
                                         <x-textarea label="Descripción del inmueble" wire:model="form.descripcion"
                                             placeholder="" hint="" rows="2" inline />
                                     </div>
-                                    <x-input label="Dirección del inmueble" wire:model="form.direccion" />
-                                    <x-input label="Número de matricula" wire:model="form.matricula" />
-                                    <x-select label="Tipo de servicio" :options="$servicios" wire:model="form.servicio" />
-                                    <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" />
+                                    <x-input label="Dirección del inmueble" wire:model="form.direccion" inline />
+                                    <x-input label="Número de matricula" wire:model="form.matricula" inline />
+                                    <x-select label="Tipo de servicio" :options="$servicios" wire:model="form.servicio"
+                                        inline />
+                                    <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" inline />
 
                                 </div>
                                 <x-slot:actions>
@@ -162,9 +159,10 @@
                                 </x-form>
                             </div>
                         @endif
-                    </div>
+                    @endif
                 </div>
             </div>
+        </div>
 
 
     </x-modal>
