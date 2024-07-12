@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Galeria;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -14,14 +15,100 @@ class GaleriaSeeder extends Seeder
      */
     public function run(): void
     {
+
+
         try {
             Schema::disableForeignKeyConstraints();
             DB::table('galerias')->truncate();
 
+
+            for ($i = 1; $i <= 1117; $i++) {
+                DB::table('galerias')->insert([
+                    'ciudad_id' => $i,
+                    'rutafoto' => 'img/ciudad/default.avif',
+                    'descripcion' => 'Foto de ciudad por defecto.',
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+
+            // Imagenes de ciudades
+            Galeria::updateOrCreate(
+                [
+                    'ciudad_id' => 122,
+                ],
+                [
+                    'inmueble_id' => null,
+                    'habitacion_id' => null,
+                    'ciudad_id' => 122,
+                    'actividad_id' => null,
+                    'rutafoto' => 'img/ciudad/barranquilla.avif',
+                    'descripcion' => 'Vive la experiencia de co-living en Barranquilla. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.',
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]
+            );
+
+            Galeria::updateOrCreate([
+                'ciudad_id' => 948,
+            ], [
+                //'id' => 22,
+                'inmueble_id' => null,
+                'habitacion_id' => null,
+                'ciudad_id' => 948,
+                'actividad_id' => null,
+                'rutafoto' => 'img/ciudad/bogota.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Bogota. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            Galeria::updateOrCreate([
+                'ciudad_id' => 1011,
+            ], [
+                //'id' => 23,
+                'inmueble_id' => null,
+                'habitacion_id' => null,
+                'ciudad_id' => 1011,
+                'actividad_id' => null,
+                'rutafoto' => 'img/ciudad/cali.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Barranquilla. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            Galeria::updateOrCreate([
+                'ciudad_id' => 1,
+            ], [
+                //'id' => 24,
+                'inmueble_id' => null,
+                'habitacion_id' => null,
+                'ciudad_id' => 1,
+                'actividad_id' => null,
+                'rutafoto' => 'img/ciudad/medellin.avif',
+                'descripcion' => 'Vive la experiencia de co-living en Barranquilla. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            Galeria::updateOrCreate([
+                'ciudad_id' => 1081,
+            ], [
+                //'id' => 25,
+                'inmueble_id' => null,
+                'habitacion_id' => null,
+                'ciudad_id' => 1081,
+                'actividad_id' => null,
+                'rutafoto' => 'img/ciudad/cartagena.avif',
+                'descripcion' => 'Foto de la ciudad de Cartagena.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
             $data = array(
                 // Imagenes de habitacion en Bogota
                 [
-                    'id' => 1,
+                    //'id' => 1,
                     'inmueble_id' => null,
                     'habitacion_id' => 1,
                     'ciudad_id' => null,
@@ -32,7 +119,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 2,
+                    //'id' => 2,
                     'inmueble_id' => null,
                     'habitacion_id' => 2,
                     'ciudad_id' => null,
@@ -43,7 +130,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 3,
+                    //'id' => 3,
                     'inmueble_id' => null,
                     'habitacion_id' => 3,
                     'ciudad_id' => null,
@@ -57,7 +144,7 @@ class GaleriaSeeder extends Seeder
 
                 // Imagenes de habitaciones en Medellin
                 [
-                    'id' => 4,
+                    //'id' => 4,
                     'inmueble_id' => null,
                     'habitacion_id' => 4,
                     'ciudad_id' => null,
@@ -68,7 +155,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 5,
+                    //'id' => 5,
                     'inmueble_id' => null,
                     'habitacion_id' => 5,
                     'ciudad_id' => null,
@@ -79,7 +166,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 6,
+                    //'id' => 6,
                     'inmueble_id' => null,
                     'habitacion_id' => 6,
                     'ciudad_id' => null,
@@ -92,7 +179,7 @@ class GaleriaSeeder extends Seeder
 
                 // Imagenes de habitaciones en Barranquilla
                 [
-                    'id' => 7,
+                    //'id' => 7,
                     'inmueble_id' => null,
                     'habitacion_id' => 7,
                     'ciudad_id' => null,
@@ -103,7 +190,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 8,
+                    //'id' => 8,
                     'inmueble_id' => null,
                     'habitacion_id' => 8,
                     'ciudad_id' => null,
@@ -114,7 +201,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 9,
+                    //'id' => 9,
                     'inmueble_id' => null,
                     'habitacion_id' => 9,
                     'ciudad_id' => null,
@@ -127,7 +214,7 @@ class GaleriaSeeder extends Seeder
 
                 // Imagenes de habitaciones en Cali
                 [
-                    'id' => 10,
+                    //'id' => 10,
                     'inmueble_id' => null,
                     'habitacion_id' => 10,
                     'ciudad_id' => null,
@@ -138,7 +225,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 11,
+                    //'id' => 11,
                     'inmueble_id' => null,
                     'habitacion_id' => 11,
                     'ciudad_id' => null,
@@ -149,7 +236,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 12,
+                    //'id' => 12,
                     'inmueble_id' => null,
                     'habitacion_id' => 12,
                     'ciudad_id' => null,
@@ -160,55 +247,10 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
 
-                // Imagenes de ciudades
-                [
-                    'id' => 21,
-                    'inmueble_id' => null,
-                    'habitacion_id' => null,
-                    'ciudad_id' => 122,
-                    'actividad_id' => null,
-                    'rutafoto' => 'img/ciudad/barranquilla.avif',
-                    'descripcion' => 'Foto de la ciudad de Barranquilla.',
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ],
-                [
-                    'id' => 22,
-                    'inmueble_id' => null,
-                    'habitacion_id' => null,
-                    'ciudad_id' => 948,
-                    'actividad_id' => null,
-                    'rutafoto' => 'img/ciudad/bogota.avif',
-                    'descripcion' => 'Foto de la ciudad de Bogotá.',
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ],
-                [
-                    'id' => 23,
-                    'inmueble_id' => null,
-                    'habitacion_id' => null,
-                    'ciudad_id' => 1011,
-                    'actividad_id' => null,
-                    'rutafoto' => 'img/ciudad/cali.avif',
-                    'descripcion' => 'Foto de la ciudad de Calí.',
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ],
-                [
-                    'id' => 24,
-                    'inmueble_id' => null,
-                    'habitacion_id' => null,
-                    'ciudad_id' => 1,
-                    'actividad_id' => null,
-                    'rutafoto' => 'img/ciudad/medellin.avif',
-                    'descripcion' => 'Foto de la ciudad de Medellín.',
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ],
 
                 // Imagenes para los inmuebles inmueble_id del 1 al 11
                 [
-                    'id' => 31,
+                    //'id' => 31,
                     'inmueble_id' => 1,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -219,7 +261,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 32,
+                    //'id' => 32,
                     'inmueble_id' => 2,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -230,7 +272,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 33,
+                    //'id' => 33,
                     'inmueble_id' => 3,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -241,7 +283,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 34,
+                    //'id' => 34,
                     'inmueble_id' => 4,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -252,7 +294,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 35,
+                    //'id' => 35,
                     'inmueble_id' => 5,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -263,7 +305,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 36,
+                    //'id' => 36,
                     'inmueble_id' => 6,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -274,7 +316,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 37,
+                    //'id' => 37,
                     'inmueble_id' => 7,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -285,7 +327,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 38,
+                    //'id' => 38,
                     'inmueble_id' => 8,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -296,7 +338,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 39,
+                    //'id' => 39,
                     'inmueble_id' => 9,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -307,7 +349,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 40,
+                    //'id' => 40,
                     'inmueble_id' => 10,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -318,7 +360,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 41,
+                    //'id' => 41,
                     'inmueble_id' => 11,
                     'habitacion_id' => null,
                     'ciudad_id' => null,
@@ -329,7 +371,7 @@ class GaleriaSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'id' => 42,
+                    //'id' => 42,
                     'inmueble_id' => 15,
                     'habitacion_id' => null,
                     'ciudad_id' => null,

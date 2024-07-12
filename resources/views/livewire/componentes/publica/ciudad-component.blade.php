@@ -1,30 +1,30 @@
 <div>
     <header class="relative w-full my-[72px]">
         <img class="aspect-video object-cover w-full h-[260px] md:h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
-            src="{{ asset($ciudad['ruta_imagen']) }}" alt="salón de una casa con una mesa y varias sillas">
+            src="{{ asset($ciudad->galeria[0]->rutafoto) }}" alt="salón de una casa con una mesa y varias sillas">
 
         <div
             class="absolute inset-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
             <div class="flex flex-col items-start gap-y-2 animate-header-text">
                 <h1 class="text-2xl md:text-6xl font-bold mb-2 md:my-4 text-white max-w-96"
-                    style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Habitaciones en {{ $ciudad['nombre'] }}
+                    style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Habitaciones en {{ $ciudad['nombre_municipio'] }}
                 </h1>
                 <p class="text-sm md:text-xl font-medium text-white/80 w-full md:max-w-[620px]"
-                    style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $ciudad['descripcion'] }}</p>
+                    style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $ciudad->galeria[0]->descripcion }}</p>
             </div>
         </div>
     </header>
 
     <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-48 mt-10 md:mt-32">
         <h2 class="text-xl md:text-4xl text-blue text-[#1ec1b1] text-center mt-12 mb-4 font-bold animate-fadeInUp">
-            Colivings en {{ $ciudad['nombre'] }}
+            Colivings en {{ $ciudad['nombre_municipio'] }}
         </h2>
         <p class="text-sm md:text-2xl text-[#1ec1b1]/80 font-base mb-4 animate-fadeInUp">
-            Descubre todos los espacios y experiencias unicas en nuestros colivings en {{ $ciudad['nombre'] }}
+            Descubre todos los espacios y experiencias unicas en nuestros colivings en {{ $ciudad['nombre_municipio'] }}
         </p>
 
         <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-items-center gap-4 my-4">
-            @forelse ($ciudad['habitaciones'] as $habitacion)
+            @forelse ($ciudad->habitaciones as $habitacion)
                 <div
                     class="w-full flex flex-col overflow-hidden min-h-80 max-w-72 sm:max-w-full rounded-tr-[60px] md:rounded-tr-[80px] lg:rounded-tr[100px] animate-fadeInOpacity">
                     <img src="{{ asset('storage/' . $habitacion['galeria'][0]->rutafoto) }}" loading="lazy"

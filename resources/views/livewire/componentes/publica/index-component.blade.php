@@ -50,12 +50,13 @@
             @foreach ($ciudades as $ciudad)
                 <a href="{{ route('ciudad', ['id' => $ciudad['id']]) }}"
                     class="relative w-[90%] max-w-72 overflow-hidden rounded-tr-[60px] md:rounded-tr-[90px] lg:rounded-tr-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
-                    <img src="{{ $ciudad['imagen'] }}" class="min-h-72 rounded-md object-cover" />
+                    <img src="{{ asset($ciudad->galeria[0]->rutafoto) }}" class="min-h-72 rounded-md object-cover" />
 
                     <div class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                        <h3 class="text-white text-xl md:text-2xl font-bold text-center">{{ $ciudad['nombre'] }}
+                        <h3 class="text-white text-xl md:text-2xl font-bold text-center">
+                            {{ $ciudad['nombre_municipio'] }}
                         </h3>
-                        <p class="text-white/90 text-xs md:text-sm truncate">{{ $ciudad['descripcion'] }}</p>
+                        <p class="text-white/90 text-xs md:text-sm truncate">{{ $ciudad->galeria[0]->descripcion }}</p>
                     </div>
                 </a>
             @endforeach
@@ -197,7 +198,7 @@
         </div>
     </section>
 
-    @if ($habitaciones->count() > 0)
+    @if ($habitaciones)
         <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
             <header class="flex items-center mt-12 mb-4 gap-2 md:gap-6 md:gap-x-10 animate-fadeInDown">
                 <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center font-bold">
@@ -271,7 +272,7 @@
             ¿Qué dicen nuestros clientes?
         </h2>
 
-        @if ($resenas->count() > 0)
+        @if ($resenas)
             <!--Grid de testimonios-->
             <div
                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-10 justify-items-center">

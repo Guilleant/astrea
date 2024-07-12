@@ -138,7 +138,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 7,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 2,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -148,7 +148,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 8,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 2,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -158,7 +158,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 9,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 2,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -168,7 +168,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 10,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 2,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -178,7 +178,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 13,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 4,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -188,7 +188,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 14,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 4,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -198,7 +198,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 15,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 4,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -208,7 +208,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 16,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 4,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -218,7 +218,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 17,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 4,
                     "caracteristica_id" => 5,
                     "descripcion" => "Aire acondicionado",
@@ -228,7 +228,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 18,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 4,
                     "caracteristica_id" => 6,
                     "descripcion" => "Balcón",
@@ -238,7 +238,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 19,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 3,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -248,7 +248,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 20,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 3,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -258,7 +258,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 21,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 3,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -268,7 +268,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 22,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 3,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -298,7 +298,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 25,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 5,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -308,7 +308,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 26,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 5,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -318,7 +318,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 27,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 5,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -328,7 +328,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 28,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 5,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -338,7 +338,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 29,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 5,
                     "caracteristica_id" => 5,
                     "descripcion" => "Aire acondicionado",
@@ -348,7 +348,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 30,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 5,
                     "caracteristica_id" => 6,
                     "descripcion" => "Balcón",
@@ -358,7 +358,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 31,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 6,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -368,7 +368,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 32,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 6,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -378,7 +378,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 33,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 6,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -388,7 +388,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 34,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 6,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -398,7 +398,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 35,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 6,
                     "caracteristica_id" => 5,
                     "descripcion" => "Aire acondicionado",
@@ -408,7 +408,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 36,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 6,
                     "caracteristica_id" => 6,
                     "descripcion" => "Balcón",
@@ -418,7 +418,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 37,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 7,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -428,7 +428,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 38,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 7,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -438,7 +438,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 39,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 7,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -448,7 +448,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 40,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 7,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -458,7 +458,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 41,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 7,
                     "caracteristica_id" => 5,
                     "descripcion" => "Aire acondicionado",
@@ -468,7 +468,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 42,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 7,
                     "caracteristica_id" => 6,
                     "descripcion" => "Balcón",
@@ -478,7 +478,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 43,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 8,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -488,7 +488,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 44,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 8,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -498,7 +498,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 45,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 8,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -508,7 +508,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 46,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 8,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -518,7 +518,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 47,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 8,
                     "caracteristica_id" => 5,
                     "descripcion" => "Aire acondicionado",
@@ -528,7 +528,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 48,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 8,
                     "caracteristica_id" => 6,
                     "descripcion" => "Balcón",
@@ -539,7 +539,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 // registros para habitacion_id [9, 10, 11, 12]
                 [
                     "id" => 49,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 9,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -549,7 +549,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 50,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 9,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -559,7 +559,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 51,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 9,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -569,7 +569,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 52,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 9,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -579,7 +579,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 53,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 9,
                     "caracteristica_id" => 5,
                     "descripcion" => "Aire acondicionado",
@@ -589,7 +589,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 54,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 9,
                     "caracteristica_id" => 6,
                     "descripcion" => "Balcón",
@@ -599,7 +599,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 55,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 10,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -609,7 +609,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 56,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 10,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -619,7 +619,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 57,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 10,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -629,7 +629,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 58,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 10,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -639,7 +639,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 59,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 10,
                     "caracteristica_id" => 5,
                     "descripcion" => "Aire acondicionado",
@@ -649,7 +649,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 60,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 10,
                     "caracteristica_id" => 6,
                     "descripcion" => "Balcón",
@@ -659,7 +659,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 61,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 11,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -669,7 +669,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 62,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 11,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -679,7 +679,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 63,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 11,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -689,7 +689,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 64,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 11,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -699,7 +699,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 65,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 11,
                     "caracteristica_id" => 5,
                     "descripcion" => "Aire acondicionado",
@@ -709,7 +709,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 66,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 11,
                     "caracteristica_id" => 6,
                     "descripcion" => "Balcón",
@@ -719,7 +719,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 67,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 12,
                     "caracteristica_id" => 1,
                     "descripcion" => "Fibra optica",
@@ -729,7 +729,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 68,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 12,
                     "caracteristica_id" => 2,
                     "descripcion" => "1",
@@ -739,7 +739,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 69,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 12,
                     "caracteristica_id" => 3,
                     "descripcion" => "2",
@@ -749,7 +749,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 70,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 12,
                     "caracteristica_id" => 4,
                     "descripcion" => "3x5 metros",
@@ -759,7 +759,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 71,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 12,
                     "caracteristica_id" => 5,
                     "descripcion" => "Aire acondicionado",
@@ -769,7 +769,7 @@ class CaracteristicainmueblehabitacionsSeeder extends Seeder
                 ],
                 [
                     "id" => 72,
-                    "inmueble_id" => 4,
+                    "inmueble_id" => null,
                     "habitacion_id" => 12,
                     "caracteristica_id" => 6,
                     "descripcion" => "Balcón",
