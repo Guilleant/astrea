@@ -172,11 +172,11 @@ class BasicosSeeder extends Seeder
 
             $externo = User::updateOrCreate(
                 [
-                    'email' => 'inguillermo.gonzalez@gmail.com',
+                    'email' => 'pautar@bluely.com',
                 ],
                 [
-                    'name' => 'Guillermo Gonzalez',
-                    'email' => 'inguillermo.gonzalez@gmail.com',
+                    'name' => 'Usuario Pauta',
+                    'email' => 'pautar@bluely.com',
                     'type' => 'Externo',
                     'password' => Hash::make('password')
                 ]
@@ -201,11 +201,11 @@ class BasicosSeeder extends Seeder
 
             $externo = User::updateOrCreate(
                 [
-                    'email' => 'inguillermo.gonzalez@outlook.com',
+                    'email' => 'arrendatario@bluely.com',
                 ],
                 [
                     'name' => 'Antonio Marquez',
-                    'email' => 'inguillermo.gonzalez@outlook.com',
+                    'email' => 'arrendatario@bluely.com',
                     'type' => 'Externo',
                     'password' => Hash::make('password'),
                 ]
