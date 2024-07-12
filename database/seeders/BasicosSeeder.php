@@ -156,6 +156,8 @@ class BasicosSeeder extends Seeder
                 ['name' => 'Pautar']
             );
 
+            // DB::table('propietarioarrendatarios')->delete();
+
             User::firstOrCreate(
                 [
                     'email' => 'Administrador@pssucre.com',
@@ -168,17 +170,34 @@ class BasicosSeeder extends Seeder
                 ]
             )->assignRole('Administrador');
 
-            User::updateOrCreate(
+            $externo = User::updateOrCreate(
                 [
                     'email' => 'inguillermo.gonzalez@gmail.com',
                 ],
                 [
                     'name' => 'Guillermo Gonzalez',
                     'email' => 'inguillermo.gonzalez@gmail.com',
-                    'type' => 'Interno',
+                    'type' => 'Externo',
                     'password' => Hash::make('password')
                 ]
-            )->assignRole('Administrador');
+            )->assignRole('Pautar');
+
+            Propietarioarrendatario::updateOrCreate(
+                [
+                    'id' => $externo->id,
+                ],
+                [
+                    'tipoidentificacion_id' => null,
+                    'nroidentificacion' => null,
+                    'razonsocial' => $externo->name,
+                    'direccion' => null,
+                    'telefono' => null,
+                    'email' => $externo->email,
+                    'tipo' => 'Pautar',
+                    'grupo_id' => null,
+                    'user_id' => $externo->id,
+                ]
+            );
 
             $externo = User::updateOrCreate(
                 [
@@ -192,7 +211,6 @@ class BasicosSeeder extends Seeder
                 ]
             )->assignRole('Arrendatario');
 
-            DB::table('propietarioarrendatarios')->delete();
             Propietarioarrendatario::updateOrCreate(
                 [
                     'id' => $externo->id,
