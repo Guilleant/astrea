@@ -14,7 +14,7 @@ class contratoinmueble extends Model
     protected $table = 'contratoinmueble';
     protected $primaryKey = 'id';
     protected $fillable = [
-        'inmueble_id',
+        'habitacion_id',
         'arrendatario_id',
         'arrendador_id',
         'fechainicio',

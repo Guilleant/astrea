@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\GeneradorDeContratoController;
 use App\Http\Controllers\pdfController;
 use App\Livewire\CaracteristicasComponent;
 use App\Livewire\PreferenciasComponent;
@@ -41,6 +42,7 @@ Route::get('login', function () {
 Route::get('contratos', ContratosComponent::class)->name('contratos');
 
 Route::get('pdf/{id}', [pdfController::class, 'contrato'])->name('pdf');
+Route::get('contrato-habitacion/{id}', [GeneradorDeContratoController::class, 'ContratoHabitacion'])->name('contrato-habitacion');
 
 Route::get('register/{space?}/{type?}', function (?string $space = 'interno', ?string $type = 'interno') {
     return view('auth.register', compact('space', 'type'));
@@ -92,9 +94,9 @@ Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponen
     });
     
     Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {
-        Route::get('inmuebles', InmueblesComponent::class)->name('inmuebles');
-        Route::get('habitaciones', HabitacionesComponent::class)->name('habitaciones');
-});
+    });
+    Route::get('habitaciones', HabitacionesComponent::class)->name('habitaciones');
+    Route::get('inmuebles', InmueblesComponent::class)->name('inmuebles');
 
 // Asegúrate de que esta línea esté al final para evitar conflictos
 // require __DIR__ . '/auth.php';

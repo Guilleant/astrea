@@ -27,7 +27,7 @@
         <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
             @scope('actions', $item)
                 <div class="flex justify-items-end">
-                    <x-button icon="o-pencil-square" @click="$wire.openModalCreate({{ $item['id'] }})"
+                    <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
                         class="btn-ghost btn-sm text-green-500" wire:loading.attr="disabled" />
 
                     <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})" spinner

@@ -8,9 +8,9 @@
 
                 <div class="grid">
 
-                    <div class="grid-1">
-                        @if ($step == 1)
-                      
+                    @if ($step == 1)
+                        <div class="grid-1">
+
                             <x-form wire:submit="info">
 
                                 <h2 class="text-2xl font-semibold mb-6">Información del inmueble</h2>
@@ -25,7 +25,8 @@
                                     <x-input label="Número de matricula" wire:model="form.matricula" />
                                     <x-select label="Tipo de servicio" :options="$servicios" wire:model="form.servicio" />
                                     <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" />
-                                   
+
+                                </div>
                                 <x-slot:actions>
                                     <x-button
                                         class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
@@ -34,21 +35,21 @@
                                         class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
                                         label="Siguiente" type="submit" />
                                 </x-slot:actions>
-                        </x-form>
+                            </x-form>
+                        </div>
                     @endif
 
                     @if ($step == 2)
                         @if ($modelItem)
-                       
-                            <div class="grid grid-cols-1 gap-6 mb-6">
-                                <h2 class="text-2xl font-semibold mb-6">Fotos cargadas</h2>
-                                <div class="custom-grid">
-                               
-                                    <img src="{{ asset('storage/'. substr($imagen,7)) }}" alt="Stored Image" class="w-full">
-                                   
+                            <div class="grid-1">
+                                <div class="grid grid-cols-1 gap-6 mb-6">
+                                    <h2 class="text-2xl font-semibold mb-6">Fotos cargadas</h2>
+                                    <div class="custom-grid">
+                                        <img src="{{ asset('storage/' . substr($imagen, 7)) }}" alt="Stored Image"
+                                            class="w-full">
+                                    </div>
                                 </div>
-                            </div>
-                            <x-slot:actions>
+                                <x-slot:actions>
                                     <x-button
                                         class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
                                         label="Cancelar" @click="$wire.cancel" />
@@ -59,101 +60,110 @@
                                         class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
                                         label="Siguiente" wire:click="next" />
                                 </x-slot:actions>
+                            </div>
                         @else
-                            <x-form wire:submit.prevent="fotos">
-                                <div class="grid grid-cols-1 gap-6 mb-6">
-                                    <div>
-                                        <input type="file" wire:model="imagen" accept="image/*">
-                                        @error('imagen')
-                                            <span class="error">{{ $message }}</span>
-                                        @enderror
+                            <div class="grid-1">
+                                <x-form wire:submit.prevent="fotos">
+                                    <div class="grid grid-cols-1 gap-6 mb-6">
+                                        <div>
+                                            <input type="file" wire:model="imagen" accept="image/*">
+                                            @error('imagen')
+                                                <span class="error">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+
+                                        <div class="mt-4">
+                                            @if ($imagen)
+                                                <h3>Vista previa:</h3>
+                                                <img src="{{ $imagen->temporaryUrl() }}" alt="Image Preview"
+                                                    class="max-w-xs">
+                                                <button type="button" wire:click="removeImage"
+                                                    class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
+                                                    Eliminar imagen
+                                                </button>
+                                            @endif
+                                        </div>
                                     </div>
 
-                                    <div class="mt-4">
-                                        @if ($imagen)
-                                            <h3>Vista previa:</h3>
-                                            <img src="{{ $imagen->temporaryUrl() }}" alt="Image Preview"
-                                                class="max-w-xs">
-                                            <button type="button" wire:click="removeImage"
-                                                class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
-                                                Eliminar imagen
-                                            </button>
-                                        @endif
-                                    </div>
-                                </div>
-
-                                <x-slot:actions>
-                                    <x-button
-                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Cancelar" @click="$wire.cancel" />
-                                    <x-button
-                                        class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Anterior" wire:click="prev" />
-                                    <x-button
-                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Siguiente" type="submit" />
-                                </x-slot:actions>
-                            </x-form>
+                                    <x-slot:actions>
+                                        <x-button
+                                            class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Cancelar" @click="$wire.cancel" />
+                                        <x-button
+                                            class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Anterior" wire:click="prev" />
+                                        <x-button
+                                            class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Siguiente" type="submit" />
+                                    </x-slot:actions>
+                                </x-form>
+                            </div>
                         @endif
                     @endif
                     @if ($step == 3)
-
                         @if ($modelItem)
-                            <x-form wire:submit="save">
+                            <div class="grid-1">
+                                <x-form wire:submit="save">
 
-                                <div class="grid grid-cols-1 gap-2 ">
-                                    <h2 class="text-2xl font-semibold mb-6">Documentos cargados</h2>
+                                    <div class="grid grid-cols-1 gap-2 ">
+                                        <h2 class="text-2xl font-semibold mb-6">Documentos cargados</h2>
 
-                                    @php
-                                        $data = json_decode($modelItem->documentos, true);
-                                        $rutadocumentos = $data[0]['rutadocumentos'];
-                                        $documentos = explode(',', $rutadocumentos);
-                                    @endphp
-                                    @foreach ($documentos as $key => $item)
                                         @php
-                                            $item = str_replace('public/', '', $item);
+                                            $data = json_decode($modelItem->documentos, true);
+                                            $rutadocumentos = $data[0]['rutadocumentos'];
+                                            $documentos = explode(',', $rutadocumentos);
                                         @endphp
-                                        <div class="flex items-center justify-between">
-                                            <a href="{{ asset('storage/' . $item) }}" target="blank">Ver documento
-                                                {{ $key + 1 }}</a>
-                                           {{--  <x-file wire:model="form.documentosModificados"
+                                        @foreach ($documentos as $key => $item)
+                                            @php
+                                                $item = str_replace('public/', '', $item);
+                                            @endphp
+                                            <div class="flex items-center justify-between">
+                                                <a href="{{ asset('storage/' . $item) }}" target="blank">Ver documento
+                                                    {{ $key + 1 }}</a>
+                                                {{--  <x-file wire:model="form.documentosModificados"
                                                 label="Remplazar {{ $key + 1 }}" accept="application/pdf" /> --}}
-                                        </div>
-                                    @endforeach
-                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
 
-                                <x-slot:actions>
-                                    <x-button
-                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Cancelar" @click="$wire.cancel" />
-                                    <x-button
-                                        class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Anterior" wire:click="prev" />
-                                    <x-button
-                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Finalizar" type="submit" />
-                                </x-slot:actions>
-                            </x-form>
+                                    <x-slot:actions>
+                                        <x-button
+                                            class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Cancelar" @click="$wire.cancel" />
+                                        <x-button
+                                            class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Anterior" wire:click="prev" />
+                                        <x-button
+                                            class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Finalizar" type="submit" />
+                                    </x-slot:actions>
+                                </x-form>
+                            </div>
                         @else
-                            <h2 class="text-2xl font-semibold mb-6">Documentación del inmueble </h2>
-                            <x-form wire:submit="save">
-                                <div class="grid grid-cols-1 gap-2 ">
-                                    <x-file wire:model="form.documentos" label="Documento 1" accept="application/pdf" />
-                                    <x-file wire:model="form.documentos" label="Documento 2" accept="application/pdf" />
-                                    <x-file wire:model="form.documentos" label="Documento 3" accept="application/pdf" />
-                                </div>
-                                <x-slot:actions>
-                                    <x-button
-                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Cancelar" @click="$wire.cancel" />
-                                    <x-button
-                                        class="btn-secondary  bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Anterior" wire:click="prev" />
-                                    <x-button
-                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Finalizar" type="submit" />
-                                </x-slot:actions>
-                            </x-form>
+                            <div class="grid-1">
+                                <h2 class="text-2xl font-semibold mb-6">Documentación del inmueble </h2>
+                                <x-form wire:submit="save">
+                                    <div class="grid grid-cols-1 gap-2 ">
+                                        <x-file wire:model="form.documentos" label="Documento 1"
+                                            accept="application/pdf" />
+                                        <x-file wire:model="form.documentos" label="Documento 2"
+                                            accept="application/pdf" />
+                                        <x-file wire:model="form.documentos" label="Documento 3"
+                                            accept="application/pdf" />
+                                    </div>
+                                    <x-slot:actions>
+                                        <x-button
+                                            class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Cancelar" @click="$wire.cancel" />
+                                        <x-button
+                                            class="btn-secondary  bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Anterior" wire:click="prev" />
+                                        <x-button
+                                            class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Finalizar" type="submit" />
+                                    </x-slot:actions>
+                                </x-form>
+                            </div>
                         @endif
                     @endif
                 </div>
