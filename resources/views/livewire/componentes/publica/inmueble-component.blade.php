@@ -1,0 +1,123 @@
+<div>
+    <section class="flex flex-col gap-4 p-3 md:p-20 lg:p-32">
+
+        <h2 class="text-2xl md:text-4xl text-[#1ec1b1]">{{ $inmueble->descripcion }}</h2>
+
+        <div class="flex items-center justify-between gap-x-10 w-full">
+            <img src="{{ asset('storage/' . $imagen) }}" class="w-[90%] max-w-2xl aspect-video rounded-lg"
+                alt="imagen del inmueble">
+
+            <div class="flex flex-col md:w-1/2 h-full mb-auto">
+                <h3 class="text-[#1ec1b1] text-xl md:text-2xl font-bold">Inmueble en
+                    {{ $inmueble->ciudad->nombre_municipio }}</h3>
+
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-[#1ec1b1] font-normal text-opacity-80">{{ $inmueble->direccion }}</span>
+                    <span
+                        class="bg-[#1ec1b1] text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $inmueble->categoria->nombre }}</span>
+                </div>
+
+                <p class="text-[#1ec1b1] text-sm md:text-base font-normal mb-3"><strong>Matricula inmobiliaria:</strong>
+                    {{ $inmueble->matriculainmobiliaria }}</p>
+
+                @forelse ($caracteristicas as $item)
+                    <article class="flex items-center gap-x-1 mb-2">
+                        <img class="w-4 h-4 text-[#1ec1b1]" src="{{ asset('icons/item.svg') }}" alt="item-bluely">
+                        <div class="text-[#1ec1b1] flex items-center gap-x-1">
+                            <p class="font-normal"><strong>{{ $item->caracteristica->nombre }}:</strong></p>
+                            <p class="font-normal text-opacity-80">{{ $item->descripcion }}</p>
+                        </div>
+                    </article>
+                @empty
+                    <article class="mb-4">
+                        <h5 class="text-[#1ec1b1]">No hay caracteristicas</h5>
+                    </article>
+                @endforelse
+
+
+                <div class="flex flex-col gap-4 px-4">
+                    <button
+                        class="bg-[#1ec1b1] py-2 px-4 text-white rounded-md transition-transform hover:scale-105 {{ $caracteristicas->count() == 0 ? 'bg-opacity-60 text-opacity-60 pointer-events-none' : '' }}"
+                        {{ $caracteristicas->count() == 0 ? 'disabled' : '' }} @click="$wire.abrirModal()">Ver
+                        resumen</button>
+
+                    <a href="{{ url()->previous() }}"
+                        class="bg-[#1ec1b1] py-2 px-4 text-white text-center rounded-md transition-transform hover:scale-105">Volver</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full flex flex-col items-center px-3 md:px-20 lg:px-32 py-20">
+        <h2 class="text-xl md:text-4xl text-[#1ec1b1] font-bold mb-4">Ubicación del inmueble</h2>
+        <div id="mi_mapa" class="aspect-video w-full z-10 rounded-xl"></div>
+    </section>
+
+    <x-modal wire:model="openmodalinmueble" title="Informacion general del inmueble" class="backdrop-blur w-full"
+        personalWidth="{{ $personalWidth }}">
+
+        @if ($openmodalinmueble)
+            <div>Click "Cancelar" or presione ESC para salir.
+            </div>
+            <div class="flex flex-col md:flex-row gap-4">
+                <div
+                    class="w-full h-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden flex flex-col md:flex-row">
+
+                    <!-- Carrusel -->
+                    <div class="carousel-inner relative overflow-hidden w-full h-[70vh]">
+                        <picture class="galeria flex w-full h-full">
+                            @if ($inmueble)
+                                <img src="{{ asset('storage/' . $imagen) }}" alt="room-image"
+                                    class="w-0 object-cover opacity-80 hover:cursor-crosshair hover:w-full hover:opacity-100">
+                            @endif
+                        </picture>
+                    </div>
+
+                    <div class="md:w-1/2 p-4">
+
+                        {{-- caracteristicas del inmueble --}}
+                        @forelse ($inmueble->caracteristicas as $item)
+                            <div class="flex items-center mb-2">
+                                <img class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1"
+                                    src="{{ asset('icons/item.svg') }}" alt="item-bluely">
+                                <strong>{{ $item->caracteristica->nombre }}: </strong>
+                                <span>{{ $item->descripcion }}</span>
+                            </div>
+                        @empty
+                            <h5 class="text-gray-800 dark:text-white">No hay caracteristicas</h5>
+                        @endforelse
+
+                        <x-button label="Cerrar" @click="$wire.cancelDelete()" />
+                    </div>
+                </div>
+            </div>
+        @endif
+    </x-modal>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script>
+        function initMap() {
+            let ubicacion = @json($ubicaciongps);
+            ubicacion = JSON.parse(ubicacion.replace(/'/g, '"'))
+
+            let latitud = ubicacion["lat"]
+            let longitud = ubicacion["lng"]
+
+            let map = L.map('mi_mapa').setView([latitud, longitud], 12)
+
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map)
+
+            L.marker([latitud, longitud]).addTo(map)
+                .bindPopup('Ubicacion del inmueble')
+                .openPopup()
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initMap()
+        })
+    </script>
+</div>

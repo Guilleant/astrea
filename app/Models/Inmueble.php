@@ -24,7 +24,7 @@ class Inmueble extends Model
         'servicio_id',
         'categoria_id',
         'matriculainmobiliaria',
-        
+
     ];
     protected $casts = [
         'likes' => 'integer',
@@ -60,7 +60,7 @@ class Inmueble extends Model
     }
     public function caracteristicas()
     {
-        return $this->hasMany(caracteristicasinmueblehabitacion::class, 'inmueble_id');
+        return $this->hasMany(Caracteristicasinmueblehabitacion::class, 'inmueble_id');
     }
 
     public function habitaciones()

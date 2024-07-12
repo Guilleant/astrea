@@ -17,6 +17,8 @@ class HabitacionComponent extends Component
     public $OpenModalArrendar = false;
     public $personalWidth = Globals::W_6XL;
 
+    public $valoraciones = [];
+    public $movilidads = [];
 
     public function mount($id)
     {
@@ -29,6 +31,27 @@ class HabitacionComponent extends Component
         $this->habitacion = $this->findHabitacion($id);
         if (empty($this->habitacion)) {
             return redirect()->route('ciudades');
+        }
+
+        $valoracionesBD = $this->habitacion->valoraciones()->orderBy('created_at', 'desc')->limit($this->cantidadResenas)->get();
+
+        foreach ($valoracionesBD as $valoracion) {
+            $objetoA = [
+                'nombre' => $valoracion->tipoValoracion->nombre,
+                'descripcion' => $valoracion->descripcion,
+                'valoracion' => $valoracion->valoracion,
+            ];
+            array_push($this->valoraciones, $objetoA);
+        }
+
+        $movilidadsBD = $this->habitacion->movilidades()->get();
+        foreach ($movilidadsBD as $movilidad) {
+            $objetoB = [
+                'nombre' => $movilidad->tipomovilidad->nombre,
+                'descripcion' => $movilidad->descripcion,
+                'ubicaciongps' => $movilidad->inmueble->ubicaciongps,
+            ];
+            array_push($this->movilidads, $objetoB);
         }
     }
 

@@ -46,65 +46,35 @@ class CiudadComponent extends Component
 
     public function mount($id)
     {
-        $ciudadSeleccionada = $this->allCities()->where('id', $id)->first();
-
-        $ciudadesPrincipales = [
-            [
-                'id' => 1,
-                'nombre' => 'Medellín',
-                'imagen' => 'img/ciudad/medellin.avif',
-                'descripcion' => 'Vive la experiencia de co-living en Medellín, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
-            ],
-            [
-                'id' => 122,
-                'nombre' => 'Barranquilla',
-                'imagen' => 'img/ciudad/barranquilla.avif',
-                'descripcion' => 'Vive la experiencia de co-living en Barranquilla, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
-            ],
-            [
-                'id' => 1011,
-                'nombre' => 'Cali',
-                'imagen' => 'img/ciudad/cali.avif',
-                'descripcion' => 'Vive la experiencia de co-living en Cali, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
-            ],
-            [
-                'id' => 1081,
-                'nombre' => 'Cartagena',
-                'imagen' => 'img/ciudad/cartagena.avif',
-                'descripcion' => 'Vive la experiencia de co-living en Cartagena, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
-            ],
-            [
-                'id' => 948,
-                'nombre' => 'Bogotá',
-                'imagen' => 'img/ciudad/bogota.avif',
-                'descripcion' => 'Vive la experiencia de co-living en Bogotá, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
-            ],
-        ];
+        $this->ciudad = $this->getById($id);
 
         // Si la ciudad no está en la base de datos, buscar en las ciudades principales
-        if (!$ciudadSeleccionada) {
-            $ciudadSeleccionada = collect($ciudadesPrincipales)->firstWhere('id', $id);
+        // if (!$ciudadSeleccionada) {
+        //     $ciudadSeleccionada = collect($ciudadesPrincipales)->firstWhere('id', $id);
 
-            // Si no se encuentra ni en la base de datos ni en las ciudades principales, redirigir
-            if (!$ciudadSeleccionada) {
-                return redirect()->route('inicio');
-            }
-
-            // Convertir el array a un objeto para usar notación de flecha
-            $ciudadSeleccionada = (object) $ciudadSeleccionada;
+        //     // Si no se encuentra ni en la base de datos ni en las ciudades principales, redirigir
+        if (!$this->ciudad) {
+            return redirect()->route('inicio');
         }
 
-        $habitaciones = Habitacion::whereHas('inmueble', function ($query) use ($ciudadSeleccionada) {
-            $query->where('ciudad_id', $ciudadSeleccionada->id);
-        })->get();
+        //     // Convertir el array a un objeto para usar notación de flecha
+        //     $ciudadSeleccionada = (object) $ciudadSeleccionada;
+        // }
 
-        $this->ciudad = [
-            'id' => $ciudadSeleccionada->id,
-            'ruta_imagen' => isset($ciudadSeleccionada->galeria) && $ciudadSeleccionada->galeria->count() > 0 ? $ciudadSeleccionada->galeria[0]->rutafoto : 'img/ciudad/default.avif',
-            'nombre' => isset($ciudadSeleccionada->nombre) ? $ciudadSeleccionada->nombre : $ciudadSeleccionada->nombre_municipio,
-            'descripcion' => 'Disfruta de ' . $this->parseName($ciudadSeleccionada->nombre) . ' una ciudad con muy linda gente y sitios espectaculares',
-            'habitaciones' => $habitaciones,
-        ];
+        // $habitaciones = Habitacion::whereHas('inmueble', function ($query) use ($ciudadSeleccionada) {
+        //     $query->where('ciudad_id', $ciudadSeleccionada->id);
+        // })->get();
+
+        // $this->ciudad = [
+        //     'id' => $ciudadSeleccionada->id,
+        //     'ruta_imagen' => 
+        //         ? $ciudadSeleccionada->galeria[0]->rutafoto
+        //         : 'img/ciudad/default.avif',
+
+        //     'nombre' => isset($ciudadSeleccionada->nombre) ? $ciudadSeleccionada->nombre : $ciudadSeleccionada->nombre_municipio,
+        //     'descripcion' => 'Disfruta de ' . $this->parseName($ciudadSeleccionada->nombre) . ' una ciudad con muy linda gente y sitios espectaculares',
+        //     'habitaciones' => $habitaciones,
+        // ];
 
         $this->resenas = Resena::all()->take(6);
     }
@@ -130,9 +100,9 @@ class CiudadComponent extends Component
         return view('livewire.componentes.publica.ciudad-component', ['ciudad' => $this->ciudad]);
     }
 
-    public function allCities()
+    public function getById($id)
     {
-        return Ciudad::all();
+        return Ciudad::find($id);
     }
 
     public function abrirModalHabitacion($id)

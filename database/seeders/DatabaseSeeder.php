@@ -27,6 +27,8 @@ class DatabaseSeeder extends Seeder
         $this->call(HabitacionSeeder::class);
         $this->call(GaleriaSeeder::class);
         $this->call(CaracteristicainmueblehabitacionsSeeder::class);
+        $this->call(ValoracionSeeder::class);
+        $this->call(MovilidadSeeder::class);
 
         \App\Models\Resena::factory(30)->create();
     }
