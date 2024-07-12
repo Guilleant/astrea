@@ -44,4 +44,13 @@ class Habitacion extends Model
         return $this->hasMany(Resena::class, 'habitacion_id');
     }
 
+    public function valoraciones()
+    {
+        return $this->hasMany(Valoracion::class, 'habitacion_id');
+    }
+
+    public function movilidades()
+    {
+        return $this->hasMany(Movilidad::class, 'inmueble_id');
+    }
 }

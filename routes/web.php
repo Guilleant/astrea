@@ -27,18 +27,11 @@ use App\Livewire\UsersComponent;
 use App\Livewire\ValoracionsComponent;
 use App\Livewire\HabitacionesComponent;
 use App\Livewire\PautasComponent;
-
-// Users will be redirected to this route if not logged in
-// Volt::route('/login', 'login')->name('login');
+use App\Livewire\Componentes\Publica\InmuebleComponent;
 
 Route::get('login', function () {
     return view('auth.login');
 })->name('login');
-
-// Route::post('/login', [AuthenticatedSessionController::class, 'store']);
-// Route::get('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-
-// Route::post('/custom-login', [LoginController::class, 'authenticated'])->middleware('auth');
 
 Route::get('contratos', ContratosComponent::class)->name('contratos');
 
@@ -74,6 +67,7 @@ Route::get('comunidad', ComunidadComponent::class)->name('comunidad');
 Route::get('ciudad/{id}', CiudadComponent::class)->name('ciudad');
 Route::get('servicios-arrendatario', ServicioComponent::class)->name('servicio');
 Route::get('habitacion/{id}', HabitacionComponent::class)->name('habitacion');
+Route::get('inmueble/{id}', InmuebleComponent::class)->name('inmueble');
 Route::get('ciudades', CiudadesComponent::class)->name('ciudades');
 Route::get('ciudades/{ciudad}', CiudadesComponent::class)->name('habitaciones-por-ciudad');
 Route::get('showplanes', PlanesComponent::class)->name('showplanes');
@@ -97,13 +91,13 @@ Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponen
     });
     
     Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {
+      Route::get('inmuebles', InmueblesComponent::class)->name('inmuebles');
       Route::get('habitaciones', HabitacionesComponent::class)->name('habitaciones');
     });
     
-
 Route::group(['middleware' => ['auth', 'role:Administrador|Arrendatario']], function () {
     Route::get('pautas/{planId}', PautasComponent::class)->name('pautas');
 });
-  
+
 // Asegúrate de que esta línea esté al final para evitar conflictos
 // require __DIR__ . '/auth.php';

@@ -21,10 +21,15 @@ class Ciudad extends Model
     {
         return $this->hasMany(Inmueble::class, 'ciudad_id');
     }
-   
+
 
     public function galeria()
     {
         return $this->hasMany(Galeria::class);
+    }
+
+    public function habitaciones()
+    {
+        return $this->hasManyThrough(Habitacion::class, Inmueble::class, 'ciudad_id', 'inmueble_id', 'id', 'id');
     }
 }

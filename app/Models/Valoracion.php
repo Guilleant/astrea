@@ -12,6 +12,19 @@ class Valoracion extends Model
     use SoftDeletes;
 
     protected $fillable = [
-//Attributes name
+        'tipovaloracion_id',
+        'descripcion',
+        'valoracion',
+        'habitacion_id',
     ];
+
+    public function habitacion()
+    {
+        return $this->belongsTo(Habitacion::class);
+    }
+
+    public function tipovaloracion()
+    {
+        return $this->belongsTo(Tipovaloracion::class);
+    }
 }
