@@ -7,10 +7,8 @@
 
 
                 <div class="grid">
-
                     @if ($step == 1)
                         <div class="grid-1">
-
                             <x-form wire:submit="info">
 
                                 <h2 class="text-2xl font-semibold mb-6">Información del inmueble</h2>
@@ -84,7 +82,6 @@
                                             @endif
                                         </div>
                                     </div>
-
                                     <x-slot:actions>
                                         <x-button
                                             class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
@@ -165,14 +162,9 @@
                                 </x-form>
                             </div>
                         @endif
-                    @endif
+                    </div>
                 </div>
-
-
-
-
             </div>
-        </div>
 
 
     </x-modal>

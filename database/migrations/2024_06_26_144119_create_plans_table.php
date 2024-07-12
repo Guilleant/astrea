@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('nombre');
             $table->text('descripcion')->nullable();
             $table->double('valor15dias')->default(0);
-            $table->double('valormes')->default(0);
+            $table->double('valor30dias')->default(0);
             $table->integer('minhabitaciones')->default(0);
             $table->integer('maxhabitaciones')->default(9999);
             $table->enum('retomar', ['Si', 'No'])->default('Si');

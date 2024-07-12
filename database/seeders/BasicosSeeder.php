@@ -2,12 +2,16 @@
 
 namespace Database\Seeders;
 
+use App\Actions\Fortify\CreateNewUser;
+use App\Models\Propietarioarrendatario;
 use App\Models\User;
+use GuzzleHttp\Promise\Create;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
+use InvalidArgumentException;
 use Spatie\Permission\Models\Role;
 
 class BasicosSeeder extends Seeder
@@ -21,7 +25,7 @@ class BasicosSeeder extends Seeder
             Schema::disableForeignKeyConstraints();
             DB::beginTransaction();
 
-            DB::table('servicios')->truncate();
+            DB::table('servicios')->delete();
             $data = array(
                 ['id' => 1, 'nombre' => 'Rent to Rent', 'descripcion' => 'Arrendar para arrendar', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
                 ['id' => 2, 'nombre' => 'Buy to Rent', 'descripcion' => 'Comprar, modificar para arrendar', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
@@ -30,7 +34,7 @@ class BasicosSeeder extends Seeder
             );
             DB::table('servicios')->insert($data);
 
-            DB::table('tipoidentificacions')->truncate();
+            DB::table('tipoidentificacions')->delete();
             $data = array(
                 ['id' => 1, 'nombre' => 'CC', 'descripcion' => 'Cédula de ciudadanía', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
                 ['id' => 2, 'nombre' => 'CE', 'descripcion' => 'Cédula de Extranjería', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
@@ -38,7 +42,7 @@ class BasicosSeeder extends Seeder
             );
             DB::table('tipoidentificacions')->insert($data);
 
-            DB::table('grupos')->truncate();
+            DB::table('grupos')->delete();
             $data = array(
                 ['id' => 1, 'nombre' => 'Jóvenes trabajadores', 'descripcion' => 'Jóvenes trabaadores', 'grupo_id' => null, 'tipo' => 'Arrendatario', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
                 ['id' => 2, 'nombre' => 'Profesionales trasladados', 'descripcion' => 'Profesionales trasladados', 'grupo_id' => null, 'tipo' => 'Arrendatario', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
@@ -51,7 +55,7 @@ class BasicosSeeder extends Seeder
             );
             DB::table('grupos')->insert($data);
 
-            DB::table('bancos')->truncate();
+            DB::table('bancos')->delete();
             $data = array(
                 ['id' => 1, 'nombre' => 'Banco Agrario de Colombia', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
                 ['id' => 2, 'nombre' => 'Banco AV Villas', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
@@ -80,7 +84,7 @@ class BasicosSeeder extends Seeder
             );
             DB::table('bancos')->insert($data);
 
-            DB::table('caracteristicas')->truncate();
+            DB::table('caracteristicas')->delete();
             $data = array(
                 ['id' => 1, 'nombre' => 'Caracerística 1', 'descripcion' => 'Caracteristica 1', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
                 ['id' => 2, 'nombre' => 'Caracerística 2', 'descripcion' => 'Caracteristica 2', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
@@ -90,7 +94,7 @@ class BasicosSeeder extends Seeder
             );
             DB::table('caracteristicas')->insert($data);
 
-            DB::table('categorias')->truncate();
+            DB::table('categorias')->delete();
             $data = array(
                 ['id' => 1, 'nombre' => 'Categoria 1', 'descripcion' => 'Categoria 1', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
                 ['id' => 2, 'nombre' => 'Categoria 2', 'descripcion' => 'Categoria 2', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
@@ -100,7 +104,7 @@ class BasicosSeeder extends Seeder
             );
             DB::table('categorias')->insert($data);
 
-            DB::table('tipovaloracions')->truncate();
+            DB::table('tipovaloracions')->delete();
             $data = array(
                 ['id' => 1, 'nombre' => 'Huella de carbono', 'descripcion' => 'Huella de carbono', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
                 ['id' => 2, 'nombre' => 'Servicios', 'descripcion' => 'Servicios', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
@@ -110,7 +114,7 @@ class BasicosSeeder extends Seeder
             );
             DB::table('tipovaloracions')->insert($data);
 
-            DB::table('tipomovilidads')->truncate();
+            DB::table('tipomovilidads')->delete();
             $data = array(
                 ['id' => 1, 'nombre' => 'Transporte', 'descripcion' => 'Transporte', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
                 ['id' => 2, 'nombre' => 'Gimnasios', 'descripcion' => 'Gimnasios', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
@@ -120,15 +124,22 @@ class BasicosSeeder extends Seeder
             );
             DB::table('tipomovilidads')->insert($data);
 
-            DB::table('plans')->truncate();
+            DB::table('plans')->delete();
             $data = array(
-                ['id' => 1, 'nombre' => 'Iniciando', 'descripcion' => '1 publicación grátis por 15 días', 'valor15dias' => 0, 'valormes' => 0, 'minhabitaciones' => 1, 'maxhabitaciones' => 1, 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-                ['id' => 2, 'nombre' => 'Basico', 'descripcion' => 'De 1 a 2 habitaciones', 'valor15dias' => 9000, 'valormes' => 16000, 'minhabitaciones' => 1, 'maxhabitaciones' => 2, 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-                ['id' => 3, 'nombre' => 'Premiun', 'descripcion' => 'Pautar 3 o más habitaciones', 'valor15dias' => 7000, 'valormes' => 12000, 'minhabitaciones' => 1, 'maxhabitaciones' => 9999, 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 1, 'nombre' => 'Iniciando', 'descripcion' => '1 publicación grátis por 15 días', 'valor15dias' => 0, 'valor30dias' => 0, 'minhabitaciones' => 1, 'maxhabitaciones' => 1, 'retomar' => 'No', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 2, 'nombre' => 'Basico', 'descripcion' => 'De 1 a 2 habitaciones', 'valor15dias' => 9000, 'valor30dias' => 16000, 'minhabitaciones' => 1, 'maxhabitaciones' => 2, 'retomar' => 'Si', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 3, 'nombre' => 'Premiun', 'descripcion' => 'Pautar 3 o más habitaciones', 'valor15dias' => 7000, 'valor30dias' => 12000, 'minhabitaciones' => 1, 'maxhabitaciones' => 9999, 'retomar' => 'Si', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
             );
             DB::table('plans')->insert($data);
 
-            DB::table('roles')->truncate();
+            DB::table('serviciocobros')->delete();
+            $data = array(
+                ['id' => 1, 'nombre' => 'Página principal 15 días', 'valor' => 24000, 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 2, 'nombre' => 'Página principal 30 días', 'valor' => 42000, 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+            );
+            DB::table('serviciocobros')->insert($data);
+
+            DB::table('roles')->delete();
             Role::create(
                 ['name' => 'Administrador']
             );
@@ -145,15 +156,82 @@ class BasicosSeeder extends Seeder
                 ['name' => 'Pautar']
             );
 
-            User::create([
-                'name' => 'Administrador',
-                'email' => 'Administrador@pssucre.com',
-                'password' => Hash::make('password')
-            ])->assignRole('Administrador');
+            // DB::table('propietarioarrendatarios')->delete();
+
+            User::firstOrCreate(
+                [
+                    'email' => 'Administrador@pssucre.com',
+                ],
+                [
+                    'name' => 'Administrador',
+                    'email' => 'Administrador@pssucre.com',
+                    'type' => 'Interno',
+                    'password' => Hash::make('password')
+                ]
+            )->assignRole('Administrador');
+
+            $externo = User::updateOrCreate(
+                [
+                    'email' => 'inguillermo.gonzalez@gmail.com',
+                ],
+                [
+                    'name' => 'Guillermo Gonzalez',
+                    'email' => 'inguillermo.gonzalez@gmail.com',
+                    'type' => 'Externo',
+                    'password' => Hash::make('password')
+                ]
+            )->assignRole('Pautar');
+
+            Propietarioarrendatario::updateOrCreate(
+                [
+                    'id' => $externo->id,
+                ],
+                [
+                    'tipoidentificacion_id' => null,
+                    'nroidentificacion' => null,
+                    'razonsocial' => $externo->name,
+                    'direccion' => null,
+                    'telefono' => null,
+                    'email' => $externo->email,
+                    'tipo' => 'Pautar',
+                    'grupo_id' => null,
+                    'user_id' => $externo->id,
+                ]
+            );
+
+            $externo = User::updateOrCreate(
+                [
+                    'email' => 'inguillermo.gonzalez@outlook.com',
+                ],
+                [
+                    'name' => 'Antonio Marquez',
+                    'email' => 'inguillermo.gonzalez@outlook.com',
+                    'type' => 'Externo',
+                    'password' => Hash::make('password'),
+                ]
+            )->assignRole('Arrendatario');
+
+            Propietarioarrendatario::updateOrCreate(
+                [
+                    'id' => $externo->id,
+                ],
+                [
+                    'tipoidentificacion_id' => null,
+                    'nroidentificacion' => null,
+                    'razonsocial' => $externo->name,
+                    'direccion' => null,
+                    'telefono' => null,
+                    'email' => $externo->email,
+                    'tipo' => 'Pautar',
+                    'grupo_id' => null,
+                    'user_id' => $externo->id,
+                ]
+            );
 
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollBack();
+            dd($th);
         } finally {
             Schema::enableForeignKeyConstraints();
         }

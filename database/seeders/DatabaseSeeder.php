@@ -23,11 +23,11 @@ class DatabaseSeeder extends Seeder
 
         $this->call(BasicosSeeder::class);
         $this->call(RegionDptoMunicipioSeeder::class);
-        $this->call(InmuebleSeeder::class);
-        $this->call(HabitacionSeeder::class);
-        $this->call(GaleriaSeeder::class);
-        $this->call(CaracteristicainmueblehabitacionsSeeder::class);
+        // $this->call(InmuebleSeeder::class);
+        // $this->call(HabitacionSeeder::class);
+        // $this->call(GaleriaSeeder::class);
+        // $this->call(CaracteristicainmueblehabitacionsSeeder::class);
 
-        \App\Models\Resena::factory(30)->create();
+        // \App\Models\Resena::factory(30)->create();
     }
 }

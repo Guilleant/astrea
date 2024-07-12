@@ -4,14 +4,14 @@
         <div class="m-4">
             <x-form wire:submit="save">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <x-input label="Tipoidentificacion_id" wire:model="form.tipoidentificacion_id" />
-                    <x-input label="Nroidentificacion" wire:model="form.nroidentificacion" />
-                    <x-input label="Razonsocial" wire:model="form.razonsocial" />
-                    <x-input label="Direccion" wire:model="form.direccion" />
-                    <x-input label="Telefono" wire:model="form.telefono" />
-                    <x-input label="Email" wire:model="form.email" />
-                    <x-input label="Grupo_id" wire:model="form.grupo_id" />
-                    <x-input label="User_id" wire:model="form.user_id" />
+                    <x-input inline label="Tipoidentificacion_id" wire:model="form.tipoidentificacion_id" />
+                    <x-input inline label="Nroidentificacion" wire:model="form.nroidentificacion" />
+                    <x-input inline label="Razonsocial" wire:model="form.razonsocial" />
+                    <x-input inline label="Direccion" wire:model="form.direccion" />
+                    <x-input inline label="Telefono" wire:model="form.telefono" />
+                    <x-input inline label="Email" wire:model="form.email" />
+                    <x-input inline label="Grupo_id" wire:model="form.grupo_id" />
+                    <x-input inline label="User_id" wire:model="form.user_id" />
                 </div>
 
                 <x-slot:actions>

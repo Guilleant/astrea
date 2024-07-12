@@ -5,8 +5,8 @@
             <x-form wire:submit="save">
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
-                    <x-input label="Nombre del contrato" wire:model="form.nombrecontrato" inline />
-                    <x-input label="Descripción" wire:model="form.descripcion" inline />
+                    <x-input inline label="Nombre del contrato" wire:model="form.nombrecontrato" inline />
+                    <x-input inline label="Descripción" wire:model="form.descripcion" inline />
 
                 </div>
                 <div>
