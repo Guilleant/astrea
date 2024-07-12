@@ -10,6 +10,7 @@ use Livewire\Form;
 use Livewire\WithFileUploads;
 use Mary\Traits\WithMediaSync;
 use App\Services\InmuebleServices;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Rule;
 use Illuminate\Support\Facades\Storage;
 
@@ -29,7 +30,7 @@ class InmuebleForm extends Form
     public $matricula;
     #[Validate('required', as: 'matricula',  message: 'El número de :attribute es obligatorio')]
     public $servicio;
-  /*   #[Validate('required', as: 'canon',  message: 'El valor del :attribute es obligatorio')]
+    /*   #[Validate('required', as: 'canon',  message: 'El valor del :attribute es obligatorio')]
     public $canon;
     #[Validate('required', as: 'administracion',  message: 'El valor de :attribute es obligatorio')]
     public $administracion; */
@@ -86,19 +87,19 @@ class InmuebleForm extends Form
 
         $this->documentos();
 
-        
+
         if ($this->documentosModificados) {
             $resp = InmuebleServices::update($this->data);
-           
+
             return $resp;
-        }else{
+        } else {
             $resp = InmuebleServices::upsert($this->data);
-           return $resp;
+            return $resp;
         }
 
 
         # $this->reset();
-      #   return $resp;
+        #   return $resp;
     }
 
     public function actualizarDocumentos()
@@ -125,7 +126,7 @@ class InmuebleForm extends Form
     {
         $this->data = [
             'id' => $this->editId,
-            'propietarioarrendatario_id' => 1,
+            'propietarioarrendatario_id' => Auth::user()->id,
             'descripcion' => $this->descripcion,
             'direccion' => $this->direccion,
             'ciudad_id' => $this->ciudad,
@@ -193,10 +194,10 @@ class InmuebleForm extends Form
         $this->ciudad = $modelItem->ciudad_id;
         $this->servicio = $modelItem->servicio_id;
         $this->matricula = $modelItem->matriculainmobiliaria;
-      /*   $this->canon = $modelItem->canon;
+        /*   $this->canon = $modelItem->canon;
         $this->administracion = $modelItem->administracion; */
         $this->galeria = $modelItem->galeria->toArray();
-        
+
         /* 
         $this->categoria = $modelItem->categoria_id; 
         $this->imagenes = $modelItem->galeria->toArray();*/

@@ -26,6 +26,7 @@ class CreateValoracionsTable extends Migration
             $table->foreignId('tipovaloracion_id')->nullable()->constrained('tipovaloracions');
             $table->text('descripcion')->nullable();
             $table->integer('valoracion')->nullable();
+            $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
             $table->foreignId('habitacion_id')->nullable()->constrained('habitacions');
             $table->timestamps();
             $table->softDeletes();

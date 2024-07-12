@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
         $this->call(RegionDptoMunicipioSeeder::class);
         // $this->call(InmuebleSeeder::class);
         // $this->call(HabitacionSeeder::class);
-        // $this->call(GaleriaSeeder::class);
+        $this->call(GaleriaSeeder::class);
         // $this->call(CaracteristicainmueblehabitacionsSeeder::class);
         // $this->call(ValoracionSeeder::class);
         // $this->call(MovilidadSeeder::class);

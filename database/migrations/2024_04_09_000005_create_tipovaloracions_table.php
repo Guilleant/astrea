@@ -25,6 +25,8 @@ class CreateTipovaloracionsTable extends Migration
             $table->id();
             $table->string('nombre');
             $table->text('descripcion')->nullable();
+            $table->boolean('inmueble')->default(false);
+            $table->boolean('habitacion')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });
