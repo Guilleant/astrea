@@ -2,9 +2,8 @@
 
 namespace App\Livewire\Componentes\Publica;
 
-use App\Services\HabitacionesServices;
 use App\Services\InmuebleServices;
-use Illuminate\Pagination\LengthAwarePaginator;
+use App\Utils\Globals;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -17,7 +16,7 @@ class InmuebleComponent extends Component
 
     //Para abrir los modales
     public $openmodalinmueble = false;
-    public $personalWidth = 'w-6xl';
+    public $personalWidth = Globals::W_5XL;
 
     public $inmueble = [];
     public $caracteristicas = [];

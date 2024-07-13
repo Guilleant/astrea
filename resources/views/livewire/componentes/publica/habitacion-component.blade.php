@@ -1,7 +1,7 @@
 <div>
     <header class="relative w-full overflow-hidden flex justify-center my-[72px]">
         <img class="aspect-video object-cover w-full max-h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
-            src="{{ asset('storage/' . $habitacion->galeria[0]->rutafoto) }}"
+            src="{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}"
             alt="salón de una casa con una mesa y varias sillas">
 
         <div class="absolute bottom-1/3 mx-3 md:mx-20 lg:mx-32">
@@ -34,7 +34,8 @@
             <div class="h-56 rounded-lg md:h-96">
                 @foreach ($habitacion->galeria->pluck('rutafoto') as $imagen)
                     <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                        <img src="{{ asset('storage/' . $imagen) }}" class="w-full h-full object-cover -z-10"
+                        <img src="{{ asset('storage/' . str_replace('public/', '', $imagen)) }}"
+                            class="w-full h-full object-cover -z-10"
                             alt="imagen de habitacion en {{ $habitacion['ciudad'] }}">
                     </div>
                 @endforeach
@@ -107,7 +108,7 @@
 
     <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-20 lg:mb-48 h-[440px]">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
-            style="background-image: url('{{ asset('storage/' . $imagen) }}');">
+            style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
 
             <div class="w-full absolute -bottom-24 animate-fadeInUp">
                 <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-1 md:-mb-2 md:text-8xl font-bold text-white">
@@ -136,7 +137,7 @@
 
     <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-20 lg:mb-48 h-96">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]"
-            style="background-image: url('{{ asset('storage/' . $imagen) }}');">
+            style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
 
             <div class="w-full absolute -bottom-24 animate-fadeInUp">
                 <h2
@@ -175,7 +176,7 @@
 
     <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-20 lg:mb-48 h-96">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
-            style="background-image: url('{{ asset('storage/' . $imagen) }}');">
+            style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
 
             <div class="w-full absolute -bottom-24 animate-fadeInUp">
                 <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-1 md:-mb-2 md:text-8xl font-bold text-white">
@@ -294,7 +295,8 @@
                             <picture class="galeria flex w-full h-full">
                                 @if ($habitacion)
                                     @foreach ($habitacion->galeria as $item)
-                                        <img src="{{ asset('storage/' . $item->rutafoto) }}" alt="room-image"
+                                        <img src="{{ asset('storage/' . str_replace('public/', '', $item->rutafoto)) }}"
+                                            alt="room-image"
                                             class="w-0 object-cover opacity-80 hover:cursor-crosshair hover:w-full hover:opacity-100">
                                     @endforeach
                                 @endif
