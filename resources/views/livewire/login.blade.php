@@ -5,8 +5,9 @@ use Livewire\Attributes\Rule;
 use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
 
-new #[Layout('components.layouts.empty')] #[Title('Login')] class// <-- Here is the `empty` layout
- extends Component {
+new #[Layout('components.layouts.empty')] #[Title('Login')] class
+    // <-- Here is the `empty` layout
+    extends Component {
     #[Rule('required|email')]
     public string $email = '';
 
@@ -45,7 +46,8 @@ new #[Layout('components.layouts.empty')] #[Title('Login')] class// <-- Here is 
 
             <x-slot:actions>
                 <x-button label="Create an account" class="btn-ghost" link="/register" />
-                <x-button label="Login" type="submit" icon="o-paper-airplane" class="btn-primary" spinner="login" />
+                <x-button label="Login" type="submit" icon="o-paper-airplane" class="btn-primary"
+                    wire:loading.attr="disabled"="login" />
             </x-slot:actions>
         </x-form>
     </div>

@@ -16,8 +16,8 @@
                     <x-select inline label="Tipo" :options="$tipos_grupo" wire:model.live.debounce="form.tipo" />
                 </div>
                 <x-slot:actions>
-                    <x-button label="Cancelar" @click="$wire.cancel" spinner="save, cancel" />
-                    <x-button label="Guardar" class="btn-primary" type="submit" spinner="save, cancel" />
+                    <x-button label="Cancelar" @click="$wire.cancel" wire:loading.attr="disabled" />
+                    <x-button label="Guardar" class="btn-primary" type="submit" wire:loading.attr="disabled" />
                 </x-slot:actions>
             </x-form>
         </div>

@@ -41,10 +41,16 @@
 
                                         foreach ($variables as $variable) {
                                             echo '
-                                            <li> <input type="checkbox" id="'.
-                                                $variable.'" wire:model="form.detalles"value="'.$variable.'" 
-                                                onchange="insert('. $variable.')" checked>'.
-                                                $variable.'
+                                            <li> <input type="checkbox" id="' .
+                                                $variable .
+                                                '" wire:model="form.detalles"value="' .
+                                                $variable .
+                                                '" 
+                                                onchange="insert(' .
+                                                $variable .
+                                                ')" checked>' .
+                                                $variable .
+                                                '
                                             </li>';
                                         }
                                         echo '</ul>';
@@ -52,7 +58,7 @@
                                 @else
                                     <ul>
                                         <li> <input type="checkbox" id="Nombre del inmueble" wire:model="form.detalles"
-                                                value="Nombre del inmueble" onchange="insert('Nombre del inmueble')"  >
+                                                value="Nombre del inmueble" onchange="insert('Nombre del inmueble')">
                                             Nombre del inmueble
                                         </li>
                                         <li> <input type="checkbox" id="Dirección del inmueble"
@@ -112,8 +118,8 @@
                     <div class="w-full mb-2">
                         <x-slot:actions>
                             <x-button label="Guardar contrato" icon="o-document-plus" class="btn-primary" type="submit"
-                                spinner="save" />
-                            <x-button label="Cancelar" icon="o-x-mark" class="btn-primary" spinner
+                                wire:loading.attr="disabled" />
+                            <x-button label="Cancelar" icon="o-x-mark" class="btn-primary" wire:loading.attr="disabled"
                                 @click="$wire.cancel" />
                         </x-slot:actions>
                     </div>

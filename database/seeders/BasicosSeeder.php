@@ -149,16 +149,12 @@ class BasicosSeeder extends Seeder
             );
 
             Role::create(
-                ['name' => 'Arrendador']
-            );
-
-            Role::create(
                 ['name' => 'Pautar']
             );
 
             // DB::table('propietarioarrendatarios')->delete();
 
-            User::firstOrCreate(
+            User::updateOrCreate(
                 [
                     'email' => 'Administrador@pssucre.com',
                 ],

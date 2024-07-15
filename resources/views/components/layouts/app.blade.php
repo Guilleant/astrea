@@ -58,34 +58,38 @@
                     <x-menu-separator />
                 @endif
 
-                <x-menu-item title="Dashboard" icon="o-sparkles" link="{{ route('dashboard') }}" />
-                <x-menu-sub title="Usuarios" icon="o-user-group">
-                    <x-menu-item title="Roles" icon="o-square-3-stack-3d" link="{{ route('roles') }}" />
-                    <x-menu-item title="Usuarios" icon="o-user" link="{{ route('users') }}" />
-                </x-menu-sub>
-                <x-menu-sub title="Básicos" icon="o-cog">
-                    <x-menu-item title="Caracteristicas" icon="o-rectangle-stack"
-                        link="{{ route('caracteristicas') }}" />
-                    <x-menu-item title="Servicios" icon="o-calculator" link="{{ route('servicios') }}" />
-                    <x-menu-item title="Grupos" icon="o-rectangle-group" link="{{ route('grupos') }}" />
-                    <x-menu-item title="Categorias Inmuebles" icon="o-bookmark" link="{{ route('categorias') }}" />
-                    <x-menu-item title="Tipo Valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
-                    <x-menu-item title="Tipo Movilidad" icon="o-map-pin" link="{{ route('tipomovilidad') }}" />
-                    <x-menu-item title="Planes" icon="o-megaphone" link="{{ route('planes') }}" />
-                    {{-- <x-menu-item title="Preferencias" icon="o-adjustments-horizontal"
-                        link="{{ route('preferencias') }}" /> --}}
-                </x-menu-sub>
-                <x-menu-sub title="Inmuebles" icon="o-building-office">
-                    <x-menu-item title="Inmuebles" icon="o-building-office" link="{{ route('inmuebles') }}" />
-                    <x-menu-sub title="Habitaciones" icon="o-building-office-2">
-                        <x-menu-item title="Valoraciones" icon="o-presentation-chart-line"
-                            link="{{ route('valoraciones') }}" />
-                    </x-menu-sub>
-                </x-menu-sub>
-                <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
-                <x-menu-item title="Inmuebles" icon="o-home-modern" link="{{ route('inmuebles') }}" />
-                <x-menu-item title="Habitaciones" icon="s-home" link="{{ route('habitaciones') }}" />
 
+                @hasrole('Administrador')
+                    <x-menu-item title="Dashboard" icon="o-sparkles" link="{{ route('dashboard') }}" />
+
+                    <x-menu-sub title="Usuarios" icon="o-user-group">
+                        {{-- <x-menu-item title="Roles" icon="o-square-3-stack-3d" link="{{ route('roles') }}" /> --}}
+                        <x-menu-item title="Usuarios" icon="o-user" link="{{ route('users') }}" />
+                    </x-menu-sub>
+
+                    <x-menu-sub title="Básicos" icon="o-cog">
+                        <x-menu-item title="Caracteristicas" icon="o-rectangle-stack"
+                            link="{{ route('caracteristicas') }}" />
+                        <x-menu-item title="Servicios" icon="o-calculator" link="{{ route('servicios') }}" />
+                        <x-menu-item title="Grupos" icon="o-rectangle-group" link="{{ route('grupos') }}" />
+                        <x-menu-item title="Categorias Inmuebles" icon="o-bookmark" link="{{ route('categorias') }}" />
+                        <x-menu-item title="Tipo Valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
+                        <x-menu-item title="Tipo Movilidad" icon="o-map-pin" link="{{ route('tipomovilidad') }}" />
+                        <x-menu-item title="Planes" icon="o-megaphone" link="{{ route('planes') }}" />
+                        <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
+                        {{-- <x-menu-item title="Preferencias" icon="o-adjustments-horizontal"
+                        link="{{ route('preferencias') }}" /> --}}
+                    </x-menu-sub>
+                @endhasrole
+                @hasanyrole('Administrador|Pautar')
+                    <x-menu-sub title="Inmuebles" icon="o-building-office">
+                        <x-menu-item title="Inmuebles" icon="o-building-office" link="{{ route('inmuebles') }}" />
+                        <x-menu-sub title="Habitaciones" icon="o-building-office-2">
+                            <x-menu-item title="Valoraciones" icon="o-presentation-chart-line"
+                                link="{{ route('valoraciones') }}" />
+                        </x-menu-sub>
+                    </x-menu-sub>
+                @endhasanyrole
             </x-menu>
         </x-slot:sidebar>
 

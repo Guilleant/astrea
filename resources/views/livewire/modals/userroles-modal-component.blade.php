@@ -10,8 +10,9 @@
                         <div>
                             @foreach ($rolesuser as $item)
                                 <div class="flex">
-                                    <x-button icon="o-user-minus" @click="$wire.delete('{{ $item['name'] }}')" spinner
-                                        class="btn-ghost btn-sm text-red-500" />
+                                    <x-button icon="o-user-minus" @click="$wire.delete('{{ $item['name'] }}')"
+                                        wire:loading.attr="disabled" class="btn-ghost btn-sm text-red-500"
+                                        tooltip="Eliminar" />
                                     <span class="pt-1">
                                         {{ $item['name'] }}
                                     </span>
@@ -24,8 +25,9 @@
                         <div>
                             @foreach ($roles as $item)
                                 <div class="flex">
-                                    <x-button icon="o-user-plus" @click="$wire.add('{{ $item['name'] }}')" spinner
-                                        class="btn-ghost btn-sm text-green-500" />
+                                    <x-button icon="o-user-plus" @click="$wire.add('{{ $item['name'] }}')"
+                                        wire:loading.attr="disabled" class="btn-ghost btn-sm text-green-500"
+                                        tooltip="Editar" />
                                     <span class="pt-1">
                                         {{ $item['name'] }}
                                     </span>
@@ -36,7 +38,7 @@
                 </div>
 
                 <x-slot:actions>
-                    <x-button label="Cancelar" @click="$wire.cancel" spinner="save, cancel" />
+                    <x-button label="Cancelar" @click="$wire.cancel" wire:loading.attr="disabled" />
                 </x-slot:actions>
             </x-form>
         </div>

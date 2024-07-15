@@ -93,7 +93,7 @@
                             <h5 class="font-bold text-xl md:text-2xl">No hay caracteristicas</h5>
                         @endforelse
 
-                        <x-button label="Cerrar" @click="$wire.cancelDelete()" />
+                        <x-button label="Cerrar" @click="$wire.cancelDelete()" wire:loading.attr="disabled" />
                     </div>
                 </div>
             </div>
