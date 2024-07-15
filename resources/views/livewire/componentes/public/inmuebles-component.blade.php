@@ -27,7 +27,7 @@
 
         <x-card>
             <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()"
-                spinner="openModalCreate()" />
+                wire:loading.attr="disabled"="openModalCreate()" />
 
             <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
                 @scope('cell_estado', $inmueble)
@@ -56,14 +56,14 @@
                         <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
                             class="btn-ghost btn-sm text-blue-500" />
                         <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-green-500" />
+                            class="btn-ghost btn-sm text-green-500" tooltip="Editar" />
                         {{-- <x-button icon="o-document-minus" @click="window.location.href='{{ route('pdf', $item['id']) }}'"
                             class="btn-ghost btn-sm text-blue-800" /> 
                         <x-button icon="o-squares-plus" @click="$wire.openModalAddHabitacion({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-blue-800" />--}}
+                            class="btn-ghost btn-sm text-blue-800" /> --}}
 
                         <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-red-500" />
+                            class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" />
                     </div>
                 @endscope
             </x-table>
@@ -79,12 +79,13 @@
             <div
                 class="w-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden flex flex-col md:flex-row">
                 <div class="relative w-full">
-                  
+
                     <div class="carousel-inner relative overflow-hidden w-full">
                         <section>
-                           
-                            @if ($inmueble?->galeria)    
-                                                        <img src="{{ asset('storage/'. substr($inmueble?->galeria[0]['rutafoto'],7)) }}" alt="Stored Image" class="w-full">
+
+                            @if ($inmueble?->galeria)
+                                <img src="{{ asset('storage/' . substr($inmueble?->galeria[0]['rutafoto'], 7)) }}"
+                                    alt="Stored Image" class="w-full">
                             @endif
                         </section>
                     </div>
@@ -113,10 +114,10 @@
 
                 </div>
             </div>
-            
+
             <!-- DATOS DEL INMUEBLE -->
             <div class="md:w-1/2 p-4">
-              
+
                 @foreach ($caracteristicas as $item)
                     {{ $item }}
                 @endforeach
@@ -130,9 +131,8 @@
                 </p>
                 <!-- Habitaciones -->
                 <div class="flex items-center mb-2">
-                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1"
-                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
+                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1" xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
@@ -140,17 +140,16 @@
                 </div>
                 <!-- Baños -->
                 <div class="flex items-center mb-2">
-                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1"
-                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
+                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1" xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
                     <span class="text-gray-600 dark:text-gray-300">2 Baños</span>
                 </div>
-              
+
                 <!-- Precio -->
-               {{--  <div class="flex items-center ">
+                {{--  <div class="flex items-center ">
 
                     <span class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
                         <p class="text-gray-600 dark:text-gray-300 flex items-center">
@@ -172,7 +171,7 @@
 
                 <br>
                 <div class="flex justify-start">
-                  {{--   <x-button @click="$wire.edit({{ $idEdit }})" label="Editar"
+                    {{--   <x-button @click="$wire.edit({{ $idEdit }})" label="Editar"
                         class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-green-500"
                         style="color: aliceblue;" /> --}}
                     <x-button label="Cancelar" @click="$wire.cancel" />
@@ -190,8 +189,9 @@
         </div>
 
         <x-slot:actions>
-            <x-button label="Cancelar" @click="$wire.cancelDelete()" />
-            <x-button label="Confirmar" class="btn-ghost bg-error" spinner @click="$wire.confirmDelete()" />
+            <x-button label="Cancelar" @click="$wire.cancelDelete()" wire:loading.attr="disabled" />
+            <x-button label="Confirmar" class="btn-ghost bg-error" wire:loading.attr="disabled"
+                @click="$wire.confirmDelete()" />
         </x-slot:actions>
     </x-modal>
 
@@ -253,5 +253,3 @@
     </style>
 
 </div>
-
-

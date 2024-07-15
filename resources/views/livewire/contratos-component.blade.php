@@ -28,10 +28,10 @@
             @scope('actions', $item)
                 <div class="flex justify-items-end">
                     <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
-                        class="btn-ghost btn-sm text-green-500" wire:loading.attr="disabled" />
+                        class="btn-ghost btn-sm text-green-500" tooltip="Editar" wire:loading.attr="disabled" />
 
-                    <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})" spinner
-                        class="btn-ghost btn-sm text-red-500" />
+                    <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
+                        class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" wire:loading.attr="disabled" />
                 </div>
             @endscope
         </x-table>
@@ -43,7 +43,7 @@
             @keydown.enter="$wire.drawer = false" />
 
         <x-slot:actions>
-            <x-button label="Reiniciar" icon="o-x-mark" wire:click="clear" spinner />
+            <x-button label="Reiniciar" icon="o-x-mark" wire:click="clear" wire:loading.attr="disabled" />
             <x-button label="Hecho" icon="o-check" class="btn-primary" @click="$wire.drawer = false" />
         </x-slot:actions>
     </x-drawer>
@@ -53,8 +53,9 @@
         </div>
 
         <x-slot:actions>
-            <x-button label="Cancelar" @click="$wire.cancelDelete()" />
-            <x-button label="Confirmar" class="btn-ghost bg-error" spinner @click="$wire.confirmDelete()" />
+            <x-button label="Cancelar" @click="$wire.cancelDelete()" wire:loading.attr="disabled" />
+            <x-button label="Confirmar" class="btn-ghost bg-error" wire:loading.attr="disabled"
+                @click="$wire.confirmDelete()" />
         </x-slot:actions>
     </x-modal>
 

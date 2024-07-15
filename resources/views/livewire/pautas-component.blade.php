@@ -13,8 +13,9 @@
         </div>
 
         <x-slot:actions>
-            <x-button label="Cancelar" @click="$wire.cancelDelete()" />
-            <x-button label="Confirmar" class="btn-ghost bg-error" spinner @click="$wire.confirmDelete()" />
+            <x-button label="Cancelar" @click="$wire.cancelDelete()" wire:loading.attr="disabled" />
+            <x-button label="Confirmar" class="btn-ghost bg-error" wire:loading.attr="disabled"
+                @click="$wire.confirmDelete()" />
         </x-slot:actions>
     </x-modal>
 </div>

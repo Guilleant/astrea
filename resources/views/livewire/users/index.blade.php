@@ -80,8 +80,8 @@ new class extends Component {
             icon="o-document-plus" class="btn-primary" />
         <x-table :headers="$headers" :rows="$users" :sort-by="$sortBy" with-pagination>
             @scope('actions', $user)
-                <x-button icon="o-trash" wire:click="delete({{ $user['id'] }})" wire:confirm="Are you sure?" spinner
-                    class="btn-ghost btn-sm text-red-500" />
+                <x-button icon="o-trash" wire:click="delete({{ $user['id'] }})" wire:confirm="Are you sure?"
+                    wire:loading.attr="disabled" class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" />
             @endscope
         </x-table>
     </x-card>
@@ -92,7 +92,7 @@ new class extends Component {
             @keydown.enter="$wire.drawer = false" />
 
         <x-slot:actions>
-            <x-button label="Reset" icon="o-x-mark" wire:click="clear" spinner />
+            <x-button label="Reset" icon="o-x-mark" wire:click="clear" wire:loading.attr="disabled" />
             <x-button label="Done" icon="o-check" class="btn-primary" @click="$wire.drawer = false" />
         </x-slot:actions>
     </x-drawer>

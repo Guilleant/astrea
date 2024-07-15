@@ -36,14 +36,14 @@
                         <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
                             class="btn-ghost btn-sm text-blue-500" />
                         <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-green-500" />
+                            class="btn-ghost btn-sm text-green-500" tooltip="Editar" />
                         {{-- <x-button icon="o-document-minus" @click="window.location.href='{{ route('pdf', $item['id']) }}'"
                             class="btn-ghost btn-sm text-blue-800" /> 
                         <x-button icon="o-squares-plus" @click="$wire.openModalAddHabitacion({{ $item['id'] }})"
                             class="btn-ghost btn-sm text-blue-800" /> --}}
 
                         <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-red-500" />
+                            class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" />
                     </div>
                 @endscope
             </x-table>
@@ -167,9 +167,10 @@
                         <div class="carousel-inner relative overflow-hidden w-full">
                             <section>
                                 @if ($habitacion)
-                                  
+
                                     @foreach ($habitacion?->galeria as $item)
-                                        <img src="{{ asset('storage/' .str_replace('public/','',$item->rutafoto) ) }}" alt="room-image">
+                                        <img src="{{ asset('storage/' . str_replace('public/', '', $item->rutafoto)) }}"
+                                            alt="room-image">
                                     @endforeach
                                 @endif
                             </section>
@@ -186,8 +187,7 @@
                         {{ $habitacion?->descripcion }}</h3>
                     <!-- Dirección -->
                     <p class=" mb-2 flex items-center">
-                        <img class="w-4 h-4  mr-1" src="{{ asset('icons/item.svg') }}"
-                            alt="item-bluely">
+                        <img class="w-4 h-4  mr-1" src="{{ asset('icons/item.svg') }}" alt="item-bluely">
                         <span> <strong>Dirección: </strong> {{ $habitacion?->inmueble->direccion }}</span>
                     </p>
 
@@ -195,10 +195,10 @@
                         @foreach ($habitacion->caracteristicas as $item)
                             @if ($caracteriristica->id == $item->caracteristica_id)
                                 <div class="flex items-center mb-2">
-                                    <img class="w-4 h-4  mr-1"
-                                        src="{{ asset('icons/item.svg') }}" alt="item-bluely">
-                                 <span>     <strong>{{ $caracteriristica->nombre }}:  </strong>
-                                   {{ $item->descripcion }}</span>
+                                    <img class="w-4 h-4  mr-1" src="{{ asset('icons/item.svg') }}"
+                                        alt="item-bluely">
+                                    <span> <strong>{{ $caracteriristica->nombre }}: </strong>
+                                        {{ $item->descripcion }}</span>
                                 </div>
                             @endif
                         @endforeach
@@ -234,8 +234,9 @@
         </div>
 
         <x-slot:actions>
-            <x-button label="Cancelar" @click="$wire.cancelDelete()" />
-            <x-button label="Confirmar" class="btn-ghost bg-error" spinner @click="$wire.confirmDelete()" />
+            <x-button label="Cancelar" @click="$wire.cancelDelete()" wire:loading.attr="disabled" />
+            <x-button label="Confirmar" class="btn-ghost bg-error" wire:loading.attr="disabled"
+                @click="$wire.confirmDelete()" />
         </x-slot:actions>
     </x-modal>
 

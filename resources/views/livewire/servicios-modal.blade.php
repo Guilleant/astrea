@@ -15,7 +15,7 @@
 
             <x-slot:actions>
                 <x-button label="Cancelar" @click="Livewire.dispatch('closeModal')" />
-                <x-button label="Guardar" class="btn-primary" type="submit" spinner="save" />
+                <x-button label="Guardar" class="btn-primary" type="submit" wire:loading.attr="disabled"="save" />
             </x-slot:actions>
         </x-form>
     </div>
