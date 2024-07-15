@@ -4,8 +4,8 @@
         <h2 class="text-2xl md:text-4xl text-[#1ec1b1]">{{ $inmueble->descripcion }}</h2>
 
         <div class="flex items-center justify-between gap-x-10 w-full">
-            <img src="{{ asset('storage/' . $imagen) }}" class="w-[90%] max-w-2xl aspect-video rounded-lg"
-                alt="imagen del inmueble">
+            <img src="{{ asset('storage/' . str_replace('public/', '', $imagen)) }}"
+                class="w-[90%] max-w-2xl aspect-video rounded-lg" alt="imagen del inmueble">
 
             <div class="flex flex-col md:w-1/2 h-full mb-auto">
                 <h3 class="text-[#1ec1b1] text-xl md:text-2xl font-bold">Inmueble en
@@ -13,8 +13,10 @@
 
                 <div class="flex items-center justify-between mb-4">
                     <span class="text-[#1ec1b1] font-normal text-opacity-80">{{ $inmueble->direccion }}</span>
-                    <span
-                        class="bg-[#1ec1b1] text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $inmueble->categoria->nombre }}</span>
+                    @if ($inmueble->categoria)
+                        <span
+                            class="bg-[#1ec1b1] text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $inmueble->categoria->nombre }}</span>
+                    @endif
                 </div>
 
                 <p class="text-[#1ec1b1] text-sm md:text-base font-normal mb-3"><strong>Matricula inmobiliaria:</strong>
@@ -57,34 +59,38 @@
         personalWidth="{{ $personalWidth }}">
 
         @if ($openmodalinmueble)
-            <div>Click "Cancelar" or presione ESC para salir.
-            </div>
             <div class="flex flex-col md:flex-row gap-4">
                 <div
-                    class="w-full h-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden flex flex-col md:flex-row">
+                    class="w-full h-full bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden flex flex-col md:flex-row gap-4 p-4">
 
                     <!-- Carrusel -->
                     <div class="carousel-inner relative overflow-hidden w-full h-[70vh]">
                         <picture class="galeria flex w-full h-full">
                             @if ($inmueble)
-                                <img src="{{ asset('storage/' . $imagen) }}" alt="room-image"
-                                    class="w-0 object-cover opacity-80 hover:cursor-crosshair hover:w-full hover:opacity-100">
+                                <img src="{{ asset('storage/' . str_replace('public/', '', $imagen)) }}"
+                                    alt="room-image"
+                                    class="w-0 object-cover opacity-80 rounded-md hover:cursor-crosshair hover:w-full hover:opacity-100">
                             @endif
                         </picture>
                     </div>
 
                     <div class="md:w-1/2 p-4">
+                        <h3 class="text-xl md:text-2xl font-bold">Inmueble en
+                            {{ $inmueble->ciudad->nombre_municipio }}</h3>
+
+                        <p class="font-normal text-opacity-80 mb-4">
+                            {{ $inmueble->direccion }}</p>
 
                         {{-- caracteristicas del inmueble --}}
                         @forelse ($inmueble->caracteristicas as $item)
                             <div class="flex items-center mb-2">
-                                <img class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1"
+                                <img class="w-4 h-4 text-gray-500 dark:text-gray-200 mr-1"
                                     src="{{ asset('icons/item.svg') }}" alt="item-bluely">
                                 <strong>{{ $item->caracteristica->nombre }}: </strong>
-                                <span>{{ $item->descripcion }}</span>
+                                <span class="font-normal">{{ $item->descripcion }}</span>
                             </div>
                         @empty
-                            <h5 class="text-gray-800 dark:text-white">No hay caracteristicas</h5>
+                            <h5 class="font-bold text-xl md:text-2xl">No hay caracteristicas</h5>
                         @endforelse
 
                         <x-button label="Cerrar" @click="$wire.cancelDelete()" />
