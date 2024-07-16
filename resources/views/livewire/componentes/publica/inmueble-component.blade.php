@@ -43,8 +43,9 @@
                         {{ $caracteristicas->count() == 0 ? 'disabled' : '' }} @click="$wire.abrirModal()">Ver
                         resumen</button>
 
-                    <a href="{{ url()->previous() }}"
-                        class="bg-[#1ec1b1] py-2 px-4 text-white text-center rounded-md transition-transform hover:scale-105">Volver</a>
+                    <button onclick="volver()"
+                        class="bg-[#1ec1b1] py-2 px-4 text-white text-center rounded-md transition-transform hover:scale-105">
+                        Volver</button>
                 </div>
             </div>
         </div>
@@ -105,6 +106,17 @@
 
     <script>
         function initMap() {
+            if (!@json($ubicaciongps)) {
+                let el = document.getElementById('mi_mapa')
+                el.innerHTML =
+                    `<h2 class="text-xl md:text-2xl text-[#1ec1b1]">Ubicacion no disponible de momento</h2>`
+
+                el.style.width = '100%'
+                el.style.height = '150px'
+
+                return
+            }
+
             let ubicacion = @json($ubicaciongps);
             ubicacion = JSON.parse(ubicacion.replace(/'/g, '"'))
 
@@ -120,6 +132,18 @@
             L.marker([latitud, longitud]).addTo(map)
                 .bindPopup('Ubicacion del inmueble')
                 .openPopup()
+        }
+
+        function volver() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const habitacionId = urlParams.get('habitacion');
+
+            if (habitacionId) {
+                const baseUrl = location.origin;
+                window.location.href = `${baseUrl}/habitacion/${habitacionId}`;
+            } else {
+                window.location.href = '/';
+            }
         }
 
         document.addEventListener('DOMContentLoaded', function() {

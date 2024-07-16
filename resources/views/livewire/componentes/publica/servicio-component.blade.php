@@ -29,7 +29,7 @@
         <div
             class="flex flex-col md:flex-row items-center justify-between px-3 md:px-20 lg:px-32 py-10 w-full bg-[#1ec1b1]">
             <div class="py-6 md:py-10 max-w-96">
-                <h4 class="text-white text-xl md:text-3xl">¿Tienes una casa grande que quieras arrendar?</h4>
+                <h4 class="text-white text-xl md:text-3xl">Has parte de una comunidad para disfrutar el doble</h4>
                 <p class="text-white/80 text-xs md:text-lg mb-4">Lorem ipsum dolor sit amet consectetur adipisicing
                     elit.
                     Optio ipsa quos ut

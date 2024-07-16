@@ -223,7 +223,7 @@
                 @foreach ($habitaciones as $habitacion)
                     <a href="{{ route('habitacion', ['id' => $habitacion['id']]) }}"
                         class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[60px] md:rounded-tl-[90px] lg:rounded-tl-[120px] rounded-br-[60px] md:rounded-br-[90px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
-                        <img src="{{ 'storage/' . $habitacion->galeria[0]->rutafoto }}"
+                        <img src="{{ 'storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto) }}"
                             class="min-h-80 rounded-md object-cover" />
 
                         <h3 class="text-white text-xl md:text-2xl font-bold absolute top-2 right-2">
@@ -335,8 +335,8 @@
 
                 <x-form wire:submit.prevent="contactar"
                     class="flex flex-col items-center gap-y-4 w-[90%] max-w-96 lg:max-w-full self-start bg-white border border-white/80 pt-4 pb-6 px-8 rounded-xl animate-fadeInUp">
-                    <x-errors title="Ha habido un error"
-                        description="Error al contactar con nosotros, intentelo mas tarde!" icon="o-face-frown" />
+                    {{-- <x-errors title="Ha habido un error"
+                        description="Error al contactar con nosotros, intentelo mas tarde!" icon="o-face-frown" /> --}}
 
                     <x-input label="Nombre:"
                         class="py-2 px-4 bg-white border border-[#1ec1b1] focus:border-[#1ec1b1] focus:outline-[#1ec1b1] rounded-md w-full"

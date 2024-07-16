@@ -262,7 +262,7 @@
         </div>
         @if ($habitacion->estado == 'Disponible')
             <div class="flex items-center gap-4">
-                <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) }}"
+                <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) . '?habitacion=' . $habitacion->id }}"
                     class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
                     inmueble</a>
                 <button wire:click="modalArrendar"
@@ -270,7 +270,7 @@
             </div>
         @else
             <div class="flex items-center gap-4">
-                <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) }}"
+                <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) . '?habitacion=' . $habitacion->id }}"
                     class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
                     inmueble</a>
                 <button
@@ -389,7 +389,19 @@
 
     <script>
         function initMap() {
-            let ubicacion = @json($habitacion->inmueble->ubicaciongps);
+            if (!@json($ubicaciongps)) {
+                let el = document.getElementById('mi_mapa')
+                el.innerHTML =
+                    `<h2 class="text-xl md:text-2xl text-[#1ec1b1]">Ubicacion no disponible de momento</h2>`
+
+                el.style.width = '100%'
+                el.style.height = '150px'
+
+                return
+            }
+
+            let ubicacion = @json($ubicaciongps);
+
             ubicacion = JSON.parse(ubicacion.replace(/'/g, '"'))
 
             let latitud = ubicacion["lat"]
