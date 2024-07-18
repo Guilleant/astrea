@@ -1,8 +1,8 @@
 <div>
-    <header class="relative max-h-[480px] w-full overflow-hidden my-[72px]">
+    <header class="relative max-h-[400px] w-full overflow-hidden lg:mb-32 mt-[72px] md:mt-28 lg:mt-[72px]">
         <div class="w-full bg-white">
             <video src="{{ asset('videos/header-index.mov') }}" autoplay loop muted playsinline defaultmuted
-                class="w-full overflow-hidden rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"></video>
+                class="w-full bg-top overflow-hidden rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"></video>
         </div>
 
         <div
@@ -29,18 +29,19 @@
             <a href="{{ route('comunidad') }}" class="py-4 px-6 bg-white transition-colors hover:bg-white/90">
                 <h2
                     class="w-full h-full text-[#1ec1b1] font-bold text-sm md:text-xl lg:text-2xl text-right transition-transform hover:scale-105">
-                    Unete a una comunidad
+                    Únete a una comunidad
                 </h2>
             </a>
         </div>
     </header>
 
-    <section class="flex flex-col items-center mb-20 lg:mb-48 mt-10 md:mt-32" id="ciudad-section">
-        <header class="mt-12 mb-4 flex items-center gap-6 animate-fadeInUp">
+    <section class="flex flex-col items-center mb-20 lg:mb-48 md:mt-32" id="ciudad-section">
+        <header class="mx-3 md:mx-20 lg:mx-32 mt-12 mb-4 flex items-center gap-2 md:gap-6 animate-fadeInUp">
             <h2 class="text-xl md:text-4xl px-3 md:px-20 lg:px-32 text-[#1ec1b1] text-center font-bold">
                 Principales ubicaciones
             </h2>
-            <a href="{{ route('ciudades') }}" class="bg-[#1ec1b1] text-white py-1 px-4 rounded-md">Ver todas</a>
+            <a href="{{ route('ciudades') }}"
+                class="text-xs md:text-base bg-[#1ec1b1] text-white py-1 px-4 rounded-md">Ver todas</a>
         </header>
         <p class="text-sm md:text-2xl px-3 md:px-20 lg:px-32 text-[#1ec1b1]/80 font-base mb-4 animate-fadeInOpacity">
             Descubre todos los espacios y experiencias unicas que te ofrece Bluely en todo el territorio colombiano
@@ -70,27 +71,27 @@
     </section>
 
     <section
-        class="flex flex-col items-center mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[700px]"
+        class="flex flex-col items-center bg-cover bg-center mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[500px] md:h-[700px]"
         style="background-image: url('{{ asset('img/servicio/header-servicio.avif') }}');">
         <h2
-            class="text-4xl md:text-8xl text-white mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInScale">
+            class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInScale">
             Contrata con Bluely
         </h2>
 
         <div class="flex flex-col items-center w-full">
             <a href="{{ route('inmuebles') }}"
-                class="bg-[#1ec1b1] w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
-                <h4 class="text-white text-xl md:text-3xl">¿Tienes una casa grande que quieras arrendar?</h4>
-                <p class="text-white/80 text-xs md:text-lg">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                class="bg-white w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
+                <h4 class="text-[#1ec1b1] text-xl md:text-3xl">¿Tienes una casa grande que quieras arrendar?</h4>
+                <p class="text-[#1ec1b1]/80 text-xs md:text-lg">Lorem ipsum dolor sit amet consectetur adipisicing elit.
                     Optio ipsa quos ut
                     magnam beatae, in sint ad
                     ullam nostrum dignissimos a sequi quam?</p>
             </a>
             <button data-modal-target="default-modal" data-modal-toggle="default-modal"
-                class="bg-white w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
-                <h4 class="text-[#1ec1b1] text-xl md:text-3xl text-left">¿Eres dueño de una casa que quieres vender?
+                class="bg-[#1ec1b1] w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
+                <h4 class="text-white text-xl md:text-3xl text-left">¿Eres dueño de una casa que quieres vender?
                 </h4>
-                <p class="text-[#1ec1b1]/80 text-xs md:text-lg text-left">Lorem ipsum dolor sit amet consectetur
+                <p class="text-white/80 text-xs md:text-lg text-left">Lorem ipsum dolor sit amet consectetur
                     adipisicing
                     elit.
                     Delectus sint
@@ -165,12 +166,12 @@
         </div>
     </section>
 
-    <section class="relative flex flex-col items-center px-3 pb-16 md:px-20 lg:px-32 mb-28 lg:mb-32 h-screen">
+    <section class="relative flex flex-col items-center px-3 pb-16 md:px-20 lg:px-32 mb-32 h-[600px] md:h-[700px]">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
             style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
 
-            <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
-                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
+            <div class="w-full absolute -bottom-8 md:mt-auto md:bottom-0 animate-fadeInUp">
+                <h2 class="px-3 md:px-20 lg:px-32 text-5xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
                     Comunidad
                 </h2>
                 <div
@@ -204,13 +205,15 @@
         </div>
     </section>
 
-    @if ($habitaciones)
+    @if ($hasHabitaciones)
         <section class="flex flex-col items-center mx-3 md:mx-20 lg:mx-32 mb-20 lg:mb-32">
-            <header class="flex items-center mt-12 mb-4 gap-2 md:gap-6 md:gap-x-10 animate-fadeInDown">
+            <header
+                class="flex items-center mx-3 md:mx-20 lg:mx-32 mt-12 mb-4 gap-2 md:gap-6 md:gap-x-10 animate-fadeInDown">
                 <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center font-bold">
                     Nuestros mejores espacios
                 </h2>
-                <a href="{{ route('ciudades') }}" class="bg-[#1ec1b1] text-white py-1 px-4 rounded-md">Ver todas</a>
+                <a href="{{ route('ciudades') }}"
+                    class="text-xs md:text-base bg-[#1ec1b1] text-white py-1 px-4 rounded-md">Ver todas</a>
             </header>
             <p class="text-sm md:text-2xl text-[#1ec1b1]/70 font-base mb-8 animate-fadeInDown">
                 Descubre nuestros colivings mejor valorados por nuestros clientes, rankeados usando sistema de
@@ -278,7 +281,7 @@
             ¿Qué dicen nuestros clientes?
         </h2>
 
-        @if ($resenas)
+        @if ($resenas->count() > 0)
             <!--Grid de testimonios-->
             <div
                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-10 justify-items-center">

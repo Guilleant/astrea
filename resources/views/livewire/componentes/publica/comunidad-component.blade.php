@@ -18,7 +18,7 @@
         <img src="{{ asset('img/comunidad/comunidades-virtuales.webp') }}"
             class="w-full aspect-square max-w-96 rounded-md animate-fadeInUp" />
         <div class="animate-fadeInDown">
-            <h2 class="text-2xl lg:text-4xl font-bold text-[#1ec1b1] text-center md:text-left mb-4">Unete a una
+            <h2 class="text-2xl lg:text-4xl font-bold text-[#1ec1b1] text-center md:text-left mb-4">Únete a una
                 comunidad Dreamco</h1>
 
                 <p class="text-base lg:text-xl text-[#1ec1b1] opacity-80 mb-2">Lorem, ipsum dolor sit amet consectetur
@@ -46,7 +46,7 @@
             class="w-full aspect-square max-w-96 rounded-md animate-fadeInOpacity" />
     </section>
 
-    <section class="flex flex-col-reverse md:flex-row items-center gap-8 lg:gap-8 mb-24 mx-8 md:mb-56 lg:mx-32 ">
+    <section class="flex flex-col-reverse md:flex-row items-center gap-8 lg:gap-8 pb-28 mx-8 md:pb-56 lg:mx-32 ">
         <img src="{{ asset('img/comunidad/teletrabajo.avif') }}"
             class="w-full aspect-square max-w-96 rounded-md animate-fadeInScale" />
         <div class="animate-fadeInDown">

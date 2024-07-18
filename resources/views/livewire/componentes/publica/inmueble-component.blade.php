@@ -1,21 +1,21 @@
 <div>
-    <section class="flex flex-col gap-4 p-3 md:p-20 lg:p-32">
+    <section class="flex flex-col gap-4 px-3 md:px-20 py-32 md:pt-40 lg:p-32">
 
         <h2 class="text-2xl md:text-4xl text-[#1ec1b1]">{{ $inmueble->descripcion }}</h2>
 
-        <div class="flex items-center justify-between gap-x-10 w-full">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-10 w-full">
             <img src="{{ asset('storage/' . str_replace('public/', '', $imagen)) }}"
-                class="w-[90%] max-w-2xl aspect-video rounded-lg" alt="imagen del inmueble">
+                class="w-full max-w-2xl aspect-video rounded-lg" alt="imagen del inmueble">
 
-            <div class="flex flex-col md:w-1/2 h-full mb-auto">
+            <div class="flex flex-col lg:w-1/2 h-full mb-auto">
                 <h3 class="text-[#1ec1b1] text-xl md:text-2xl font-bold">Inmueble en
                     {{ $inmueble->ciudad->nombre_municipio }}</h3>
 
-                <div class="flex items-center justify-between mb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 md:gap-10">
                     <span class="text-[#1ec1b1] font-normal text-opacity-80">{{ $inmueble->direccion }}</span>
                     @if ($inmueble->categoria)
                         <span
-                            class="bg-[#1ec1b1] text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $inmueble->categoria->nombre }}</span>
+                            class="bg-[#1ec1b1] mr-auto text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded">{{ $inmueble->categoria->nombre }}</span>
                     @endif
                 </div>
 
@@ -37,7 +37,7 @@
                 @endforelse
 
 
-                <div class="flex flex-col gap-4 px-4">
+                <div class="flex flex-col gap-4 px-4 mr-auto md:px-0 lg:mr-0">
                     <button
                         class="bg-[#1ec1b1] py-2 px-4 text-white rounded-md transition-transform hover:scale-105 {{ $caracteristicas->count() == 0 ? 'bg-opacity-60 text-opacity-60 pointer-events-none' : '' }}"
                         {{ $caracteristicas->count() == 0 ? 'disabled' : '' }} @click="$wire.abrirModal()">Ver
@@ -51,7 +51,7 @@
         </div>
     </section>
 
-    <section class="w-full flex flex-col items-center px-3 md:px-20 lg:px-32 py-20">
+    <section class="w-full flex flex-col items-center px-3 md:px-20 lg:px-32 pb-20">
         <h2 class="text-xl md:text-4xl text-[#1ec1b1] font-bold mb-4">Ubicación del inmueble</h2>
         <div id="mi_mapa" class="aspect-video w-full z-10 rounded-xl"></div>
     </section>

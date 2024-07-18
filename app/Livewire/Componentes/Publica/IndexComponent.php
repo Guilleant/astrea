@@ -48,6 +48,7 @@ class IndexComponent extends Component
     public $resenas = [];
 
     public $habitaciones = [];
+    public $hasHabitaciones = false;
 
     // formulario de contacto
     public $form = [
@@ -62,6 +63,8 @@ class IndexComponent extends Component
         $this->ciudades = Ciudad::whereIn('id', [1, 122, 1011, 1081, 948])->get();
 
         $habitaciones = $this->allHabitaciones();
+        // necesito verificar si tengo habitaciones y guardar el false o true en la variable hasHabitaciones
+        $this->hasHabitaciones = $habitaciones->count() > 0 ? true : false;
 
         $this->resenas = $this->allResenas()->take(6);
 

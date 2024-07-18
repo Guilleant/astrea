@@ -1,26 +1,26 @@
 <div class="w-full">
-    <header class="relative w-full mb-36 lg:mb-50">
-        <img class="aspect-video object-cover max-h-[480px] w-full sm:rounded-br-[40px] md:rounded-br-[90px] lg:rounded-br-[180px]"
+    <header class="relative max-h-[480px] w-full overflow-hidden mb-32 mt-[72px] md:mt-28 lg:mt-[72px]">
+        <img class="w-full object-cover overflow-hidden max-h-[480px] rounded-br-[40px] md:rounded-br-[90px] lg:rounded-br-[180px]"
             src="{{ asset('img/nosotros/header-nosotros.avif') }}" alt="salón de una casa con una mesa y varias sillas">
 
-        <div class="absolute bottom-1/2 lg:bottom-1/3 lg:left-32 flex flex-col items-start gap-y-2 animate-header-text">
-            <h1 class="text-4xl lg:text-6xl font-bold lg:my-4 text-white/80 max-w-80"
+        <div class="absolute bottom-1/3 left-10 lg:left-32 flex flex-col items-start gap-y-2 animate-header-text">
+            <h1 class="text-2xl md:text-6xl font-bold lg:my-4 text-white/80 max-w-80"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">¿Qué es <span class="text-black/90">Blue</span><span
                     class="text-[#1ec1b1]">ly</span><span style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);"></span>?
             </h1>
-            <p class="mb-4 text-lg lg:text-xl font-medium text-white/90"
+            <p class="mb-4 text-sm md:text-xl font-medium text-white/90"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
                 Conoce mas acerca de nosotros</p>
         </div>
     </header>
 
     <section
-        class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-32 lg:px-32 h-screen">
-        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
+        class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-32 lg:px-32 h-[620px] md:h-[700px]">
+        <div class="absolute inset-0 bg-cover bg-top flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
             style="background-image: url('{{ asset('img/nosotros/header-nosotros.avif') }}');">
 
-            <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
-                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
+            <div class="w-full absolute -bottom-10 md:mt-auto md:bottom-0 animate-fadeInUp">
+                <h2 class="px-3 md:px-20 lg:px-32 text-5xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
                     Innovación
                 </h2>
                 <div
@@ -49,12 +49,13 @@
         </div>
     </section>
 
-    <section class="relative flex flex-col md:flex-row items-center gap-8 mb-24 px-6 md:mb-32 lg:px-32 h-screen">
+    <section
+        class="relative flex flex-col md:flex-row items-center gap-8 mb-24 px-6 md:mb-32 lg:px-32 h-[620px] md:h-[700px]">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]"
             style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
 
-            <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
-                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-white">
+            <div class="w-full absolute -bottom-10 md:mt-auto md:bottom-0 animate-fadeInUp">
+                <h2 class="text-right px-3 md:px-20 lg:px-32 text-5xl -mb-2 md:text-8xl font-bold text-white">
                     Comodidad
                 </h2>
                 <div
@@ -84,12 +85,12 @@
     </section>
 
     <section
-        class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-56 lg:px-32 h-screen">
+        class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-56 lg:px-32 h-[620px] md:h-[700px]">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
             style="background-image: url('{{ asset('img/nosotros/ingenieros-espacios.avif') }}');">
 
-            <div class="w-full absolute -bottom-24 md:mt-auto md:bottom-0 animate-fadeInUp">
-                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
+            <div class="w-full absolute -bottom-10 md:mt-auto md:bottom-0 animate-fadeInUp">
+                <h2 class="px-3 md:px-20 lg:px-32 text-5xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
                     Calidad
                 </h2>
                 <div
@@ -118,27 +119,28 @@
     </section>
 
     <section
-        class="flex flex-col items-center mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[700px]"
+        class="flex flex-col items-center bg-cover bg-center mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[500px] md:h-[700px]"
         style="background-image: url('{{ asset('img/servicio/header-servicio.avif') }}');">
         <h2
-            class="text-4xl md:text-8xl text-white mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInScale">
+            class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInScale">
             Contrata con Bluely
         </h2>
 
         <div class="flex flex-col items-center w-full">
             <a href="{{ route('inmuebles') }}"
-                class="bg-[#1ec1b1] w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
-                <h4 class="text-white text-xl md:text-3xl">¿Tienes una casa grande que quieras arrendar?</h4>
-                <p class="text-white/80 text-xs md:text-lg">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                class="bg-white w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
+                <h4 class="text-[#1ec1b1] text-xl md:text-3xl">¿Tienes una casa grande que quieras arrendar?</h4>
+                <p class="text-[#1ec1b1]/80 text-xs md:text-lg">Lorem ipsum dolor sit amet consectetur adipisicing elit.
                     Optio ipsa quos ut
                     magnam beatae, in sint ad
                     ullam nostrum dignissimos a sequi quam?</p>
             </a>
             <button data-modal-target="default-modal" data-modal-toggle="default-modal"
-                class="bg-white w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
-                <h4 class="text-[#1ec1b1] text-xl md:text-3xl text-left">¿Eres dueño de una casa que quieres vender?
+                class="bg-[#1ec1b1] w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
+                <h4 class="text-white text-xl md:text-3xl text-left">¿Eres dueño de una casa que quieres vender?
                 </h4>
-                <p class="text-[#1ec1b1]/80 text-xs md:text-lg">Lorem ipsum dolor sit amet consectetur adipisicing
+                <p class="text-white/80 text-xs md:text-lg text-left">Lorem ipsum dolor sit amet consectetur
+                    adipisicing
                     elit.
                     Delectus sint
                     ipsam
@@ -207,6 +209,8 @@
                     </div>
                 </div>
             </div>
+
+
         </div>
     </section>
 
