@@ -59,14 +59,14 @@ class UsersModalComponent extends Component
         }
         // else {
         //     //Iniciar valores por defecto de los campos del form
-        //     $this->form->setSpaceType('Interno',  'Interno');
+        $this->form->setSpaceType('Interno',  'Ninguno');
         // }
     }
 
     public function render()
     {
         if (!$this->openmodalcreate) {
-            $this->form->setSpaceType('Interno',  'Interno');
+            $this->form->setSpaceType('Interno',  'Ninguno');
         } else {
             $this->form->setSpaceType($this->form->space ?? null, $this->form->type ?? null);
         }
@@ -76,7 +76,6 @@ class UsersModalComponent extends Component
 
     public function save()
     {
-        dd($this->form->space);
         $resp = $this->form->save();
 
         if ($resp->getStatusCode() == 200) {
@@ -93,5 +92,12 @@ class UsersModalComponent extends Component
     {
         $this->reset(['openmodalcreate']);
         // $this->dispatch(['cancelModal'])->to(UsersComponent::class);
+    }
+
+    public function updatedSpace()
+    {
+        if ($this->form->space == 'Externo') {
+            $this->form->type = $this->tipos[0]['id'];
+        }
     }
 }

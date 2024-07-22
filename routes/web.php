@@ -13,7 +13,7 @@ use App\Livewire\Componentes\Publica\ComunidadComponent;
 use App\Livewire\Componentes\Publica\HabitacionComponent;
 use App\Livewire\GrupoComponent;
 use App\Livewire\ServiciosComponent;
-use App\Livewire\TipoValoracionsComponent;
+use App\Livewire\TipovaloracionsComponent;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Componentes\Publica\IndexComponent;
 use App\Livewire\Componentes\Publica\NosotrosComponent;
@@ -36,11 +36,12 @@ Route::get('login', function () {
 Route::get('contratos', ContratosComponent::class)->name('contratos');
 
 Route::get('pdf/{id}', [pdfController::class, 'contrato'])->name('pdf');
-Route::get('contrato-habitacion/{id}', [GeneradorDeContratoController::class, 'ContratoHabitacion'])->name('contrato-habitacion');
+Route::get('contrato-habitacion/{id}', [GeneradorDeContratoController::class, 'vistaContrato'])->name('contrato-habitacion');
+Route::get('generarContrato/{id}', [GeneradorContratohabitacion::class, 'ContratoHabitacion'])->name('generarContrato');
 
-Route::get('register/{space?}/{type?}', function (?string $space = 'interno', ?string $type = 'interno') {
+Route::get('registrar/{space?}/{type?}', function (?string $space = 'Interno', ?string $type = 'Ninguno') {
     return view('auth.register', compact('space', 'type'));
-})->name('register');
+})->name('registrar');
 
 // Define the logout
 Route::get('/logout', function () {
@@ -71,30 +72,29 @@ Route::get('inmueble/{id}', InmuebleComponent::class)->name('inmueble');
 Route::get('ciudades', CiudadesComponent::class)->name('ciudades');
 Route::get('ciudades/{ciudad}', CiudadesComponent::class)->name('habitaciones-por-ciudad');
 Route::get('showplanes', PlanesComponent::class)->name('showplanes');
-Route::get('ciudades', CiudadesComponent::class)->name('ciudades');
 Route::get('ciudades/{ciudad}', CiudadesComponent::class)->name('habitaciones-por-ciudad');
 
 Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
 
-    Route::group(['middleware' => ['auth', 'role:Administrador']], function () {
-        Route::get('roles', RoleComponent::class)->name('roles');
-        Route::get('users', UsersComponent::class)->name('users');
-        Route::get('caracteristicas', CaracteristicasComponent::class)->name('caracteristicas');
-        Route::get('servicios', ServiciosComponent::class)->name('servicios');
-        Route::get('grupos', GrupoComponent::class)->name('grupos');
-        Route::get('categorias', CategoriaComponent::class)->name('categorias');
-        Route::get('tipovaloraciones', TipoValoracionsComponent::class)->name('tipovaloraciones');
-        Route::get('tipomovilidad', TipomovilidadsComponent::class)->name('tipomovilidad');
-        Route::get('planes', PlansComponent::class)->name('planes');
-        Route::get('valoraciones', ValoracionsComponent::class)->name('valoraciones');
-        Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
-    });
-    
-    Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {
-      Route::get('inmuebles', InmueblesComponent::class)->name('inmuebles');
-      Route::get('habitaciones', HabitacionesComponent::class)->name('habitaciones');
-    });
-    
+Route::group(['middleware' => ['auth', 'role:Administrador']], function () {
+    Route::get('roles', RoleComponent::class)->name('roles');
+    Route::get('users', UsersComponent::class)->name('users');
+    Route::get('caracteristicas', CaracteristicasComponent::class)->name('caracteristicas');
+    Route::get('servicios', ServiciosComponent::class)->name('servicios');
+    Route::get('grupos', GrupoComponent::class)->name('grupos');
+    Route::get('categorias', CategoriaComponent::class)->name('categorias');
+    Route::get('tipovaloraciones', TipovaloracionsComponent::class)->name('tipovaloraciones');
+    Route::get('tipomovilidad', TipomovilidadsComponent::class)->name('tipomovilidad');
+    Route::get('planes', PlansComponent::class)->name('planes');
+    Route::get('valoraciones', ValoracionsComponent::class)->name('valoraciones');
+    Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
+});
+
+Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {
+    Route::get('inmuebles', InmueblesComponent::class)->name('inmuebles');
+    Route::get('habitaciones', HabitacionesComponent::class)->name('habitaciones');
+});
+
 Route::group(['middleware' => ['auth', 'role:Administrador|Arrendatario']], function () {
     Route::get('pautas/{planId}', PautasComponent::class)->name('pautas');
 });

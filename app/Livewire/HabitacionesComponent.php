@@ -63,13 +63,15 @@ class HabitacionesComponent extends Component
     public $openmodalVer = false;
     public $idEdit = null;
     public $idmodalcreate;
-    public $caracteristicas = [];
     public $inmueble;
+    public $caracteristicas = [];
+    public $caracteristicasHabitacion = [];
     public $datosinmueble;
     public $habitaciones;
     public $habitacion;
     public $galeria = [];
     public $directorio = [];
+    public $CaracteristicasModal;
 
     #[Rule('required|numeric', as: 'precio',  message: 'El :attribute es obligatorio')]
     public $precio;
@@ -83,17 +85,8 @@ class HabitacionesComponent extends Component
     #[Validate('required', as: 'descripción',  message: 'La :attribute es obligatorio')]
     public $descripcionHabitacion;
 
-    #[Validate([
-        'caracteristicasHabitacion' => 'required|array',
-        'caracteristicasHabitacion.*' => 'required|string',
-    ], as: 'características de la habitación', message: [
-        'caracteristicasHabitacion.required' => 'Debe proporcionar al menos una característica.',
-        'caracteristicasHabitacion.array' => 'Las características deben ser un conjunto de valores.',
-        'caracteristicasHabitacion.*.required' => 'Cada característica es obligatoria.',
-        'caracteristicasHabitacion.*.string' => 'Cada característica debe ser un texto.',
-    ])]
-    public $caracteristicasHabitacion = [];
-
+  
+    
 
     public function openModalAddHabitacion()
     {
@@ -107,6 +100,28 @@ class HabitacionesComponent extends Component
         $this->habitacion =  Habitacion::with(['inmueble', 'caracteristicas', 'galeria'])->find($id);
         $this->openmodalVer = true;
         $this->idmodalcreate = rand();
+    }
+    public function openModalCaracteristicas($id)
+    {        
+        $this->CaracteristicasModal = true;
+        $this->idEdit = $id;
+        $this->data = Habitacion::with(['inmueble', 'caracteristicas', 'galeria'])->find($id);
+        $this->caracteristicasHabitacion = [];
+        foreach ($this->data->caracteristicas as $caracteristica) {
+            $this->caracteristicasHabitacion[$caracteristica->caracteristica_id] = $caracteristica->descripcion;
+        }
+    }
+
+    public function saveCaracteristicas()
+    {
+       $resp = HabitacionesServices::saveCaracteristicas($this->idEdit, $this->caracteristicasHabitacion);
+
+        if ($resp['success']) {
+            $this->success("Guardado", position: 'toast-bottom');
+        } else {
+            $this->error("Error al Guardar", position: 'toast-bottom');
+        }
+        $this->CaracteristicasModal = false;
     }
 
     public function mount()
@@ -131,7 +146,6 @@ class HabitacionesComponent extends Component
             'id' => $this->idEdit,
             'inmueble_id' => $this->inmueble_id,
             'descripcion' => $this->descripcionHabitacion,
-            'caracteristicas' => $this->caracteristicasHabitacion,
             'precio' => $this->precio,
         ];
 
@@ -317,6 +331,6 @@ class HabitacionesComponent extends Component
 
     public function cancel()
     {
-        $this->reset(['openmodaladdhabitacion', 'openmodalVer']);
+        $this->reset(['openmodaladdhabitacion', 'openmodalVer', 'CaracteristicasModal']);
     }
 }

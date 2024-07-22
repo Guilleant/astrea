@@ -1,8 +1,8 @@
 <div>
-    <div class="mt-24 flex gap-x-10">
+    <div class="m-6 md:m-24 flex flex-col md:flex-row gap-y-10 md:gap-x-10">
         @foreach ($planes as $item)
             <div
-                class="bg-white rounded-lg overflow-hidden shadow-lg transition-transform transform hover:scale-105 w-1/3">
+                class="bg-white rounded-lg overflow-hidden shadow-lg transition-transform transform hover:scale-105 w-full md:w-1/3 shrink-0">
                 <div class="p-1 bg-green-200"></div>
                 <div class="p-8">
                     <h2 class="text-3xl font-bold text-gray-800 mb-4">{{ $item->nombre }}</h2>
@@ -12,7 +12,8 @@
                         ${{ number_format($item->valor15dias, 0, ',', '.') }}
                     </p>
                     <p class="text-xl font-bold text-gray-800">Por mes</p>
-                    <p class="text-4xl font-bold text-gray-800 mb-6">${{ number_format($item->valormes, 0, ',', '.') }}
+                    <p class="text-4xl font-bold text-gray-800 mb-6">
+                        ${{ number_format($item->valor30dias, 0, ',', '.') }}
                     </p>
                     <ul class="text-sm text-gray-600 mb-6">
                         <li class="mb-2 flex items-center">
@@ -22,7 +23,7 @@
                                     stroke-linecap="round">
                                 </path>
                             </svg>
-                            @if ($item->valormes == 0)
+                            @if ($item->valor30dias == 0)
                                 Pautar gratis por una vez
                             @else
                                 Pagar por pautar

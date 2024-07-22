@@ -35,15 +35,15 @@
                     <div class="flex justify-items-end">
                         <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
                             class="btn-ghost btn-sm text-blue-500" />
+                        <x-button icon="o-rectangle-stack" @click="$wire.openModalCaracteristicas({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-blue-800" />
                         <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-green-500" tooltip="Editar" />
-                        {{-- <x-button icon="o-document-minus" @click="window.location.href='{{ route('pdf', $item['id']) }}'"
-                            class="btn-ghost btn-sm text-blue-800" /> 
-                        <x-button icon="o-squares-plus" @click="$wire.openModalAddHabitacion({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-green-500" />
+                        {{--  <x-button icon="o-squares-plus" @click="$wire.openModalAddHabitacion({{ $item['id'] }})"
                             class="btn-ghost btn-sm text-blue-800" /> --}}
 
                         <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" />
+                            class="btn-ghost btn-sm text-red-500" />
                     </div>
                 @endscope
             </x-table>
@@ -67,8 +67,6 @@
 
                     <div class="grid-1">
                         @if ($step == 1)
-
-
                             <x-form wire:submit="infoHabitacion">
 
                                 <h2 class="text-2xl font-semibold mb-6">
@@ -79,22 +77,28 @@
 
 
                                     <div class="col-span-2">
-                                        <x-select label="Inmueble" :options="$inmueble" wire:model="inmueble_id" />
+                                        <x-choices-offline label="Inmueble" wire:model="inmueble_id" :options="$inmueble"
+                                            single searchable />
+                                        {{--  <x-select label="Inmueble" :options="$inmueble" wire:model="inmueble_id" /> --}}
                                     </div>
 
 
                                     <div class="col-span-2">
                                         <x-textarea label="Descripción de la habitación"
                                             wire:model="descripcionHabitacion" placeholder="" hint=""
-                                            rows="2" inline />
+                                            rows="2" />
                                     </div>
 
-                                    <x-input label="Precio" wire:model="precio" />
-                                    @foreach ($caracteristicas as $caracteristica)
+                                    <div class="col-span-2">
+
+                                        <x-input label="Precio" wire:model="precio" />
+                                    </div>
+
+                                    {{--  @foreach ($caracteristicas as $caracteristica)
                                         <x-input label="{{ $caracteristica->nombre }}"
                                             wire:model="caracteristicasHabitacion.{{ $caracteristica->id }}"
                                             placeholder="{{ $idEdit ? $data->caracteristicas->firstWhere('id', $caracteristica->id)->pivot->descripcion ?? '' : '' }}" />
-                                    @endforeach
+                                    @endforeach --}}
                                 </div>
                                 <x-slot:actions>
                                     <x-button
@@ -102,7 +106,7 @@
                                         label="Cancelar" @click="$wire.cancel" />
                                     <x-button
                                         class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Siguiente" type="submit" />
+                                        label="Siguiente" type="submit" wire:loading.attr="disabled" />
                                 </x-slot:actions>
                             </x-form>
                         @endif
@@ -111,7 +115,7 @@
 
                             <x-form wire:submit.prevent="guardarFotos">
                                 <div class="grid grid-cols-1 gap-6 mb-6">
-                                    <input type="file" wire:model="imagenes" multiple>
+                                    <input type="file" wire:model="imagenes" multiple accept="image/*">
                                     @error('imagenes.*')
                                         <span class="error">{{ $message }}</span>
                                     @enderror
@@ -143,7 +147,8 @@
                                         label="Anterior" wire:click="prev" />
                                     <x-button
                                         class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="{{ $idEdit ? 'Guardar cambios' : 'Finalizar' }}" type="submit" />
+                                        label="{{ $idEdit ? 'Guardar cambios' : 'Finalizar' }}" type="submit"
+                                        wire:loading.attr="disabled" />
                                 </x-slot:actions>
                             </x-form>
                         @endif
@@ -178,7 +183,7 @@
                     </div>
                 </div>
 
-                <!-- DATOS DEL INMUEBLE -->
+                <!-- DATOS DE LA HABITACIÓN -->
                 <div class="md:w-1/2 p-4">
 
 
@@ -229,14 +234,61 @@
     </x-modal>
 
 
+
+    <x-modal wire:model="CaracteristicasModal" title="características de la habitación"
+        personalWidth="{{ $personalWidth }}" class="backdrop-blur">
+        @if ($CaracteristicasModal)
+
+            <div class="flex justify-center items-center">
+
+                <div class="w-full max-w-3xl">
+
+
+                    <div class="grid">
+
+                        <div class="grid-1">
+
+                            <x-form wire:submit="saveCaracteristicas">
+
+                               
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 ">
+                                   
+                                        @foreach ($caracteristicas as $caracteristica)
+                                            <x-input label="{{ $caracteristica->nombre }}"
+                                                wire:model="caracteristicasHabitacion.{{ $caracteristica->id }}"
+                                                placeholder="{{ $idEdit ? $data->caracteristicas->firstWhere('id', $caracteristica->id)->pivot->descripcion ?? '' : '' }}" />
+                                        @endforeach
+                                
+                                </div>
+                                <x-slot:actions>
+                                    <x-button
+                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Cancelar" @click="$wire.cancel" />
+                                    <x-button
+                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                        label="Finalizar" type="submit" wire:loading.attr="disabled" />
+                                </x-slot:actions>
+                            </x-form>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        @endif
+
+    </x-modal>
+
+
     <x-modal wire:model="openmodaldelete" title="¿Desea Eliminar?" class="backdrop-blur">
         <div>Click "Cancelar" or presione ESC para salir.
         </div>
 
         <x-slot:actions>
-            <x-button label="Cancelar" @click="$wire.cancelDelete()" wire:loading.attr="disabled" />
-            <x-button label="Confirmar" class="btn-ghost bg-error" wire:loading.attr="disabled"
-                @click="$wire.confirmDelete()" />
+            <x-button label="Cancelar" @click="$wire.cancelDelete()" />
+            <x-button label="Confirmar" class="btn-ghost bg-error" spinner @click="$wire.confirmDelete()" />
         </x-slot:actions>
     </x-modal>
 

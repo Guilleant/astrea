@@ -27,7 +27,7 @@
 
         <x-card>
             <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()"
-                wire:loading.attr="disabled"="openModalCreate()" />
+            wire:loading.attr="disabled" />
 
             <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
                 @scope('cell_estado', $inmueble)
@@ -53,17 +53,16 @@
                 @endscope
                 @scope('actions', $item)
                     <div class="flex justify-items-end">
-                        <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-blue-500" />
+                        {{--  <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-blue-500" /> --}}
                         <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-green-500" tooltip="Editar" />
-                        {{-- <x-button icon="o-document-minus" @click="window.location.href='{{ route('pdf', $item['id']) }}'"
-                            class="btn-ghost btn-sm text-blue-800" /> 
-                        <x-button icon="o-squares-plus" @click="$wire.openModalAddHabitacion({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-green-500" />
+                        
+                     {{--    <x-button icon="o-squares-plus" @click="$wire.openModalAddHabitacion({{ $item['id'] }})"
                             class="btn-ghost btn-sm text-blue-800" /> --}}
 
                         <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" />
+                            class="btn-ghost btn-sm text-red-500" />
                     </div>
                 @endscope
             </x-table>
@@ -72,7 +71,7 @@
     </div>
 
 
-    <x-modal wire:model="openmodalVer" title="Información del inmueble" personalWidth="{{ $personalWidth }}"
+    {{--   <x-modal wire:model="openmodalVer" title="Información del inmueble" personalWidth="{{ $personalWidth }}"
         class="backdrop-blur">
 
         <div class="flex md:grid-cols-2 gap-4">
@@ -148,32 +147,10 @@
                     <span class="text-gray-600 dark:text-gray-300">2 Baños</span>
                 </div>
 
-                <!-- Precio -->
-                {{--  <div class="flex items-center ">
-
-                    <span class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
-                        <p class="text-gray-600 dark:text-gray-300 flex items-center">
-                            Precio: {{ $inmueble?->canon }}
-                        </p>
-                    </span>
-                   
-                </div>
-                <!-- Administración -->
-                <div class="flex items-center mb-2">
-
-                    <span class="text-xl font-semibold mb-2 text-gray-800 dark:text-white">
-                        <p class="text-gray-600 dark:text-gray-300 flex items-center">
-                            Administración: {{ $inmueble?->administracion }}
-                        </p>
-                    </span>
-                </div>
- --}}
 
                 <br>
                 <div class="flex justify-start">
-                    {{--   <x-button @click="$wire.edit({{ $idEdit }})" label="Editar"
-                        class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-green-500"
-                        style="color: aliceblue;" /> --}}
+                  
                     <x-button label="Cancelar" @click="$wire.cancel" />
                 </div>
             </div>
@@ -181,7 +158,7 @@
         </div>
 
 
-    </x-modal>
+    </x-modal> --}}
 
 
     <x-modal wire:model="openmodaldelete" title="¿Desea Eliminar?" class="backdrop-blur">
@@ -189,9 +166,8 @@
         </div>
 
         <x-slot:actions>
-            <x-button label="Cancelar" @click="$wire.cancelDelete()" wire:loading.attr="disabled" />
-            <x-button label="Confirmar" class="btn-ghost bg-error" wire:loading.attr="disabled"
-                @click="$wire.confirmDelete()" />
+            <x-button label="Cancelar" @click="$wire.cancelDelete()" />
+            <x-button label="Confirmar" class="btn-ghost bg-error" spinner @click="$wire.confirmDelete()" />
         </x-slot:actions>
     </x-modal>
 
