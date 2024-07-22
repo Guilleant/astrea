@@ -85,8 +85,12 @@
                     <x-menu-sub title="Inmuebles" icon="o-building-office">
                         <x-menu-item title="Inmuebles" icon="o-building-office" link="{{ route('inmuebles') }}" />
                         <x-menu-sub title="Habitaciones" icon="o-building-office-2">
-                            <x-menu-item title="Valoraciones" icon="o-presentation-chart-line"
-                                link="{{ route('valoraciones') }}" />
+                            <x-menu-item title="Habitaciones" icon="o-building-office-2"
+                                link="{{ route('habitaciones') }}" />
+                            @hasrole('Administrador')
+                                <x-menu-item title="Valoraciones" icon="o-presentation-chart-line"
+                                    link="{{ route('valoraciones') }}" />
+                            @endhasrole
                         </x-menu-sub>
                     </x-menu-sub>
                 @endhasanyrole
@@ -103,6 +107,8 @@
     <x-toast />
 
     @livewire('wire-elements-modal')
+    <script src="{{ asset('vendor/livewire/livewire.min.js') }}" data-csrf="{{ csrf_token() }}"
+        data-navigate-once="true"></script>
 </body>
 
 </html>

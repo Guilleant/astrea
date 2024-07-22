@@ -1,8 +1,7 @@
 <div>
     <header class="relative w-full my-[72px]">
         <img class="aspect-video object-cover w-full h-[260px] md:h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
-            src="{{ $ciudad->galeria->count() > 0 ? asset($ciudad->galeria[0]->rutafoto) : asset('img/ciudad/default.avif') }}"
-            alt="salón de una casa con una mesa y varias sillas">
+            src="{{ asset($ciudad->galeria[0]->rutafoto) }}" alt="salón de una casa con una mesa y varias sillas">
 
         <div
             class="absolute inset-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
@@ -11,11 +10,7 @@
                     style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Habitaciones en {{ $ciudad['nombre_municipio'] }}
                 </h1>
                 <p class="text-sm md:text-xl font-medium text-white/80 w-full md:max-w-[620px]"
-                    style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
-                    {{ $ciudad->galeria->count() > 0
-                        ? $ciudad->galeria[0]->descripcion
-                        : 'Disfruta de los colivings de ' . $ciudad->nombre_municipio }}
-                </p>
+                    style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $ciudad->galeria[0]->descripcion }}</p>
             </div>
         </div>
     </header>
@@ -32,9 +27,8 @@
             @forelse ($ciudad->habitaciones as $habitacion)
                 <div
                     class="w-full flex flex-col overflow-hidden min-h-80 max-w-72 sm:max-w-full rounded-tr-[60px] md:rounded-tr-[80px] lg:rounded-tr[100px] animate-fadeInOpacity">
-                    <img src="{{ asset('storage/' . str_replace('public/', '', $habitacion['galeria'][0]->rutafoto)) }}"
-                        loading="lazy" class="w-full h-full object-cover object-center"
-                        alt="{{ $habitacion['nombre'] }}">
+                    <img src="{{ asset('storage/' . $habitacion['galeria'][0]->rutafoto) }}" loading="lazy"
+                        class="w-full h-full object-cover object-center" alt="{{ $habitacion['nombre'] }}">
 
                     <div class="px-4 pt-2 pb-6 bg-white text-[#1ec1b1]">
                         <h3 class="text-lg font-semibold sm:text-xl">{{ $habitacion['nombre'] }}</h3>

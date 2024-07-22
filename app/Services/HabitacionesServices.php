@@ -37,24 +37,7 @@ class HabitacionesServices
                 ]
             );
 
-            // Manejar las características
-            $caracteristicasIds = [];
-            foreach ($data['caracteristicas'] as $caracteristicaId => $descripcion) {
 
-                Caracteristicasinmueblehabitacion::updateOrCreate(
-                    [
-                        'inmueble_id' => $data['inmueble_id'],
-                        'habitacion_id' => $Habitacion->id,
-                        'caracteristica_id' => $caracteristicaId
-                    ],
-                    ['descripcion' => $descripcion]
-                );
-                $caracteristicasIds[] = $caracteristicaId;
-            }
-            // Eliminar características que ya no están presentes
-            Caracteristicasinmueblehabitacion::where('habitacion_id', $Habitacion->id)
-                ->whereNotIn('caracteristica_id', $caracteristicasIds)
-                ->delete();
 
             // Manejar la galería
             $rutasFotos = [];
@@ -93,6 +76,41 @@ class HabitacionesServices
         return Habitacion::find($id);
     }
 
+    public static function getCaracteristicas(int $id)
+    {
+        return Caracteristicasinmueblehabitacion::where('habitacion_id', $id)->get();
+    }
+
+    public static function saveCaracteristicas($habitacion, $caracteristicas)
+    {
+       # dd($caracteristicas);
+        DB::beginTransaction();
+        try {
+            // Eliminar las características anteriores
+            Caracteristicasinmueblehabitacion::where('habitacion_id', $habitacion)->delete();
+            // Guardar las nuevas características
+            foreach ($caracteristicas as $caracteristica => $descripcion) {
+                if (!$descripcion) {
+                    $descripcion = null;
+                }
+                Caracteristicasinmueblehabitacion::create([
+                    'habitacion_id' => $habitacion,
+                    'caracteristica_id' => $caracteristica,
+                    'descripcion' => $descripcion
+                ]);
+            }
+            DB::commit();
+          
+            return [
+                'success' => true,
+                'message' => 'Habitación guardada correctamente',               
+            ];
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+    }
+   
     public static function all()
     {
         return Habitacion::all();

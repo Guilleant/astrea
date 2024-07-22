@@ -14,7 +14,7 @@ use Mary\Traits\Toast;
 use Livewire\WithFileUploads;
 use Mary\Traits\WithMediaSync;
 use App\Services\CategoriaServices;
-
+use Livewire\Attributes\On;
 class InmueblesModalComponent extends Component
 {
     use Toast;
@@ -31,6 +31,8 @@ class InmueblesModalComponent extends Component
 
     public $galeria = [];
     public $imagen;
+    public $ubicacionGps = [];
+    
 
 
 
@@ -124,6 +126,12 @@ class InmueblesModalComponent extends Component
             ->toArray();
     }
 
+    #[On('coordinatesUpdated')]
+    public function coordinatesUpdated($data)
+    {
+        $this->ubicacionGps = $data;
+        dd($this->ubicacionGps);
+    }
 
     public function info()
     {

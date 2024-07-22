@@ -4,6 +4,7 @@ namespace App\Livewire\Componentes\Publica;
 
 use App\Models\Caracteristica;
 use App\Services\HabitacionesServices;
+use App\Services\HashServices;
 use Hashids\Hashids;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -19,13 +20,15 @@ class HabitacionComponent extends Component
 
     public $valoraciones = [];
     public $movilidads = [];
-
+    public $id_hash;
+    public $hashids;
     public function mount($id)
     {
+        $this->id_hash = $id;
         // Aun no hasheo los ids al mandarlos por la url (jhon)
         if (!is_numeric($id)) {
             $this->hashIdHabitacion = $id;
-            $id = $this->decodificarId($id);
+            $id = HashServices::decodeId($id);
         }
 
         $this->habitacion = $this->findHabitacion($id);
@@ -65,19 +68,7 @@ class HabitacionComponent extends Component
     {
         $caracteristicas = Caracteristica::all();
         // dd($caracteristicas);
-        return view('livewire.componentes.publica.habitacion-component', ['habitacion' => $this->habitacion, 'caracteristicas' => $caracteristicas]);
-    }
-
-    public function decodificarId($encodedId)
-    {
-        $hashids = $this->getHashids();
-        $decodedValues = $hashids->decode($encodedId);
-        return !empty($decodedValues) ? $decodedValues[0] : null;
-    }
-
-    private function getHashids()
-    {
-        return new Hashids(env('HASHIDS_SALT'), 8);
+        return view('livewire.componentes.publica.habitacion-component', ['habitacion' => $this->habitacion, 'caracteristicas' => $caracteristicas, 'id_hash' => $this->id_hash]);
     }
 
     public function modalArrendar()

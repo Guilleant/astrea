@@ -1,5 +1,9 @@
 <div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
     <x-modal wire:model="openmodalcreate" personalWidth="7xl" class="backdrop-blur">
+       
         <div class="flex justify-center items-center">
             <div class="w-full max-w-3xl">
                 <div class="grid">
@@ -13,22 +17,27 @@
 
                                     <div class="col-span-2">
                                         <x-textarea label="Descripción del inmueble" wire:model="form.descripcion"
-                                            placeholder="" hint="" rows="2" inline />
+                                            placeholder="" hint="" rows="2" />
                                     </div>
-                                    <x-input label="Dirección del inmueble" wire:model="form.direccion" inline />
-                                    <x-input label="Número de matricula" wire:model="form.matricula" inline />
-                                    <x-select label="Tipo de servicio" :options="$servicios" wire:model="form.servicio"
-                                        inline />
-                                    <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" inline />
-
+                                    <x-input label="Dirección del inmueble" wire:model="form.direccion" />
+                                    <x-input label="Número de matricula" wire:model="form.matricula" />
+                                    <x-select label="Tipo de servicio" :options="$servicios" wire:model="form.servicio" />
+                                    {{--  <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" inline /> --}}
+                                    <x-choices-offline label="Ciudad" wire:model.live="form.ciudad" :options="$ciudades"
+                                        single searchable
+                                         />
                                 </div>
+                              {{--   @if ($form->ciudad)
+                              
+                                   <x-button label="Ubicar en el mapa" class="btn-primary" @click="window.location.href='{{route('maps')}}'"  />
+                                @endif --}}
                                 <x-slot:actions>
                                     <x-button
                                         class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
                                         label="Cancelar" @click="$wire.cancel" />
                                     <x-button
                                         class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Siguiente" type="submit" />
+                                        label="Siguiente" type="submit" wire:loading.attr="disabled" />
                                 </x-slot:actions>
                             </x-form>
                         </div>
@@ -71,7 +80,7 @@
                                             @if ($imagen)
                                                 <h3>Vista previa:</h3>
                                                 <img src="{{ $imagen->temporaryUrl() }}" alt="Image Preview"
-                                                    class="max-w-xs">
+                                                    class="w-40h-40 object-cover rounded">
                                                 <button type="button" wire:click="removeImage"
                                                     class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
                                                     Eliminar imagen
@@ -88,7 +97,7 @@
                                             label="Anterior" wire:click="prev" />
                                         <x-button
                                             class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                            label="Siguiente" type="submit" />
+                                            label="Siguiente" type="submit" wire:loading.attr="disabled" />
                                     </x-slot:actions>
                                 </x-form>
                             </div>
@@ -154,7 +163,7 @@
                                             label="Anterior" wire:click="prev" />
                                         <x-button
                                             class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                            label="Finalizar" type="submit" />
+                                            label="Finalizar" type="submit" wire:loading.attr="disabled" />
                                     </x-slot:actions>
                                 </x-form>
                             </div>
@@ -166,6 +175,8 @@
 
 
     </x-modal>
+
+ 
     <style>
         .cropper-point {
             width: 10px !important;

@@ -53,6 +53,12 @@
                             <a href="{{ route('servicio') }}"
                                 class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Servicios</a>
                         </li>
+
+                        <li>
+                            <a href="{{ route('showplanes') }}"
+                                class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Planes</a>
+                        </li>
+
                         <li>
                             <button id="dropdownNavbarLink" data-dropdown-toggle="dropdownNavbarSession"
                                 class="flex items-center justify-between w-full py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:border-0 md:w-auto">Opciones
@@ -72,8 +78,13 @@
                                                 class="block px-4 py-2 hover:bg-gray-100">Registrarse para arrendar</a>
                                         </li> --}}
                                         <li>
-                                            <a href="{{ route('register', ['space' => 'Externo', 'type' => 'Pautar']) }}"
+                                            <a href="{{ route('registrar', ['space' => 'Externo', 'type' => 'Pautar']) }}"
                                                 class="block px-4 py-2 hover:bg-gray-100">Registrarse para pautar</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('registrar', ['space' => 'Externo', 'type' => 'Arrendatario']) }}"
+                                                class="block px-4 py-2 hover:bg-gray-100">Registrarse como
+                                                Arrendatario</a>
                                         </li>
                                         <li>
                                             <a href="{{ route('login') }}"
@@ -115,7 +126,7 @@
 
     </main>
 
-    @livewireScripts
+    {{-- @livewireScripts --}}
 </body>
 <x-toast />
 

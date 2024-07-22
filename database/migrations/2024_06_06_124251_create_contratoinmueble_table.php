@@ -14,13 +14,15 @@ return new class extends Migration
         Schema::create('contratoinmueblehabitacions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('contrato_id')->nullable()->constrained('contratos');
+            $table->foreignId('inmueble_id')->nullable()->constrained('inmuebles');
             $table->foreignId('habitacion_id')->nullable()->constrained('habitacions');
             $table->foreignId('arrendatario_id')->nullable()->constrained('propietarioarrendatarios');
             $table->string('fechainicio')->nullable();
             $table->string('fechafin')->nullable();
-            $table->string('valorcanon')->nullable();
-            $table->string('valoradministracion')->nullable();
-            $table->foreignId('fiador_id')->nullable()->constrained('fiadors');
+            $table->longText('cuerpocontrato')->nullable();
+            $table->string('rutapdf')->nullable();
+            $table->enum('estado',['Enviado','Aprobado','Rechazado','Cancelado'])->default('Enviado');
+        #   $table->foreignId('fiador_id')->nullable()->constrained('fiadors');
             $table->timestamps();
         });
     }

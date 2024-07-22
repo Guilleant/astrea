@@ -1,5 +1,6 @@
 <div>
-    <x-modal wire:model="openmodalcreate" title="Tipomovilidads" personalWidth="{{ $personalWidth }}" class="backdrop-blur">
+    <x-modal wire:model="openmodalcreate" title="Tipo Movilidades" personalWidth="{{ $personalWidth }}"
+        class="backdrop-blur">
         <div class="m-4">
             <x-form wire:submit="save">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

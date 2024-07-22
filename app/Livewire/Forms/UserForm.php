@@ -29,6 +29,12 @@ class UserForm extends Form
     {
         $this->validate();
 
+        $u = User::where('email', $this->email)->where('id', '<>', $this->editId)->first();
+
+        if ($u) {
+            return response()->json(['message' => 'Email ya se encuentra en uso.'], 404);
+        }
+
         $data = [
             'id' => $this->editId,
             'name' => $this->name,
@@ -37,6 +43,7 @@ class UserForm extends Form
             'password_confirmation' => $this->password_confirmation,
             'space' => $this->space,
             'type' => $this->type,
+            'editId' => $this->editId,
         ];
 
         $user = (new CreateNewUser())->create($data);

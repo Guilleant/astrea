@@ -140,6 +140,11 @@ class BasicosSeeder extends Seeder
             DB::table('serviciocobros')->insert($data);
 
             DB::table('roles')->delete();
+
+            Role::create(
+                ['name' => 'Ninguno']
+            );
+
             Role::create(
                 ['name' => 'Administrador']
             );

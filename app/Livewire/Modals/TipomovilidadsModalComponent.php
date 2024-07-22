@@ -3,6 +3,7 @@
 namespace App\Livewire\Modals;
 
 use App\Livewire\Forms\TipomovilidadForm;
+use App\Livewire\TipomovilidadsComponent;
 use App\Models\Tipomovilidad;
 use App\Services\TipomovilidadServices;
 use App\Utils\Globals;
@@ -58,6 +59,6 @@ class TipomovilidadsModalComponent extends Component
     public function cancel()
     {
         $this->reset(['openmodalcreate']);
-        $this->dispatch(['cancelModal'])->to(TipomovilidadComponent::class);
+        $this->dispatch(['cancelModal'])->to(TipomovilidadsComponent::class);
     }
 }

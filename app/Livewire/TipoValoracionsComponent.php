@@ -8,7 +8,7 @@ use Livewire\Component;
 use Livewire\WithPagination;
 use Mary\Traits\Toast;
 
-class TipoValoracionsComponent extends Component
+class TipovaloracionsComponent extends Component
 {
     use WithPagination;
     use Toast;
@@ -68,7 +68,7 @@ class TipoValoracionsComponent extends Component
     public function render()
     {
         $rows = $this->rows();
-        return view('livewire.tipo-valoracions-component', compact('rows'));
+        return view('livewire.tipovaloracions-component', compact('rows'));
     }
 
     // Clear filters

@@ -11,7 +11,7 @@ use Livewire\Component;
 use Mary\Traits\Toast;
 use Spatie\Permission\Models\Role;
 
-class UserRolesModalComponent extends Component
+class UserrolesModalComponent extends Component
 {
     use Toast;
 
