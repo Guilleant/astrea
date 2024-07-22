@@ -58,13 +58,11 @@
                     <x-menu-separator />
                 @endif
 
-                @hasanyrole('Administrador|Pautar')
-                    <a href="{{ route('inicio') }}"
-                        class="py-2 px-4 rounded-md flex items-center gap-2 hover:text-inherit hover:bg-white/5">
-                        <x-icon name="o-home" />
-                        <span>Inicio</span>
-                    </a>
-                @endhasanyrole
+                <a href="{{ route('inicio') }}"
+                    class="py-2 px-4 rounded-md flex items-center gap-2 hover:text-inherit hover:bg-white/5">
+                    <x-icon name="o-home" />
+                    <span>Inicio</span>
+                </a>
 
                 @hasrole('Administrador')
                     <x-menu-item title="Dashboard" icon="o-sparkles" link="{{ route('dashboard') }}" />
