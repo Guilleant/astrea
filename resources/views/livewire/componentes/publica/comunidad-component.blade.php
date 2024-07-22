@@ -3,12 +3,11 @@
         <img class="aspect-video object-cover w-full h-[260px] md:h-[480px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[180px]"
             src="{{ asset('img/comunidad/header-comunidad.webp') }}" alt="salón de una casa con una mesa y varias sillas">
 
-        <div
-            class="absolute bottom-10 md:bottom-1/3 flex flex-col items-start gap-y-2 mx-3 md:mx-32 animate-header-text">
-            <h1 class="text-2xl lg:text-6xl font-bold lg:my-4 text-white flex-wrap"
-                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Explora nuestras comunidades Dreamco
+        <div class="absolute inset-0 mt-20 md:mt-36 flex flex-col items-start gap-y-2 mx-3 md:mx-32 animate-header-text">
+            <h1 class="text-2xl md:text-6xl font-bold md:my-4 text-white flex-wrap"
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Descubre comunidades en Dreamco
             </h1>
-            <p class="mb-4 text-sm lg:text-xl font-medium text-white/90 flex-wrap"
+            <p class="mb-4 text-sm md:text-xl font-medium text-white/90 flex-wrap"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
                 La mejor manera de convivir con otras personas</p>
         </div>

@@ -1,5 +1,5 @@
 <div>
-    <header class="relative max-h-[400px] w-full overflow-hidden lg:mb-32 mt-[72px] md:mt-28 lg:mt-[72px]">
+    <header class="relative max-h-[430px] w-full overflow-hidden lg:mb-32 mt-[72px] md:mt-28 lg:mt-[72px]">
         <div class="w-full bg-white">
             <video src="{{ asset('videos/header-index.mov') }}" autoplay loop muted playsinline defaultmuted
                 class="w-full bg-top overflow-hidden rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"></video>
@@ -8,7 +8,7 @@
         <div
             class="absolute inset-0 mb-12 md:4 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
             <div class="flex flex-col items-start gap-y-2 animate-header-text">
-                <h1 class="text-2xl md:text-6xl font-bold my-4 text-white/80 max-w-80">
+                <h1 class="text-2xl md:text-6xl font-bold mt-4 md:mb-4 text-white/80 max-w-80">
                     <span style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">¡Esto es</span>
                     <span class="text-black/90">Blue</span><span class="text-[#1ec1b1]">ly</span><span
                         style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">!</span>
@@ -18,17 +18,18 @@
                     Vive, Comparte, Innova</p>
             </div>
         </div>
-        <div class="absolute bottom-0 right-0 max-h-40 max-w-96 z-10 hidden md:flex flex-col">
-            <a href="{{ route('ciudades') }}" class="py-4 px-6 bg-[#1ec1b1] transition-colors hover:bg-[#1ec1b1]/90"
-                style="border-radius: 40px 0 0 0">
+        <div class="absolute bottom-0 right-0 max-h-20 md:max-h-40 max-w-96 z-10 flex flex-col">
+            <a href="{{ route('ciudades') }}"
+                class="py-1 px-3 md:py-4 md:px-6 bg-[#1ec1b1] transition-colors hover:bg-[#1ec1b1]/90 rounded-tl-[40px]">
                 <h2
-                    class="w-full h-full text-white font-bold text-sm md:text-xl lg:text-2xl text-right transition-transform hover:scale-105">
+                    class="w-full h-full text-white font-bold text-xs md:text-xl lg:text-2xl text-right transition-transform hover:scale-105">
                     Nuestros colivings
                 </h2>
             </a>
-            <a href="{{ route('comunidad') }}" class="py-4 px-6 bg-white transition-colors hover:bg-white/90">
+            <a href="{{ route('comunidad') }}"
+                class="py-1 px-3 md:py-4 md:px-6 bg-white transition-colors hover:bg-white/90">
                 <h2
-                    class="w-full h-full text-[#1ec1b1] font-bold text-sm md:text-xl lg:text-2xl text-right transition-transform hover:scale-105">
+                    class="w-full h-full text-[#1ec1b1] font-bold text-xs md:text-xl lg:text-2xl text-right transition-transform hover:scale-105">
                     Únete a una comunidad
                 </h2>
             </a>
