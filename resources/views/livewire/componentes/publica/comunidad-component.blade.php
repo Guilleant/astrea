@@ -8,7 +8,7 @@
             <h1 class="text-2xl lg:text-6xl font-bold lg:my-4 text-white flex-wrap"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Explora nuestras comunidades {{ env('APP_NAME') }}
             </h1>
-            <p class="mb-4 text-sm lg:text-xl font-medium text-white/90 flex-wrap"
+            <p class="mb-4 text-sm md:text-xl font-medium text-white/90 flex-wrap"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
                 La mejor manera de convivir con otras personas</p>
         </div>
@@ -20,7 +20,6 @@
         <div class="animate-fadeInDown">
             <h2 class="text-2xl lg:text-4xl font-bold text-[#1ec1b1] text-center md:text-left mb-4">Unete a una
                 comunidad {{ env('APP_NAME') }}</h1>
-
                 <p class="text-base lg:text-xl text-[#1ec1b1] opacity-80 mb-2">Lorem, ipsum dolor sit amet consectetur
                     adipisicing elit. Ducimus, eaque totam. Possimus vitae eligendi libero dolores nam aliquid,
                     accusantium consectetur maxime?</p>
@@ -46,7 +45,7 @@
             class="w-full aspect-square max-w-96 rounded-md animate-fadeInOpacity" />
     </section>
 
-    <section class="flex flex-col-reverse md:flex-row items-center gap-8 lg:gap-8 mb-24 mx-8 md:mb-56 lg:mx-32 ">
+    <section class="flex flex-col-reverse md:flex-row items-center gap-8 lg:gap-8 pb-28 mx-8 md:pb-56 lg:mx-32 ">
         <img src="{{ asset('img/comunidad/teletrabajo.avif') }}"
             class="w-full aspect-square max-w-96 rounded-md animate-fadeInScale" />
         <div class="animate-fadeInDown">

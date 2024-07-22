@@ -1,11 +1,11 @@
 <div>
-    <header class="relative w-full overflow-hidden flex justify-center my-[72px]">
-        <img class="aspect-video object-cover w-full max-h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
-            src="{{ asset('storage/' . str_replace('public/','',$habitacion->galeria[0]->rutafoto)) }}"
+    <header class="relative w-full overflow-hidden flex justify-center mb-32 mt-[72px] md:mt-28 lg:mt-[72px]">
+        <img class="aspect-video object-cover w-full h-[300px] lg:h-[340px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
+            src="{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}"
             alt="salón de una casa con una mesa y varias sillas">
 
-        <div class="absolute bottom-1/3 mx-3 md:mx-20 lg:mx-32">
-            <h1 class="text-2xl md:text-6xl font-bold my-4 text-white/80 animate-header-text"
+        <div class="absolute bottom-1/4 lg:bottom-1/3 mx-3 md:mx-20 lg:mx-32">
+            <h1 class="text-xl md:text-4xl font-bold my-4 text-white/80 animate-header-text"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $habitacion->descripcion }}
             </h1>
 
@@ -13,13 +13,13 @@
     </header>
 
     <section
-        class="flex flex-col md:flex-row items-center gap-3 bg-white md:py-12 px-3 md:px-20 lg:px-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] w-full">
+        class="flex flex-col md:flex-row items-center gap-3 bg-white py-12 px-3 md:px-20 lg:px-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] w-full">
         <article class="flex flex-col gap-1 animate-fadeInUp md:w-[40%]">
-            <h2 class="text-xl md:text-3xl text-[#1ec1b1] mb-2 font-bold uppercase">
+            <h2 class="text-lg md:text-xl lg:text-3xl text-[#1ec1b1] mb-2 font-bold">
                 {{ $habitacion->descripcion }}
             </h2>
 
-            <p class="text-base md:text-xl text-[#1ec1b1]/80 font-base mb-2">
+            <p class="text-base md:text-lg lg:text-2xl text-[#1ec1b1]/80 font-base mb-2">
                 {{ $habitacion->inmueble->direccion }}
             </p>
             <span
@@ -105,11 +105,11 @@
         </section>
     @endif
 
-    <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-20 lg:mb-48 h-[440px]">
+    <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-24 lg:mb-48 h-[520px] md:h-[700px]">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
             style="background-image: url('{{ asset('storage/' . $imagen) }}');">
 
-            <div class="w-full absolute -bottom-24 animate-fadeInUp">
+            <div class="w-full absolute -bottom-8 animate-fadeInUp">
                 <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-1 md:-mb-2 md:text-8xl font-bold text-white">
                     Caracteristicas
                 </h2>
@@ -123,7 +123,7 @@
                                 {{-- {{ dd($item) }} --}}
                                 <p class="text-sm md:text-base px-3 md:px-20 lg:px-32 py-2 text-white flex flex-col">
                                     <strong>{{ $caracteriristica->nombre }}: </strong>
-                                    <span>{{ $item->descripcion }}</span>
+                                    <span class="font-normal">{{ $item->descripcion }}</span>
                                 </p>
                             @endif
                         @endforeach
@@ -134,28 +134,29 @@
         </div>
     </section>
 
-    <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-20 lg:mb-48 h-96">
+    <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-24 lg:mb-48 h-[500px]">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]"
             style="background-image: url('{{ asset('storage/' . $imagen) }}');">
 
-            <div class="w-full absolute -bottom-24 animate-fadeInUp">
+            <div class="w-full absolute -bottom-8 animate-fadeInUp">
                 <h2
                     class="text-right mr-3 md:mr-20 lg:mr-32 text-4xl -mb-1 md:-mb-2 md:text-8xl font-bold text-[#1ec1b1]">
                     Valoraciones
                 </h2>
 
                 <div
-                    class="grid grid-cols-2 lg:grid-cols-3 items-center px-3 md:px-20 lg:px-32 gap-8 md:gap-10 py-10 w-full h-full text-[#1ec1b1] bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
+                    class="grid grid-cols-2 lg:grid-cols-3 items-center justify-items-center md:justify-items-start px-3 md:px-20 lg:px-32 gap-8 md:gap-10 py-10 w-full h-full text-[#1ec1b1] bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
 
                     @forelse ($valoraciones as $valoracion)
-                        <div class="text-sm md:text-xl text-[#1ec1b1] flex flex-col">
-                            <div class="flex flex-col md:flex-row items-center justify-between gap-2 md:gap-4 mb-1">
+                        <div class="text-sm md:text-xl text-[#1ec1b1] flex flex-col px-2">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-4 mb-2">
                                 <strong>{{ $valoracion['nombre'] }}</strong>
-                                <span class="text-sm md:text-base font-medium">
+
+                                <span class="bg-[#1ec1b1] text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded">
                                     {{ $valoracion['valoracion'] }}{{ $valoracion['nombre'] == 'Huella de carbono' ? ' Gg de CO2e' : '/5' }}
                                 </span>
                             </div>
-                            <p class=" text-sm md:text-base font-medium">
+                            <p class="text-sm md:text-base font-normal">
                                 {{ $valoracion['descripcion'] }}</p>
                         </div>
                     @empty
@@ -173,11 +174,11 @@
         </div>
     </section>
 
-    <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-20 lg:mb-48 h-96">
+    <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-24 lg:mb-48 h-96">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
             style="background-image: url('{{ asset('storage/' . $imagen) }}');">
 
-            <div class="w-full absolute -bottom-24 animate-fadeInUp">
+            <div class="w-full absolute -bottom-8 animate-fadeInUp">
                 <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-1 md:-mb-2 md:text-8xl font-bold text-white">
                     Movilidad
                 </h2>
@@ -187,10 +188,10 @@
 
                     @forelse ($movilidads as $movilidad)
                         <div class="text-sm md:text-xl text-white flex flex-col">
-                            <div class="flex flex-col md:flex-row items-center justify-between gap-2 md:gap-4 mb-1">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 mb-1">
                                 <strong>{{ $movilidad['nombre'] }}</strong>
                             </div>
-                            <p class=" text-sm md:text-base font-medium">
+                            <p class=" text-sm md:text-base font-normal">
                                 {{ $movilidad['descripcion'] }}</p>
                         </div>
                     @empty
@@ -215,7 +216,9 @@
             class="w-full flex px-3 md:px-20 lg:px-32 pt-20 md:pb-20 flex-col md:flex-row items-center justify-between bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
 
             <div>
-                <h3 class="text-2xl md:text-4xl text-[#1ec1b1] mb-2 font-bold uppercase">Reseñas de la comunidad</h3>
+                <h3 class="text-2xl md:text-4xl text-[#1ec1b1] text-center md:text-left mb-2 font-bold uppercase">
+                    Reseñas de la
+                    comunidad</h3>
                 <p class="text-base md:text-xl text-[#1ec1b1]/80 font-base mb-2">Lorem ipsum dolor sit amet consectetur
                     adipisicing elit. Quisquam, voluptates.</p>
             </div>
@@ -232,7 +235,7 @@
                 <div class="w-full grid grid-cols-1 lg:grid-cols-2  gap-8 py-10 ">
                     @foreach ($habitacion->resenas->take(4) as $resena)
                         <div
-                            class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
+                            class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
                             <p class="text-white text-sm md:text-base font-normal mt-6 mb-2">
                                 {{ $resena['descripcion'] }}
                             </p>
@@ -248,7 +251,7 @@
         </div>
     </section>
 
-    <section class="w-full flex flex-col items-center px-3 md:px-20 lg:px-32 pb-20 lg:pb-48">
+    <section class="w-full flex flex-col items-center px-3 md:px-20 lg:px-32 pb-48">
         <h2 class="text-xl md:text-4xl text-[#1ec1b1] font-bold mb-4">Ubicación de la habitación</h2>
         <div id="mi_mapa" class="aspect-video w-full z-10 rounded-xl"></div>
     </section>
@@ -261,7 +264,7 @@
         </div>
         @if ($habitacion->estado == 'Disponible')
             <div class="flex items-center gap-4">
-                <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) }}"
+                <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) . '?habitacion=' . $habitacion->id }}"
                     class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
                     inmueble</a>
                 <button wire:click="modalArrendar"
@@ -269,7 +272,7 @@
             </div>
         @else
             <div class="flex items-center gap-4">
-                <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) }}"
+                <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) . '?habitacion=' . $habitacion->id }}"
                     class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
                     inmueble</a>
                 <button
@@ -387,7 +390,19 @@
 
     <script>
         function initMap() {
-            let ubicacion = @json($habitacion->inmueble->ubicaciongps);
+            if (!@json($ubicaciongps)) {
+                let el = document.getElementById('mi_mapa')
+                el.innerHTML =
+                    `<h2 class="text-xl md:text-2xl text-[#1ec1b1]">Ubicacion no disponible de momento</h2>`
+
+                el.style.width = '100%'
+                el.style.height = '150px'
+
+                return
+            }
+
+            let ubicacion = @json($ubicaciongps);
+
             ubicacion = JSON.parse(ubicacion.replace(/'/g, '"'))
 
             let latitud = ubicacion["lat"]

@@ -48,33 +48,10 @@ class CiudadComponent extends Component
     {
         $this->ciudad = $this->getById($id);
 
-        // Si la ciudad no está en la base de datos, buscar en las ciudades principales
-        // if (!$ciudadSeleccionada) {
-        //     $ciudadSeleccionada = collect($ciudadesPrincipales)->firstWhere('id', $id);
-
-        //     // Si no se encuentra ni en la base de datos ni en las ciudades principales, redirigir
+        // Si no se encuentra ni en la base de datos ni en las ciudades principales, redirigir
         if (!$this->ciudad) {
             return redirect()->route('inicio');
         }
-
-        //     // Convertir el array a un objeto para usar notación de flecha
-        //     $ciudadSeleccionada = (object) $ciudadSeleccionada;
-        // }
-
-        // $habitaciones = Habitacion::whereHas('inmueble', function ($query) use ($ciudadSeleccionada) {
-        //     $query->where('ciudad_id', $ciudadSeleccionada->id);
-        // })->get();
-
-        // $this->ciudad = [
-        //     'id' => $ciudadSeleccionada->id,
-        //     'ruta_imagen' => 
-        //         ? $ciudadSeleccionada->galeria[0]->rutafoto
-        //         : 'img/ciudad/default.avif',
-
-        //     'nombre' => isset($ciudadSeleccionada->nombre) ? $ciudadSeleccionada->nombre : $ciudadSeleccionada->nombre_municipio,
-        //     'descripcion' => 'Disfruta de ' . $this->parseName($ciudadSeleccionada->nombre) . ' una ciudad con muy linda gente y sitios espectaculares',
-        //     'habitaciones' => $habitaciones,
-        // ];
 
         $this->resenas = Resena::all()->take(6);
     }

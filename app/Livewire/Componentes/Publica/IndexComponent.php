@@ -16,38 +16,6 @@ class IndexComponent extends Component
 {
     use Toast;
 
-    public $servicios = [
-        [
-            'id' => 1,
-            'imagen' => 'img/carrusel-servicios/servicio1.avif',
-            'nombre' => 'Buy to rent',
-            'descripcion' => 'Compranos un immueble y nosotros lo rentamos por ti.',
-            'ruta_redireccion' => 'servicio',
-        ],
-        [
-            'id' => 2,
-            'imagen' => 'img/carrusel-servicios/servicio2.avif',
-            'nombre' => 'Buy to sell',
-            'descripcion' => 'Tienes un immueble y quieres venderlo, nosotros lo vendemos por ti.',
-            'ruta_redireccion' => 'servicio',
-        ],
-        [
-            'id' => 3,
-            'imagen' => 'img/carrusel-servicios/servicio3.avif',
-            'nombre' => 'Rent to rent',
-            'descripcion' => 'Tienes un immueble y quieres rentarlo, nosotros lo rentamos por ti.',
-            'ruta_redireccion' => 'servicio',
-        ],
-        [
-            'id' => 4,
-            'imagen' => 'img/carrusel-servicios/servicio4.avif',
-            'nombre' => 'Remodel to rent',
-            'descripcion' => 'Quieres remodelar tu inmueble para rentarlo, nosotros lo remodelamos y lo rentamos por
-            ti.',
-            'ruta_redireccion' => 'servicio',
-        ],
-    ];
-
     public $ciudades = [];
 
     public $beneficios = [
@@ -80,6 +48,7 @@ class IndexComponent extends Component
     public $resenas = [];
 
     public $habitaciones = [];
+    public $hasHabitaciones = false;
 
     // formulario de contacto
     public $form = [
@@ -91,61 +60,15 @@ class IndexComponent extends Component
 
     public function mount()
     {
-        $ciudadesPrincipales = [
-            [
-                'id' => 1,
-                'nombre' => 'Medellín',
-                'imagen' => 'img/ciudad/medellin.avif',
-                'descripcion' => 'Vive la experiencia de co-living en Medellín, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
-            ],
-            [
-                'id' => 122,
-                'nombre' => 'Barraquilla',
-                'imagen' => 'img/ciudad/barranquilla.avif',
-                'descripcion' => 'Vive la experiencia de co-living en Barranquilla, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
-            ],
-            [
-                'id' => 1011,
-                'nombre' => 'Calí',
-                'imagen' => 'img/ciudad/cali.avif',
-                'descripcion' => 'Vive la experiencia de co-living en Calí, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
-            ],
-            [
-                'id' => 1081,
-                'nombre' => 'Cartagena',
-                'imagen' => 'img/ciudad/cartagena.avif',
-                'descripcion' => 'Vive la experiencia de co-living en Cartagena, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
-            ],
-            [
-                'id' => 948,
-                'nombre' => 'Bogotá',
-                'imagen' => 'img/ciudad/bogota.avif',
-                'descripcion' => 'Vive la experiencia de co-living en Bogotá, la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.'
-            ],
-        ];
-
-        // ids [1, 122, 1011, 1081, 948]
         $this->ciudades = Ciudad::whereIn('id', [1, 122, 1011, 1081, 948])->get();
 
-        // $inmuebles = $this->allInmuebles();
         $habitaciones = $this->allHabitaciones();
+        // necesito verificar si tengo habitaciones y guardar el false o true en la variable hasHabitaciones
+        $this->hasHabitaciones = $habitaciones->count() > 0 ? true : false;
 
-        // $this->resenas = $this->allResenas()->take(6);
+        $this->resenas = $this->allResenas()->take(6);
 
         $this->habitaciones = $habitaciones->sortByDesc('likes')->take(6);
-
-        // if ($inmuebles->count() == 0) {
-        //     $this->ciudades = $ciudadesPrincipales;
-        // } else {
-        //     $this->ciudades = $inmuebles->map(function ($inmueble) {
-        //         return [
-        //             'id' => $inmueble->ciudad->id,
-        //             'imagen' => $inmueble->ciudad->galeria->count() > 0 ? $inmueble->ciudad->galeria[0]->rutafoto : 'img/ciudad/default.avif',
-        //             'nombre' => $inmueble->ciudad->nombre_municipio,
-        //             'descripcion' => 'Vive la experiencia de co-living en ' . $inmueble->ciudad->nombre_municipio . ', la ciudad de la eterna primavera. Disfruta de espacios modernos y compartidos, rodeado de gente dinámica y con un sinfín de actividades para disfrutar.',
-        //         ];
-        //     })->unique('id')->values();
-        // }
     }
 
     public function contactar()
@@ -159,8 +82,8 @@ class IndexComponent extends Component
             ],
             [
                 'form.nombre.required' => 'El campo nombre es requerido',
-                'form.correo.required' => 'El campo email es requerido',
-                'form.correo.email' => 'El campo email debe ser un correo válido',
+                'form.correo.required' => 'El campo correo es requerido',
+                'form.correo.email' => 'El campo correo debe ser un correo válido',
                 'form.telefono.required' => 'El campo teléfono es requerido',
                 'form.mensaje.required' => 'El campo mensaje es requerido',
             ]
