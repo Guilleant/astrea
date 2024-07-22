@@ -55,7 +55,7 @@
             class="flex flex-col items-center gap-y-8 w-full bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
             <div
                 class="flex flex-col md:flex-row items-center justify-between gap-4 py-10 w-full px-3 md:px-20 lg:px-32">
-                <div class="text-[#1ec1b1] px-4 max-w-[460px] animate-fadeInDown">
+                <div class="text-[#1ec1b1] px-4 max-w-[460px] animate-fadeInUp">
                     <h3 class="text-sm md:text-xl font-bold mb-2">Puedes puntuar los inmuebles</h3>
                     <p class="text-xs md:text-base font-normal text-opacity-80">Lorem ipsum dolor sit amet consectetur
                         adipisicing elit. Aperiam fuga sit quia deserunt debitis

@@ -226,7 +226,7 @@
                 @foreach ($habitaciones as $habitacion)
                     <a href="{{ route('habitacion', ['id' => $habitacion['id']]) }}"
                         class="relative w-[90%] max-w-80 overflow-hidden rounded-tl-[60px] md:rounded-tl-[90px] lg:rounded-tl-[120px] rounded-br-[60px] md:rounded-br-[90px] lg:rounded-br-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
-                        <img src="{{ 'storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto) }}"
+                        <img src="{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}"
                             class="min-h-80 rounded-md object-cover" />
 
                         <h3 class="text-white text-xl md:text-2xl font-bold absolute top-2 right-2">
