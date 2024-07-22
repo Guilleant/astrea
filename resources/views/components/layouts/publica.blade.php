@@ -53,6 +53,16 @@
                             <a href="{{ route('servicio') }}"
                                 class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Servicios</a>
                         </li>
+
+                        @if (Auth::user())
+                            @hasrole('Pautar')
+                                <li>
+                                    <a href="{{ route('inmuebles') }}"
+                                        class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Inmuebles</a>
+                                </li>
+                            @endhasrole
+                        @endif
+
                         <li>
                             <button id="dropdownNavbarLink" data-dropdown-toggle="dropdownNavbarSession"
                                 class="flex items-center justify-between w-full py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:border-0 md:w-auto">Opciones
@@ -73,7 +83,8 @@
                                         </li> --}}
                                         <li>
                                             <a href="{{ route('register', ['space' => 'Externo', 'type' => 'Pautar']) }}"
-                                                class="block px-4 py-2 hover:bg-gray-100">Registrarse para pautar</a>
+                                                class="block px-4 py-2 hover:bg-gray-100">Registrarse para
+                                                pautar</a>
                                         </li>
                                         <li>
                                             <a href="{{ route('login') }}"

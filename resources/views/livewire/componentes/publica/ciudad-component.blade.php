@@ -33,8 +33,7 @@
                 <div
                     class="w-full flex flex-col overflow-hidden min-h-80 max-w-72 sm:max-w-full rounded-tr-[60px] md:rounded-tr-[80px] lg:rounded-tr[100px] animate-fadeInOpacity">
                     <img src="{{ asset('storage/' . str_replace('public/', '', $habitacion['galeria'][0]->rutafoto)) }}"
-                        loading="lazy" class="w-full h-full object-cover object-center"
-                        alt="{{ $habitacion['nombre'] }}">
+                        class="w-full h-full object-cover object-center" alt="{{ $habitacion['nombre'] }}">
 
                     <div class="px-4 pt-2 pb-6 bg-white text-[#1ec1b1]">
                         <h3 class="text-lg font-semibold sm:text-xl">{{ $habitacion['nombre'] }}</h3>
@@ -78,7 +77,8 @@
         <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
             Actividades de la comunidad de colivings en {{ $ciudad['nombre'] }}
         </h2>
-        <div class="relative flex flex-col-reverse md:flex-row items-center gap-8 px-6 lg:px-32 w-full h-screen">
+        <div
+            class="relative flex flex-col-reverse md:flex-row items-center gap-8 px-6 lg:px-32 w-full h-[560px] md:h-[700px]">
             <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
                 style="background-image: url('{{ asset('img/ciudad/actividades/actividad-1.jpg') }}');">
 
@@ -109,7 +109,7 @@
             </div>
         </div>
         <div
-            class="relative flex flex-col-reverse mt-24 md:mt-0 md:flex-row items-center gap-8 bg-white px-6 lg:px-32 w-full h-screen">
+            class="relative flex flex-col-reverse mt-24 md:mt-0 md:flex-row items-center gap-8 bg-white px-6 lg:px-32 w-full h-[560px] md:h-[700px]">
             <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]"
                 style="background-image: url('{{ asset('img/ciudad/actividades/actividad-3.avif') }}');">
 
