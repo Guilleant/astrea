@@ -85,8 +85,8 @@ class HabitacionesComponent extends Component
     #[Validate('required', as: 'descripción',  message: 'La :attribute es obligatorio')]
     public $descripcionHabitacion;
 
-  
-    
+
+
 
     public function openModalAddHabitacion()
     {
@@ -102,7 +102,7 @@ class HabitacionesComponent extends Component
         $this->idmodalcreate = rand();
     }
     public function openModalCaracteristicas($id)
-    {        
+    {
         $this->CaracteristicasModal = true;
         $this->idEdit = $id;
         $this->data = Habitacion::with(['inmueble', 'caracteristicas', 'galeria'])->find($id);
@@ -114,7 +114,7 @@ class HabitacionesComponent extends Component
 
     public function saveCaracteristicas()
     {
-       $resp = HabitacionesServices::saveCaracteristicas($this->idEdit, $this->caracteristicasHabitacion);
+        $resp = HabitacionesServices::saveCaracteristicas($this->idEdit, $this->caracteristicasHabitacion);
 
         if ($resp['success']) {
             $this->success("Guardado", position: 'toast-bottom');
@@ -275,8 +275,8 @@ class HabitacionesComponent extends Component
         return [
 
             ['key' => 'descripcion', 'label' => 'Habitación', 'class' => 'w-64'],
-            ['key' => 'inmueble.descripcion', 'label' => 'Inmueble', 'class' => 'w-20'],
-
+            ['key' => 'inmueble.descripcion', 'label' => 'Inmueble', 'class' => 'w-24'],
+            ['key' => 'estado', 'label' => 'Estado', 'class' => 'w-24'],
         ];
     }
 
@@ -332,5 +332,10 @@ class HabitacionesComponent extends Component
     public function cancel()
     {
         $this->reset(['openmodaladdhabitacion', 'openmodalVer', 'CaracteristicasModal']);
+    }
+
+    public function changeState($id, $estado)
+    {
+        HabitacionesServices::changeState($id, $estado);
     }
 }

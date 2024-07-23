@@ -60,12 +60,12 @@
                         </li>
 
                         @if (Auth::user())
-                            @hasrole('Pautar')
+                            @hasanyrole('Administrador|Pautar')
                                 <li>
                                     <a href="{{ route('inmuebles') }}"
                                         class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Inmuebles</a>
                                 </li>
-                            @endhasrole
+                            @endhasanyrole
                         @endif
 
                         <li>

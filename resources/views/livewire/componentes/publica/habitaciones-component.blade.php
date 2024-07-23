@@ -31,19 +31,50 @@
 
             <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
 
+                @scope('cell_estado', $stuff)
+                    @if ($stuff->estado === 'Revision')
+                        <x-badge :value="$stuff->estado" style="background-color: rgb(250 204 21);"
+                            class="px-2.5 text-xs text-white" />
+                    @elseif ($stuff->estado === 'Disponible')
+                        <x-badge :value="$stuff->estado" style="background-color: rgb(74 222 128);"
+                            class="px-2.5 text-xs text-white" />
+                    @elseif ($stuff->estado === 'Ocupada')
+                        <x-badge :value="$stuff->estado" style="background-color: rgb(248 113 113);"
+                            class="px-2.5 text-xs text-white" />
+                    @elseif ($stuff->estado === 'Rechazada')
+                        <x-badge :value="$stuff->estado" style="background-color: rgb(185 28 28);"
+                            class="px-2.5 text-xs text-white" />
+                    @endif
+                @endscope
+
                 @scope('actions', $item)
                     <div class="flex justify-items-end">
                         <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
                             class="btn-ghost btn-sm text-blue-500" />
                         <x-button icon="o-rectangle-stack" @click="$wire.openModalCaracteristicas({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-blue-800" />
+                            class="btn-ghost btn-sm text-blue-800" tooltip="Características" wire:loading.attr="disabled" />
                         <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-green-500" />
-                        {{--  <x-button icon="o-squares-plus" @click="$wire.openModalAddHabitacion({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-blue-800" /> --}}
+                            class="btn-ghost btn-sm text-green-500" tooltip="Editar" wire:loading.attr="disabled" />
+
+                        @hasanyrole('Administrador')
+                            @if ($item['estado'] === 'Revision' || $item['estado'] === 'Rechazada' || $item['estado'] === 'Disponible')
+                                @if ($item['estado'] === 'Revision' || $item['estado'] === 'Rechazada')
+                                    <x-button icon="o-check-circle"
+                                        @click="$wire.changeState({{ $item['id'] }}, 'Disponible')"
+                                        class="btn-ghost btn-sm text-green-500" tooltip="Pasar a Disponible"
+                                        wire:loading.attr="disabled" />
+                                @endif
+
+                                @if ($item['estado'] === 'Revision' || $item['estado'] === 'Disponible')
+                                    <x-button icon="o-no-symbol" @click="$wire.changeState({{ $item['id'] }}, 'Rechazada')"
+                                        class="btn-ghost btn-sm text-red-500" tooltip="Pasar a Rechazada"
+                                        wire:loading.attr="disabled" />
+                                @endif
+                            @endif
+                        @endhasanyrole
 
                         <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-red-500" />
+                            class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" wire:loading.attr="disabled" />
                     </div>
                 @endscope
             </x-table>
@@ -250,15 +281,15 @@
 
                             <x-form wire:submit="saveCaracteristicas">
 
-                               
+
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 ">
-                                   
-                                        @foreach ($caracteristicas as $caracteristica)
-                                            <x-input label="{{ $caracteristica->nombre }}"
-                                                wire:model="caracteristicasHabitacion.{{ $caracteristica->id }}"
-                                                placeholder="{{ $idEdit ? $data->caracteristicas->firstWhere('id', $caracteristica->id)->pivot->descripcion ?? '' : '' }}" />
-                                        @endforeach
-                                
+
+                                    @foreach ($caracteristicas as $caracteristica)
+                                        <x-input label="{{ $caracteristica->nombre }}"
+                                            wire:model="caracteristicasHabitacion.{{ $caracteristica->id }}"
+                                            placeholder="{{ $idEdit ? $data->caracteristicas->firstWhere('id', $caracteristica->id)->pivot->descripcion ?? '' : '' }}" />
+                                    @endforeach
+
                                 </div>
                                 <x-slot:actions>
                                     <x-button
@@ -276,7 +307,7 @@
                     </div>
                 </div>
             </div>
-            
+
         @endif
 
     </x-modal>

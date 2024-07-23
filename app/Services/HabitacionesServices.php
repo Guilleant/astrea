@@ -83,7 +83,7 @@ class HabitacionesServices
 
     public static function saveCaracteristicas($habitacion, $caracteristicas)
     {
-       # dd($caracteristicas);
+        # dd($caracteristicas);
         DB::beginTransaction();
         try {
             // Eliminar las características anteriores
@@ -100,17 +100,17 @@ class HabitacionesServices
                 ]);
             }
             DB::commit();
-          
+
             return [
                 'success' => true,
-                'message' => 'Habitación guardada correctamente',               
+                'message' => 'Habitación guardada correctamente',
             ];
         } catch (\Throwable $th) {
             DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
-   
+
     public static function all()
     {
         return Habitacion::all();
@@ -151,5 +151,14 @@ class HabitacionesServices
                 $query->orderBy($sortBy['column'], $sortBy['direction']);
             })
             ->paginate($numItems);
+    }
+
+    public static function changeState($id, $estado)
+    {
+        $hab = Habitacion::find($id);
+
+        $hab->estado = $estado;
+
+        $hab->save();
     }
 }

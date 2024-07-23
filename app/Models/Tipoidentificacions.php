@@ -12,6 +12,8 @@ class Tipoidentificacions extends Model
     use SoftDeletes;
 
     protected $fillable = [
-//Attributes name
+        //Attributes name
+        'nombre',
+        'descripcion',
     ];
 }

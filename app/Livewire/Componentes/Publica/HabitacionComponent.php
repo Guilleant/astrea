@@ -22,6 +22,7 @@ class HabitacionComponent extends Component
     public $movilidads = [];
     public $id_hash;
     public $hashids;
+    public $ubicaciongps;
 
     public function mount($id)
     {
