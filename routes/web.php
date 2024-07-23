@@ -28,6 +28,7 @@ use App\Livewire\ValoracionsComponent;
 use App\Livewire\HabitacionesComponent;
 use App\Livewire\PautasComponent;
 use App\Livewire\Componentes\Publica\InmuebleComponent;
+use App\Livewire\GeneradorContratohabitacion;
 
 Route::get('login', function () {
     return view('auth.login');
