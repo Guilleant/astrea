@@ -16,6 +16,7 @@
         referrerpolicy="origin"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
 </head>
 
 <body class="min-h-screen font-sans antialiased bg-base-200/50 dark:bg-base-200">
@@ -112,8 +113,9 @@
     <x-toast />
 
     @livewire('wire-elements-modal')
-    <script src="{{ asset('vendor/livewire/livewire.min.js') }}" data-csrf="{{ csrf_token() }}"
-        data-navigate-once="true"></script>
+    @livewireScripts
+    {{-- <script src="{{ asset('vendor/livewire/livewire.min.js') }}" data-csrf="{{ csrf_token() }}"
+        data-navigate-once="true"></script> --}}
 </body>
 
 </html>
