@@ -54,7 +54,6 @@
                 <input type="hidden" name="type" value="{{ $type }}">
             @endisset
 
-
             <div>
                 <label for="name" class="block text-sm font-medium text-gray-800 dark:text-gray-300"> Nombre</label>
                 <input type="text" id="name" name="name" value="{{ old('name') }}"
