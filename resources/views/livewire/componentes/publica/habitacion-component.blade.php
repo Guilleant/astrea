@@ -1,14 +1,11 @@
 <div>
-    <header class="relative w-full overflow-hidden flex justify-center mb-32 mt-[72px] md:mt-28 lg:mt-[72px]">
-        <img class="aspect-video object-cover w-full h-[300px] lg:h-[340px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
-            src="{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}"
-            alt="salón de una casa con una mesa y varias sillas">
+    <header
+        class="w-full flex mb-10 md:mb-32 bg-cover bg-center h-[260px] md:h-[360px] lg:h-[420px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px] mt-[72px]"
+        style="background-image: url({{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }});">
 
-        <div class="absolute bottom-1/4 lg:bottom-1/3 mx-3 md:mx-20 lg:mx-32">
-            <h1 class="text-xl md:text-4xl font-bold my-4 text-white/80 animate-header-text"
-                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $habitacion->descripcion }}
-            </h1>
-        </div>
+        <h1 class="my-auto mx-3 md:mx-20 lg:mx-32 text-xl md:text-4xl font-bold text-white/80 animate-header-text"
+            style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $habitacion->descripcion }}
+        </h1>
     </header>
 
     <section
@@ -105,119 +102,107 @@
         </section>
     @endif
 
+    <section
+        class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[520px] md:h-[700px]"
+        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
 
-    <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-24 lg:mb-48 h-[520px] md:h-[700px]">
-        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
-            style="background-image: url('{{ asset('storage/' . $imagen) }}');">
+        <h2
+            class="flex self-start text-white text-4xl md:text-8xl mt-auto ml-3 md:ml-20 lg:ml-32 -mb-2 font-bold z-20 animate-fadeInDown">
+            Caracteristicas
+        </h2>
 
-            <div class="w-full absolute -bottom-8 animate-fadeInUp">
+        <div
+            class="grid grid-cols-2 lg:grid-cols-3 items-center gap-4 md:gap-8 pt-8 pb-10 w-full bg-[#1ec1b1] text-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInUp">
 
-                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-1 md:-mb-2 md:text-8xl font-bold text-white">
-                    Caracteristicas
-                </h2>
-
-                <div
-                    class="grid grid-cols-2 lg:grid-cols-3 items-center gap-4 md:gap-8 py-10 w-full h-full bg-[#1ec1b1] text-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
-
-                    @if ($habitacion->caracteristicas->count() > 0)
-                        @foreach ($caracteristicas as $caracteriristica)
-                            @foreach ($habitacion->caracteristicas as $item)
-                                @if ($caracteriristica->id == $item->caracteristica_id)
-                                    {{-- {{ dd($item) }} --}}
-                                    <p
-                                        class="text-sm md:text-base px-3 md:px-20 lg:px-32 py-2 text-white flex flex-col">
-                                        <strong>{{ $caracteriristica->nombre }}: </strong>
-                                        <span class="font-normal">{{ $item->descripcion }}</span>
-                                    </p>
-                                @endif
-                            @endforeach
-                        @endforeach
-                    @else
-                        <div class="w-full flex justify-center">
-                            <article class="bg-white text-[#1ec1b1] max-w-80 rounded-xl p-4">
-                                <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin caracteristicas aún!</h3>
-                                <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
-                                    experiencias</p>
-                            </article>
-                        </div>
-                    @endif
+            @if ($habitacion->caracteristicas->count() > 0)
+                @foreach ($caracteristicas as $caracteriristica)
+                    @foreach ($habitacion->caracteristicas as $item)
+                        @if ($caracteriristica->id == $item->caracteristica_id)
+                            <p class="text-sm md:text-base px-3 md:px-20 lg:px-32 py-2 text-white flex flex-col">
+                                <strong>{{ $caracteriristica->nombre }}: </strong>
+                                <span class="font-normal">{{ $item->descripcion }}</span>
+                            </p>
+                        @endif
+                    @endforeach
+                @endforeach
+            @else
+                <div class="w-full flex justify-center">
+                    <article class="bg-white text-[#1ec1b1] max-w-80 rounded-xl p-4">
+                        <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin caracteristicas aún!</h3>
+                        <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
+                            experiencias</p>
+                    </article>
                 </div>
-
-            </div>
+            @endif
         </div>
     </section>
 
-    <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-24 lg:mb-48 h-[500px]">
-        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]"
-            style="background-image: url('{{ asset('storage/' . $imagen) }}');">
+    <section
+        class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] h-[650px]"
+        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
 
-            <div class="w-full absolute -bottom-8 animate-fadeInUp">
-                <h2
-                    class="text-right mr-3 md:mr-20 lg:mr-32 text-4xl -mb-1 md:-mb-2 md:text-8xl font-bold text-[#1ec1b1]">
-                    Valoraciones
-                </h2>
+        <h2
+            class="flex self-end text-[#1ec1b1] text-4xl md:text-8xl mt-auto mr-3 md:mr-20 lg:mr-32 -mb-2 font-bold z-20 animate-fadeInDown">
+            Valoraciones
+        </h2>
 
-                <div
-                    class="grid grid-cols-2 lg:grid-cols-3 items-center justify-items-center md:justify-items-start px-3 md:px-20 lg:px-32 gap-8 md:gap-10 py-10 w-full h-full text-[#1ec1b1] bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
+        <div
+            class="grid grid-cols-2 lg:grid-cols-3 items-center justify-items-center md:justify-items-start px-3 md:px-20 lg:px-32 gap-8 md:gap-10 pt-12 pb-14 w-full text-[#1ec1b1] bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] animate-fadeInUp">
 
-                    @forelse ($valoraciones as $valoracion)
-                        <div class="text-sm md:text-xl text-[#1ec1b1] flex flex-col px-2">
-                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-4 mb-2">
-                                <strong>{{ $valoracion['nombre'] }}</strong>
+            @forelse ($valoraciones as $valoracion)
+                <div class="text-sm md:text-xl text-[#1ec1b1] flex flex-col px-2">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-4 mb-2">
+                        <strong>{{ $valoracion['nombre'] }}</strong>
 
-                                <span class="bg-[#1ec1b1] text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded">
-                                    {{ $valoracion['valoracion'] }}{{ $valoracion['nombre'] == 'Huella de carbono' ? ' Gg de CO2e' : '/5' }}
-                                </span>
-                            </div>
-                            <p class="text-sm md:text-base font-normal">
-                                {{ $valoracion['descripcion'] }}</p>
-                        </div>
-                    @empty
-                        <div class="w-full flex justify-center">
-                            <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4">
-                                <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
-                                <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
-                                    experiencias</p>
-                            </article>
-                        </div>
-                    @endforelse
-
+                        <span class="bg-[#1ec1b1] text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded">
+                            {{ $valoracion['valoracion'] }}{{ $valoracion['nombre'] == 'Huella de carbono' ? ' Gg de CO2e' : '/5' }}
+                        </span>
+                    </div>
+                    <p class="text-sm md:text-base font-normal">
+                        {{ $valoracion['descripcion'] }}</p>
                 </div>
-            </div>
+            @empty
+                <div class="w-full flex justify-center">
+                    <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4">
+                        <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
+                        <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
+                            experiencias</p>
+                    </article>
+                </div>
+            @endforelse
         </div>
     </section>
 
-    <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-24 lg:mb-48 h-96">
-        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
-            style="background-image: url('{{ asset('storage/' . $imagen) }}');">
+    <section
+        class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[650px]"
+        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
 
-            <div class="w-full absolute -bottom-8 animate-fadeInUp">
-                <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-1 md:-mb-2 md:text-8xl font-bold text-white">
-                    Movilidad
-                </h2>
+        <h2
+            class="flex self-start text-white text-4xl md:text-8xl ml-3 md:ml-20 lg:ml-32 -mb-2 mt-auto font-bold z-20 animate-fadeInDown">
+            Movilidad
+        </h2>
 
-                <div
-                    class="grid grid-cols-2 lg:grid-cols-3 items-center gap-4 md:gap-8 px-3 md:px-20 lg:px-32 py-10 w-full h-full bg-[#1ec1b1] text-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+        <div
+            class="grid grid-cols-2 lg:grid-cols-3 items-center gap-4 md:gap-8 px-3 md:px-20 lg:px-32 pt-8 pb-10 w-full bg-[#1ec1b1] text-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInUp">
 
-                    @forelse ($movilidads as $movilidad)
-                        <div class="text-sm md:text-xl text-white flex flex-col">
-                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 mb-1">
-                                <strong>{{ $movilidad['nombre'] }}</strong>
-                            </div>
-                            <p class=" text-sm md:text-base font-normal">
-                                {{ $movilidad['descripcion'] }}</p>
-                        </div>
-                    @empty
-                        <div class="w-full flex justify-center">
-                            <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4">
-                                <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
-                                <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
-                                    experiencias</p>
-                            </article>
-                        </div>
-                    @endforelse
+            @forelse ($movilidads as $movilidad)
+                <div class="text-sm md:text-xl text-white flex flex-col">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 mb-1">
+                        <strong>{{ $movilidad['nombre'] }}</strong>
+                    </div>
+                    <p class=" text-sm md:text-base font-normal">
+                        {{ $movilidad['descripcion'] }}</p>
                 </div>
-            </div>
+            @empty
+                <div class="w-full flex justify-center">
+                    <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4">
+                        <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
+                        <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar
+                            nuevas
+                            experiencias</p>
+                    </article>
+                </div>
+            @endforelse
         </div>
     </section>
 
