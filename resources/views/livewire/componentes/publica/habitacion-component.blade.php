@@ -8,7 +8,6 @@
             <h1 class="text-xl md:text-4xl font-bold my-4 text-white/80 animate-header-text"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $habitacion->descripcion }}
             </h1>
-
         </div>
     </header>
 
@@ -34,7 +33,8 @@
             <div class="h-56 rounded-lg md:h-96">
                 @foreach ($habitacion->galeria->pluck('rutafoto') as $imagen)
                     <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                        <img src="{{ asset('storage/' .str_replace('public/','',$imagen) ) }}" class="w-full h-full object-cover -z-10"
+                        <img src="{{ asset('storage/' . str_replace('public/', '', $imagen)) }}"
+                            class="w-full h-full object-cover -z-10"
                             alt="imagen de habitacion en {{ $habitacion['ciudad'] }}">
                     </div>
                 @endforeach
@@ -105,11 +105,13 @@
         </section>
     @endif
 
+
     <section class="relative flex items-center gap-8 px-6 lg:px-32 mb-24 lg:mb-48 h-[520px] md:h-[700px]">
         <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
             style="background-image: url('{{ asset('storage/' . $imagen) }}');">
 
             <div class="w-full absolute -bottom-8 animate-fadeInUp">
+
                 <h2 class="px-3 md:px-20 lg:px-32 text-4xl -mb-1 md:-mb-2 md:text-8xl font-bold text-white">
                     Caracteristicas
                 </h2>
@@ -117,19 +119,30 @@
                 <div
                     class="grid grid-cols-2 lg:grid-cols-3 items-center gap-4 md:gap-8 py-10 w-full h-full bg-[#1ec1b1] text-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
 
-                    @foreach ($caracteristicas as $caracteriristica)
-                        @foreach ($habitacion->caracteristicas as $item)
-                            @if ($caracteriristica->id == $item->caracteristica_id)
-                                {{-- {{ dd($item) }} --}}
-                                <p class="text-sm md:text-base px-3 md:px-20 lg:px-32 py-2 text-white flex flex-col">
-                                    <strong>{{ $caracteriristica->nombre }}: </strong>
-                                    <span class="font-normal">{{ $item->descripcion }}</span>
-                                </p>
-                            @endif
+                    @if ($habitacion->caracteristicas->count() > 0)
+                        @foreach ($caracteristicas as $caracteriristica)
+                            @foreach ($habitacion->caracteristicas as $item)
+                                @if ($caracteriristica->id == $item->caracteristica_id)
+                                    {{-- {{ dd($item) }} --}}
+                                    <p
+                                        class="text-sm md:text-base px-3 md:px-20 lg:px-32 py-2 text-white flex flex-col">
+                                        <strong>{{ $caracteriristica->nombre }}: </strong>
+                                        <span class="font-normal">{{ $item->descripcion }}</span>
+                                    </p>
+                                @endif
+                            @endforeach
                         @endforeach
-                    @endforeach
-
+                    @else
+                        <div class="w-full flex justify-center">
+                            <article class="bg-white text-[#1ec1b1] max-w-80 rounded-xl p-4">
+                                <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin caracteristicas aún!</h3>
+                                <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
+                                    experiencias</p>
+                            </article>
+                        </div>
+                    @endif
                 </div>
+
             </div>
         </div>
     </section>
@@ -297,9 +310,9 @@
                             <picture class="galeria flex w-full h-full">
                                 @if ($habitacion)
                                     @foreach ($habitacion->galeria as $item)
-                                    <img src="{{ asset('storage/' . str_replace('public/','',$item->rutafoto)) }}" alt="room-image"
-                                    class="w-0 object-cover opacity-80 hover:cursor-crosshair hover:w-full hover:opacity-100">
-                                  
+                                        <img src="{{ asset('storage/' . str_replace('public/', '', $item->rutafoto)) }}"
+                                            alt="room-image"
+                                            class="w-0 object-cover opacity-80 hover:cursor-crosshair hover:w-full hover:opacity-100">
                                     @endforeach
                                 @endif
                             </picture>
@@ -329,8 +342,8 @@
                     </div>
                 </div>
 
-                   <!-- DATOS DE LA HABITACIÓN -->
-                   <div class="md:w-1/2 p-4">
+                <!-- DATOS DE LA HABITACIÓN -->
+                <div class="md:w-1/2 p-4">
 
 
                     <!-- Descripción -->
@@ -361,24 +374,24 @@
 
                         <span class="text-2xl font-bold ">
                             <p class=" mb-2 flex items-center">
-                               Precio: ${{ $habitacion->precio }}
+                                Precio: ${{ $habitacion->precio }}
                             </p>
                         </span>
                     </div>
 
 
-                   
-                <br>
-                <div class="flex justify-around">
-                    <a href="{{ route('contrato-habitacion', $id_hash) }}"
-                        class="px-4 py-2 rounded text-white bg-[#1ec1b1] transition-transform hover:scale-110 inline-block text-center">
-                        Arrendar
-                    </a>
-                    <button wire:click="OpenModalArrendar = false"
-                        class="px-4 py-2 rounded text-white bg-[#1ec1b1] transition-transform hover:scale-110">Cancelar</button>
+
+                    <br>
+                    <div class="flex justify-around">
+                        <a href="{{ route('contrato-habitacion', $id_hash) }}"
+                            class="px-4 py-2 rounded text-white bg-[#1ec1b1] transition-transform hover:scale-110 inline-block text-center">
+                            Arrendar
+                        </a>
+                        <button wire:click="OpenModalArrendar = false"
+                            class="px-4 py-2 rounded text-white bg-[#1ec1b1] transition-transform hover:scale-110">Cancelar</button>
+                    </div>
                 </div>
-            </div>
-                   
+
 
             </div>
         @endif

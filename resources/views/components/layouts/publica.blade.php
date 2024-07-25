@@ -20,7 +20,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="antialiased bg-white/90">
+<body class="antialiased bg-gray-200">
     <header>
         <nav class="bg-white border-gray-200 fixed top-0 right-0 left-0 z-50">
             <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-3 md:px-14">
