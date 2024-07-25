@@ -24,7 +24,7 @@ class ResenaFactory extends Factory
             'estrellas' => $this->faker->numberBetween(1, 5),
             'descripcion' => $this->faker->paragraph(2, true),
             'inmueble_id' => null,
-            'habitacion_id' => $this->faker->randomElement([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
+            'habitacion_id' => $this->faker->randomElement([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
             'propietarioarrendatario_id' => null,
         ];
     }
