@@ -27,7 +27,7 @@
             @forelse ($ciudad->habitaciones as $habitacion)
                 <div
                     class="w-full flex flex-col overflow-hidden min-h-80 max-w-72 sm:max-w-full rounded-tr-[60px] md:rounded-tr-[80px] lg:rounded-tr[100px] animate-fadeInOpacity">
-                    {{ -- <img src="{{ asset('storage/' . $habitacion['galeria'][0]->rutafoto) }}" loading="lazy" -- }}
+
                     <img src="{{ asset('storage/' . str_replace('public/', '', $habitacion['galeria'][0]->rutafoto)) }}"
                         class="w-full h-full object-cover object-center" alt="{{ $habitacion['nombre'] }}">
 

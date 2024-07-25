@@ -1,4 +1,4 @@
-<div>
+<div class="dark:bg-gray-200">
     <header class="relative max-h-[430px] w-full overflow-hidden lg:mb-32 mt-[72px] md:mt-28 lg:mt-[72px]">
         <div class="w-full bg-white">
             <video src="{{ asset('videos/header-index.mov') }}" autoplay loop muted playsinline defaultmuted
@@ -233,7 +233,7 @@
                         <h3 class="text-white text-xl md:text-2xl font-bold absolute top-2 right-2">
                             {{ $habitacion['likes'] }}<x-icon class="size-2 md:size-6 -mt-1" name="o-heart" /></h3>
 
-                        <span class="absolute bottom-0 py-4 px-6 bg-black bg-opacity-60 w-full">
+                        <span class="absolute bottom-0 py-4 px-6 md:px-12 bg-black bg-opacity-60 w-full">
                             <strong class="text-white">{{ $habitacion->descripcion }}</strong>
                         </span>
                     </a>
