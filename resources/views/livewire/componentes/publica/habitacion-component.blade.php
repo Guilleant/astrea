@@ -137,7 +137,7 @@
                         {{ $valoracion['descripcion'] }}</p>
                 </div>
             @empty
-                <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4 grid-item-empty ml-4">
+                <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4 col-span-3 md:col-start-3 ml-4">
                     <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
                     <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
                         experiencias</p>
@@ -168,7 +168,7 @@
                 </div>
             @empty
                 <article class="bg-white text-[#1ec1b1] max-w-80 rounded-xl p-4 col-span-2 mr-4">
-                    <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
+                    <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin opciones de movilidad</h3>
                     <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar
                         nuevas
                         experiencias</p>
@@ -227,7 +227,7 @@
     </section>
 
     <footer
-        class="w-full flex flex-col md:flex-row justify-between gap-4 lg:gap-12 px-3 md:px-20 bg-white border-t border-t-[#1ec1b1] fixed bottom-0 right-0 left-0 py-6 z-40">
+        class="w-full flex flex-col md:flex-row justify-between gap-3 md:gap-4 lg:gap-12 px-3 md:px-10 bg-white border-t border-t-[#1ec1b1] fixed bottom-0 right-0 left-0 py-3 md:py-6 z-40">
         <div class="flex flex-col w-full max-w-3xl">
             <h3 class="text-base md:text-xl text-[#1ec1b1] font-bold truncate">{{ $habitacion->descripcion }}</h3>
             <p class="text-sm font-medium md:text-base text-[#1ec1b1]">{{ $habitacion->precio }} mes</p>
@@ -235,19 +235,19 @@
         @if ($habitacion->estado == 'Disponible')
             <div class="flex items-center gap-4">
                 <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) . '?habitacion=' . $habitacion->id }}"
-                    class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
+                    class="px-2 md:px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
                     inmueble</a>
                 <button wire:click="modalArrendar"
-                    class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Arrendar</button>
+                    class="px-2 md:px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Arrendar</button>
             </div>
         @else
             <div class="flex items-center gap-4">
                 <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) . '?habitacion=' . $habitacion->id }}"
-                    class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
+                    class="px-2 md:px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
                     inmueble</a>
                 <button
-                    class="pointer-events-none px-6 py-1 bg-[#1ec1b1] opacity-60 text-white rounded-xl flex items-center gap-x-2"
-                    disabled><x-icon name="o-face-frown" class="w-8 h-8" />No
+                    class="pointer-events-none px-2 md:px-6 py-1 bg-[#1ec1b1] opacity-60 text-white rounded-xl flex items-center gap-x-2"
+                    disabled><x-icon name="o-face-frown" class="w-6 h-6 md:w-8 md:h-8 xl:w-6 xl:h-6" />No
                     disponible</button>
             </div>
         @endif
