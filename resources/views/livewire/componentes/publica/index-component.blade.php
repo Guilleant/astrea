@@ -1,5 +1,5 @@
 <div>
-    <header class="relative max-h-[430px] w-full flex flex-col overflow-hidden mb-10 md:mb-32 mt-[72px]">
+    <header class="relative h-[420px] xl:h-[500px] w-full flex flex-col overflow-hidden mb-10 md:mb-32 mt-[72px]">
         <div class="w-full bg-white">
             <video src="{{ asset('videos/header-index.mov') }}" autoplay loop muted playsinline defaultmuted
                 class="w-full bg-top overflow-hidden rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"></video>
@@ -18,18 +18,19 @@
                     Vive, Comparte, Innova</p>
             </div>
         </div>
-        <div class="absolute bottom-0 right-0 max-h-20 md:max-h-40 max-w-96 z-10 flex flex-col">
+        {{-- md:w-80 lg:w-96 --}}
+        <div class="absolute bottom-0 right-0  md:w-xl z-10 flex flex-col">
             <a href="{{ route('ciudades') }}"
-                class="py-1 px-3 md:py-4 md:px-6 bg-[#1ec1b1] transition-colors hover:bg-[#1ec1b1]/90 rounded-tl-[40px]">
+                class="py-1 px-3 md:py-6 md:px-8 lg:py-8 lg:px-10 bg-[#1ec1b1] transition-colors hover:bg-[#1ec1b1]/90 rounded-tl-[40px]">
                 <h2
-                    class="w-full h-full text-white font-bold text-xs md:text-xl lg:text-2xl text-right transition-transform hover:scale-105">
+                    class="w-full h-full text-white font-bold text-xs md:text-xl lg:text-3xl text-right transition-transform hover:scale-105">
                     Nuestros colivings
                 </h2>
             </a>
             <a href="{{ route('comunidad') }}"
-                class="py-1 px-3 md:py-4 md:px-6 bg-white transition-colors hover:bg-white/90">
+                class="py-1 px-3 md:py-6 md:px-8 lg:py-8 lg:px-10 bg-white transition-colors hover:bg-white/90">
                 <h2
-                    class="w-full h-full text-[#1ec1b1] font-bold text-xs md:text-xl lg:text-2xl text-right transition-transform hover:scale-105">
+                    class="w-full h-full text-[#1ec1b1] font-bold text-xs md:text-xl lg:text-3xl text-right transition-transform hover:scale-105">
                     Únete a una comunidad
                 </h2>
             </a>
@@ -72,7 +73,7 @@
     </section>
 
     <section
-        class="flex flex-col items-center bg-cover bg-center my-20 lg:my-40 mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[600px]"
+        class="flex flex-col items-center bg-cover bg-center my-20 lg:my-40 mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[700px]"
         style="background-image: url('{{ asset('img/servicio/header-servicio.avif') }}');">
         <h2
             class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold z-20 animate-fadeInDown">
@@ -101,7 +102,6 @@
                     nobis facere facilis
                     eveniet sapiente illo quae itaque eligendi.</p>
             </button>
-
 
             <!-- Main modal -->
             <div id="default-modal" tabindex="-1" aria-hidden="true"
@@ -163,7 +163,6 @@
                     </div>
                 </div>
             </div>
-
 
         </div>
     </section>
