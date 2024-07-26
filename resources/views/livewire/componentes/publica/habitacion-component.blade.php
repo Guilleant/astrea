@@ -39,46 +39,8 @@
             <span class="text-[#1ec1b1]/80 font-base text-sm md:text-base">${{ $habitacion->precio }}
                 mes</span>
         </article>
-        <div id="default-carousel"
-            class="relative w-full md:w-[70%] overflow-hidden rounded-tr-[40px] md:rounded-tr-[60px] lg:rounded-tr-[80px] animate-fadeInOpacity"
-            data-carousel="slide">
-            <!-- Carousel wrapper -->
-            <div class="h-56 rounded-lg md:h-96">
-                @foreach ($habitacion->galeria->pluck('rutafoto') as $imagen)
-                    <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                        <img src="{{ asset('storage/' . str_replace('public/', '', $imagen)) }}"
-                            class="w-full h-full object-cover -z-10"
-                            alt="imagen de habitacion en {{ $habitacion['ciudad'] }}">
-                    </div>
-                @endforeach
-            </div>
-
-            <!-- Slider controls -->
-            <div class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
-                data-carousel-prev>
-                <span
-                    class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none">
-                    <svg class="w-3 h-3 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                        fill="none" viewBox="0 0 6 10">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M5 1 1 5l4 4" />
-                    </svg>
-                    <span class="sr-only">Previous</span>
-                </span>
-            </div>
-            <div class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
-                data-carousel-next>
-                <span
-                    class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none">
-                    <svg class="w-3 h-3 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                        fill="none" viewBox="0 0 6 10">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="m1 9 4-4-4-4" />
-                    </svg>
-                    <span class="sr-only">Next</span>
-                </span>
-            </div>
-        </div>
+        <x-carrusel :carruselOptions="$carruselOptionsHabitacion" maxWidthClass="w-full md:w-[70%] animate-fadeInOpacity"
+            roundedClass="rounded-tr-[40px] md:rounded-tr-[60px] lg:rounded-tr-[80px]" lazyLoad="" />
     </section>
 
     @if ($habitacion->resenas->count() > 0)
@@ -120,7 +82,7 @@
 
     <section
         class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[520px] md:h-[700px]"
-        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
+        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}');">
 
         <h2
             class="flex self-start text-white text-4xl md:text-7xl lg:text-8xl mt-auto ml-3 md:ml-20 lg:ml-32 -mb-2 font-bold z-20 animate-fadeInDown">
@@ -153,7 +115,7 @@
 
     <section
         class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] h-[650px]"
-        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
+        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}');">
 
         <h2
             class="flex self-end text-[#1ec1b1] text-4xl md:text-7xl lg:text-8xl mt-auto mr-3 md:mr-20 lg:mr-32 -mb-2 font-bold z-20 animate-fadeInDown">
@@ -186,7 +148,7 @@
 
     <section
         class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[650px]"
-        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
+        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}');">
 
         <h2
             class="flex self-start text-white text-4xl md:text-7xl lg:text-8xl ml-3 md:ml-20 lg:ml-32 -mb-2 mt-auto font-bold z-20 animate-fadeInDown">
@@ -291,8 +253,8 @@
         @endif
     </footer>
 
-    <x-modal wire:model="OpenModalArrendar" title="Información de la habitación"
-        personalWidth="{{ $personalWidth }}" class="backdrop-blur">
+    <x-modal wire:model="OpenModalArrendar" title="Información de la habitación" personalWidth="{{ $personalWidth }}"
+        class="backdrop-blur">
         @if ($OpenModalArrendar)
 
             <div class="flex flex-col md:flex-row gap-4">
