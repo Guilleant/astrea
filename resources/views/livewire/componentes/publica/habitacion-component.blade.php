@@ -1,20 +1,4 @@
 <div>
-    <style>
-        .grid-item-empty {
-            grid-column: 1 / span 2;
-            /* Ocupa las dos últimas columnas en pantallas pequeñas */
-        }
-
-        @media (min-width: 768px) {
-
-            /* lg breakpoint */
-            .grid-item-empty {
-                grid-column: 3;
-                /* Ocupa la última columna en pantallas grandes */
-            }
-        }
-    </style>
-
     <header
         class="w-full flex mb-10 md:mb-32 bg-cover bg-center h-[260px] md:h-[360px] lg:h-[420px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px] mt-[72px]"
         style="background-image: url({{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }});">
