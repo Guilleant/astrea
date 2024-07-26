@@ -56,7 +56,7 @@ class CreateNewUser implements CreatesNewUsers
                 ]
             );
 
-            if (!$input['editId'] && $input['space'] == 'Externo') {
+            if (!isset($input['editId']) && $input['space'] == 'Externo') {
                 //Crear al arrendatario/Arrendador
                 Propietarioarrendatario::create([
                     'tipoidentificacion_id' => null,
