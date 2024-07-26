@@ -1,4 +1,20 @@
 <div>
+    <style>
+        .grid-item-empty {
+            grid-column: 1 / span 2;
+            /* Ocupa las dos últimas columnas en pantallas pequeñas */
+        }
+
+        @media (min-width: 768px) {
+
+            /* lg breakpoint */
+            .grid-item-empty {
+                grid-column: 3;
+                /* Ocupa la última columna en pantallas grandes */
+            }
+        }
+    </style>
+
     <header
         class="w-full flex mb-10 md:mb-32 bg-cover bg-center h-[260px] md:h-[360px] lg:h-[420px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px] mt-[72px]"
         style="background-image: url({{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }});">
@@ -107,18 +123,18 @@
         style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
 
         <h2
-            class="flex self-start text-white text-4xl md:text-8xl mt-auto ml-3 md:ml-20 lg:ml-32 -mb-2 font-bold z-20 animate-fadeInDown">
+            class="flex self-start text-white text-4xl md:text-7xl lg:text-8xl mt-auto ml-3 md:ml-20 lg:ml-32 -mb-2 font-bold z-20 animate-fadeInDown">
             Caracteristicas
         </h2>
 
         <div
-            class="grid grid-cols-2 lg:grid-cols-3 items-center gap-4 md:gap-8 pt-8 pb-10 w-full bg-[#1ec1b1] text-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInUp">
+            class="grid grid-cols-2 lg:grid-cols-3 items-center gap-4 md:gap-8 px-3 md:px-20 lg:px-32 pt-8 pb-10 w-full bg-[#1ec1b1] text-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInUp">
 
             @if ($habitacion->caracteristicas->count() > 0)
                 @foreach ($caracteristicas as $caracteriristica)
                     @foreach ($habitacion->caracteristicas as $item)
                         @if ($caracteriristica->id == $item->caracteristica_id)
-                            <p class="text-sm md:text-base px-3 md:px-20 lg:px-32 py-2 text-white flex flex-col">
+                            <p class="text-sm md:text-base py-2 text-white flex flex-col">
                                 <strong>{{ $caracteriristica->nombre }}: </strong>
                                 <span class="font-normal">{{ $item->descripcion }}</span>
                             </p>
@@ -126,13 +142,11 @@
                     @endforeach
                 @endforeach
             @else
-                <div class="w-full flex justify-center">
-                    <article class="bg-white text-[#1ec1b1] max-w-80 rounded-xl p-4">
-                        <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin caracteristicas aún!</h3>
-                        <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
-                            experiencias</p>
-                    </article>
-                </div>
+                <article class="bg-white text-[#1ec1b1] max-w-80 rounded-xl p-4 col-span-2 mr-4">
+                    <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin caracteristicas aún!</h3>
+                    <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
+                        experiencias</p>
+                </article>
             @endif
         </div>
     </section>
@@ -142,13 +156,12 @@
         style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
 
         <h2
-            class="flex self-end text-[#1ec1b1] text-4xl md:text-8xl mt-auto mr-3 md:mr-20 lg:mr-32 -mb-2 font-bold z-20 animate-fadeInDown">
+            class="flex self-end text-[#1ec1b1] text-4xl md:text-7xl lg:text-8xl mt-auto mr-3 md:mr-20 lg:mr-32 -mb-2 font-bold z-20 animate-fadeInDown">
             Valoraciones
         </h2>
 
         <div
             class="grid grid-cols-2 lg:grid-cols-3 items-center justify-items-center md:justify-items-start px-3 md:px-20 lg:px-32 gap-8 md:gap-10 pt-12 pb-14 w-full text-[#1ec1b1] bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] animate-fadeInUp">
-
             @forelse ($valoraciones as $valoracion)
                 <div class="text-sm md:text-xl text-[#1ec1b1] flex flex-col px-2">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-4 mb-2">
@@ -162,13 +175,11 @@
                         {{ $valoracion['descripcion'] }}</p>
                 </div>
             @empty
-                <div class="w-full flex justify-center">
-                    <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4">
-                        <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
-                        <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
-                            experiencias</p>
-                    </article>
-                </div>
+                <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4 grid-item-empty ml-4">
+                    <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
+                    <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
+                        experiencias</p>
+                </article>
             @endforelse
         </div>
     </section>
@@ -178,7 +189,7 @@
         style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
 
         <h2
-            class="flex self-start text-white text-4xl md:text-8xl ml-3 md:ml-20 lg:ml-32 -mb-2 mt-auto font-bold z-20 animate-fadeInDown">
+            class="flex self-start text-white text-4xl md:text-7xl lg:text-8xl ml-3 md:ml-20 lg:ml-32 -mb-2 mt-auto font-bold z-20 animate-fadeInDown">
             Movilidad
         </h2>
 
@@ -194,24 +205,23 @@
                         {{ $movilidad['descripcion'] }}</p>
                 </div>
             @empty
-                <div class="w-full flex justify-center">
-                    <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4">
-                        <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
-                        <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar
-                            nuevas
-                            experiencias</p>
-                    </article>
-                </div>
+                <article class="bg-white text-[#1ec1b1] max-w-80 rounded-xl p-4 col-span-2 mr-4">
+                    <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
+                    <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar
+                        nuevas
+                        experiencias</p>
+                </article>
             @endforelse
         </div>
     </section>
 
     <section class="flex flex-col gap-y-0 items-center gap-8 mb-20 lg:mb-48">
-        <h2 class="text-4xl md:text-8xl font-bold -mb-1 md:-mb-2 text-[#1ec1b1] self-end px-3 md:px-20 lg:px-32">
+        <h2
+            class="text-4xl md:text-7xl lg:text-8xl font-bold -mb-1 md:-mb-2 text-[#1ec1b1] self-end px-3 md:px-20 lg:px-32">
             Reseñas
         </h2>
         <div
-            class="w-full flex px-3 md:px-20 lg:px-32 pt-20 md:pb-20 flex-col md:flex-row items-center justify-between bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
+            class="w-full flex px-3 md:px-20 lg:px-32 py-12 md:pb-20 flex-col md:flex-row items-center justify-between bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
 
             <div>
                 <h3 class="text-2xl md:text-4xl text-[#1ec1b1] text-center md:text-left mb-2 font-bold uppercase">
