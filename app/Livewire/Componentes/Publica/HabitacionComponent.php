@@ -24,6 +24,8 @@ class HabitacionComponent extends Component
     public $hashids;
     public $ubicaciongps;
 
+    public $carruselOptionsHabitacion = [];
+
     public function mount($id)
     {
         $this->id_hash = $id;
@@ -80,6 +82,15 @@ class HabitacionComponent extends Component
             ];
 
             $this->ubicaciongps = $ubicaciones[$nombreCiudad];
+        }
+
+        $imagenesHabitacion = $this->habitacion->galeria;
+        foreach ($imagenesHabitacion as $imagen) {
+            $objeto = [
+                'imagen' => str_replace("public/", "storage/", $imagen->rutafoto),
+                'informacion' => []
+            ];
+            array_push($this->carruselOptionsHabitacion, $objeto);
         }
     }
 

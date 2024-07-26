@@ -109,7 +109,7 @@
     </section>
 
     <section
-        class="flex flex-col items-center bg-cover bg-center my-20 lg:my-40 mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[600px]"
+        class="flex flex-col items-center bg-cover bg-center my-20 lg:my-40 mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[700px]"
         style="background-image: url('{{ asset('img/servicio/header-servicio.avif') }}');">
         <h2
             class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold z-20 animate-fadeInDown">

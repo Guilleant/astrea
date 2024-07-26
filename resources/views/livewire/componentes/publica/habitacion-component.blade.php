@@ -23,46 +23,8 @@
             <span class="text-[#1ec1b1]/80 font-base text-sm md:text-base">${{ $habitacion->precio }}
                 mes</span>
         </article>
-        <div id="default-carousel"
-            class="relative w-full md:w-[70%] overflow-hidden rounded-tr-[40px] md:rounded-tr-[60px] lg:rounded-tr-[80px] animate-fadeInOpacity"
-            data-carousel="slide">
-            <!-- Carousel wrapper -->
-            <div class="h-56 rounded-lg md:h-96">
-                @foreach ($habitacion->galeria->pluck('rutafoto') as $imagen)
-                    <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                        <img src="{{ asset('storage/' . str_replace('public/', '', $imagen)) }}"
-                            class="w-full h-full object-cover -z-10"
-                            alt="imagen de habitacion en {{ $habitacion['ciudad'] }}">
-                    </div>
-                @endforeach
-            </div>
-
-            <!-- Slider controls -->
-            <div class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
-                data-carousel-prev>
-                <span
-                    class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none">
-                    <svg class="w-3 h-3 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                        fill="none" viewBox="0 0 6 10">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M5 1 1 5l4 4" />
-                    </svg>
-                    <span class="sr-only">Previous</span>
-                </span>
-            </div>
-            <div class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
-                data-carousel-next>
-                <span
-                    class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none">
-                    <svg class="w-3 h-3 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                        fill="none" viewBox="0 0 6 10">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="m1 9 4-4-4-4" />
-                    </svg>
-                    <span class="sr-only">Next</span>
-                </span>
-            </div>
-        </div>
+        <x-carrusel :carruselOptions="$carruselOptionsHabitacion" maxWidthClass="w-full md:w-[70%] animate-fadeInOpacity"
+            roundedClass="rounded-tr-[40px] md:rounded-tr-[60px] lg:rounded-tr-[80px]" lazyLoad="" />
     </section>
 
     @if ($habitacion->resenas->count() > 0)
@@ -104,21 +66,21 @@
 
     <section
         class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[520px] md:h-[700px]"
-        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
+        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}');">
 
         <h2
-            class="flex self-start text-white text-4xl md:text-8xl mt-auto ml-3 md:ml-20 lg:ml-32 -mb-2 font-bold z-20 animate-fadeInDown">
+            class="flex self-start text-white text-4xl md:text-7xl lg:text-8xl mt-auto ml-3 md:ml-20 lg:ml-32 -mb-2 font-bold z-20 animate-fadeInDown">
             Caracteristicas
         </h2>
 
         <div
-            class="grid grid-cols-2 lg:grid-cols-3 items-center gap-4 md:gap-8 pt-8 pb-10 w-full bg-[#1ec1b1] text-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInUp">
+            class="grid grid-cols-2 lg:grid-cols-3 items-center gap-4 md:gap-8 px-3 md:px-20 lg:px-32 pt-8 pb-10 w-full bg-[#1ec1b1] text-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInUp">
 
             @if ($habitacion->caracteristicas->count() > 0)
                 @foreach ($caracteristicas as $caracteriristica)
                     @foreach ($habitacion->caracteristicas as $item)
                         @if ($caracteriristica->id == $item->caracteristica_id)
-                            <p class="text-sm md:text-base px-3 md:px-20 lg:px-32 py-2 text-white flex flex-col">
+                            <p class="text-sm md:text-base py-2 text-white flex flex-col">
                                 <strong>{{ $caracteriristica->nombre }}: </strong>
                                 <span class="font-normal">{{ $item->descripcion }}</span>
                             </p>
@@ -126,29 +88,26 @@
                     @endforeach
                 @endforeach
             @else
-                <div class="w-full flex justify-center">
-                    <article class="bg-white text-[#1ec1b1] max-w-80 rounded-xl p-4">
-                        <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin caracteristicas aún!</h3>
-                        <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
-                            experiencias</p>
-                    </article>
-                </div>
+                <article class="bg-white text-[#1ec1b1] max-w-80 rounded-xl p-4 col-span-2 mr-4">
+                    <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin caracteristicas aún!</h3>
+                    <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
+                        experiencias</p>
+                </article>
             @endif
         </div>
     </section>
 
     <section
         class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] h-[650px]"
-        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
+        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}');">
 
         <h2
-            class="flex self-end text-[#1ec1b1] text-4xl md:text-8xl mt-auto mr-3 md:mr-20 lg:mr-32 -mb-2 font-bold z-20 animate-fadeInDown">
+            class="flex self-end text-[#1ec1b1] text-4xl md:text-7xl lg:text-8xl mt-auto mr-3 md:mr-20 lg:mr-32 -mb-2 font-bold z-20 animate-fadeInDown">
             Valoraciones
         </h2>
 
         <div
             class="grid grid-cols-2 lg:grid-cols-3 items-center justify-items-center md:justify-items-start px-3 md:px-20 lg:px-32 gap-8 md:gap-10 pt-12 pb-14 w-full text-[#1ec1b1] bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] animate-fadeInUp">
-
             @forelse ($valoraciones as $valoracion)
                 <div class="text-sm md:text-xl text-[#1ec1b1] flex flex-col px-2">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-1 md:gap-4 mb-2">
@@ -162,23 +121,21 @@
                         {{ $valoracion['descripcion'] }}</p>
                 </div>
             @empty
-                <div class="w-full flex justify-center">
-                    <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4">
-                        <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
-                        <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
-                            experiencias</p>
-                    </article>
-                </div>
+                <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4 col-span-3 md:col-start-3 ml-4">
+                    <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
+                    <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
+                        experiencias</p>
+                </article>
             @endforelse
         </div>
     </section>
 
     <section
         class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[650px]"
-        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $imagen)) }}');">
+        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}');">
 
         <h2
-            class="flex self-start text-white text-4xl md:text-8xl ml-3 md:ml-20 lg:ml-32 -mb-2 mt-auto font-bold z-20 animate-fadeInDown">
+            class="flex self-start text-white text-4xl md:text-7xl lg:text-8xl ml-3 md:ml-20 lg:ml-32 -mb-2 mt-auto font-bold z-20 animate-fadeInDown">
             Movilidad
         </h2>
 
@@ -194,24 +151,23 @@
                         {{ $movilidad['descripcion'] }}</p>
                 </div>
             @empty
-                <div class="w-full flex justify-center">
-                    <article class="bg-[#1ec1b1] text-white max-w-80 rounded-xl p-4">
-                        <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin valoraciones aún!</h3>
-                        <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar
-                            nuevas
-                            experiencias</p>
-                    </article>
-                </div>
+                <article class="bg-white text-[#1ec1b1] max-w-80 rounded-xl p-4 col-span-2 mr-4">
+                    <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin opciones de movilidad</h3>
+                    <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar
+                        nuevas
+                        experiencias</p>
+                </article>
             @endforelse
         </div>
     </section>
 
     <section class="flex flex-col gap-y-0 items-center gap-8 mb-20 lg:mb-48">
-        <h2 class="text-4xl md:text-8xl font-bold -mb-1 md:-mb-2 text-[#1ec1b1] self-end px-3 md:px-20 lg:px-32">
+        <h2
+            class="text-4xl md:text-7xl lg:text-8xl font-bold -mb-1 md:-mb-2 text-[#1ec1b1] self-end px-3 md:px-20 lg:px-32">
             Reseñas
         </h2>
         <div
-            class="w-full flex px-3 md:px-20 lg:px-32 pt-20 md:pb-20 flex-col md:flex-row items-center justify-between bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
+            class="w-full flex px-3 md:px-20 lg:px-32 py-12 md:pb-20 flex-col md:flex-row items-center justify-between bg-white rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
 
             <div>
                 <h3 class="text-2xl md:text-4xl text-[#1ec1b1] text-center md:text-left mb-2 font-bold uppercase">
@@ -255,7 +211,7 @@
     </section>
 
     <footer
-        class="w-full flex flex-col md:flex-row justify-between gap-4 lg:gap-12 px-3 md:px-20 bg-white border-t border-t-[#1ec1b1] fixed bottom-0 right-0 left-0 py-6 z-40">
+        class="w-full flex flex-col md:flex-row justify-between gap-3 md:gap-4 lg:gap-12 px-3 md:px-10 bg-white border-t border-t-[#1ec1b1] fixed bottom-0 right-0 left-0 py-3 md:py-6 z-40">
         <div class="flex flex-col w-full max-w-3xl">
             <h3 class="text-base md:text-xl text-[#1ec1b1] font-bold truncate">{{ $habitacion->descripcion }}</h3>
             <p class="text-sm font-medium md:text-base text-[#1ec1b1]">{{ $habitacion->precio }} mes</p>
@@ -263,26 +219,26 @@
         @if ($habitacion->estado == 'Disponible')
             <div class="flex items-center gap-4">
                 <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) . '?habitacion=' . $habitacion->id }}"
-                    class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
+                    class="px-2 md:px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
                     inmueble</a>
                 <button wire:click="modalArrendar"
-                    class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Arrendar</button>
+                    class="px-2 md:px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Arrendar</button>
             </div>
         @else
             <div class="flex items-center gap-4">
                 <a href="{{ route('inmueble', ['id' => $habitacion->inmueble->id]) . '?habitacion=' . $habitacion->id }}"
-                    class="px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
+                    class="px-2 md:px-6 py-1 bg-[#1ec1b1] text-white rounded-xl">Ver
                     inmueble</a>
                 <button
-                    class="pointer-events-none px-6 py-1 bg-[#1ec1b1] opacity-60 text-white rounded-xl flex items-center gap-x-2"
-                    disabled><x-icon name="o-face-frown" class="w-8 h-8" />No
+                    class="pointer-events-none px-2 md:px-6 py-1 bg-[#1ec1b1] opacity-60 text-white rounded-xl flex items-center gap-x-2"
+                    disabled><x-icon name="o-face-frown" class="w-6 h-6 md:w-8 md:h-8 xl:w-6 xl:h-6" />No
                     disponible</button>
             </div>
         @endif
     </footer>
 
-    <x-modal wire:model="OpenModalArrendar" title="Información de la habitación"
-        personalWidth="{{ $personalWidth }}" class="backdrop-blur">
+    <x-modal wire:model="OpenModalArrendar" title="Información de la habitación" personalWidth="{{ $personalWidth }}"
+        class="backdrop-blur">
         @if ($OpenModalArrendar)
 
             <div class="flex flex-col md:flex-row gap-4">
