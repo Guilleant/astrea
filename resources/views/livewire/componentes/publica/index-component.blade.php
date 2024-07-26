@@ -1,12 +1,12 @@
-<div class="dark:bg-gray-200">
-    <header class="relative max-h-[430px] w-full overflow-hidden lg:mb-32 mt-[72px] md:mt-28 lg:mt-[72px]">
+<div>
+    <header class="relative max-h-[430px] w-full flex flex-col overflow-hidden mb-10 md:mb-32 mt-[72px]">
         <div class="w-full bg-white">
             <video src="{{ asset('videos/header-index.mov') }}" autoplay loop muted playsinline defaultmuted
                 class="w-full bg-top overflow-hidden rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"></video>
         </div>
 
         <div
-            class="absolute inset-0 mb-12 md:4 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
+            class="absolute inset-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
             <div class="flex flex-col items-start gap-y-2 animate-header-text">
                 <h1 class="text-2xl md:text-6xl font-bold mt-4 md:mb-4 text-white/80 max-w-80">
                     <span style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">¡Esto es</span>
@@ -72,27 +72,28 @@
     </section>
 
     <section
-        class="flex flex-col items-center bg-cover bg-center mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[600px] md:h-[800px]"
+        class="flex flex-col items-center bg-cover bg-center my-20 lg:my-40 mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[600px]"
         style="background-image: url('{{ asset('img/servicio/header-servicio.avif') }}');">
         <h2
-            class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInScale">
+            class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold z-20 animate-fadeInDown">
             Contrata con Bluely
         </h2>
 
         <div class="flex flex-col items-center w-full">
             <a href="{{ route('inmuebles') }}"
                 class="bg-white w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
-                <h4 class="text-[#1ec1b1] text-xl md:text-3xl">¿Tienes una casa grande que quieras arrendar?</h4>
-                <p class="text-[#1ec1b1]/80 text-xs md:text-lg">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                <h4 class="text-[#1ec1b1] text-lg md:text-2xl">¿Tienes una casa grande que quieras arrendar?</h4>
+                <p class="text-[#1ec1b1]/80 text-xs md:text-base">Lorem ipsum dolor sit amet consectetur adipisicing
+                    elit.
                     Optio ipsa quos ut
                     magnam beatae, in sint ad
                     ullam nostrum dignissimos a sequi quam?</p>
             </a>
             <button data-modal-target="default-modal" data-modal-toggle="default-modal"
                 class="bg-[#1ec1b1] w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
-                <h4 class="text-white text-xl md:text-3xl text-left">¿Eres dueño de una casa que quieres vender?
+                <h4 class="text-white text-xl md:text-2xl text-left">¿Eres dueño de una casa que quieres vender?
                 </h4>
-                <p class="text-white/80 text-xs md:text-lg text-left">Lorem ipsum dolor sit amet consectetur
+                <p class="text-white/80 text-xs md:text-base text-left">Lorem ipsum dolor sit amet consectetur
                     adipisicing
                     elit.
                     Delectus sint
@@ -167,41 +168,38 @@
         </div>
     </section>
 
-    <section class="relative flex flex-col items-center px-3 pb-16 md:px-20 lg:px-32 mb-32 h-[700px] md:h-[800px]">
-        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
-            style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
-
-            <div class="w-full absolute -bottom-8 md:mt-auto md:bottom-0 animate-fadeInUp">
-                <h2 class="px-3 md:px-20 lg:px-32 text-5xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
-                    Comunidad
-                </h2>
-                <div
-                    class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
-                    <div class="w-full max-w-96 aspect-video bg-[#1ec1b1] flex flex-col py-6 px-4 rounded-xl">
-                        <h4 class="text-white text-sm md:text-xl font-bold mb-4 max-w-sm">
-                            Satisfacción de la comunidad
-                        </h4>
-                        <div class="flex items-center">
-                            <span class="text-white text-2xl md:text-3xl">4,2</span>
-                            <x-icon name="o-star" class="size-4 md:size-8 font-bold text-white" />
-                        </div>
-                    </div>
-                    <div>
-                        <h4 class="text-[#1ec1b1] text-sm md:text-xl font-bold mb-4 max-w-sm">
-                            Conoce a nuestra comunidad y descubre las experiencias que han vivido en Bluely
-                        </h4>
-                        <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">
-                            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
-                            placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
-                            Vero provident nihil odit.
-                        </p>
-
-                        <a href="{{ route('comunidad') }}"
-                            class="py-3 px-5 bg-[#1ec1b1] text-white font-semibold rounded-lg hover:bg-opacity-90">
-                            Mas información
-                        </a>
-                    </div>
+    <section
+        class="flex flex-col items-center bg-cover bg-center my-20 lg:my-40 mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[700px]"
+        style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
+        <h2
+            class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold z-20 animate-fadeInDown">
+            Comunidad
+        </h2>
+        <div
+            class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInUp">
+            <div class="w-full max-w-96 aspect-video bg-[#1ec1b1] flex flex-col py-6 px-4 rounded-xl">
+                <h4 class="text-white text-sm md:text-xl font-bold mb-4 max-w-sm">
+                    Satisfacción de la comunidad
+                </h4>
+                <div class="flex items-center">
+                    <span class="text-white text-2xl md:text-3xl">4,2</span>
+                    <x-icon name="o-star" class="size-4 md:size-8 font-bold text-white" />
                 </div>
+            </div>
+            <div>
+                <h4 class="text-[#1ec1b1] text-sm md:text-xl font-bold mb-4 max-w-sm">
+                    Conoce a nuestra comunidad y descubre las experiencias que han vivido en Bluely
+                </h4>
+                <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
+                    placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
+                    Vero provident nihil odit.
+                </p>
+
+                <a href="{{ route('comunidad') }}"
+                    class="py-3 px-5 bg-[#1ec1b1] text-white font-semibold rounded-lg hover:bg-opacity-90">
+                    Mas información
+                </a>
             </div>
         </div>
     </section>
@@ -267,7 +265,8 @@
 
     <section
         class="flex flex-col items-center px-6 pb-16 md:px-20 lg:px-32 mb-20 lg:mb-32 bg-black/90 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]">
-        <h2 class="text-2xl md:text-4xl dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInScale">
+        <h2
+            class="text-2xl md:text-4xl text-white dark:text-white text-center mt-12 mb-8 font-bold animate-fadeInScale">
             Preguntas frecuentes
         </h2>
 

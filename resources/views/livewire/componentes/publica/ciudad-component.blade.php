@@ -1,17 +1,14 @@
 <div>
-    <header class="relative w-full my-[72px]">
-        <img class="aspect-video object-cover w-full h-[260px] md:h-[480px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
-            src="{{ asset($ciudad->galeria[0]->rutafoto) }}" alt="salón de una casa con una mesa y varias sillas">
+    <header
+        class="w-full flex mb-10 md:mb-32 bg-cover bg-center h-[260px] md:h-[360px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px] mt-[72px]"
+        style="background-image: url({{ asset($ciudad->galeria[0]->rutafoto) }});">
 
-        <div
-            class="absolute inset-0 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
-            <div class="flex flex-col items-start gap-y-2 animate-header-text">
-                <h1 class="text-2xl md:text-6xl font-bold mb-2 md:my-4 text-white max-w-96"
-                    style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Habitaciones en {{ $ciudad['nombre_municipio'] }}
-                </h1>
-                <p class="text-sm md:text-xl font-medium text-white/80 w-full md:max-w-[620px]"
-                    style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $ciudad->galeria[0]->descripcion }}</p>
-            </div>
+        <div class="my-auto mx-3 md:mx-20 lg:mx-32 flex flex-col items-start gap-y-2 animate-header-text">
+            <h1 class="text-2xl md:text-6xl font-bold mb-2 md:my-4 text-white max-w-96"
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Habitaciones en {{ $ciudad['nombre_municipio'] }}
+            </h1>
+            <p class="text-sm md:text-xl font-medium text-white/80 w-full md:max-w-[620px]"
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $ciudad->galeria[0]->descripcion }}</p>
         </div>
     </header>
 

@@ -1,9 +1,9 @@
-<div class="w-full">
-    <header class="relative max-h-[480px] w-full overflow-hidden mb-32 mt-[72px] md:mt-28 lg:mt-[72px]">
-        <img class="w-full object-cover overflow-hidden max-h-[480px] rounded-br-[40px] md:rounded-br-[90px] lg:rounded-br-[180px]"
-            src="{{ asset('img/nosotros/header-nosotros.avif') }}" alt="salón de una casa con una mesa y varias sillas">
+<div>
+    <header
+        class="w-full flex mb-10 md:mb-32 bg-cover bg-center h-[260px] md:h-[360px] rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[180px] mt-[72px]"
+        style="background-image: url({{ asset('img/nosotros/header-nosotros.avif') }});">
 
-        <div class="absolute bottom-1/3 left-10 lg:left-32 flex flex-col items-start gap-y-2 animate-header-text">
+        <div class="my-auto mx-3 md:mx-20 lg:mx-32 flex flex-col gap-y-2 overflow-hidden animate-header-text">
             <h1 class="text-2xl md:text-6xl font-bold lg:my-4 text-white/80 max-w-80"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">¿Qué es <span class="text-black/90">Blue</span><span
                     class="text-[#1ec1b1]">ly</span><span style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);"></span>?
@@ -14,132 +14,123 @@
         </div>
     </header>
 
+
     <section
-        class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-32 lg:px-32 h-[620px] md:h-[700px]">
-        <div class="absolute inset-0 bg-cover bg-top flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
-            style="background-image: url('{{ asset('img/nosotros/header-nosotros.avif') }}');">
+        class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[620px] md:h-[700px]"
+        style="background-image: url('{{ asset('img/nosotros/header-nosotros.avif') }}');">
 
-            <div class="w-full absolute -bottom-10 md:mt-auto md:bottom-0 animate-fadeInUp">
-                <h2 class="px-3 md:px-20 lg:px-32 text-5xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
-                    Innovación
-                </h2>
-                <div
-                    class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
+        <h2
+            class="flex self-start text-[#1ec1b1] text-4xl md:text-8xl ml-3 md:ml-20 lg:ml-32 -mb-2 font-bold mt-auto animate-fadeInDown">
+            Innovación
+        </h2>
+        <div
+            class="w-full flex flex-col md:flex-row items-center justify-between gap-4 md:gap-12 px-6 md:px-20 lg:px-32 py-12 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInUp">
 
-                    <img src="{{ asset('img/nosotros/innovacion-coliving.webp') }}"
-                        class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
+            <img src="{{ asset('img/nosotros/innovacion-coliving.webp') }}"
+                class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
 
-                    <div>
-                        <h4 class="text-[#1ec1b1] text-sm md:text-xl font-bold mb-4 max-w-sm">
-                            Innovación en coliving
-                        </h4>
-                        <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">
-                            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
-                            placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
-                            Vero provident nihil odit.
-                        </p>
+            <div>
+                <h4 class="text-[#1ec1b1] text-sm md:text-xl font-bold mb-4 max-w-sm">
+                    Innovación en coliving
+                </h4>
+                <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
+                    placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
+                    Vero provident nihil odit.
+                </p>
 
-                        <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">Lorem ipsum dolor sit
-                            amet consectetur,
-                            adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
+                <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">Lorem ipsum dolor sit
+                    amet consectetur,
+                    adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
 
-                    </div>
-                </div>
             </div>
         </div>
     </section>
 
     <section
-        class="relative flex flex-col md:flex-row items-center gap-8 mb-24 px-6 md:mb-32 lg:px-32 h-[620px] md:h-[700px]">
-        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]"
-            style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
+        class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] h-[700px]"
+        style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
 
-            <div class="w-full absolute -bottom-10 md:mt-auto md:bottom-0 animate-fadeInUp">
-                <h2 class="text-right px-3 md:px-20 lg:px-32 text-5xl -mb-2 md:text-8xl font-bold text-white">
-                    Comodidad
-                </h2>
-                <div
-                    class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-[#1ec1b1] rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px]">
+        <h2
+            class="flex self-end text-white text-4xl md:text-8xl mr-3 md:mr-20 lg:mr-32 -mb-2 font-bold mt-auto animate-fadeInDown">
+            Comodidad
+        </h2>
+        <div
+            class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-[#1ec1b1] rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] animate-fadeInUp">
 
-                    <div>
-                        <h4 class="text-white text-sm md:text-xl font-bold mb-4 max-w-sm">
-                            Comodidad en tus procesos laborales
-                        </h4>
-                        <p class="text-white/90 text-xs md:text-base font-base mb-8 max-w-sm">
-                            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
-                            placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
-                            Vero provident nihil odit.
-                        </p>
+            <div>
+                <h4 class="text-white text-sm md:text-xl font-bold mb-4 max-w-sm">
+                    Comodidad en tus procesos laborales
+                </h4>
+                <p class="text-white/90 text-xs md:text-base font-base mb-8 max-w-sm">
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
+                    placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
+                    Vero provident nihil odit.
+                </p>
 
-                        <p class="text-white/90 text-xs md:text-base font-base mb-8 max-w-sm">Lorem ipsum dolor sit
-                            amet consectetur,
-                            adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
+                <p class="text-white/90 text-xs md:text-base font-base mb-8 max-w-sm">Lorem ipsum dolor sit
+                    amet consectetur,
+                    adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
 
-                    </div>
+            </div>
 
-                    <img src="{{ asset('img/nosotros/mejor-labor.webp') }}"
-                        class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
-                </div>
+            <img src="{{ asset('img/nosotros/mejor-labor.webp') }}"
+                class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
+        </div>
+    </section>
+
+    <section
+        class="flex flex-col items-center bg-cover bg-right my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[900px]"
+        style="background-image: url('{{ asset('img/nosotros/seccion-calidad.avif') }}');">
+        <h2
+            class="flex self-start text-[#1ec1b1] text-5xl md:text-8xl ml-3 md:ml-20 lg:ml-32 -mb-2 font-bold mt-auto animate-fadeInDown">
+            Calidad
+        </h2>
+        <div
+            class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] animate-fadeInUp">
+
+            <img src="{{ asset('img/nosotros/ingenieros-espacios.avif') }}"
+                class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
+            <div>
+                <h4 class="text-[#1ec1b1] text-sm md:text-xl font-bold mb-4 max-w-sm">
+                    Calidad y compromiso en la adecuación de nuestros espacios
+                </h4>
+                <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
+                    placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
+                    Vero provident nihil odit.
+                </p>
+
+                <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">Lorem ipsum dolor sit
+                    amet consectetur,
+                    adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
             </div>
         </div>
     </section>
 
     <section
-        class="relative flex flex-col-reverse md:flex-row items-center gap-8 mb-24 px-6 md:mb-56 lg:px-32 h-[620px] md:h-[700px]">
-        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
-            style="background-image: url('{{ asset('img/nosotros/ingenieros-espacios.avif') }}');">
-
-            <div class="w-full absolute -bottom-10 md:mt-auto md:bottom-0 animate-fadeInUp">
-                <h2 class="px-3 md:px-20 lg:px-32 text-5xl -mb-2 md:text-8xl font-bold text-[#1ec1b1]">
-                    Calidad
-                </h2>
-                <div
-                    class="w-full flex flex-col md:flex-row items-center justify-between gap-12 px-6 md:px-20 lg:px-32 py-12 bg-white rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
-
-                    <img src="{{ asset('img/nosotros/ingenieros-espacios.avif') }}"
-                        class="w-full max-w-[520px] aspect-video overflow-hidden rounded-md" />
-                    <div>
-
-                        <h4 class="text-[#1ec1b1] text-sm md:text-xl font-bold mb-4 max-w-sm">
-                            Calidad y compromiso en la adecuación de nuestros espacios
-                        </h4>
-                        <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">
-                            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam quia consequatur, provident
-                            placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
-                            Vero provident nihil odit.
-                        </p>
-
-                        <p class="text-[#1ec1b1]/90 text-xs md:text-base font-base mb-8 max-w-sm">Lorem ipsum dolor sit
-                            amet consectetur,
-                            adipisicing elit. Vel qui quos animi ducimus sit ratione rerum!</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section
-        class="flex flex-col items-center bg-cover bg-center mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[500px] md:h-[700px]"
+        class="flex flex-col items-center bg-cover bg-center my-20 lg:my-40 mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[600px]"
         style="background-image: url('{{ asset('img/servicio/header-servicio.avif') }}');">
         <h2
-            class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold animate-fadeInScale">
+            class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold z-20 animate-fadeInDown">
             Contrata con Bluely
         </h2>
 
         <div class="flex flex-col items-center w-full">
             <a href="{{ route('inmuebles') }}"
                 class="bg-white w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
-                <h4 class="text-[#1ec1b1] text-xl md:text-3xl">¿Tienes una casa grande que quieras arrendar?</h4>
-                <p class="text-[#1ec1b1]/80 text-xs md:text-lg">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                <h4 class="text-[#1ec1b1] text-lg md:text-2xl">¿Tienes una casa grande que quieras arrendar?</h4>
+                <p class="text-[#1ec1b1]/80 text-xs md:text-base">Lorem ipsum dolor sit amet consectetur adipisicing
+                    elit.
                     Optio ipsa quos ut
                     magnam beatae, in sint ad
                     ullam nostrum dignissimos a sequi quam?</p>
             </a>
             <button data-modal-target="default-modal" data-modal-toggle="default-modal"
                 class="bg-[#1ec1b1] w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
-                <h4 class="text-white text-xl md:text-3xl text-left">¿Eres dueño de una casa que quieres vender?
+                <h4 class="text-white text-xl md:text-2xl text-left">¿Eres dueño de una casa que quieres vender?
                 </h4>
-                <p class="text-white/80 text-xs md:text-lg text-left">Lorem ipsum dolor sit amet consectetur
+                <p class="text-white/80 text-xs md:text-base text-left">Lorem ipsum dolor sit amet consectetur
                     adipisicing
                     elit.
                     Delectus sint
@@ -147,7 +138,6 @@
                     nobis facere facilis
                     eveniet sapiente illo quae itaque eligendi.</p>
             </button>
-
 
             <!-- Main modal -->
             <div id="default-modal" tabindex="-1" aria-hidden="true"
@@ -209,7 +199,6 @@
                     </div>
                 </div>
             </div>
-
 
         </div>
     </section>

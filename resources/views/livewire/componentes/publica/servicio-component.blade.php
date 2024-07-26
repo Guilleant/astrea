@@ -1,24 +1,21 @@
 <div>
-    <header class="relative w-full lg:mb-32 mt-[72px] md:mt-28 lg:mt-[72px]">
-        <img class="aspect-video object-cover w-full h-[260px] md:h-[400px] -z-20 rounded-br-[90px] md:rounded-br-[120px] lg:rounded-br-[180px]"
-            src="{{ asset('img/servicio/header-servicio.avif') }}" alt="salón de una casa con una mesa y varias sillas">
+    <header
+        class="w-full flex mb-10 md:mb-32 bg-cover bg-center h-[260px] md:h-[360px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px] mt-[72px]"
+        style="background-image: url({{ asset('img/servicio/header-servicio.avif') }});">
 
-        <div
-            class="absolute inset-0 mt-4 flex flex-col md:flex-row items-center justify-center md:justify-between gap-y-12 md:gap-8 mx-3 md:mx-16 lg:mx-20 overflow-hidden">
-            <div class="flex flex-col items-start gap-y-2 animate-header-text">
-                <h1 class="text-2xl md:text-6xl font-bold my-4 text-white max-w-xl"
-                    style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
-                    Explora nuestros servicios
-                </h1>
-                <p class="text-sm md:text-xl font-medium text-white/90 max-w-[620px]"
-                    style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
-                    Descubre todos los beneficios que Bluely ofrece para mejorar tu estadía en nuestros colivings.
-                </p>
-            </div>
+        <div class="my-auto mx-3 md:mx-20 lg:mx-32 flex flex-col items-start gap-y-2 animate-header-text">
+            <h1 class="text-2xl md:text-6xl font-bold my-4 text-white max-w-xl"
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
+                Explora nuestros servicios
+            </h1>
+            <p class="text-sm md:text-xl font-medium text-white/90 max-w-[620px]"
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">
+                Descubre todos los beneficios que Bluely ofrece para mejorar tu estadía en nuestros colivings.
+            </p>
         </div>
     </header>
 
-    <section
+    {{-- <section
         class="flex flex-col items-center bg-top my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[800px]"
         style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
         <h2
@@ -43,7 +40,28 @@
             <x-carrusel :carruselOptions="$carruselOptionsComunidad" maxWidthClass="max-w-[400px]" lazyLoad=""
                 roundedClass="rounded-tr-[90px] md:rounded-tr-[120pxx] lg:rounded-tr-[180px]" />
         </div>
-    </section>
+    </section> --}}
+
+    <x-section-with-image backgroundImage="img/comunidad/header-comunidad.webp" title="Convive en comunidad"
+        titleClasess="text-white self-start" class="h-[800px]">
+        <div
+            class="flex flex-col md:flex-row items-center justify-between px-3 md:px-20 lg:px-32 py-10 w-full bg-[#1ec1b1]">
+            <div class="py-6 md:py-10 max-w-96">
+                <h4 class="text-white text-xl md:text-3xl">Has parte de una comunidad para disfrutar el doble</h4>
+                <p class="text-white/80 text-xs md:text-lg mb-4">Lorem ipsum dolor sit amet consectetur adipisicing
+                    elit.
+                    Optio ipsa quos ut
+                    magnam beatae, in sint ad
+                    ullam nostrum dignissimos a sequi quam?</p>
+                <a href="{{ route('comunidad') }}"
+                    class="bg-white text-[#1ec1b1] px-4 py-2 rounded-lg transition-colors hover:bg-white/90">
+                    Mas información
+                </a>
+            </div>
+            <x-carrusel :carruselOptions="$carruselOptionsComunidad" maxWidthClass="max-w-[400px]" lazyLoad=""
+                roundedClass="rounded-tr-[90px] md:rounded-tr-[120pxx] lg:rounded-tr-[180px]" />
+        </div>
+    </x-section-with-image>
 
     <section class="flex flex-col items-center mb-20 lg:mb-32">
         <h2

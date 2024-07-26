@@ -114,14 +114,6 @@ class HabitacionSeeder extends Seeder
                     'likes' => 0,
                     'estado' => 'Disponible',
                 ],
-                [
-                    'id' => 12,
-                    'descripcion' => 'Habitación en lote 15, muy cómoda y con excelentes vistas.',
-                    'inmueble_id' => 10,
-                    'precio' => 100000,
-                    'likes' => 0,
-                    'estado' => 'Disponible',
-                ],
             );
             DB::table('habitacions')->insert($data);
         } catch (\Throwable $th) {
