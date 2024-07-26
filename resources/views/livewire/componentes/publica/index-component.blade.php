@@ -72,11 +72,7 @@
     </section>
 
     <section
-<<<<<<< Updated upstream
-        class="flex flex-col items-center bg-cover bg-center mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[500px] md:h-[700px]"
-=======
-        class="flex flex-col items-center bg-cover bg-center my-20 lg:my-40 mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[600px]"
->>>>>>> Stashed changes
+        class="flex flex-col items-center bg-cover bg-center mb-20 lg:mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] overflow-hidden h-[500px] md:h-[700px]"=======class="flex flex-col items-center bg-cover bg-center my-20 lg:my-40 mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[600px]"
         style="background-image: url('{{ asset('img/servicio/header-servicio.avif') }}');">
         <h2
             class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold z-20 animate-fadeInDown">
@@ -172,15 +168,9 @@
         </div>
     </section>
 
-<<<<<<< Updated upstream
-    <section class="relative flex flex-col items-center px-3 pb-16 md:px-20 lg:px-32 mb-32 h-[600px] md:h-[700px]">
-        <div class="absolute inset-0 bg-cover bg-center flex flex-col rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"
-            style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
-=======
     <section
         class="flex flex-col items-center bg-cover bg-center my-20 lg:my-40 mb-32 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[700px]"
         style="background-image: url('{{ asset('img/comunidad/header-comunidad.webp') }}');">
->>>>>>> Stashed changes
 
         <h2
             class="text-4xl md:text-8xl text-[#1ec1b1] mt-auto ml-3 md:ml-20 lg:ml-32 self-start -mb-2 font-bold z-20 animate-fadeInDown">
