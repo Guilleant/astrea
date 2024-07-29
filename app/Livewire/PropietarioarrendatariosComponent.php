@@ -2,8 +2,14 @@
 
 namespace App\Livewire;
 
-use App\Services\$CLASS_NAME$Services;
+use App\Livewire\Forms\PropietarioarrendatarioForm;
+use App\Models\Propietarioarrendatario;
+use App\Services\GrupoServices;
+use App\Services\PropietarioarrendatarioServices;
+use App\Services\TipoidentificacionServices;
+use App\Services\UserServices;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Mary\Traits\Toast;
@@ -12,6 +18,9 @@ class PropietarioarrendatariosComponent extends Component
 {
     use WithPagination;
     use Toast;
+
+    public PropietarioarrendatarioForm $editForm;
+    public ?Propietarioarrendatario $modelItem = null;
 
     public string $search = '';
     public $numItems = 5;
@@ -36,7 +45,7 @@ class PropietarioarrendatariosComponent extends Component
 
     public bool $drawer = false;
 
-    public array $sortBy = ['column' => 'name', 'direction' => 'asc'];
+    public array $sortBy = ['column' => 'razonsocial', 'direction' => 'asc'];
 
     public $headers;
 
@@ -51,6 +60,9 @@ class PropietarioarrendatariosComponent extends Component
     public $idEdit = null;
     public $idmodalcreate;
 
+    public $tipoIdentificacions;
+    public $groups;
+
     public function openModalCreate($id = null)
     {
         $this->idEdit = $id;
@@ -63,10 +75,12 @@ class PropietarioarrendatariosComponent extends Component
     {
         $this->headers = $this->headers();
         $this->numItems = $this->items[0]['id'];
+        $this->loadEditForm();
     }
 
     public function render()
     {
+        $this->loadEditForm();
         $rows = $this->rows();
         return view('livewire.propietarioarrendatarios-component', compact('rows'));
     }
@@ -93,7 +107,7 @@ class PropietarioarrendatariosComponent extends Component
 
     public function confirmDelete(): void
     {
-        $resp = $CLASS_NAME$Services::delete($this->idDelete);
+        $resp = PropietarioarrendatarioServices::delete($this->idDelete);
 
         if ($resp->getStatusCode() == 200) {
             $this->warning("Eliminado", position: 'toast-bottom');
@@ -109,8 +123,8 @@ class PropietarioarrendatariosComponent extends Component
     {
         return [
             ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
-            ['key' => 'name', 'label' => 'Name', 'class' => 'w-64'],
-            ['key' => 'age', 'label' => 'Age', 'class' => 'w-20'],
+            ['key' => 'tipo', 'label' => 'Tipo', 'class' => 'w-20'],
+            ['key' => 'razonsocial', 'label' => 'Razon social', 'class' => 'w-64'],
             ['key' => 'email', 'label' => 'E-mail', 'sortable' => false]
         ];
     }
@@ -120,7 +134,68 @@ class PropietarioarrendatariosComponent extends Component
      */
     public function rows(): LengthAwarePaginator
     {
-        return  $CLASS_NAME$Services::paginate($this->search, $this->sortBy, $this->numItems);
+        return  PropietarioarrendatarioServices::paginate($this->search, $this->sortBy, $this->numItems);
+    }
+
+    // TODO: Edit action
+    public function editPropietarioarrendatario()
+    {
+        $resp = $this->editForm->save();
+
+        if ($resp->getStatusCode() == 200) {
+            $this->success("Editado correctamente", position: 'toast-bottom');
+        } else {
+            $this->error("Error al Guardar", $resp->getData()->message, position: 'toast-bottom');
+        }
+    }
+
+    public function loadEditForm()
+    {
+        if (Auth::user()->roles[0]->name != 'Administrador') {
+            $this->tipoIdentificacions = $this->tipoIdentificaciones();
+            $this->groups = $this->grupos();
+
+            $id = Auth::user()->id;
+            $this->modelItem = PropietarioarrendatarioServices::getById($id);
+
+            if ($this->modelItem && $this->modelItem->exists) {
+                $this->editForm->setPropietarioarrendatario($this->modelItem);
+            }
+        }
+    }
+
+    public function tipoIdentificaciones()
+    {
+        $data = TipoidentificacionServices::all();
+        return collect($data->toArray())
+            ->map(function ($item) {
+                return [
+                    'id' => $item['id'],
+                    'name' => $item['nombre']
+                ];
+            })
+            ->prepend([
+                'id' => 0,
+                'name' => 'Seleccione tipo de identificación'
+            ])
+            ->toArray();
+    }
+
+    public function grupos()
+    {
+        $data = GrupoServices::all();
+        return collect($data->toArray())
+            ->map(function ($item) {
+                return [
+                    'id' => $item['id'],
+                    'name' => $item['nombre']
+                ];
+            })
+            ->prepend([
+                'id' => 0,
+                'name' => 'Seleccione grupo'
+            ])
+            ->toArray();
     }
 
     public function updatedSortBy()

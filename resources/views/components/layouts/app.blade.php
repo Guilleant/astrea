@@ -65,12 +65,18 @@
                     <span>Inicio</span>
                 </a>
 
+                @hasrole('Pautar|Arrendatario')
+                    <x-menu-item title="Mi cuenta" icon="o-user" link="{{ route('propietario-arrendatario') }}" />
+                @endhasrole
+
                 @hasrole('Administrador')
                     <x-menu-item title="Dashboard" icon="o-sparkles" link="{{ route('dashboard') }}" />
 
                     <x-menu-sub title="Usuarios" icon="o-user-group">
                         {{-- <x-menu-item title="Roles" icon="o-square-3-stack-3d" link="{{ route('roles') }}" /> --}}
                         <x-menu-item title="Usuarios" icon="o-user" link="{{ route('users') }}" />
+                        <x-menu-item title="Manejar cuentas" icon="o-user"
+                            link="{{ route('propietario-arrendatario') }}" />
                     </x-menu-sub>
 
                     <x-menu-sub title="Básicos" icon="o-cog">
