@@ -74,4 +74,22 @@ class PlanServices
             ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }
+
+    public static function allSelect()
+    {
+        $data = self::all();
+
+        return collect($data->toArray())
+            ->map(function ($item) {
+                return [
+                    'id' => $item['id'],
+                    'name' => $item['nombre']
+                ];
+            })
+            ->prepend([
+                'id' => 0,
+                'name' => 'Seleccione Plan'
+            ])
+            ->toArray();
+    }
 }

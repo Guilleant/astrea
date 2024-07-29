@@ -94,10 +94,11 @@ Route::group(['middleware' => ['auth', 'role:Administrador']], function () {
 Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {
     Route::get('inmuebles', InmueblesComponent::class)->name('inmuebles');
     Route::get('habitaciones', HabitacionesComponent::class)->name('habitaciones');
+    Route::get('pautas', PautasComponent::class)->name('mispautas');
+    Route::get('pautas/{planId}', PautasComponent::class)->name('pautas');
 });
 
-Route::group(['middleware' => ['auth', 'role:Administrador|Arrendatario']], function () {
-    Route::get('pautas/{planId}', PautasComponent::class)->name('pautas');
+Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {
 });
 
 // Asegúrate de que esta línea esté al final para evitar conflictos

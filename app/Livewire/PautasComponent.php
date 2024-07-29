@@ -2,7 +2,6 @@
 
 namespace App\Livewire;
 
-use App\Models\Plan;
 use App\Services\PautaServices;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Component;
@@ -14,8 +13,32 @@ class PautasComponent extends Component
     use WithPagination;
     use Toast;
 
-    public $planId;
-    public $plan;
+    public string $search = '';
+    public $numItems = 5;
+    public $items = [
+        [
+            'id' => 5,
+            'name' => '5'
+        ],
+        [
+            'id' => 10,
+            'name' => '10'
+        ],
+        [
+            'id' => 50,
+            'name' => '50'
+        ],
+        [
+            'id' => 100,
+            'name' => '100'
+        ],
+    ];
+
+    public bool $drawer = false;
+
+    public array $sortBy = ['column' => 'name', 'direction' => 'asc'];
+
+    public $headers;
 
     //Para abrir los modales
     public $openmodaldelete = false;
@@ -36,19 +59,16 @@ class PautasComponent extends Component
     }
     //Fin Para controlar el modal de creación y edición
 
-    public function mount($planId = null)
+    public function mount()
     {
-        if ($planId) {
-            $this->planId = $planId;
-            $this->plan = Plan::find($planId);
-        }
-
-        dd($this->plan);
+        $this->headers = $this->headers();
+        $this->numItems = $this->items[0]['id'];
     }
 
     public function render()
     {
-        return view('livewire.pautas-component');
+        $rows = $this->rows();
+        return view('livewire.pautas-component', compact('rows'));
     }
 
     // Clear filters
@@ -84,9 +104,49 @@ class PautasComponent extends Component
         $this->cancelDelete();
     }
 
+    // Table headers
+    public function headers(): array
+    {
+        return [
+            ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
+            ['key' => 'name', 'label' => 'Name', 'class' => 'w-64'],
+            ['key' => 'age', 'label' => 'Age', 'class' => 'w-20'],
+            ['key' => 'email', 'label' => 'E-mail', 'sortable' => false]
+        ];
+    }
+
+    /**
+     * Obtener datos de la fila de la tabla
+     */
+    public function rows(): LengthAwarePaginator
+    {
+        return  PautaServices::paginate($this->search, $this->sortBy, $this->numItems);
+    }
+
+    public function updatedSortBy()
+    {
+        $this->sortBy['direction'] == 'desc' ? 'asc' : 'desc';
+        $this->resetPage();
+    }
+
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedNumItems()
+    {
+        $this->resetPage();
+    }
+
     public function resetComponent()
     {
         $this->openmodalcreate = false;
         $this->render();
+    }
+
+    public function cancelModal()
+    {
+        $this->idEdit = null;
     }
 }
