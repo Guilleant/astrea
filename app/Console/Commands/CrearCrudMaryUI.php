@@ -157,6 +157,17 @@ class CrearCrudMaryUI extends Command
         }
     }
 
+
+    /**
+     * Return the Singular Capitalize Name
+     * @param $name
+     * @return string
+     */
+    public function getSingularClassName($name)
+    {
+        return ucwords(Pluralizer::singular($name));
+    }
+
     // protected function crearComponente($nombreModelo)
     // {
     //     $process = new Process(['php', 'artisan', 'make:livewire', $nombreModelo . 'Component']);
@@ -205,14 +216,4 @@ class CrearCrudMaryUI extends Command
 
     //     $this->info($process->getOutput());
     // }
-
-    /**
-     * Return the Singular Capitalize Name
-     * @param $name
-     * @return string
-     */
-    public function getSingularClassName($name)
-    {
-        return ucwords(Pluralizer::singular($name));
-    }
 }

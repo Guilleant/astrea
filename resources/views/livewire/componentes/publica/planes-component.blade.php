@@ -1,8 +1,8 @@
 <div>
-    <div class="m-6 md:m-24 flex flex-col md:flex-row gap-y-10 md:gap-x-10">
+    <div class="mt-16 p-6 grid grid-cols-1 sm:grid-cols-3 gap-10">
         @foreach ($planes as $item)
             <div
-                class="bg-white rounded-lg overflow-hidden shadow-lg transition-transform transform hover:scale-105 w-full md:w-1/3 shrink-0">
+                class="bg-white rounded-lg overflow-hidden shadow-lg transition-transform transform hover:scale-105 shrink-0">
                 <div class="p-1 bg-green-200"></div>
                 <div class="p-8">
                     <h2 class="text-3xl font-bold text-gray-800 mb-4">{{ $item->nombre }}</h2>

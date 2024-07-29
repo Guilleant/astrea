@@ -3,6 +3,7 @@
 namespace App\Livewire\Modals;
 
 use App\Livewire\Forms\ValoracionForm;
+use App\Livewire\ValoracionsComponent;
 use App\Models\Valoracion;
 use App\Services\ValoracionServices;
 use App\Utils\Globals;
@@ -58,6 +59,6 @@ class ValoracionsModalComponent extends Component
     public function cancel()
     {
         $this->reset(['openmodalcreate']);
-        $this->dispatch(['cancelModal'])->to(ValoracionComponent::class);
+        $this->dispatch(['cancelModal'])->to(ValoracionsComponent::class);
     }
 }

@@ -21,7 +21,7 @@ class PautaServices
         //
     }
 
-     public static function upsert($data)
+    public static function upsert($data)
     {
         DB::beginTransaction();
         try {
@@ -65,15 +65,13 @@ class PautaServices
             DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
-
     }
 
     public static function paginate($search, $sortBy, $numItems = 5)
     {
         return Pauta::orderBy($sortBy['column'], $sortBy['direction'])
-            ->where('nombre', 'like', '%' . $search . '%')
-            ->orWhere('descripcion', 'like', '%' . $search . '%')
+            // ->where('nombre', 'like', '%' . $search . '%')
+            // ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }
-
 }

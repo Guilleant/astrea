@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Pluralizer;
+use Illuminate\Support\Str;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\DB;
 
@@ -41,10 +42,11 @@ class ModalMaryUI extends Command
 
     public function attributesInputs()
     {
+        $tablename = $this->modelNameToTableName($this->argument('name'));
         if (env('DB_CONNECTION') === "mysql") {
             return DB::table('information_schema.columns as cl')
                 ->where('cl.TABLE_SCHEMA', '=', env('DB_DATABASE'))
-                ->where('cl.TABLE_NAME', '=', $this->argument('name'))
+                ->where('cl.TABLE_NAME', '=', $tablename)
                 ->whereRaw('cl.COLUMN_NAME NOT IN("id", "created_at", "updated_at", "deleted_at")')
                 ->selectRaw('group_concat("public $", cl.COLUMN_NAME, ";" SEPARATOR "\n") AS ATTRIBUTES_TABLE, ' .
                     'group_concat("<x-input inline label=\"", concat(UCASE(LEFT(cl.COLUMN_NAME, 1)), LCASE(SUBSTRING(cl.COLUMN_NAME, 2))), "\" wire:model=\"form.", cl.COLUMN_NAME, "\" />" SEPARATOR "\n") AS INPUTS_TABLE, ' .
@@ -242,5 +244,11 @@ class ModalMaryUI extends Command
             $this->files->makeDirectory($path, 0777, true, true);
         }
         return $path;
+    }
+
+    public function modelNameToTableName(string $modelName): string
+    {
+        // Convertir CamelCase a snake_case y luego pluralizar
+        return Str::plural(Str::snake($modelName));
     }
 }

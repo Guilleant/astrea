@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Caracteristicasinmueblehabitacion;
 use App\Models\Galeria;
 use App\Models\Habitacion;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 
@@ -160,5 +161,14 @@ class HabitacionesServices
         $hab->estado = $estado;
 
         $hab->save();
+    }
+
+    public static function paginateByUser($search, $sortBy, $numItems = 5)
+    {
+        return (Habitacion::where('habitacions.descripcion', 'like', '%' . $search . '%')
+            ->join('inmuebles', 'inmuebles.id', '=', 'habitacions.inmueble_id')
+            ->join('propietarioarrendatarios', 'propietarioarrendatarios.id', '=', 'inmuebles.propietarioarrendatario_id')
+            ->where('propietarioarrendatarios.user_id', '=', Auth::user()->id)
+            ->paginate($numItems));
     }
 }

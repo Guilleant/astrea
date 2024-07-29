@@ -59,11 +59,7 @@
                     <x-menu-separator />
                 @endif
 
-                <a href="{{ route('inicio') }}"
-                    class="py-2 px-4 rounded-md flex items-center gap-2 hover:text-inherit hover:bg-white/5">
-                    <x-icon name="o-home" />
-                    <span>Inicio</span>
-                </a>
+                <x-menu-item title="Inicio" icon="o-home" link="{{ route('inicio') }}" />
 
                 @hasrole('Administrador')
                     <x-menu-item title="Dashboard" icon="o-sparkles" link="{{ route('dashboard') }}" />
@@ -97,6 +93,7 @@
                                 <x-menu-item title="Valoraciones" icon="o-presentation-chart-line"
                                     link="{{ route('valoraciones') }}" />
                             @endhasrole
+                            <x-menu-item title="Pautas" icon="o-building-office-2" link="{{ route('mispautas') }}" />
                         </x-menu-sub>
                     </x-menu-sub>
                 @endhasanyrole
