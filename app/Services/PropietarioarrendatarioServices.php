@@ -21,7 +21,7 @@ class PropietarioarrendatarioServices
         //
     }
 
-     public static function upsert($data)
+    public static function upsert($data)
     {
         DB::beginTransaction();
         try {
@@ -65,15 +65,12 @@ class PropietarioarrendatarioServices
             DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
-
     }
 
-    public static function paginate($search, $sortBy, $numItems = 5)
+    public static function paginate($search, $sortBy, $numItems = 1)
     {
         return Propietarioarrendatario::orderBy($sortBy['column'], $sortBy['direction'])
-            ->where('nombre', 'like', '%' . $search . '%')
-            ->orWhere('descripcion', 'like', '%' . $search . '%')
+            ->where('razonsocial', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }
-
 }

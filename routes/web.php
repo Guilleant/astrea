@@ -29,6 +29,7 @@ use App\Livewire\HabitacionesComponent;
 use App\Livewire\PautasComponent;
 use App\Livewire\Componentes\Publica\InmuebleComponent;
 use App\Livewire\GeneradorContratohabitacion;
+use App\Livewire\PropietarioarrendatariosComponent;
 
 Route::get('login', function () {
     return view('auth.login');
@@ -99,6 +100,10 @@ Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function (
 });
 
 Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {
+});
+
+Route::group(['middleware' => ['auth', 'role:Administrador|Pautar|Arrendatario']], function () {
+    Route::get('propietario-arrendatario', PropietarioarrendatariosComponent::class)->name('propietario-arrendatario');
 });
 
 // Asegúrate de que esta línea esté al final para evitar conflictos

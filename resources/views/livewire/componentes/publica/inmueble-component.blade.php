@@ -1,15 +1,16 @@
 <div>
-    <section class="flex flex-col gap-4 px-3 md:px-20 py-32 md:pt-40 lg:p-32">
+    <section class="flex flex-col bg-gray-200 py-32">
 
-        <h2 class="text-2xl md:text-4xl text-[#1ec1b1]">{{ $inmueble->descripcion }}</h2>
+        <h2 class="text-4xl md:text-7xl font-bold text-[#1ec1b1] px-3 md:px-20 lg:px-32 -mb-2">Inmueble en
+            {{ $inmueble->ciudad->nombre_municipio }}</h2>
 
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-10 w-full">
+        <div
+            class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-10 w-full px-3 md:px-20 lg:px-32 bg-white py-12 md:py-16 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
             <img src="{{ asset('storage/' . str_replace('public/', '', $imagen)) }}"
-                class="w-full max-w-2xl aspect-video rounded-lg" alt="imagen del inmueble">
+                class="w-full max-w-xl aspect-video rounded-lg" alt="imagen del inmueble">
 
             <div class="flex flex-col lg:w-1/2 h-full mb-auto">
-                <h3 class="text-[#1ec1b1] text-xl md:text-2xl font-bold">Inmueble en
-                    {{ $inmueble->ciudad->nombre_municipio }}</h3>
+                <h3 class="text-[#1ec1b1] text-xl md:text-2xl font-bold">{{ $inmueble->descripcion }}</h3>
 
                 <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 md:gap-10">
                     <span class="text-[#1ec1b1] font-normal text-opacity-80">{{ $inmueble->direccion }}</span>

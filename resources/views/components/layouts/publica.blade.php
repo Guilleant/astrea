@@ -114,6 +114,18 @@
                                                 </div>
                                             </div>
                                         </li>
+                                        <li>
+                                            @hasrole('Administrador')
+                                                <a href="{{ route('propietario-arrendatario') }}"
+                                                    class="block px-4 py-2 hover:bg-gray-100">
+                                                    Manejar cuentas
+                                                </a>
+                                            @endhasrole
+                                            @hasanyrole('Arrendatario|Pautar')
+                                                <a href="{{ route('propietario-arrendatario') }}"
+                                                    class="block px-4 py-2 hover:bg-gray-100">Mi cuenta</a>
+                                            @endhasanyrole
+                                        </li>
                                     </ul>
                                 @endif
                             </div>

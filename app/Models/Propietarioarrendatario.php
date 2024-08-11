@@ -28,4 +28,9 @@ class Propietarioarrendatario extends Model
     {
         return $this->belongsTo(Grupo::class);
     }
+
+    public function usuario()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
