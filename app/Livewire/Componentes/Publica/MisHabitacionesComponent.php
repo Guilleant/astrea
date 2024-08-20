@@ -19,7 +19,8 @@ class MisHabitacionesComponent extends Component
 
     public string $searchResena = '';
     public string $search = '';
-    public $numItems = 5;
+    public $numItemsHabitaciones = 5;
+    public $numItemsResenas = 5;
     public $items = [
         [
             'id' => 5,
@@ -49,6 +50,9 @@ class MisHabitacionesComponent extends Component
     protected $listeners = ['resetComponent', 'cancelModal'];
 
     public $personalWidth = Globals::W_3XL;
+
+    public $openmodaldelete = false;
+    public $idDelete = null;
     public $modalHabitacion;
     public $modalResena;
 
@@ -113,8 +117,8 @@ class MisHabitacionesComponent extends Component
 
     public function mount()
     {
-        $this->headers = $this->headers();
-        $this->numItems = $this->items[0]['id'];
+        $this->numItemsHabitaciones = $this->items[0]['id'];
+        $this->numItemsResenas = $this->items[0]['id'];
     }
 
     #[Layout('components.layouts.publica')]
@@ -132,13 +136,30 @@ class MisHabitacionesComponent extends Component
         $this->success('Filtros limpiados.', position: 'toast-bottom');
     }
 
-    // Table headers
-    public function headers(): array
+    // Delete action
+    public function delete($id): void
     {
-        return [
-            ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
-            ['key' => 'descripcion', 'label' => 'Descripcion', 'class' => 'w-64'],
-        ];
+        $this->idDelete = $id;
+        $this->openmodaldelete = true;
+    }
+
+    public function cancelDelete(): void
+    {
+        $this->idDelete = null;
+        $this->openmodaldelete = false;
+    }
+
+    public function confirmDelete(): void
+    {
+        $resp = ResenaServices::delete($this->idDelete);
+
+        if ($resp->getStatusCode() == 200) {
+            $this->warning("Eliminado", position: 'toast-bottom');
+        } else {
+            $this->error("Error al Eliminar", $resp->getData()->message, position: 'toast-bottom');
+        }
+
+        $this->cancelDelete();
     }
 
     /**
@@ -146,12 +167,12 @@ class MisHabitacionesComponent extends Component
      */
     public function habitaciones(): LengthAwarePaginator
     {
-        return HabitacionesServices::paginate($this->search, $this->sortBy, $this->numItems);
+        return HabitacionesServices::paginate($this->search, $this->sortBy, $this->numItemsHabitaciones);
     }
 
     public function resenas()
     {
-        return ResenaServices::paginate($this->searchResena, $this->sortBy, $this->numItems);
+        return ResenaServices::paginate($this->searchResena, $this->sortBy, $this->numItemsResenas);
     }
 
     public function hasReview($habitacionId)
