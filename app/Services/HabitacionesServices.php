@@ -139,15 +139,15 @@ class HabitacionesServices
     {
         return Habitacion::with('inmueble')
             ->when($search, function ($query) use ($search) {
-                $query->where('Habitacions.descripcion', 'like', '%' . $search . '%')
+                $query->where('habitacions.descripcion', 'like', '%' . $search . '%')
                     ->orWhereHas('inmueble', function ($q) use ($search) {
                         $q->where('inmuebles.descripcion', 'like', '%' . $search . '%');
                     });
             })
             ->when($sortBy['column'] === 'inmueble.descripcion', function ($query) use ($sortBy) {
-                $query->join('inmuebles', 'Habitacions.inmueble_id', '=', 'inmuebles.id')
+                $query->join('inmuebles', 'habitacions.inmueble_id', '=', 'inmuebles.id')
                     ->orderBy('inmuebles.descripcion', $sortBy['direction'])
-                    ->select('Habitacions.*'); // Asegúrate de seleccionar solo las columnas de Habitacions
+                    ->select('habitacions.*'); // Asegúrate de seleccionar solo las columnas de habitacions
             }, function ($query) use ($sortBy) {
                 $query->orderBy($sortBy['column'], $sortBy['direction']);
             })

@@ -1,7 +1,7 @@
 <div>
     <header
         class="w-full flex mb-10 md:mb-32 bg-cover bg-center h-[260px] md:h-[360px] lg:h-[420px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px] mt-[72px]"
-        style="background-image: url({{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }});">
+        style="background-image: url({{ $habitacion->galeria->count() > 0 ? asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) : asset('img/habitacion/default.avif') }});">
 
         <h1 class="my-auto mx-3 md:mx-20 lg:mx-32 text-xl md:text-4xl font-bold text-white/80 animate-header-text"
             style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $habitacion->descripcion }}
@@ -23,8 +23,16 @@
             <span class="text-[#1ec1b1]/80 font-base text-sm md:text-base">${{ $habitacion->precio }}
                 mes</span>
         </article>
-        <x-carrusel :carruselOptions="$carruselOptionsHabitacion" maxWidthClass="w-full md:w-[70%] animate-fadeInOpacity"
-            roundedClass="rounded-tr-[40px] md:rounded-tr-[60px] lg:rounded-tr-[80px]" lazyLoad="" />
+        @if ($habitacion->galeria->count() == 0)
+            <article class="bg-[#1ec1b1] text-white max-w-80 min-h-40 rounded-xl p-4 ml-auto mr-4">
+                <h3 class="text-xl md:text-2xl font-bold mb-1">Habitación sin galería aún!</h3>
+                <p class="text-base md:text-lg font-base text-opacity-80">Siempre puedes explorar nuevas
+                    experiencias</p>
+            </article>
+        @else
+            <x-carrusel :carruselOptions="$carruselOptionsHabitacion" maxWidthClass="w-full md:w-[70%] animate-fadeInOpacity"
+                roundedClass="rounded-tr-[40px] md:rounded-tr-[60px] lg:rounded-tr-[80px]" lazyLoad="" />
+        @endif
     </section>
 
     @if ($habitacion->resenas->count() > 0)
@@ -66,7 +74,7 @@
 
     <section
         class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[520px] md:h-[700px]"
-        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}');">
+        style="background-image: url('{{ $habitacion->galeria->count() > 0 ? asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) : asset('img/habitacion/default.avif') }}');">
 
         <h2
             class="flex self-start text-white text-4xl md:text-7xl lg:text-8xl mt-auto ml-3 md:ml-20 lg:ml-32 -mb-2 font-bold z-20 animate-fadeInDown">
@@ -99,7 +107,7 @@
 
     <section
         class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tl-[90px] md:rounded-tl-[120px] lg:rounded-tl-[180px] h-[650px]"
-        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}');">
+        style="background-image: url('{{ $habitacion->galeria->count() > 0 ? asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) : asset('img/habitacion/default.avif') }}');">
 
         <h2
             class="flex self-end text-[#1ec1b1] text-4xl md:text-7xl lg:text-8xl mt-auto mr-3 md:mr-20 lg:mr-32 -mb-2 font-bold z-20 animate-fadeInDown">
@@ -132,7 +140,7 @@
 
     <section
         class="flex flex-col items-center bg-cover bg-bottom my-20 lg:my-40 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px] h-[650px]"
-        style="background-image: url('{{ asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) }}');">
+        style="background-image: url('{{ $habitacion->galeria->count() > 0 ? asset('storage/' . str_replace('public/', '', $habitacion->galeria[0]->rutafoto)) : asset('img/habitacion/default.avif') }}');">
 
         <h2
             class="flex self-start text-white text-4xl md:text-7xl lg:text-8xl ml-3 md:ml-20 lg:ml-32 -mb-2 mt-auto font-bold z-20 animate-fadeInDown">

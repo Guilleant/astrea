@@ -53,4 +53,9 @@ class Habitacion extends Model
     {
         return $this->hasMany(Movilidad::class, 'inmueble_id');
     }
+
+    public function propietario()
+    {
+        return $this->hasOneThrough(Propietarioarrendatario::class, Inmueble::class, 'id', 'id', 'inmueble_id', 'propietarioarrendatario_id');
+    }
 }

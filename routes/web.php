@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\GeneradorDeContratoController;
 use App\Http\Controllers\pdfController;
+use App\Livewire\BancosComponent;
 use App\Livewire\CaracteristicasComponent;
 use App\Livewire\PreferenciasComponent;
 use App\Livewire\CategoriaComponent;
@@ -28,8 +29,13 @@ use App\Livewire\ValoracionsComponent;
 use App\Livewire\HabitacionesComponent;
 use App\Livewire\PautasComponent;
 use App\Livewire\Componentes\Publica\InmuebleComponent;
+use App\Livewire\Componentes\Publica\MisHabitacionesComponent;
+use App\Livewire\CuentapropietariosComponent;
+use App\Livewire\DocumentosComponent;
 use App\Livewire\GeneradorContratohabitacion;
 use App\Livewire\PropietarioarrendatariosComponent;
+use App\Livewire\RegionDepartamentoMunicipiosComponent;
+use App\Livewire\ResenasComponent;
 
 Route::get('login', function () {
     return view('auth.login');
@@ -90,6 +96,9 @@ Route::group(['middleware' => ['auth', 'role:Administrador']], function () {
     Route::get('planes', PlansComponent::class)->name('planes');
     Route::get('valoraciones', ValoracionsComponent::class)->name('valoraciones');
     Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
+    Route::get('bancos', BancosComponent::class)->name('bancos');
+    Route::get('cuentaspropietarios', CuentapropietariosComponent::class)->name('cuentaspropietarios');
+    Route::get('ciudadesimagen', RegionDepartamentoMunicipiosComponent::class)->name('ciudadesimagen');
 });
 
 Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {
@@ -99,11 +108,13 @@ Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function (
     Route::get('pautas/{planId}', PautasComponent::class)->name('pautas');
 });
 
-Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {
-});
+Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {});
 
 Route::group(['middleware' => ['auth', 'role:Administrador|Pautar|Arrendatario']], function () {
     Route::get('propietario-arrendatario', PropietarioarrendatariosComponent::class)->name('propietario-arrendatario');
+    Route::get('reseñas', ResenasComponent::class)->name('resenas');
+    Route::get('documentos', DocumentosComponent::class)->name('documentos');
+    Route::get('mis-habitaciones', MisHabitacionesComponent::class)->name('mis-habitaciones');
 });
 
 // Asegúrate de que esta línea esté al final para evitar conflictos

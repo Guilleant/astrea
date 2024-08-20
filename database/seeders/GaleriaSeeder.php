@@ -7,6 +7,10 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
+
+use function Livewire\store;
+use function PHPSTORM_META\map;
 
 class GaleriaSeeder extends Seeder
 {
@@ -20,6 +24,35 @@ class GaleriaSeeder extends Seeder
         try {
             Schema::disableForeignKeyConstraints();
             // DB::table('galerias')->truncate();
+
+            // Ruta de las imagenes de las ciudades
+            $rutabase = 'img/ciudad/';
+            $ciudades = [
+                'barranquilla',
+                'bogota',
+                'cali',
+                'medellin',
+                'cartagena',
+            ];
+            $extension = '.avif';
+            foreach ($ciudades as $ciudad) {
+                $ruta = public_path($rutabase . $ciudad . $extension);
+
+                if (file_exists($ruta)) {
+                    // Guardar la imagen en el storage dentro de la carpeta "public"
+                    Storage::disk('public')->put($rutabase . $ciudad . $extension, file_get_contents($ruta));
+                } else {
+                    echo "El archivo $ruta no existe.\n";
+                }
+            }
+
+            $rutaDefault = public_path('img/ciudad/default.avif');
+            if (file_exists($rutaDefault)) {
+                // Guardar la imagen en el storage dentro de la carpeta "public"
+                Storage::disk('public')->put('img/ciudad/default.avif', file_get_contents($rutaDefault));
+            } else {
+                echo "El archivo $rutaDefault no existe.\n";
+            }
 
             for ($i = 1; $i <= 1117; $i++) {
                 DB::table('galerias')->insert([

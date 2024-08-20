@@ -85,6 +85,11 @@
                         <x-menu-item title="Tipo Movilidad" icon="o-map-pin" link="{{ route('tipomovilidad') }}" />
                         <x-menu-item title="Planes" icon="o-megaphone" link="{{ route('planes') }}" />
                         <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
+                        <x-menu-item title="Bancos" icon="o-credit-card" link="{{ route('bancos') }}" />
+                        <x-menu-item title="Cuentas de propietarios" icon="o-credit-card"
+                            link="{{ route('cuentaspropietarios') }}" />
+                        <x-menu-item title="Ciudades" icon="o-building-office-2" link="{{ route('ciudadesimagen') }}" />
+                        <x-menu-item title="Documentos" icon="o-document-text" link="{{ route('documentos') }}" />
                         {{-- <x-menu-item title="Preferencias" icon="o-adjustments-horizontal"
                         link="{{ route('preferencias') }}" /> --}}
                     </x-menu-sub>
@@ -95,6 +100,7 @@
                         <x-menu-sub title="Habitaciones" icon="o-building-office-2">
                             <x-menu-item title="Habitaciones" icon="o-building-office-2"
                                 link="{{ route('habitaciones') }}" />
+                            <x-menu-item title="Reseñas" icon="o-star" link="{{ route('resenas') }}" />
                             @hasrole('Administrador')
                                 <x-menu-item title="Valoraciones" icon="o-presentation-chart-line"
                                     link="{{ route('valoraciones') }}" />
@@ -103,6 +109,9 @@
                         </x-menu-sub>
                     </x-menu-sub>
                 @endhasanyrole
+                @hasrole('Arrendatario')
+                    <x-menu-item title="Reseñas" icon="o-star" link="{{ route('resenas') }}" />
+                @endhasrole
             </x-menu>
         </x-slot:sidebar>
 
