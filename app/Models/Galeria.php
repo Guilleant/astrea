@@ -16,7 +16,8 @@ class Galeria extends Model
         'inmueble_id',
         'habitacion_id',
         'rutafoto',
-        'descripcion'
+        'descripcion',
+        'retribucion',
     ];
 
     public function habitacion()
@@ -27,5 +28,10 @@ class Galeria extends Model
     public function inmueble()
     {
         return $this->belongsTo(Inmueble::class, 'inmueble_id');
+    }
+
+    public function ciudad()
+    {
+        return $this->belongsTo(RegionDepartamentoMunicipio::class, 'ciudad_id');
     }
 }

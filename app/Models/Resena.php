@@ -18,7 +18,6 @@ class Resena extends Model
         'inmueble_id',
         'habitacion_id',
         'propietarioarrendatario_id'
- 
     ];
     public function inmueble()
     {
@@ -27,5 +26,9 @@ class Resena extends Model
     public function habitacion()
     {
         return $this->belongsTo(Habitacion::class, 'habitacion_id');
+    }
+    public function propietarioarrendatario()
+    {
+        return $this->belongsTo(Propietarioarrendatario::class, 'propietarioarrendatario_id');
     }
 }

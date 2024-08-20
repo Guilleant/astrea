@@ -124,6 +124,9 @@
                                             @hasanyrole('Arrendatario|Pautar')
                                                 <a href="{{ route('propietario-arrendatario') }}"
                                                     class="block px-4 py-2 hover:bg-gray-100">Mi cuenta</a>
+
+                                                <a href="{{ route('mis-habitaciones') }}"
+                                                    class="block px-4 py-2 hover:bg-gray-100">Mis habitaciones</a>
                                             @endhasanyrole
                                         </li>
                                     </ul>

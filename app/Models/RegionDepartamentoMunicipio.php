@@ -10,6 +10,7 @@ class RegionDepartamentoMunicipio extends Model
 {
     use SoftDeletes;
 
+    protected $table = 'regiondepartamentomunicipios';
     protected $dates = ['deleted_at'];
 
     public $fillable = [
@@ -41,13 +42,18 @@ class RegionDepartamentoMunicipio extends Model
      */
     public static $rules = [];
 
-    // public function foto()
-    // {
-    //     return $this->hasOne(Galeria::class, 'ciudad_id');
-    // }
+    public function galeria()
+    {
+        return $this->hasOne(Galeria::class, 'ciudad_id');
+    }
 
-    // public function inmuebles()
-    // {
-    //     return $this->hasMany(Inmueble::class);
-    // }
+    public function inmuebles()
+    {
+        return $this->hasMany(Inmueble::class);
+    }
+
+    public function habitaciones()
+    {
+        return $this->hasManyThrough(Habitacion::class, Inmueble::class, 'ciudad_id', 'inmueble_id', 'id', 'id');
+    }
 }

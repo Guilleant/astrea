@@ -12,7 +12,7 @@ use App\Utils\Globals;
 
 class HabitacionComponent extends Component
 {
-    public $habitacion = [];
+    public $habitacion;
     public $cantidadResenas = 12;
     public $hashIdHabitacion;
     public $OpenModalArrendar = false;
