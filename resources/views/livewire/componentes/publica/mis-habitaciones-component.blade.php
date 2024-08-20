@@ -1,11 +1,21 @@
 <div>
     <section class="flex flex-col mx-3 md:mx-20 lg:mx-32 pt-24">
-        <header class="flex items-center justify-between mt-8 mb-6">
-            <h2 class="text-xl md:text-4xl font-bold text-[#1ec1b1]">Habitaciones arrendadas</h2>
+        <header class="flex flex-col md:flex-row items-center md:justify-between mt-4 md:mt-8 mb-6">
+            <h2 class="text-xl md:text-4xl font-bold text-[#1ec1b1] mb-2 md:mb-0">Habitaciones arrendadas</h2>
             <div class="flex items-center gap-4">
                 <input wire:model.live.debounce="search"
                     class="flex h-10 w-full bg-background text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 px-4 py-2 border border-[#1ec1b1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1ec1b1]"
                     placeholder="Buscar habitación..." type="text" />
+
+                <select wire:model.live.debounce="numItemsHabitaciones"
+                    {{ $habitaciones->count() == 0 ? 'disabled' : '' }} @class([
+                        'w-20 bg-white border border-[#1ec1b1] text-[#1ec1b1] text-sm rounded-lg focus:ring-[#1ec1b1] focus:border-[#1ec1b1] block p-2.5',
+                        'opacity-50 cursor-not-allowed' => $habitaciones->count() == 0,
+                    ])>
+                    @foreach ($items as $item)
+                        <option class="rounded-md" value="{{ $item['id'] }}">{{ $item['name'] }}</option>
+                    @endforeach
+                </select>
             </div>
         </header>
 
@@ -39,19 +49,29 @@
     </section>
 
     <section class="flex flex-col mx-3 md:mx-20 lg:mx-32 py-24">
-        <header class="flex items-center justify-between mt-8 mb-6">
-            <h2 class="text-xl md:text-4xl font-bold text-[#1ec1b1]">Reseñas dadas</h2>
+        <header class="flex flex-col md:flex-row items-center md:justify-between mt-4 md:mt-8 mb-6">
+            <h2 class="text-xl md:text-4xl font-bold text-[#1ec1b1] mb-2 md:mb-0">Reseñas dadas</h2>
             <div class="flex items-center gap-4">
                 <input wire:model.live.debounce="searchResena"
                     class="flex h-10 w-full bg-background text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 px-4 py-2 border border-[#1ec1b1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#1ec1b1]"
                     placeholder="Buscar reseña..." type="text" />
+
+                <select wire:model.live.debounce="numItemsResenas" {{ $resenas->count() == 0 ? 'disabled' : '' }}
+                    @class([
+                        'w-20 bg-white border border-[#1ec1b1] text-[#1ec1b1] text-sm rounded-lg focus:ring-[#1ec1b1] focus:border-[#1ec1b1] block p-2.5',
+                        'opacity-50 cursor-not-allowed' => $resenas->count() == 0,
+                    ])>
+                    @foreach ($items as $item)
+                        <option class="rounded-md" value="{{ $item['id'] }}">{{ $item['name'] }}</option>
+                    @endforeach
+                </select>
             </div>
         </header>
 
         <ul class="flex flex-col">
             @forelse ($resenas as $item)
                 <li @class([
-                    'bg-white flex items-center justify-between gap-x-2 md:gap-x-4 p-4 transition-colors hover:bg-gray-300 border-b-2 border-gray-400',
+                    'bg-white flex flex-col md:flex-row items-center justify-between gap-x-2 md:gap-x-4 p-4 transition-colors hover:bg-gray-300 border-b-2 border-gray-400',
                     'rounded-t-lg' => $loop->first,
                     'rounded-b-lg border-none' => $loop->last,
                 ])>
@@ -63,11 +83,18 @@
                             <x-icon name="o-star" />
                         </span>
                     </div>
-                    <button wire:click.stop="openModalResena({{ $item->id }}, true)"
-                        class="mt-auto md:mt-0 bg-[#1ec1b1] text-white justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 flex items-center">
-                        <span class="mr-2">Editar</span>
-                        <x-icon name="o-arrow-right" class="w-4 h-4" />
-                    </button>
+
+                    <div class="w-full md:w-auto p-2 flex items-center justify-end gap-x-3 mt-4 md:mt-0">
+                        <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-red-500 self-end md:self-center" tooltip="Eliminar"
+                            wire:loading.attr="disabled" />
+
+                        <button wire:click.stop="openModalResena({{ $item->id }}, true)"
+                            class="mt-auto md:mt-0 bg-[#1ec1b1] text-white justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 flex items-center">
+                            <span class="mr-2">Editar</span>
+                            <x-icon name="o-arrow-right" class="w-4 h-4" />
+                        </button>
+                    </div>
                 </li>
             @empty
                 <li class="flex flex-col bg-white p-4 rounded-lg">
@@ -207,5 +234,16 @@
                 </button>
             </x-slot:actions>
         </x-form>
+    </x-modal>
+
+    <x-modal wire:model="openmodaldelete" title="¿Desea Eliminar?" class="backdrop-blur">
+        <div>Click "Cancelar" or presione ESC para salir.
+        </div>
+
+        <x-slot:actions>
+            <x-button label="Cancelar" @click="$wire.cancelDelete()" wire:loading.attr="disabled" />
+            <x-button label="Confirmar" class="btn-ghost bg-error" wire:loading.attr="disabled"
+                @click="$wire.confirmDelete()" />
+        </x-slot:actions>
     </x-modal>
 </div>
