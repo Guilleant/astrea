@@ -97,7 +97,6 @@ Route::group(['middleware' => ['auth', 'role:Administrador']], function () {
     Route::get('valoraciones', ValoracionsComponent::class)->name('valoraciones');
     Route::get('preferencias', PreferenciasComponent::class)->name('preferencias');
     Route::get('bancos', BancosComponent::class)->name('bancos');
-    Route::get('cuentaspropietarios', CuentapropietariosComponent::class)->name('cuentaspropietarios');
     Route::get('ciudadesimagen', RegionDepartamentoMunicipiosComponent::class)->name('ciudadesimagen');
 });
 
@@ -106,6 +105,7 @@ Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function (
     Route::get('habitaciones', HabitacionesComponent::class)->name('habitaciones');
     Route::get('pautas', PautasComponent::class)->name('mispautas');
     Route::get('pautas/{planId}', PautasComponent::class)->name('pautas');
+    Route::get('cuentaspropietarios', CuentapropietariosComponent::class)->name('cuentaspropietarios');
 });
 
 Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {});
