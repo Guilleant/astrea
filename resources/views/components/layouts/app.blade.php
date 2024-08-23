@@ -85,7 +85,7 @@
                         <x-menu-item title="Tipo Movilidad" icon="o-map-pin" link="{{ route('tipomovilidad') }}" />
                         <x-menu-item title="Planes" icon="o-megaphone" link="{{ route('planes') }}" />
                         <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
-                        <x-menu-sub title="Gestión Bancaria" icon="">
+                        <x-menu-sub title="Gestión Bancaria" icon="o-credit-card">
                             <x-menu-item title="Listado de Bancos" icon="o-credit-card" link="{{ route('bancos') }}" />
                             <x-menu-item title="Cuentas Bancarias" icon="o-credit-card"
                                 link="{{ route('cuentaspropietarios') }}" />
