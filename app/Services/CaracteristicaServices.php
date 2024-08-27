@@ -21,7 +21,7 @@ class CaracteristicaServices
         //
     }
 
-     public static function upsert($data)
+    public static function upsert($data)
     {
         DB::beginTransaction();
         try {
@@ -65,7 +65,6 @@ class CaracteristicaServices
             DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
-
     }
 
     public static function paginate($search, $sortBy, $numItems = 5)
@@ -76,4 +75,10 @@ class CaracteristicaServices
             ->paginate($numItems);
     }
 
+    public static function allNoHabitacion($valors)
+    {
+        $yatiene = $valors->pluck('caracteristica_id')->toArray();
+
+        return Caracteristica::whereNotIn('id', $yatiene)->get();
+    }
 }

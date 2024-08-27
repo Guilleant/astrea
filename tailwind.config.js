@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+    important: true,
     darkMode: "class",
     content: [
         // You will probably also need these lines

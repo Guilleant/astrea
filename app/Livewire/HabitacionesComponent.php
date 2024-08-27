@@ -11,10 +11,12 @@ use App\Utils\Globals;
 use App\Models\Inmueble;
 use App\Models\Caracteristica;
 use App\Models\Habitacion;
+use Illuminate\Support\Facades\Auth;
 use Livewire\WithFileUploads;
 use Mary\Traits\WithMediaSync;
 use Livewire\Attributes\Validate;
 use Livewire\Attributes\Rule;
+use App\Services\InmuebleServices;
 
 class HabitacionesComponent extends Component
 {
@@ -56,7 +58,7 @@ class HabitacionesComponent extends Component
     public $idDelete = null;
 
     public $personalWidth = Globals::W_7XL;
-    protected $listeners = ['resetComponent'];
+    protected $listeners = ['resetComponent', 'cancelModal'];
 
     //Para controlar el modal de creación y edición
     public $openmodaladdhabitacion = false;
@@ -73,6 +75,12 @@ class HabitacionesComponent extends Component
     public $directorio = [];
     public $CaracteristicasModal;
 
+    public $openmodalvaloracion;
+    public $idmodalvaloracion;
+
+    public $openmodalcaracteristica;
+    public $idmodalcaracteristica;
+
     #[Rule('required|numeric', as: 'precio',  message: 'El :attribute es obligatorio')]
     public $precio;
 
@@ -85,12 +93,9 @@ class HabitacionesComponent extends Component
     #[Validate('required', as: 'descripción',  message: 'La :attribute es obligatorio')]
     public $descripcionHabitacion;
 
-
-
-
-    public function openModalAddHabitacion()
+    public function openModalAddHabitacion($idEdit = null)
     {
-
+        $this->idEdit = !$idEdit ? null : $this->idEdit;
         $this->openmodaladdhabitacion = true;
         $this->idmodalcreate = rand();
     }
@@ -101,16 +106,17 @@ class HabitacionesComponent extends Component
         $this->openmodalVer = true;
         $this->idmodalcreate = rand();
     }
-    public function openModalCaracteristicas($id)
-    {
-        $this->CaracteristicasModal = true;
-        $this->idEdit = $id;
-        $this->data = Habitacion::with(['inmueble', 'caracteristicas', 'galeria'])->find($id);
-        $this->caracteristicasHabitacion = [];
-        foreach ($this->data->caracteristicas as $caracteristica) {
-            $this->caracteristicasHabitacion[$caracteristica->caracteristica_id] = $caracteristica->descripcion;
-        }
-    }
+
+    // public function openModalCaracteristicas($id)
+    // {
+    //     $this->CaracteristicasModal = true;
+    //     $this->idEdit = $id;
+    //     $this->data = Habitacion::with(['inmueble', 'caracteristicas', 'galeria'])->find($id);
+    //     $this->caracteristicasHabitacion = [];
+    //     foreach ($this->data->caracteristicas as $caracteristica) {
+    //         $this->caracteristicasHabitacion[$caracteristica->caracteristica_id] = $caracteristica->descripcion;
+    //     }
+    // }
 
     public function saveCaracteristicas()
     {
@@ -122,6 +128,20 @@ class HabitacionesComponent extends Component
             $this->error("Error al Guardar", position: 'toast-bottom');
         }
         $this->CaracteristicasModal = false;
+    }
+
+    public function openModalValoraciones($id)
+    {
+        $this->openmodalvaloracion = true;
+        $this->idEdit = $id;
+        $this->idmodalvaloracion = uniqid();
+    }
+
+    public function openModalCaracteristicas($id)
+    {
+        $this->openmodalcaracteristica = true;
+        $this->idEdit = $id;
+        $this->idmodalcaracteristica = uniqid();
     }
 
     public function mount()
@@ -138,6 +158,7 @@ class HabitacionesComponent extends Component
     public function render()
     {
         $rows = $this->rows();
+        // dd($rows);
         return view('livewire.componentes.publica.habitaciones-component', compact('rows'));
     }
     public function infoHabitacion()
@@ -182,7 +203,7 @@ class HabitacionesComponent extends Component
         $this->galeria = $this->data->galeria->pluck('rutafoto')->toArray();
 
 
-        $this->openModalAddHabitacion();
+        $this->openModalAddHabitacion($id);
     }
 
 
@@ -275,7 +296,7 @@ class HabitacionesComponent extends Component
         return [
 
             ['key' => 'descripcion', 'label' => 'Habitación', 'class' => 'w-64'],
-            ['key' => 'inmueble.descripcion', 'label' => 'Inmueble', 'class' => 'w-24'],
+            ['key' => 'descripcioninmueble', 'label' => 'Inmueble', 'class' => 'w-24'],
             ['key' => 'estado', 'label' => 'Estado', 'class' => 'w-24'],
         ];
     }
@@ -285,7 +306,11 @@ class HabitacionesComponent extends Component
      */
     public function rows(): LengthAwarePaginator
     {
-        return  habitacionesServices::paginate($this->search, $this->sortBy, $this->numItems);
+        if (Auth::user()->hasRole('Administrador')) {
+            return  habitacionesServices::paginate($this->search, $this->sortBy, $this->numItems);
+        } else {
+            return  habitacionesServices::paginateByUser($this->search, $this->sortBy, $this->numItems);
+        }
     }
 
     public function updatedSortBy()
@@ -313,7 +338,8 @@ class HabitacionesComponent extends Component
     private function getInmuebles()
     {
 
-        $data = Inmueble::all();
+        // $data = Inmueble::all();
+        $data = InmuebleServices::inmueblesByRole($this->search, $this->sortBy)->get();
 
         return collect($data->toArray())
             ->map(function ($item) {
@@ -337,5 +363,10 @@ class HabitacionesComponent extends Component
     public function changeState($id, $estado)
     {
         HabitacionesServices::changeState($id, $estado);
+    }
+
+    public function cancelModal()
+    {
+        $this->idEdit = null;
     }
 }

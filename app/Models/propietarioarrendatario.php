@@ -28,4 +28,19 @@ class Propietarioarrendatario extends Model
     {
         return $this->belongsTo(Grupo::class);
     }
+
+    public function usuario()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function resenas()
+    {
+        return $this->hasMany(Resena::class);
+    }
+
+    public function cuentaspropietario()
+    {
+        return $this->hasMany(Cuentapropietario::class);
+    }
 }

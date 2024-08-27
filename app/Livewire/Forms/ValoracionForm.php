@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Forms;
 
+use App\Models\Habitacion;
 use App\Models\Valoracion;
 use App\Services\ValoracionServices;
 use Livewire\Attributes\Validate;
@@ -9,7 +10,7 @@ use Livewire\Form;
 
 class ValoracionForm extends Form
 {
-    #[Validate('required', as: 'Nombre del Valoracion',  message: 'El :attribute Es Obligatorio')]
+    #[Validate('required', as: 'Valoracion',  message: 'El :attribute Es Obligatorio')]
     public $tipovaloracion_id;
     public $descripcion;
     #[Validate('required', as: 'Nombre del Valoracion',  message: 'El :attribute Es Obligatorio')]
@@ -18,6 +19,10 @@ class ValoracionForm extends Form
 
     public $editId = null;
     public ?Valoracion $modelItem = null;
+
+    public $tienevaloraciones = [];
+    public $descripcions = [];
+    public $valoracions = [];
 
     public function save()
     {
@@ -33,7 +38,7 @@ class ValoracionForm extends Form
 
         $resp = ValoracionServices::upsert($data);
 
-        $this->reset();
+        $this->reset('$this->tipovaloracion_id', 'descripcion', 'valoracion');
 
         return $resp;
     }
@@ -46,5 +51,10 @@ class ValoracionForm extends Form
         $this->descripcion = $modelItem->descripcion;
         $this->valoracion = $modelItem->valoracion;
         $this->habitacion_id = $modelItem->habitacion_id;
+    }
+
+    public function setHabitacion(?Habitacion $modelItem = null)
+    {
+        $this->habitacion_id = $modelItem->id;
     }
 }

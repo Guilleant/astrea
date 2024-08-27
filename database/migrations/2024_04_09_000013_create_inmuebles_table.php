@@ -29,7 +29,7 @@ class CreateInmueblesTable extends Migration
             $table->foreignId('ciudad_id')->nullable()->constrained('regiondepartamentomunicipios');
             $table->string('matriculainmobiliaria', 100)->nullable();
             $table->text('ubicaciongps')->nullable();
-            $table->foreignId('servicio_id')->nullable()->constrained('servicios');
+            // $table->foreignId('servicio_id')->nullable()->constrained('servicios');
             $table->foreignId('categoria_id')->nullable()->constrained('categorias');
             $table->timestamps();
             $table->softDeletes();

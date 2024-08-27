@@ -15,6 +15,7 @@ use Livewire\WithFileUploads;
 use Mary\Traits\WithMediaSync;
 use App\Services\CategoriaServices;
 use Livewire\Attributes\On;
+
 class InmueblesModalComponent extends Component
 {
     use Toast;
@@ -32,7 +33,7 @@ class InmueblesModalComponent extends Component
     public $galeria = [];
     public $imagen;
     public $ubicacionGps = [];
-    
+
 
 
 
@@ -64,10 +65,12 @@ class InmueblesModalComponent extends Component
     {
         $categorias = $this->categorias();
         $ciudades = $this->ciudades();
-        $servicios = $this->servicios();
+        // $servicios = $this->servicios();
 
         return view('livewire.modals.inmuebles-modal-component', [
-            'categorias' => $categorias, 'ciudades' => $ciudades, 'servicios' => $servicios, 'caracteristicas' => $this->caracteristicas()
+            'categorias' => $categorias,
+            'ciudades' => $ciudades,
+            'caracteristicas' => $this->caracteristicas()
         ]);
     }
     private function caracteristicas()

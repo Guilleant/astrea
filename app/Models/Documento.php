@@ -15,4 +15,9 @@ class Documento extends Model
         'nombredocumento',
         'descripcion'
     ];
+
+    public function contratos()
+    {
+        return $this->hasMany(contrato::class);
+    }
 }

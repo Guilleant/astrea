@@ -28,7 +28,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 1,
                     'matriculainmobiliaria' => 'MI123456789',
                     'ubicaciongps' => '{"lat": "4.710989", "lng": "-74.072090"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 1,
                 ],
                 [
@@ -39,7 +39,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 1,
                     'matriculainmobiliaria' => 'MI654321987',
                     'ubicaciongps' => '{"lat": "3.421580", "lng": "-76.520500"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 3,
                 ],
                 [
@@ -50,7 +50,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 1,
                     'matriculainmobiliaria' => 'MI654987321',
                     'ubicaciongps' => '{"lat": "12.567380", "lng": "-81.697380"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 2,
                 ],
 
@@ -64,7 +64,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 948,
                     'matriculainmobiliaria' => 'MI987654321',
                     'ubicaciongps' => '{"lat": "6.244203", "lng": "-75.581212"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 2,
                 ],
                 [
@@ -75,7 +75,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 948,
                     'matriculainmobiliaria' => 'MI321654987',
                     'ubicaciongps' => '{"lat": "4.144381", "lng": "-73.626640"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 2,
                 ],
                 [
@@ -86,7 +86,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 948,
                     'matriculainmobiliaria' => 'MI987321654',
                     'ubicaciongps' => '{"lat": "11.242900", "lng": "-74.211020"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 3,
                 ],
 
@@ -100,7 +100,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 1011,
                     'matriculainmobiliaria' => 'MI123654789',
                     'ubicaciongps' => '{"lat": "3.437220", "lng": "-76.522499"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 3,
                 ],
                 [
@@ -111,7 +111,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 1011,
                     'matriculainmobiliaria' => 'MI789456123',
                     'ubicaciongps' => '{"lat": "10.968540", "lng": "-74.781320"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 1,
                 ],
                 [
@@ -122,7 +122,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 1011,
                     'matriculainmobiliaria' => 'MI321987654',
                     'ubicaciongps' => '{"lat": "12.919640", "lng": "-74.778030"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 1,
                 ],
 
@@ -136,7 +136,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 122,
                     'matriculainmobiliaria' => 'MI987123654',
                     'ubicaciongps' => '{"lat": "4.609710", "lng": "-74.081750"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 1,
                 ],
                 [
@@ -147,7 +147,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 122,
                     'matriculainmobiliaria' => 'MI987654123',
                     'ubicaciongps' => '{"lat": "4.570870", "lng": "-74.297330"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 2,
                 ],
                 [
@@ -158,7 +158,7 @@ class InmuebleSeeder extends Seeder
                     'ciudad_id' => 122,
                     'matriculainmobiliaria' => 'MI789123654',
                     'ubicaciongps' => '{"lat": "4.622710", "lng": "-74.110830"}',
-                    'servicio_id' => 4,
+                    //'servicio_id' => 4,
                     'categoria_id' => 3,
                 ],
             );

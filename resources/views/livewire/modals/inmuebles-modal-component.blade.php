@@ -3,7 +3,7 @@
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
     <x-modal wire:model="openmodalcreate" personalWidth="7xl" class="backdrop-blur">
-       
+
         <div class="flex justify-center items-center">
             <div class="w-full max-w-3xl">
                 <div class="grid">
@@ -21,13 +21,12 @@
                                     </div>
                                     <x-input label="Dirección del inmueble" wire:model="form.direccion" />
                                     <x-input label="Número de matricula" wire:model="form.matricula" />
-                                    <x-select label="Tipo de servicio" :options="$servicios" wire:model="form.servicio" />
+                                    {{-- <x-select label="Tipo de servicio" :options="$servicios" wire:model="form.servicio" /> --}}
                                     {{--  <x-select label="Ciudad" :options="$ciudades" wire:model="form.ciudad" inline /> --}}
                                     <x-choices-offline label="Ciudad" wire:model.live="form.ciudad" :options="$ciudades"
-                                        single searchable
-                                         />
+                                        single searchable />
                                 </div>
-                              {{--   @if ($form->ciudad)
+                                {{--   @if ($form->ciudad)
                               
                                    <x-button label="Ubicar en el mapa" class="btn-primary" @click="window.location.href='{{route('maps')}}'"  />
                                 @endif --}}
@@ -176,7 +175,7 @@
 
     </x-modal>
 
- 
+
     <style>
         .cropper-point {
             width: 10px !important;

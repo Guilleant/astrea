@@ -74,4 +74,10 @@ class DocumentoServices
             ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }
+
+    public static function allNoDocumentos($valors)
+    {
+        $yatiene = $valors->pluck('documento_id')->toArray();
+        return Documento::whereNotIn('id', $yatiene)->get();
+    }
 }

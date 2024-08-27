@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Models\documentoInmueble;
 use App\Models\Galeria;
 use App\Models\Inmueble;
+use App\Models\Propietarioarrendatario;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 
@@ -22,6 +24,11 @@ class InmuebleServices
     public static function upsert($data)
     {
         DB::beginTransaction();
+        $prop = Propietarioarrendatario::find($data['propietarioarrendatario_id']);
+
+        if (!$prop) {
+            $data['propietarioarrendatario_id'] = null;
+        }
 
         try {
 
@@ -110,9 +117,34 @@ class InmuebleServices
 
     public static function paginate($search, $sortBy, $numItems = 5)
     {
-        return Inmueble::orderBy($sortBy['column'], $sortBy['direction'])
-            ->where('descripcion', 'like', '%' . $search . '%')
-            ->orWhere('direccion', 'like', '%' . $search . '%')
-            ->paginate($numItems);
+        $inmuebles = self::inmueblesByRole($search, $sortBy);
+
+        if (isset($inmuebles)) {
+            return $inmuebles->paginate($numItems);
+        }
+
+        return collect([]);
+    }
+
+    public static function inmueblesByRole($search, $sortBy)
+    {
+        $user = Auth::user();
+        if ($user->hasRole('Administrador')) {
+            return Inmueble::orderBy($sortBy['column'], $sortBy['direction'])
+                ->where('descripcion', 'like', '%' . $search . '%')
+                ->orWhere('direccion', 'like', '%' . $search . '%');
+        } elseif ($user->hasRole('Pautar')) {
+            $prop = $user->propietarioarrendatario;
+            if (isset($prop)) {
+                return Inmueble::orderBy($sortBy['column'], $sortBy['direction'])
+                    ->where('propietarioarrendatario_id', '=', $prop->id)
+                    ->where(function ($query) use ($search) {
+                        $query->where('descripcion', 'like', '%' . $search . '%')
+                            ->orWhere('direccion', 'like', '%' . $search . '%');
+                    });
+            }
+        }
+
+        return null;
     }
 }
