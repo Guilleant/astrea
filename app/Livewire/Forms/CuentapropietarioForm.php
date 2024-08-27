@@ -30,7 +30,10 @@ class CuentapropietarioForm extends Form
 
         $data = [
             'id' => $this->editId,
-
+            'propietarioarrendatario_id' => $this->propietarioarrendatario_id,
+            'numerocuentabancaria' => $this->numerocuentabancaria,
+            'banco_id' => $this->banco_id,
+            'activa' => $this->activa,
         ];
 
         $resp = CuentapropietarioServices::upsert($data);
@@ -44,9 +47,9 @@ class CuentapropietarioForm extends Form
     {
         $this->modelItem = $modelItem;
         $this->editId = $modelItem->id;
-        $this->propietarioarrendatario_id = $modelItem->propietarioarrendatario->razonsocial;
+        $this->propietarioarrendatario_id = $modelItem->propietarioarrendatario_id;
         $this->numerocuentabancaria = $modelItem->numerocuentabancaria;
-        $this->banco_id = $modelItem->banco->nombre;
+        $this->banco_id = $modelItem->banco_id;
         $this->activa = $modelItem->activa;
     }
 }

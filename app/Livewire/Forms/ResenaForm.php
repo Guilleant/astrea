@@ -12,7 +12,11 @@ class ResenaForm extends Form
     #[Validate('required', as: 'Nombre del Resena',  message: 'El :attribute Es Obligatorio')]
     public $descripcion;
 
-    #[Validate('numeric', as: 'Atributo estrellas',  message: 'El :attribute debe ser numerico')]
+    #[Validate('numeric|min:0|max:5', as: 'Atributo estrellas', message: [
+        'numeric' => 'El :attribute debe ser un número.',
+        'min' => 'El :attribute no puede ser menor que 0.',
+        'max' => 'El :attribute no puede ser mayor que 5.'
+    ])]
     public $estrellas;
 
     #[Validate('required', as: 'Campo habitacion',  message: 'El :attribute Es Obligatorio')]

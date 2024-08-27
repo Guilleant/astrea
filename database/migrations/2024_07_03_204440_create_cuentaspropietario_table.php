@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('cuentaspropietarios', function (Blueprint $table) {
+        Schema::create('cuentapropietarios', function (Blueprint $table) {
             $table->id();
             $table->foreignId('propietarioarrendatario_id')->nullable()->constrained('propietarioarrendatarios');
             $table->string('numerocuentabancaria', 100)->nullable();
             $table->foreignId('banco_id')->nullable()->constrained('bancos');
-            $table->enum('activa',['Si','No'])->default('Si');
+            $table->enum('activa', ['Si', 'No'])->default('Si');
             $table->timestamps();
             $table->softDeletes();
         });

@@ -69,11 +69,25 @@ class CuentapropietarioServices
 
     public static function paginate($search, $sortBy, $numItems = 5)
     {
-        $cuentasPropietario = Cuentapropietario::query()->with('propietarioarrendatario', 'banco');
-        dd($cuentasPropietario);
-        // orderBy($sortBy['column'], $sortBy['direction'])
-        // ->where('propietarioarrendatario_id', 'like', '%' . $search . '%')
-        // ->orWhere('banco_id', 'like', '%' . $search . '%')
-        // ->paginate($numItems);
+        $query = Cuentapropietario::with(['propietarioarrendatario', 'banco']);
+
+        $auth_user = auth()->user();
+
+        if ($auth_user->roles[0]->name == 'Pautar') {
+            $query->where('propietarioarrendatario_id', $auth_user->propietarioarrendatario->id);
+        }
+
+        $query->where(function ($q) use ($search) {
+            $q->whereHas('propietarioarrendatario', function ($query) use ($search) {
+                $query->where('razonsocial', 'like', '%' . $search . '%');
+            })
+                ->orWhereHas('banco', function ($query) use ($search) {
+                    $query->where('nombre', 'like', '%' . $search . '%');
+                })
+                ->orWhere('numerocuentabancaria', 'like', '%' . $search . '%');
+        });
+
+        return $query->orderBy($sortBy['column'], $sortBy['direction'])
+            ->paginate($numItems);
     }
 }
