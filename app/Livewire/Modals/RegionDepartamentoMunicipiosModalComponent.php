@@ -19,7 +19,7 @@ class RegionDepartamentoMunicipiosModalComponent extends Component
     public $editImage = false;
     public $previousImage;
     public $openmodalcreate = false;
-    public $personalWidth = Globals::W_3XL;
+    public $personalWidth = Globals::W_6XL;
 
     public RegionDepartamentoMunicipioForm $form;
 

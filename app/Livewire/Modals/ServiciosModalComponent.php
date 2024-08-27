@@ -15,7 +15,7 @@ class ServiciosModalComponent extends Component
     use Toast;
 
     public $openmodalcreate = false;
-    public $personalWidth = Globals::W_5XL;
+    public $personalWidth = Globals::W_MD;
 
     public ServicioForm $form;
     public ?Servicio $servicio = null;
