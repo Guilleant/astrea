@@ -35,7 +35,8 @@
                         @endif
 
                         @if ($editImage == true)
-                            <input id="imagen" type="file" wire:model="form.imagen" accept="image/**">
+                            <input id="imagen" type="file" wire:model="form.imagen"
+                                accept="image/jpg,webp,png,avif">
                         @endif
                     </div>
                 </div>
