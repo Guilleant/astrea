@@ -68,6 +68,11 @@ class CuentapropietariosComponent extends Component
     public function render()
     {
         $rows = $this->rows();
+        $rows->getCollection()->transform(function ($row) {
+            $row->propietarioarrendatario_id = $row->propietarioarrendatario->razonsocial;
+            $row->banco_id = $row->banco->nombre;
+            return $row;
+        });
         return view('livewire.cuentapropietarios-component', compact('rows'));
     }
 
@@ -109,9 +114,9 @@ class CuentapropietariosComponent extends Component
     {
         return [
             ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
-            ['key' => 'propietarioarrendatario_id', 'label' => 'Name', 'class' => 'w-20'],
+            ['key' => 'propietarioarrendatario_id', 'label' => 'Propietario', 'class' => 'w-60'],
+            ['key' => 'banco_id', 'label' => 'Banco', 'class' => 'w-30'],
             ['key' => 'numerocuentabancaria', 'label' => 'Numero de cuenta', 'class' => 'w-10'],
-            ['key' => 'banco_id', 'label' => 'Banco', 'class' => 'w-10'],
             ['key' => 'activa', 'label' => 'Activa', 'sortable' => false]
         ];
     }
