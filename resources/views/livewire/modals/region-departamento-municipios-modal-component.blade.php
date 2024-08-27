@@ -3,10 +3,10 @@
         <div class="m-4">
             <x-form wire:submit="save">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="col-span-1">
+                    <div class="col-span-2 md:col-span-1">
                         <x-input inline label="Nombre" wire:model="form.nombre_municipio" disabled />
                     </div>
-                    <div class="col-span-1">
+                    <div class="col-span-2 md:col-span-1">
                         <x-input inline label="Retribución" wire:model="form.retribucion" />
                     </div>
 
@@ -16,16 +16,16 @@
                     <div class="col-span-2">
                         <label for="imagen">Imagen de la ciudad</label>
                         @if ($form->imagen)
-                            <div class="flex gap-3 mb-2">
+                            <div class="flex flex-col md:flex-row gap-3 mb-2">
                                 @if (is_object($form->imagen) && method_exists($form->imagen, 'temporaryUrl'))
                                     <img src="{{ $form->imagen->temporaryUrl() }}" alt="{{ $form->retribucion }}"
-                                        class="size-40 rounded-md">
+                                        class="w-40 h-40 rounded-md">
                                 @else
                                     <img src="{{ asset('storage/' . $form->imagen) }}" alt="{{ $form->retribucion }}"
-                                        class="size-40 rounded-md">
+                                        class="w-40 h-40 rounded-md">
                                 @endif
                                 <x-button type="button" wire:click="updateImage" @class([
-                                    'btn-sm mt-auto',
+                                    'btn-sm mt-auto mr-auto',
                                     'btn-warning text-white' => !$editImage,
                                     'text-white' => $editImage,
                                 ])>
