@@ -18,7 +18,8 @@ class InmuebleComponent extends Component
     public $openmodalinmueble = false;
     public $personalWidth = Globals::W_5XL;
 
-    public $inmueble = [];
+    // public $inmueble = [];
+    public $inmueble;
     public $caracteristicas = [];
     public $imagen;
     public $ubicaciongps;

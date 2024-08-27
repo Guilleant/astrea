@@ -73,4 +73,11 @@ class ValoracionServices
             ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }
+
+    public static function allHabitacion($id)
+    {
+        return Valoracion::where('habitacion_id', $id)
+            ->with('tipovaloracion')
+            ->get();
+    }
 }

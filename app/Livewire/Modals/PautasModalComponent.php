@@ -13,6 +13,7 @@ use App\Utils\Globals;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Mary\Traits\Toast;
 
@@ -58,6 +59,8 @@ class PautasModalComponent extends Component
     public $headers;
 
     public array $selected = [];
+
+    public int $step = 1;
 
     public function mount($openmodalcreate, $idEdit = null): void
     {
@@ -127,7 +130,14 @@ class PautasModalComponent extends Component
 
     public function rows(): LengthAwarePaginator
     {
-        return  HabitacionesServices::paginateByUser($this->search, $this->sortBy, $this->numItems);
+        $user = Auth::user();
+        if ($user->hasRole('Pautar')) {
+            return  HabitacionesServices::paginateByUser($this->search, $this->sortBy, $this->numItems);
+        }
+
+        if (Auth::user()->hasRole('Administrador')) {
+            return  HabitacionesServices::paginate($this->search, $this->sortBy, $this->numItems);
+        }
     }
 
     public function headers(): array
@@ -135,5 +145,19 @@ class PautasModalComponent extends Component
         return [
             ['key' => 'descripcion', 'label' => 'Descripción', 'class' => 'w-20']
         ];
+    }
+
+    public function prev()
+    {
+        if ($this->step > 1) {
+            $this->step--;
+        }
+    }
+
+    public function next()
+    {
+        if ($this->step < 3) {
+            $this->step++;
+        }
     }
 }

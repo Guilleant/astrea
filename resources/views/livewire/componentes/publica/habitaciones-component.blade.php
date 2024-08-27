@@ -48,33 +48,43 @@
                 @endscope
 
                 @scope('actions', $item)
-                    <div class="flex justify-items-end">
-                        <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-blue-500" />
-                        <x-button icon="o-rectangle-stack" @click="$wire.openModalCaracteristicas({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-blue-800" tooltip="Características" wire:loading.attr="disabled" />
-                        <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-green-500" tooltip="Editar" wire:loading.attr="disabled" />
+                    <div class="flex flex-wrap justify-items-end">
+                        <div class="flex basis-full justify-between">
+                            <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
+                                class="btn-ghost btn-sm text-blue-500" />
+                            <x-button icon="o-rectangle-stack" @click="$wire.openModalCaracteristicas({{ $item['id'] }})"
+                                class="btn-ghost btn-sm text-blue-800" tooltip="Características"
+                                wire:loading.attr="disabled" />
+                            <x-button icon="o-squares-2x2" @click="$wire.openModalValoraciones({{ $item['id'] }})"
+                                class="btn-ghost btn-sm text-blue-800" tooltip="Valoraciones"
+                                wire:loading.attr="disabled" />
+                        </div>
 
-                        @hasanyrole('Administrador')
-                            @if ($item['estado'] === 'Revision' || $item['estado'] === 'Rechazada' || $item['estado'] === 'Disponible')
-                                @if ($item['estado'] === 'Revision' || $item['estado'] === 'Rechazada')
-                                    <x-button icon="o-check-circle"
-                                        @click="$wire.changeState({{ $item['id'] }}, 'Disponible')"
-                                        class="btn-ghost btn-sm text-green-500" tooltip="Pasar a Disponible"
-                                        wire:loading.attr="disabled" />
+                        <div class="flex basis-full justify-between">
+                            <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
+                                class="btn-ghost btn-sm text-green-500" tooltip="Editar" wire:loading.attr="disabled" />
+
+                            @hasanyrole('Administrador')
+                                @if ($item['estado'] === 'Revision' || $item['estado'] === 'Rechazada' || $item['estado'] === 'Disponible')
+                                    @if ($item['estado'] === 'Revision' || $item['estado'] === 'Rechazada')
+                                        <x-button icon="o-check-circle"
+                                            @click="$wire.changeState({{ $item['id'] }}, 'Disponible')"
+                                            class="btn-ghost btn-sm text-green-500" tooltip="Pasar a Disponible"
+                                            wire:loading.attr="disabled" />
+                                    @endif
+
+                                    @if ($item['estado'] === 'Revision' || $item['estado'] === 'Disponible')
+                                        <x-button icon="o-no-symbol"
+                                            @click="$wire.changeState({{ $item['id'] }}, 'Rechazada')"
+                                            class="btn-ghost btn-sm text-red-500" tooltip="Pasar a Rechazada"
+                                            wire:loading.attr="disabled" />
+                                    @endif
                                 @endif
+                            @endhasanyrole
 
-                                @if ($item['estado'] === 'Revision' || $item['estado'] === 'Disponible')
-                                    <x-button icon="o-no-symbol" @click="$wire.changeState({{ $item['id'] }}, 'Rechazada')"
-                                        class="btn-ghost btn-sm text-red-500" tooltip="Pasar a Rechazada"
-                                        wire:loading.attr="disabled" />
-                                @endif
-                            @endif
-                        @endhasanyrole
-
-                        <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" wire:loading.attr="disabled" />
+                            <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
+                                class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" wire:loading.attr="disabled" />
+                        </div>
                     </div>
                 @endscope
             </x-table>
@@ -266,7 +276,7 @@
 
 
 
-    <x-modal wire:model="CaracteristicasModal" title="características de la habitación"
+    {{-- <x-modal wire:model="CaracteristicasModal" title="características de la habitación"
         personalWidth="{{ $personalWidth }}" class="backdrop-blur">
         @if ($CaracteristicasModal)
 
@@ -310,7 +320,7 @@
 
         @endif
 
-    </x-modal>
+    </x-modal> --}}
 
 
     <x-modal wire:model="openmodaldelete" title="¿Desea Eliminar?" class="backdrop-blur">
@@ -354,5 +364,8 @@
             height: 50vh;
         }
     </style>
+
+    @livewire('modals.valoracions-modal-component', ['openmodalvaloracion' => $openmodalvaloracion, 'idEdit' => $idEdit], key($idmodalvaloracion))
+    @livewire('modals.caracteristicasinmueblehabitacion-modal-component', ['openmodalcaracteristica' => $openmodalcaracteristica, 'idEdit' => $idEdit], key($idmodalcaracteristica))
 
 </div>

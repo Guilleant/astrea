@@ -21,7 +21,7 @@ class Inmueble extends Model
         'direccion',
         'ciudad_id',
         'ubicaciongps',
-        'servicio_id',
+        // 'servicio_id',
         'categoria_id',
         'matriculainmobiliaria',
 
@@ -41,10 +41,10 @@ class Inmueble extends Model
         return $this->belongsTo(Ciudad::class, 'ciudad_id');
     }
 
-    public function servicio()
-    {
-        return $this->belongsTo(Servicio::class);
-    }
+    // public function servicio()
+    // {
+    //     return $this->belongsTo(Servicio::class);
+    // }
 
     public function categoria()
     {

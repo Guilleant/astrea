@@ -24,8 +24,9 @@ class CreateDocumentocontratosTable extends Migration
             $table->engine = 'InnoDB';
             $table->id();
             $table->foreignId('contrato_id')->nullable()->constrained('contratos');
-            $table->foreignId('documentogrupo_id')->nullable()->constrained('documentogrupos');
-            $table->text('rutadocumento')->nullable();
+            $table->foreignId('documento_id')->nullable()->constrained('documentos');
+            // $table->foreignId('documentogrupo_id')->nullable()->constrained('documentogrupos');
+            // $table->text('rutadocumento')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

@@ -21,8 +21,7 @@ return new class extends Migration
             $table->string('fechafin')->nullable();
             $table->longText('cuerpocontrato')->nullable();
             $table->string('rutapdf')->nullable();
-            $table->enum('estado',['Enviado','Aprobado','Rechazado','Cancelado'])->default('Enviado');
-        #   $table->foreignId('fiador_id')->nullable()->constrained('fiadors');
+            $table->enum('estado', ['Enviado', 'Aprobado', 'Rechazado', 'Cancelado'])->default('Enviado');
             $table->timestamps();
         });
     }

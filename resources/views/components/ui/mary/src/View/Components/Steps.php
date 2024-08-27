@@ -22,6 +22,7 @@ class Steps extends Component
     {
         return <<<'HTML'
                 <div
+                        class="grid grid-cols-1 justify-center w-full "
                         x-data="{
                                 steps: [],
                                 current: @entangle($attributes->wire('model')),

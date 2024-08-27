@@ -74,4 +74,29 @@ class TipoValoracionServices
             ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }
+
+    public static function allSelect()
+    {
+        $data = self::all();
+
+        return collect($data->toArray())
+            ->map(function ($item) {
+                return [
+                    'id' => $item['id'],
+                    'name' => $item['nombre']
+                ];
+            })
+            ->prepend([
+                'id' => 0,
+                'name' => 'Seleccione Tipo Valoración'
+            ])
+            ->toArray();
+    }
+
+    public static function allNoHabitacion($valors)
+    {
+        $yatiene = $valors->pluck('tipovaloracion_id')->toArray();
+
+        return Tipovaloracion::whereNotIn('id', $yatiene)->get();
+    }
 }

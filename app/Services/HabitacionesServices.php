@@ -165,10 +165,19 @@ class HabitacionesServices
 
     public static function paginateByUser($search, $sortBy, $numItems = 5)
     {
-        return (Habitacion::where('habitacions.descripcion', 'like', '%' . $search . '%')
-            ->join('inmuebles', 'inmuebles.id', '=', 'habitacions.inmueble_id')
-            ->join('propietarioarrendatarios', 'propietarioarrendatarios.id', '=', 'inmuebles.propietarioarrendatario_id')
-            ->where('propietarioarrendatarios.user_id', '=', Auth::user()->id)
-            ->paginate($numItems));
+        $user = Auth::user();
+        if ($user->hasRole('Pautar')) {
+            $prop = $user->propietarioarrendatario;
+            if (isset($prop)) {
+                return (Habitacion::where('habitacions.descripcion', 'like', '%' . $search . '%')
+                    ->join('inmuebles', 'inmuebles.id', '=', 'habitacions.inmueble_id')
+                    ->join('propietarioarrendatarios', 'propietarioarrendatarios.id', '=', 'inmuebles.propietarioarrendatario_id')
+                    ->where('propietarioarrendatarios.user_id', '=', $prop->id)
+                    ->select('habitacions.*', 'inmuebles.descripcion as descripcioninmueble')
+                    ->paginate($numItems));
+            }
+        }
+
+        return collect([]);
     }
 }

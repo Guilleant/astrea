@@ -30,6 +30,9 @@
                     <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
                         class="btn-ghost btn-sm text-green-500" tooltip="Editar" wire:loading.attr="disabled" />
 
+                    <x-button icon="o-document-duplicate" @click="$wire.openModalDocumentoContrato({{ $item['id'] }})"
+                        class="btn-ghost btn-sm text-blue-500" tooltip="Documentos" wire:loading.attr="disabled" />
+
                     <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
                         class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" wire:loading.attr="disabled" />
                 </div>
@@ -60,5 +63,5 @@
     </x-modal>
 
     @livewire('modals.contratos-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
-
+    @livewire('modals.documentocontratos-modal-component', ['openmodaldocumentocontrato' => $openmodaldocumentocontrato, 'idEdit' => $idEdit], key($idmodaldocumentocontrato))
 </div>

@@ -28,8 +28,8 @@ class InmuebleForm extends Form
     public $ciudad;
     #[Validate('required', as: 'servicio',  message: 'El :attribute es obligatorio')]
     public $matricula;
-    #[Validate('required', as: 'matricula',  message: 'El número de :attribute es obligatorio')]
-    public $servicio;
+    // #[Validate('required', as: 'matricula',  message: 'El número de :attribute es obligatorio')]
+    // public $servicio;
     /*   #[Validate('required', as: 'canon',  message: 'El valor del :attribute es obligatorio')]
     public $canon;
     #[Validate('required', as: 'administracion',  message: 'El valor de :attribute es obligatorio')]
@@ -130,7 +130,7 @@ class InmuebleForm extends Form
             'descripcion' => $this->descripcion,
             'direccion' => $this->direccion,
             'ciudad_id' => $this->ciudad,
-            'servicio_id' => $this->servicio,
+            // 'servicio_id' => $this->servicio,
             'matriculainmobiliaria' => $this->matricula,/* 
             'canon' => $this->canon,
             'administracion' => $this->administracion,
@@ -192,7 +192,7 @@ class InmuebleForm extends Form
         $this->descripcion = $modelItem->descripcion;
         $this->direccion = $modelItem->direccion;
         $this->ciudad = $modelItem->ciudad_id;
-        $this->servicio = $modelItem->servicio_id;
+        // $this->servicio = $modelItem->servicio_id;
         $this->matricula = $modelItem->matriculainmobiliaria;
         /*   $this->canon = $modelItem->canon;
         $this->administracion = $modelItem->administracion; */

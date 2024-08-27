@@ -44,13 +44,16 @@ class ContratosComponent extends Component
     public $openmodaldelete = false;
     public $idDelete = null;
 
-    protected $listeners = ['resetComponent'];
+    protected $listeners = ['resetComponent', 'cancelModal'];
 
     //Para controlar el modal de creación y edición
     public $openmodalcreate = false;
     public $idEdit = null;
     public $idmodalcreate;
     public $contrato = null;
+
+    public $openmodaldocumentocontrato = false;
+    public $idmodaldocumentocontrato;
 
     public function openModalCreate()
     {
@@ -67,6 +70,13 @@ class ContratosComponent extends Component
         $this->openModalCreate();
     }
     //Fin Para controlar el modal de creación y edición
+
+    public function openModalDocumentoContrato($id)
+    {
+        $this->openmodaldocumentocontrato = true;
+        $this->idEdit = $id;
+        $this->idmodaldocumentocontrato = uniqid();
+    }
 
     public function mount()
     {
@@ -153,5 +163,10 @@ class ContratosComponent extends Component
     {
         $this->openmodalcreate = false;
         $this->render();
+    }
+
+    public function cancelModal()
+    {
+        $this->idEdit = null;
     }
 }

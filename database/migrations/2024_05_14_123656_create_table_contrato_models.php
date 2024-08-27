@@ -11,10 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('table_contrato_moels', function (Blueprint $table) {
+        Schema::create('table_contrato_models', function (Blueprint $table) {
             $table->id();
             $table->string('modelo');
             $table->string('campo');
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 
@@ -23,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('table_contrato_moels');
+        Schema::dropIfExists('table_contrato_models');
     }
 };

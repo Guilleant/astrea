@@ -21,7 +21,6 @@ class contratoinmueble extends Model
         'fechafin',
         'valorcanon',
         'valoradministracion',
-        'fiador_id',
     ];
 
     public function inmueble()
