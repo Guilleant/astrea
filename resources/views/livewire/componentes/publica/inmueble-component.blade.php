@@ -6,7 +6,7 @@
 
         <div
             class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-10 w-full px-3 md:px-20 lg:px-32 bg-white py-12 md:py-16 rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]">
-            <img src="{{ asset('storage/' . str_replace('public/', '', $imagen)) }}"
+            <img src="{{ $imagen ? asset('storage/' . str_replace('public/', '', $imagen)) : asset('img/habitacion/default.avif') }}"
                 class="w-full max-w-xl aspect-video rounded-lg" alt="imagen del inmueble">
 
             <div class="flex flex-col lg:w-1/2 h-full mb-auto">

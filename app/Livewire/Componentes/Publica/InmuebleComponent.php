@@ -71,7 +71,7 @@ class InmuebleComponent extends Component
 
     public function getImage()
     {
-        return ((object) $this->inmueble)->galeria[0]->rutafoto;
+        return ((object) $this->inmueble)->galeria[0]->rutafoto ?? null;
     }
 
     public function getInmueble($id)
