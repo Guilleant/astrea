@@ -83,4 +83,18 @@ class RegionDepartamentoMunicipioServices
             ->orWhere('nombre_dpto', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }
+
+    public static function getCityWithHabitacions($cityId = null)
+    {
+        $query = RegionDepartamentoMunicipio::has('habitaciones')
+            ->with(['inmuebles.habitaciones' => function ($query) {
+                $query->select('id', 'inmueble_id', 'descripcion');
+            }]);
+
+        if ($cityId) {
+            $query->where('id', $cityId);
+        }
+
+        return $query->get();
+    }
 }
