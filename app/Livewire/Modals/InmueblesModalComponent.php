@@ -4,8 +4,8 @@ namespace App\Livewire\Modals;
 
 use App\Livewire\Forms\InmuebleForm;
 use App\Models\Caracteristica;
-use App\Models\Ciudad;
 use App\Models\Inmueble;
+use App\Models\RegionDepartamentoMunicipio;
 use App\Models\Servicio;
 use App\Services\InmuebleServices;
 use App\Utils\Globals;
@@ -14,6 +14,7 @@ use Mary\Traits\Toast;
 use Livewire\WithFileUploads;
 use Mary\Traits\WithMediaSync;
 use App\Services\CategoriaServices;
+use App\Services\RegionDepartamentoMunicipioServices;
 use Livewire\Attributes\On;
 
 class InmueblesModalComponent extends Component
@@ -28,7 +29,7 @@ class InmueblesModalComponent extends Component
     public InmuebleForm $form;
     public ?Inmueble $modelItem = null;
     public Inmueble $inmueble;
-    public Ciudad $ciudad;
+    public RegionDepartamentoMunicipio $ciudad;
 
     public $galeria = [];
     public $imagen;
@@ -96,7 +97,7 @@ class InmueblesModalComponent extends Component
     }
     private function ciudades()
     {
-        $data = ciudad::all();
+        $data = RegionDepartamentoMunicipioServices::all();
 
         return collect($data->toArray())
             ->map(function ($item) {

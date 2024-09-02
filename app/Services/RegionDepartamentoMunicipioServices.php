@@ -84,6 +84,11 @@ class RegionDepartamentoMunicipioServices
             ->paginate($numItems);
     }
 
+    public static function getPrincipalCities()
+    {
+        return RegionDepartamentoMunicipio::whereIn('id', [1, 122, 1011, 1081, 948])->get();
+    }
+
     public static function getCityWithHabitacions($cityId = null)
     {
         $query = RegionDepartamentoMunicipio::has('habitaciones')

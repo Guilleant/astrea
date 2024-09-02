@@ -54,7 +54,7 @@
                 <a href="{{ route('ciudad', ['id' => $ciudad['id']]) }}"
                     class="relative w-[90%] max-w-72 overflow-hidden rounded-tr-[60px] md:rounded-tr-[90px] lg:rounded-tr-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
 
-                    <img src="{{ $ciudad->galeria->count() > 0 ? asset($ciudad->galeria[0]->rutafoto) : asset('img/ciudad/default.avif') }}"
+                    <img src="{{ asset($ciudad->galeria->rutafoto ?? 'img/ciudad/default.avif') }}"
                         class="min-h-72 rounded-md object-cover" />
 
                     <div class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
@@ -63,7 +63,7 @@
                         </h3>
                         <p class="text-white/90 text-xs md:text-sm truncate">
                             {{ $ciudad->galeria->count() > 0
-                                ? $ciudad->galeria[0]->descripcion
+                                ? $ciudad->galeria->descripcion
                                 : 'Disfruta de los colivings de ' . $ciudad->nombre_municipio }}
                         </p>
                     </div>
