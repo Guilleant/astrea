@@ -2,10 +2,9 @@
 
 namespace App\Livewire\Componentes\Publica;
 
-use App\Models\Ciudad;
-use App\Models\Habitacion;
 use App\Models\Resena;
 use App\Services\HabitacionesServices;
+use App\Services\RegionDepartamentoMunicipioServices;
 use App\Utils\Globals;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -79,7 +78,7 @@ class CiudadComponent extends Component
 
     public function getById($id)
     {
-        return Ciudad::find($id);
+        return RegionDepartamentoMunicipioServices::getById($id);
     }
 
     public function abrirModalHabitacion($id)

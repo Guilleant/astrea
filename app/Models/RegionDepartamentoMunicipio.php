@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -49,7 +48,7 @@ class RegionDepartamentoMunicipio extends Model
 
     public function inmuebles()
     {
-        return $this->hasMany(Inmueble::class);
+        return $this->hasMany(Inmueble::class, 'ciudad_id');
     }
 
     public function habitaciones()

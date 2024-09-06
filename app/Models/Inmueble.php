@@ -38,13 +38,8 @@ class Inmueble extends Model
 
     public function ciudad()
     {
-        return $this->belongsTo(Ciudad::class, 'ciudad_id');
+        return $this->belongsTo(RegionDepartamentoMunicipio::class, 'ciudad_id');
     }
-
-    // public function servicio()
-    // {
-    //     return $this->belongsTo(Servicio::class);
-    // }
 
     public function categoria()
     {

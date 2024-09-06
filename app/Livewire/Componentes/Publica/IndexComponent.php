@@ -3,10 +3,10 @@
 namespace App\Livewire\Componentes\Publica;
 
 use App\Mail\ContactUsMail;
-use App\Models\Ciudad;
 use App\Models\Resena;
 use App\Services\HabitacionesServices;
 use App\Services\InmuebleServices;
+use App\Services\RegionDepartamentoMunicipioServices;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
@@ -60,7 +60,7 @@ class IndexComponent extends Component
 
     public function mount()
     {
-        $this->ciudades = Ciudad::whereIn('id', [1, 122, 1011, 1081, 948])->get();
+        $this->ciudades = RegionDepartamentoMunicipioServices::getPrincipalCities();
 
         $habitaciones = $this->allHabitaciones();
         // necesito verificar si tengo habitaciones y guardar el false o true en la variable hasHabitaciones

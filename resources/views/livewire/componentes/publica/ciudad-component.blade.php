@@ -1,14 +1,14 @@
 <div>
     <header
         class="w-full flex mb-10 md:mb-32 bg-cover bg-center h-[260px] md:h-[360px] rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px] mt-[72px]"
-        style="background-image: url({{ asset($ciudad->galeria[0]->rutafoto) }});">
+        style="background-image: url({{ asset($ciudad->galeria->rutafoto) }});">
 
         <div class="my-auto mx-3 md:mx-20 lg:mx-32 flex flex-col items-start gap-y-2 animate-header-text">
             <h1 class="text-2xl md:text-6xl font-bold mb-2 md:my-4 text-white max-w-96"
                 style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">Habitaciones en {{ $ciudad['nombre_municipio'] }}
             </h1>
             <p class="text-sm md:text-xl font-medium text-white/80 w-full md:max-w-[620px]"
-                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $ciudad->galeria[0]->descripcion }}</p>
+                style="text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);">{{ $ciudad->galeria->descripcion }}</p>
         </div>
     </header>
 
@@ -25,7 +25,9 @@
                 <div
                     class="w-full flex flex-col overflow-hidden min-h-80 max-w-72 sm:max-w-full rounded-tr-[60px] md:rounded-tr-[80px] lg:rounded-tr[100px] animate-fadeInOpacity">
 
-                    <img src="{{ asset('storage/' . str_replace('public/', '', $habitacion['galeria'][0]->rutafoto)) }}"
+                    <img src="{{ $habitacion['galeria']->count() > 0
+                        ? asset('storage/' . str_replace('public/', '', $habitacion['galeria'][0]->rutafoto))
+                        : asset('img/habitacion/default.avif') }}"
                         class="w-full h-full object-cover object-center" alt="{{ $habitacion['nombre'] }}">
 
                     <div class="px-4 pt-2 pb-6 bg-white text-[#1ec1b1]">
@@ -177,10 +179,14 @@
                         <div class="carousel-inner relative overflow-hidden w-full h-[70vh]">
                             <picture class="galeria flex w-full h-full">
                                 @if ($habitacion)
-                                    @foreach ($habitacionSeleccionada->galeria as $item)
+                                    @forelse ($habitacionSeleccionada->galeria as $item)
                                         <img src="{{ asset('storage/' . $item->rutafoto) }}" alt="room-image"
                                             class="w-0 object-cover opacity-80 hover:cursor-crosshair hover:w-full hover:opacity-100">
-                                    @endforeach
+                                    @empty
+                                        <img src="{{ asset('img/habitacion/default.avif') }}"
+                                            alt="Imagen por defecto de una habitación"
+                                            class="w-0 object-cover opacity-80 hover:cursor-crosshair hover:w-full hover:opacity-100">
+                                    @endforelse
                                 @endif
                             </picture>
                         </div>

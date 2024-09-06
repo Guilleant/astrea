@@ -2,148 +2,75 @@
 
 namespace App\Livewire\Componentes\Publica;
 
-use App\Models\Ciudad;
-use App\Models\Habitacion;
-use Hashids\Hashids;
+use App\Services\RegionDepartamentoMunicipioServices;
+use App\Utils\Globals;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
 
 class CiudadesComponent extends Component
 {
+    public $personalWidth = Globals::W_3XL;
+    public $modalFiltros = false;
 
-    public $ciudad;
-    public $idCero;
-    public $ciudadSeleccionada;
+    public $listaCiudades;
+    public $optionsCiudades;
 
-
-    public $imagenes = [];
-    public $listahabitaciones = [];
-
+    public $ciudadSeleccionada = 0;
 
     #[Layout('components.layouts.publica')]
-
     public function render()
     {
-        $listaCiudades = $this->listaciudades();
-
-        if ($this->ciudad == $this->idCero) {
-            $this->ciudadSeleccionada = null;
-            $habitacionesPorCiudad = $this->ciudades();
-        } else {
-            $this->ciudadSeleccionada = $this->decodificarId($this->ciudad);
-            $habitacionesPorCiudad = $this->habitacionesCiudad($this->ciudadSeleccionada);
-        }
-
-        return view('livewire.componentes.publica.ciudades', compact('habitacionesPorCiudad', 'listaCiudades'));
+        return view('livewire.componentes.publica.ciudades');
     }
+
     public function mount()
     {
-        $this->idCero = $this->encodedId(0);
-        $this->ciudad = $this->encodedId(0);
+        $this->actualizarListaCiudades();
+        $this->optionsCiudades = $this->getOptionsCiudades();
     }
 
-    public function ciudades()
+    public function ciudadesConHabitaciones($ciudadId = null)
     {
+        $ciudadesConHabitaciones = RegionDepartamentoMunicipioServices::getCityWithHabitacions($ciudadId);
 
-        $hashids = $this->getHashids();
+        return $ciudadesConHabitaciones->mapWithKeys(function ($ciudad) {
+            $habitaciones = $ciudad->inmuebles->flatMap->habitaciones->take(6);
+            return [$ciudad->id => [
+                'ciudad' => $ciudad,
+                'habitaciones' => $habitaciones
+            ]];
+        });
+    }
 
-        $ciudadesConInmuebles = Ciudad::whereHas('inmuebles.habitaciones.galeria')
-            ->with(['inmuebles' => function ($query) {
-                $query->whereHas('habitaciones.galeria')
-                    ->with(['habitaciones' => function ($q) {
-                        $q->with('galeria');
-                    }]);
-            }])
-            ->get(['id', 'nombre_municipio']);
+    public function actualizarListaCiudades()
+    {
+        $this->listaCiudades = $this->ciudadesConHabitaciones($this->ciudadSeleccionada ?: null);
+    }
 
-        return $ciudadesConInmuebles->map(function ($ciudad) use ($hashids) {
-            $inmueble = $ciudad->inmuebles->first(function ($inmueble) {
-                return $inmueble->habitaciones->isNotEmpty() &&
-                    $inmueble->habitaciones->first()->galeria->isNotEmpty();
-            });
-
-            $habitacion = $inmueble ? $inmueble->habitaciones->first() : null;
-            $imagen = null;
-
-            if ($habitacion && $habitacion->galeria->isNotEmpty()) {
-                $imagen = $habitacion->galeria->first()->rutafoto;
-            }
-
+    public function getOptionsCiudades()
+    {
+        return $this->listaCiudades->map(function ($item) {
             return [
-                'id' => $hashids->encode($ciudad->id),
-                'ciudad_nombre' => $ciudad->nombre_municipio,
-                'imagen' => $imagen,
+                'id' => $item['ciudad']['id'],
+                'name' => $item['ciudad']['nombre_municipio']
             ];
-        })->values()->toArray();
+        })->prepend([
+            'id' => 0,
+            'name' => 'Todas las ciudades'
+        ])->toArray();
     }
 
-
-    public function listaciudades()
+    public function updateModalFiltros($value = null)
     {
-        $ciudades = Ciudad::whereHas('inmuebles')
-            ->distinct()
-            ->get(['id', 'nombre_municipio']);
-
-        $hashids = $this->getHashids();
-
-        return collect($ciudades->toArray())
-            ->map(function ($item) use ($hashids) {
-                return [
-                    'id' => $hashids->encode($item['id']),
-                    'name' => $item['nombre_municipio']
-                ];
-            })
-            ->prepend([
-                'id' => $hashids->encode(0),
-                'name' => 'Todas las ciudades'
-            ])
-            ->toArray();
+        $this->modalFiltros = $value ?? false;
+        if (!$value) {
+            $this->actualizarListaCiudades();
+        }
     }
 
-
-    private function getHashids()
+    public function aplicarFiltros()
     {
-        return new Hashids(env('HASHIDS_SALT'), 8);
-    }
-
-    public function habitacionesCiudad($ciudad)
-    {
-        $hashids = $this->getHashids();
-
-        $this->listahabitaciones = Habitacion::with(['inmueble', 'galeria'])
-            ->whereHas('inmueble', function ($query) use ($ciudad) {
-                $query->where('ciudad_id', $ciudad);
-            })
-            ->get()
-            ->map(function ($habitacion) use ($hashids) {
-                return [
-                    'id' => $habitacion->id,
-                    'hashed_id' => $hashids->encode($habitacion->id),
-                    'descripcion' => $habitacion->descripcion,
-                    'inmueble_id' => $habitacion->inmueble_id,
-                    'likes' => $habitacion->likes,
-                    'galerias' => $habitacion->galeria->pluck('rutafoto'),
-                    'ciudad' => $habitacion->inmueble->ciudad->nombre_municipio,
-                ];
-            });
-
-        return $this->listahabitaciones;
-    }
-
-    public function decodificarId($encodedId)
-    {
-        $hashids = $this->getHashids();
-        $decodedValues = $hashids->decode($encodedId);
-
-        return !empty($decodedValues) ? $decodedValues[0] : null;
-    }
-    public function encodedId($id)
-    {
-        $hashids = $this->getHashids();
-        return $hashids->encode($id);
-    }
-    public function cuidadId($id)
-    {
-        $this->ciudad = $id;
+        $this->actualizarListaCiudades();
+        $this->modalFiltros = false;
     }
 }
