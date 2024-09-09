@@ -230,7 +230,8 @@ class HabitacionesComponent extends Component
         $paths = [];
         foreach ($this->galeria as $imagen) {
             if ($imagen instanceof \Illuminate\Http\UploadedFile) {
-                $path = $imagen->store('public/habitaciones/' . $this->directorio);
+                // $path = $imagen->store('public/habitaciones/' . $this->directorio);
+                $path = $imagen->storeAs('habitaciones', $this->directorio.'.'.$imagen->extension(), 'public');
                 $paths[] = $path;
             } else {
                 $paths[] = $imagen; // Ya es una ruta de almacenamiento
