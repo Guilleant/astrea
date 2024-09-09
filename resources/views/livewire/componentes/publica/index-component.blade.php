@@ -1,5 +1,5 @@
 <div>
-    <header class="relative lg:h-[500px] w-full flex flex-col overflow-hidden mb-10 md:mb-32 mt-[72px]">
+    <header class="relative w-full flex flex-col overflow-hidden mb-10 md:mb-32 mt-[72px] index-header">
         <div class="w-full bg-white">
             <video src="{{ asset('videos/header-index.mov') }}" autoplay loop muted playsinline defaultmuted
                 class="w-full bg-top overflow-hidden rounded-tr-[90px] md:rounded-tr-[120px] lg:rounded-tr-[180px]"></video>
