@@ -1,11 +1,10 @@
 <div>
-    <header class="w-full h-[260px] md:h-[480px] mb-20 md:mb-40 flex flex-col items-center relative">
-        <img class="aspect-video h-[260px] md:h-[480px] object-cover w-full rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
-            src="{{ asset('storage/img/habitaciones/sala-colores.jpg') }}"
-            alt="salón de una casa con una mesa y varias sillas">
+    <header class="w-full mb-32 md:mb-40 flex flex-col items-center relative h-[70vh] md:h-[90vh]">
+        <img class="aspect-video overflow-hidden h-full object-cover w-full rounded-bl-[90px] md:rounded-bl-[120px] lg:rounded-bl-[180px]"
+            src="{{ asset('img/habitaciones/sala-colores.jpg') }}" alt="salón de una casa con una mesa y varias sillas">
 
         <p style="filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));"
-            class="w-full text-[#1ec1b1] text-xl md:text-4xl lg:text-6xl font-bold absolute bottom-12 md:bottom-32 px-3 md:px-20 lg:px-32 animate-header-text">
+            class="w-full text-[#1ec1b1] text-xl md:text-4xl lg:text-6xl font-bold absolute bottom-32 px-3 md:px-20 lg:px-32 animate-header-text">
             Encuentra tu espacio ideal en la ciudad que más te guste con Bluely
         </p>
     </header>
