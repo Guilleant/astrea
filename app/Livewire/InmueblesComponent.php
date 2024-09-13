@@ -180,9 +180,8 @@ class InmueblesComponent extends Component
     public function headers(): array
     {
         return [
-            ['key' => 'descripcion', 'label' => 'Nombre', 'class' => 'w-64'],
+            ['key' => 'descripcion', 'label' => 'Descripcion', 'class' => 'w-64'],
             ['key' => 'direccion', 'label' => 'Dirección', 'class' => 'w-20'],
-            ['key' => 'estado', 'label' => 'Estado', 'class' => 'w-20'],
         ];
     }
 

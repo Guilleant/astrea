@@ -62,7 +62,6 @@ class InmuebleForm extends Form
 
         $this->documentos();
 
-
         if ($this->isEdit) {
             $resp = InmuebleServices::update($this->data);
 
@@ -71,24 +70,6 @@ class InmuebleForm extends Form
             $resp = InmuebleServices::upsert($this->data);
             return $resp;
         }
-    }
-
-    public function actualizarDocumentos()
-    {
-        $documentosActualizados = [];
-        foreach ($this->documentos as $key => $documento) {
-            if ($documento instanceof \Illuminate\Http\UploadedFile) {
-                $path = $documento
-                    ->storeAs('inmuebles/documentos',
-                    $this->directorio . '/' . $documento->getClientOriginalName(),
-                    'public'
-                );
-                $documentosActualizados[] = $path;
-            } else {
-                $documentosActualizados[] = $documento;
-            }
-        }
-        return  $this->data['documentos'] = implode(',', $documentosActualizados);
     }
 
     public function info()
@@ -113,42 +94,28 @@ class InmuebleForm extends Form
         $this->imagen = $imagen;
     }
 
-    public function guardarDocumento($documento, $key)
-    {
-        $this->documentos[$key] = $documento;
-        $this->documentosModificados = true;
-    }
-
-    #TODO: Arreglar esta función para que funcione correctamente
     public function documentos()
     {
-        if (!$this->documentosModificados) {
-
-            foreach ($this->documentos as $key => $value) {
-                $this->docs[$key] = $value->rutadocumentos;
-                $this->data['documentos'] = $this->docs;
-            }
-
-        } else {
-            rules([
-                'documentos.*' => 'required|mimes:pdf,doc,docx|max:10240',
-            ]);
-            if ($this->validate()) {
-                foreach ($this->documentos as $key => $documento) {
-                    $path = $documento->storeAs(
+        foreach ($this->documentos as $key => $value) {
+            if ($value instanceof \Illuminate\Http\UploadedFile) {
+                rules([
+                    'value.*' => 'required|mimes:pdf,doc,docx|max:10240',
+                ]);
+                if ($this->validate()) {
+                    $path = $value->storeAs(
                         'inmuebles/documentos',
-                        $this->directorio . '/' . $documento->getClientOriginalName(),
+                        $this->directorio . '/' . $value->getClientOriginalName(),
                         'public'
                     );
                     $this->docs[$key] = $path;
                     $this->data['documentos'] = $this->docs;
                 }
+            } else {
+                $this->docs[$key] = $value->rutadocumentos;
+                $this->data['documentos'] = $this->docs;
             }
         }
     }
-
-
-
 
     public function setInmueble(?Inmueble $modelItem = null)
     {

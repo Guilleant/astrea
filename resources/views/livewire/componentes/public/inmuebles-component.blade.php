@@ -30,27 +30,6 @@
             wire:loading.attr="disabled" />
 
             <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
-                @scope('cell_estado', $inmueble)
-                    @php
-
-                        $style = 'color: #fff;';
-                        switch ($inmueble->estado) {
-                            case 'Disponible':
-                                $style = 'background-color: #10B981; color: #fff;';
-                                break;
-                            case 'No disponible':
-                                $style = 'background-color: #EF4444; color: #fff;';
-                                break;
-                            case 'En revisión':
-                                $style = 'background-color: #F59E0B; color: #fff;';
-                                break;
-                            default:
-                                $style = 'background-color: #6B7280; color: #fff;';
-                                break;
-                        }
-                    @endphp
-                    <x-badge :value="$inmueble->estado" style="{{ $style }}" />
-                @endscope
                 @scope('actions', $item)
                     <div class="flex justify-items-end">
                         {{--  <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"

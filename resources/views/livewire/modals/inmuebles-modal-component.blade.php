@@ -134,25 +134,9 @@
                                             $documentos = explode(',', $rutadocumentos);
                                         @endphp
                                         @foreach ($documentos as $key => $item)
-                                            @php
-                                                $item = str_replace('public/', '', $item);
-                                            @endphp
-                                            <div class="flex items-center gap-x-3">
-                                                <a href="{{ asset('storage/' . $item) }}" target="blank">Ver documento
+                                            <div>
+                                                <a href="{{ asset('storage/' . str_replace('public/', '', $item)) }}" target="blank">Ver documento
                                                     {{ $key + 1 }}</a>
-
-                                                @if ($editingDocument[$key] ?? false)
-                                                    <input type="file"
-                                                        wire:model="nuevosDocumentos.{{ $key }}"
-                                                        accept="application/pdf,doc,docx">
-                                                    @error('nuevosDocumentos.' . $key)
-                                                        <span class="error">{{ $message }}</span>
-                                                    @enderror
-                                                @else
-                                                    <x-button wire:click="updateDocument({{ $key }})"
-                                                        label="Cambiar documento"
-                                                        class="mr-auto btn-sm bg-red-500 text-white transition-transform hover:scale-105" />
-                                                @endif
                                             </div>
                                         @endforeach
                                     </div>

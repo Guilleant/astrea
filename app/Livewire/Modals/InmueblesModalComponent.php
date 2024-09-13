@@ -32,11 +32,9 @@ class InmueblesModalComponent extends Component
     public $galeria = [];
     public $imagen;
     public $nuevaImagen = null;
-    public $nuevosDocumentos = [];
     public $ubicacionGps = [];
 
     public $isEditingImage = false;
-    public array $editingDocument = [];
 
     public function mount($openmodalcreate, $idEdit = null): void
     {
@@ -129,22 +127,8 @@ class InmueblesModalComponent extends Component
         $this->isEditingImage = true;
     }
 
-    public function updateDocument($index)
-    {
-        $this->editingDocument[$index] = true;
-        $this->nuevosDocumentos[$index] = null;
-    }
-
-
     public function save($edit = false)
     {
-        // Procesar los documentos
-        foreach ($this->nuevosDocumentos as $key => $nuevoDocumento) {
-            if ($this->editingDocument[$key]) {
-                $this->form->guardarDocumento($nuevoDocumento, $key);
-            }
-        }
-
         $resp = $this->form->save($edit);
 
         if ($resp->getStatusCode() == 200) {
