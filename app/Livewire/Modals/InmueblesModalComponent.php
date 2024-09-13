@@ -20,7 +20,6 @@ use Livewire\Attributes\On;
 class InmueblesModalComponent extends Component
 {
     use Toast;
-
     use WithFileUploads, WithMediaSync;
 
     public $openmodalcreate = false;
@@ -28,56 +27,45 @@ class InmueblesModalComponent extends Component
     public int $step = 1;
     public InmuebleForm $form;
     public ?Inmueble $modelItem = null;
-    public Inmueble $inmueble;
     public RegionDepartamentoMunicipio $ciudad;
 
     public $galeria = [];
     public $imagen;
+    public $nuevaImagen = null;
+    public $nuevosDocumentos = [];
     public $ubicacionGps = [];
 
-
-
-
-
-
-    public function __construct()
-    {
-        $this->inmueble = new Inmueble();
-    }
+    public $isEditingImage = false;
+    public array $editingDocument = [];
 
     public function mount($openmodalcreate, $idEdit = null): void
     {
         $this->openmodalcreate = $openmodalcreate;
 
-
         if ($idEdit) {
             $this->modelItem = InmuebleServices::getById($idEdit);
 
-            if ($this->modelItem &&  $this->modelItem->exists) {
+            if ($this->modelItem && $this->modelItem->exists) {
                 $this->form->setInmueble($this->modelItem);
-                $this->imagen = $this->modelItem->galeria[0]['rutafoto'];
+                $this->imagen = $this->modelItem->galeria[0]->rutafoto;
             }
         }
     }
 
-
-
     public function render()
     {
-        $categorias = $this->categorias();
-        $ciudades = $this->ciudades();
-        // $servicios = $this->servicios();
-
         return view('livewire.modals.inmuebles-modal-component', [
-            'categorias' => $categorias,
-            'ciudades' => $ciudades,
-            'caracteristicas' => $this->caracteristicas()
+            'categorias' => $this->categorias(),
+            'ciudades' => $this->ciudades(),
+            'caracteristicas' => $this->caracteristicas(),
         ]);
     }
+
     private function caracteristicas()
     {
-        return  Caracteristica::all();
+        return Caracteristica::all();
     }
+
     private function categorias()
     {
         $data = CategoriaServices::all();
@@ -86,15 +74,16 @@ class InmueblesModalComponent extends Component
             ->map(function ($item) {
                 return [
                     'id' => $item['id'],
-                    'name' => $item['nombre']
+                    'name' => $item['nombre'],
                 ];
             })
             ->prepend([
                 'id' => 0,
-                'name' => 'Seleccione categoría'
+                'name' => 'Seleccione categoría',
             ])
             ->toArray();
     }
+
     private function ciudades()
     {
         $data = RegionDepartamentoMunicipioServices::all();
@@ -103,29 +92,12 @@ class InmueblesModalComponent extends Component
             ->map(function ($item) {
                 return [
                     'id' => $item['id'],
-                    'name' => $item['nombre_municipio']
+                    'name' => $item['nombre_municipio'],
                 ];
             })
             ->prepend([
                 'id' => 0,
-                'name' => 'Seleccione ciudad'
-            ])
-            ->toArray();
-    }
-    private function servicios()
-    {
-        $data = Servicio::all();
-
-        return collect($data->toArray())
-            ->map(function ($item) {
-                return [
-                    'id' => $item['id'],
-                    'name' => $item['nombre']
-                ];
-            })
-            ->prepend([
-                'id' => 0,
-                'name' => 'Seleccione servicio'
+                'name' => 'Seleccione ciudad',
             ])
             ->toArray();
     }
@@ -134,7 +106,6 @@ class InmueblesModalComponent extends Component
     public function coordinatesUpdated($data)
     {
         $this->ubicacionGps = $data;
-        dd($this->ubicacionGps);
     }
 
     public function info()
@@ -143,17 +114,38 @@ class InmueblesModalComponent extends Component
             $this->next();
         }
     }
+
     public function fotos()
     {
-        if ($this->form->guardarFoto($this->imagen)) {
-            $this->next();
-        }
+        $dataImage = $this->nuevaImagen ?? $this->imagen;
+        $imagen = is_string($dataImage) ? null : $dataImage;
+
+        $this->form->guardarFoto($imagen);
+        $this->next();
     }
 
-    public function save()
+    public function updateImage()
     {
-        $resp = $this->form->save();
+        $this->isEditingImage = true;
+    }
 
+    public function updateDocument($index)
+    {
+        $this->editingDocument[$index] = true;
+        $this->nuevosDocumentos[$index] = null;
+    }
+
+
+    public function save($edit = false)
+    {
+        // Procesar los documentos
+        foreach ($this->nuevosDocumentos as $key => $nuevoDocumento) {
+            if ($this->editingDocument[$key]) {
+                $this->form->guardarDocumento($nuevoDocumento, $key);
+            }
+        }
+
+        $resp = $this->form->save($edit);
 
         if ($resp->getStatusCode() == 200) {
             $this->success("Guardado", position: 'toast-bottom');
@@ -165,7 +157,6 @@ class InmueblesModalComponent extends Component
         $this->reset(['openmodalcreate']);
     }
 
-
     public function cancel()
     {
         $this->reset(['openmodalcreate']);
@@ -175,6 +166,7 @@ class InmueblesModalComponent extends Component
     {
         $this->step++;
     }
+
     public function prev()
     {
         $this->step--;

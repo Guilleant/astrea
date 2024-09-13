@@ -28,7 +28,6 @@ class Inmueble extends Model
     ];
     protected $casts = [
         'likes' => 'integer',
-        'galeria' => AsCollection::class,
     ];
 
     public function propietarioArrendatario()

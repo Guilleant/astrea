@@ -87,7 +87,6 @@ class InmuebleServices
     public static function getById(int $id): Inmueble
     {
         $inmueble = Inmueble::find($id);
-        $inmueble['galeria'] = $inmueble->galeria()->get();
         return $inmueble;
     }
 
