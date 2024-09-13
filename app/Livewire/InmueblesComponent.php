@@ -75,19 +75,9 @@ class InmueblesComponent extends Component
     public $idEdit = null;
     public $inmueble = null;
 
-    public $documentocontrato;
-    public $caracteristicas = [];
-    public $caracteristicasHabitacion = [];
-
     public $data;
-    public $descripcionHabitacion;
-   
-    public $documentos = [];
 
     public $step = 1;
-
-
-
 
     public function openModalCreate()
     {
