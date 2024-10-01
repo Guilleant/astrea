@@ -30,31 +30,10 @@
             wire:loading.attr="disabled" />
 
             <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
-                @scope('cell_estado', $inmueble)
-                    @php
-
-                        $style = 'color: #fff;';
-                        switch ($inmueble->estado) {
-                            case 'Disponible':
-                                $style = 'background-color: #10B981; color: #fff;';
-                                break;
-                            case 'No disponible':
-                                $style = 'background-color: #EF4444; color: #fff;';
-                                break;
-                            case 'En revisión':
-                                $style = 'background-color: #F59E0B; color: #fff;';
-                                break;
-                            default:
-                                $style = 'background-color: #6B7280; color: #fff;';
-                                break;
-                        }
-                    @endphp
-                    <x-badge :value="$inmueble->estado" style="{{ $style }}" />
-                @endscope
                 @scope('actions', $item)
                     <div class="flex justify-items-end">
-                        {{--  <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
-                            class="btn-ghost btn-sm text-blue-500" /> --}}
+                         <x-button icon="o-eye" @click="$wire.openModalVer({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-blue-500" />
                         <x-button icon="o-pencil-square" @click="$wire.edit({{ $item['id'] }})"
                             class="btn-ghost btn-sm text-green-500" />
                         
@@ -71,7 +50,7 @@
     </div>
 
 
-    {{--   <x-modal wire:model="openmodalVer" title="Información del inmueble" personalWidth="{{ $personalWidth }}"
+    <x-modal wire:model="openmodalVer" title="Información del inmueble" personalWidth="{{ $personalWidth }}"
         class="backdrop-blur">
 
         <div class="flex md:grid-cols-2 gap-4">
@@ -83,48 +62,21 @@
                         <section>
 
                             @if ($inmueble?->galeria)
-                                <img src="{{ asset('storage/' . substr($inmueble?->galeria[0]['rutafoto'], 7)) }}"
+                                <img src="{{ asset('storage/' . str_replace('public/', '', $inmueble?->galeria[0]['rutafoto'])) }}"
                                     alt="Stored Image" class="w-full">
                             @endif
                         </section>
                     </div>
-
-                    @switch($inmueble?->estado)
-                        @case('Disponible')
-                            <div class="absolute top-2 left-2 bg-green-500 text-white px-2 py-1 rounded-full">
-                                {{ $inmueble->estado }}
-                            </div>
-                        @break
-
-                        @case('No disponible')
-                            <div class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded-full">
-                                {{ $inmueble->estado }}
-                            </div>
-                        @break
-
-                        @case('En revisión')
-                            <div class="absolute top-2 left-2 bg-yellow-500 text-white px-2 py-1 rounded-full">
-                                {{ $inmueble->estado }}
-                            </div>
-                        @break
-
-                        @default
-                    @endswitch
-
                 </div>
             </div>
 
             <!-- DATOS DEL INMUEBLE -->
             <div class="md:w-1/2 p-4">
-
-                @foreach ($caracteristicas as $item)
-                    {{ $item }}
-                @endforeach
                 <!-- Descripción -->
                 <h3 class="text-2xl font-semibold mb-6">
                     {{ $inmueble?->descripcion }}</h3>
                 <!-- Dirección -->
-                <p class="text-xlmb-2 flex items-center">
+                <p class="text-xl mb-2 flex items-center">
                     <i class="fas fa-map-pin mr-2"></i>
                     {{ $inmueble?->direccion }}
                 </p>
@@ -135,30 +87,37 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
-                    <span class="text-gray-600 dark:text-gray-300">3 habitaciones</span>
+                    <span class="text-gray-600 dark:text-gray-300">
+                        {{ $inmueble?->habitaciones->count() > 0 ? $inmueble?->habitaciones->count() . ' Habitaciones' : 'Sin habitaciones' }}
+                    </span>
                 </div>
-                <!-- Baños -->
-                <div class="flex items-center mb-2">
+                <!-- Caracteristicas -->
+                <div class="flex items-center mb-4">
                     <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 mr-1" xmlns="http://www.w3.org/2000/svg"
                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
-                    <span class="text-gray-600 dark:text-gray-300">2 Baños</span>
+
+                    <span class="text-gray-600 dark:text-gray-300">
+                        @if ($inmueble?->caracteristicas->count() > 0)
+                            @foreach ($inmueble?->caracteristicas as $caracteristica)
+                                {{ $caracteristica->nombre }}
+                                {{ $loop->last ? '' : ', ' }}
+                            @endforeach
+                        @else
+                            Sin caracteristicas
+                        @endif
+                    </span>
                 </div>
 
-
-                <br>
-                <div class="flex justify-start">
-                  
-                    <x-button label="Cancelar" @click="$wire.cancel" />
-                </div>
+                <x-button label="Cancelar" class="flex justify-start" @click="$wire.cancel" />
             </div>
 
         </div>
 
 
-    </x-modal> --}}
+    </x-modal>
 
 
     <x-modal wire:model="openmodaldelete" title="¿Desea Eliminar?" class="backdrop-blur">

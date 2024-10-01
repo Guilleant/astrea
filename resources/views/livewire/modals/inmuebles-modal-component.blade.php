@@ -45,24 +45,42 @@
                     @if ($step == 2)
                         @if ($modelItem)
                             <div class="grid-1">
-                                <div class="grid grid-cols-1 gap-6 mb-6">
-                                    <h2 class="text-2xl font-semibold mb-6">Fotos cargadas</h2>
-                                    <div class="custom-grid">
-                                        <img src="{{ asset('storage/' . substr($imagen, 7)) }}" alt="Stored Image"
-                                            class="w-full">
+                                <x-form wire:submit.prevent="fotos">
+                                    <div class="grid grid-cols-1 gap-6 mb-6">
+                                        <h2 class="text-2xl font-semibold mb-6">Fotos cargadas</h2>
+                                        <div class="flex flex-col gap-y-4">
+
+                                            @if ($isEditingImage)
+                                                @if ($nuevaImagen)
+                                                    <img src="{{ $nuevaImagen->temporaryUrl() }}"
+                                                        alt="Nueva imagen del inmueble"
+                                                        class="w-full px-3 aspect-video max-w-sm">
+                                                @endif
+
+                                                <input type="file" wire:model="nuevaImagen" accept="image/*">
+                                                @error('imagen')
+                                                    <span class="error">{{ $message }}</span>
+                                                @enderror
+                                            @else
+                                                <img src="{{ asset('storage/' . str_replace('public/', '', $imagen)) }}"
+                                                    alt="Imagen del inmueble" class="w-full px-3 aspect-video max-w-sm">
+                                                <x-button wire:click="updateImage()" label="Cambiar imagen"
+                                                    class="mr-auto btn-sm bg-red-500 text-white transition-transform hover:scale-105" />
+                                            @endif
+                                        </div>
                                     </div>
-                                </div>
-                                <x-slot:actions>
-                                    <x-button
-                                        class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Cancelar" @click="$wire.cancel" />
-                                    <x-button
-                                        class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Anterior" wire:click="prev" />
-                                    <x-button
-                                        class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
-                                        label="Siguiente" wire:click="next" />
-                                </x-slot:actions>
+                                    <x-slot:actions>
+                                        <x-button
+                                            class="btn-outline bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Cancelar" @click="$wire.cancel" />
+                                        <x-button
+                                            class="btn-secondary bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Anterior" wire:click="prev" />
+                                        <x-button
+                                            class="btn-primary bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mx-2"
+                                            label="Siguiente" type="submit" wire:loading.attr="disabled" />
+                                    </x-slot:actions>
+                                </x-form>
                             </div>
                         @else
                             <div class="grid-1">
@@ -79,7 +97,7 @@
                                             @if ($imagen)
                                                 <h3>Vista previa:</h3>
                                                 <img src="{{ $imagen->temporaryUrl() }}" alt="Image Preview"
-                                                    class="w-40h-40 object-cover rounded">
+                                                    class="aspect-video max-w-sm object-cover rounded">
                                                 <button type="button" wire:click="removeImage"
                                                     class="mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded">
                                                     Eliminar imagen
@@ -105,9 +123,9 @@
                     @if ($step == 3)
                         @if ($modelItem)
                             <div class="grid-1">
-                                <x-form wire:submit="save">
+                                <x-form wire:submit="save({{ true }})">
 
-                                    <div class="grid grid-cols-1 gap-2 ">
+                                    <div class="grid grid-cols-1 gap-2">
                                         <h2 class="text-2xl font-semibold mb-6">Documentos cargados</h2>
 
                                         @php
@@ -116,14 +134,9 @@
                                             $documentos = explode(',', $rutadocumentos);
                                         @endphp
                                         @foreach ($documentos as $key => $item)
-                                            @php
-                                                $item = str_replace('public/', '', $item);
-                                            @endphp
-                                            <div class="flex items-center justify-between">
-                                                <a href="{{ asset('storage/' . $item) }}" target="blank">Ver documento
+                                            <div>
+                                                <a href="{{ asset('storage/' . str_replace('public/', '', $item)) }}" target="blank">Ver documento
                                                     {{ $key + 1 }}</a>
-                                                {{--  <x-file wire:model="form.documentosModificados"
-                                                label="Remplazar {{ $key + 1 }}" accept="application/pdf" /> --}}
                                             </div>
                                         @endforeach
                                     </div>
@@ -168,6 +181,7 @@
                             </div>
                         @endif
                     @endif
+
                 </div>
             </div>
         </div>
@@ -194,17 +208,6 @@
         .pswp__zoom-wrap {
             transform-origin: 0px 0px;
             transform: translate3d(600px, 300px, 0px) scale3d(1, 1, 1);
-        }
-
-        .custom-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-        }
-
-        .custom-grid img {
-            height: 150px;
-            width: 250px;
         }
     </style>
 </div>
