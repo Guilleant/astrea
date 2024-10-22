@@ -44,6 +44,8 @@ class CreatePropietarioarrendatariosTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists($this->tableName);
+        Schema::enableForeignKeyConstraints();
     }
 }

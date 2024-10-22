@@ -126,18 +126,23 @@ class BasicosSeeder extends Seeder
 
             DB::table('plans')->delete();
             $data = array(
-                ['id' => 1, 'nombre' => 'Iniciando', 'descripcion' => '1 publicación grátis por 15 días', 'valor15dias' => 0, 'valor30dias' => 0, 'minhabitaciones' => 1, 'maxhabitaciones' => 1, 'retomar' => 'No', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-                ['id' => 2, 'nombre' => 'Basico', 'descripcion' => 'De 1 a 2 habitaciones', 'valor15dias' => 9000, 'valor30dias' => 16000, 'minhabitaciones' => 1, 'maxhabitaciones' => 2, 'retomar' => 'Si', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-                ['id' => 3, 'nombre' => 'Premiun', 'descripcion' => 'Pautar 3 o más habitaciones', 'valor15dias' => 7000, 'valor30dias' => 12000, 'minhabitaciones' => 1, 'maxhabitaciones' => 9999, 'retomar' => 'Si', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 1, 'nombre' => 'Iniciando', 'descripcion' => '1 publicación grátis por 15 días', 'minhabitaciones' => 1, 'maxhabitaciones' => 1, 'retomar' => 'No', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 2, 'nombre' => 'Basico', 'descripcion' => 'De 1 a 2 habitaciones', 'minhabitaciones' => 1, 'maxhabitaciones' => 2, 'retomar' => 'Si', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 3, 'nombre' => 'Premiun', 'descripcion' => 'Pautar 3 o más habitaciones', 'minhabitaciones' => 1, 'maxhabitaciones' => 9999, 'retomar' => 'Si', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
             );
             DB::table('plans')->insert($data);
 
-            DB::table('serviciocobros')->delete();
+            DB::table('servicioplans')->delete();
             $data = array(
-                ['id' => 1, 'nombre' => 'Página principal 15 días', 'valor' => 24000, 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-                ['id' => 2, 'nombre' => 'Página principal 30 días', 'valor' => 42000, 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 1, 'plan_id' => 1, 'nombre' => 'Cortesía 15 días', 'dias' => 15, 'valor' => 0, 'fijo' => 'Si', 'paginaprincipal' => 'No', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 2, 'plan_id' => 2, 'nombre' => 'Básico 15 días', 'dias' => 15, 'valor' => 0, 'fijo' => 'Si', 'paginaprincipal' => 'No', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 3, 'plan_id' => 2, 'nombre' => 'Básico 30 días', 'dias' => 30, 'valor' => 0, 'fijo' => 'Si', 'paginaprincipal' => 'No', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 4, 'plan_id' => 3, 'nombre' => 'Premium 15 días', 'dias' => 15, 'valor' => 0, 'fijo' => 'Si', 'paginaprincipal' => 'No', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 5, 'plan_id' => 3, 'nombre' => 'premiun 30 días', 'dias' => 30, 'valor' => 0, 'fijo' => 'Si', 'paginaprincipal' => 'No', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 6, 'plan_id' => null, 'nombre' => 'Principal 15 días', 'dias' => 15, 'valor' => 25000, 'fijo' => 'Si', 'paginaprincipal' => 'Si', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 7, 'plan_id' => null, 'nombre' => 'Principal 30 días', 'dias' => 30, 'valor' => 45000, 'fijo' => 'Si', 'paginaprincipal' => 'Si', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
             );
-            DB::table('serviciocobros')->insert($data);
+            DB::table('servicioplans')->insert($data);
 
             DB::table('roles')->delete();
 

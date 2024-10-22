@@ -2,12 +2,12 @@
 
 namespace App\Services;
 
-use App\Models\Banco;
+use App\Models\Servicioplan;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 
 
-class BancoServices
+class ServicioplanServices
 {
     use WithPagination;
 
@@ -26,7 +26,7 @@ class BancoServices
         DB::beginTransaction();
         try {
 
-            $registro = Banco::updateOrCreate(
+            $registro = Servicioplan::updateOrCreate(
                 [
                     'id' => $data['id']
                 ],
@@ -35,30 +35,31 @@ class BancoServices
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
+            dd($th);
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
 
-    public static function getById(int $id): Banco
+    public static function getById(int $id): Servicioplan
     {
-        return Banco::find($id);
+        return Servicioplan::find($id);
     }
 
     public static function all()
     {
-        return Banco::all();
+        return Servicioplan::all();
     }
 
     public static function first()
     {
-        return Banco::first();
+        return Servicioplan::first();
     }
 
     public static function delete($id)
     {
         DB::beginTransaction();
         try {
-            Banco::find($id)->delete();
+            Servicioplan::find($id)->delete();
             DB::commit();
             return response()->json(['message' => 'OK'], 200);;
         } catch (\Throwable $th) {
@@ -69,8 +70,14 @@ class BancoServices
 
     public static function paginate($search, $sortBy, $numItems = 5)
     {
-        return Banco::orderBy($sortBy['column'], $sortBy['direction'])
+        return Servicioplan::orderBy($sortBy['column'], $sortBy['direction'])
             ->where('nombre', 'like', '%' . $search . '%')
+            ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
+    }
+
+    public static function allPlan($id)
+    {
+        return Servicioplan::where('plan_id', $id)->get();
     }
 }

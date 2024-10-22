@@ -2,24 +2,14 @@
 
 namespace App\Livewire;
 
-use App\Models\Caracteristica;
-use App\Models\Inmueble;
-use App\Services\InmuebleServices;
+use App\Services\ServicioplanServices;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Mary\Traits\Toast;
-use Livewire\Attributes\Layout;
-use App\Utils\Globals;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 
-use Livewire\WithFileUploads;
-use Mary\Traits\WithMediaSync;
-
-class InmueblesComponent extends Component
+class ServicioplansComponent extends Component
 {
-    use WithFileUploads, WithMediaSync;
     use WithPagination;
     use Toast;
 
@@ -44,70 +34,28 @@ class InmueblesComponent extends Component
         ],
     ];
 
-    public $idVer = null;
-
     public bool $drawer = false;
 
-    public array $sortBy = ['column' => 'descripcion', 'direction' => 'asc'];
+    public array $sortBy = ['column' => 'name', 'direction' => 'asc'];
 
     public $headers;
-
 
     //Para abrir los modales
     public $openmodaldelete = false;
     public $idDelete = null;
 
-    protected $listeners = ['resetComponent'];
+    protected $listeners = ['resetComponent', 'cancelModal'];
 
     //Para controlar el modal de creación y edición
     public $openmodalcreate = false;
-    public $openmodaladdhabitacion = false;
+    public $idEdit = null;
     public $idmodalcreate;
 
-    public $personalWidth = Globals::W_7XL;
-
-    public $openmodalVer = false;
-    public $idmodalVer;
-
-    public $openmodalContrato = false;
-    public $idmodalContrato;
-
-    public $idEdit = null;
-    public $inmueble = null;
-
-    public $data;
-
-    public $step = 1;
-
-    public function openModalCreate()
+    public function openModalCreate($id = null)
     {
+        $this->idEdit = $id;
         $this->openmodalcreate = true;
-        $this->idmodalcreate = rand();
-    }
-   
-    public function openModalContrato()
-    {
-        $this->openmodalContrato = true;
-        $this->idmodalContrato = rand();
-    }
-    public function openModalVer($id)
-    {
-        $this->idEdit = $id;
-        $this->inmueble = InmuebleServices::getById($id);          
-        $this->openmodalVer = true;
-        $this->idmodalVer = rand();
-    }
-
-    public function edit($id)
-    {
-        $this->idEdit = $id;
-        $this->openModalCreate();
-    }
-
- 
-    public function cancel()
-    {
-        $this->reset(['openmodalcreate', 'openmodalVer', 'openmodalContrato', 'openmodaladdhabitacion']);
+        $this->idmodalcreate = uniqid();
     }
     //Fin Para controlar el modal de creación y edición
 
@@ -117,19 +65,10 @@ class InmueblesComponent extends Component
         $this->numItems = $this->items[0]['id'];
     }
 
-    public function layout()
-    {
-        if (Auth::user()) {
-            return Auth::user()->propietarioArrendatario->grupo->tipo == 'pautar' ? 'components.layouts.publica' : 'components.layouts.app';
-        }
-        return 'components.layouts.publica';
-    }
-
     public function render()
     {
         $rows = $this->rows();
-        return view('livewire.componentes.public.inmuebles-component', compact('rows'));
-       
+        return view('livewire.servicioplans-component', compact('rows'));
     }
 
     // Clear filters
@@ -152,10 +91,9 @@ class InmueblesComponent extends Component
         $this->openmodaldelete = false;
     }
 
-  
     public function confirmDelete(): void
     {
-        $resp = InmuebleServices::delete($this->idDelete);
+        $resp = ServicioplanServices::delete($this->idDelete);
 
         if ($resp->getStatusCode() == 200) {
             $this->warning("Eliminado", position: 'toast-bottom');
@@ -170,8 +108,10 @@ class InmueblesComponent extends Component
     public function headers(): array
     {
         return [
-            ['key' => 'descripcion', 'label' => 'Descripcion', 'class' => 'w-64'],
-            ['key' => 'direccion', 'label' => 'Dirección', 'class' => 'w-20'],
+            ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
+            ['key' => 'name', 'label' => 'Name', 'class' => 'w-64'],
+            ['key' => 'age', 'label' => 'Age', 'class' => 'w-20'],
+            ['key' => 'email', 'label' => 'E-mail', 'sortable' => false]
         ];
     }
 
@@ -180,7 +120,7 @@ class InmueblesComponent extends Component
      */
     public function rows(): LengthAwarePaginator
     {
-        return  InmuebleServices::paginate($this->search, $this->sortBy, $this->numItems);
+        return  ServicioplanServices::paginate($this->search, $this->sortBy, $this->numItems);
     }
 
     public function updatedSortBy()
@@ -205,15 +145,8 @@ class InmueblesComponent extends Component
         $this->render();
     }
 
-    
-
-    public function next()
+    public function cancelModal()
     {
-        $this->step++;
-    }
-
-    public function prev()
-    {
-        $this->step--;
+        $this->idEdit = null;
     }
 }
