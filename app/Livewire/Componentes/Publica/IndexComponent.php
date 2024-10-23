@@ -58,18 +58,7 @@ class IndexComponent extends Component
         'mensaje' => '',
     ];
 
-    public function mount()
-    {
-        $this->ciudades = RegionDepartamentoMunicipioServices::getPrincipalCities();
-
-        $habitaciones = $this->allHabitaciones();
-        // necesito verificar si tengo habitaciones y guardar el false o true en la variable hasHabitaciones
-        $this->hasHabitaciones = $habitaciones->count() > 0 ? true : false;
-
-        $this->resenas = $this->allResenas()->take(6);
-
-        $this->habitaciones = $habitaciones->sortByDesc('likes')->take(6);
-    }
+    public function mount() {}
 
     public function contactar()
     {
@@ -118,20 +107,5 @@ class IndexComponent extends Component
     public function render()
     {
         return view('livewire.componentes.publica.index-component');
-    }
-
-    public function allHabitaciones()
-    {
-        return HabitacionesServices::all();
-    }
-
-    public function allInmuebles()
-    {
-        return InmuebleServices::all();
-    }
-
-    public function allResenas()
-    {
-        return Resena::all();
     }
 }

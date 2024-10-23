@@ -4,27 +4,18 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateDocumentosTable extends Migration
+class CreateAgentesTable extends Migration
 {
     /**
-     * Schema table name to migrate
-     * @var string
-     */
-    public $tableName = 'documentos';
-
-    /**
      * Run the migrations.
-     * @table documentos
      *
      * @return void
      */
     public function up()
     {
-        Schema::create($this->tableName, function (Blueprint $table) {
-            $table->engine = 'InnoDB';
+        Schema::create('agentes', function (Blueprint $table) {
             $table->id();
-            $table->string('nombredocumento', 100)->nullable();
-            $table->text('descripcion')->nullable();
+            $table->string('telefono', 45)->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
@@ -37,6 +28,6 @@ class CreateDocumentosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists($this->tableName);
+        Schema::dropIfExists('agentes');
     }
 }

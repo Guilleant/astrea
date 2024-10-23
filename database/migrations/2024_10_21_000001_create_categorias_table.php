@@ -4,17 +4,17 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateDocumentogruposTable extends Migration
+class CreateCategoriasTable extends Migration
 {
     /**
      * Schema table name to migrate
      * @var string
      */
-    public $tableName = 'documentogrupos';
+    public $tableName = 'categorias';
 
     /**
      * Run the migrations.
-     * @table documentogrupos
+     * @table categorias
      *
      * @return void
      */
@@ -23,9 +23,10 @@ class CreateDocumentogruposTable extends Migration
         Schema::create($this->tableName, function (Blueprint $table) {
             $table->engine = 'InnoDB';
             $table->id();
-            $table->foreignId('documento_id')->nullable()->constrained('documentos');
-            $table->foreignId('grupo_id')->nullable()->constrained('grupos');
-            $table->tinyInteger('requerido')->nullable();
+            $table->string('nombre', 45)->nullable();
+            $table->text('descripcion');
+            $table->integer('tiempo');
+            $table->enum('unidad', ['Horas', 'Dias'])->default('Dias');
             $table->timestamps();
             $table->softDeletes();
         });
