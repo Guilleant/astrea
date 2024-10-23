@@ -4,28 +4,19 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCategoriasTable extends Migration
+class CreateCategoriaAgentesTable extends Migration
 {
     /**
-     * Schema table name to migrate
-     * @var string
-     */
-    public $tableName = 'categorias';
-
-    /**
      * Run the migrations.
-     * @table categorias
      *
      * @return void
      */
     public function up()
     {
-        Schema::create($this->tableName, function (Blueprint $table) {
-            $table->engine = 'InnoDB';
+        Schema::create('categoria_agentes', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre');
-            $table->text('descripcion')->nullable();
             $table->foreignId('categoria_id')->nullable()->constrained('categorias');
+            $table->foreignId('agente_id')->nullable()->constrained('agentes');
             $table->timestamps();
             $table->softDeletes();
         });
@@ -38,6 +29,6 @@ class CreateCategoriasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists($this->tableName);
+        Schema::dropIfExists('categoria_soportes');
     }
 }

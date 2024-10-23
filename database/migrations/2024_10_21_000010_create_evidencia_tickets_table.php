@@ -4,27 +4,20 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePreferenciasTable extends Migration
+class CreateEvidenciaTicketsTable extends Migration
 {
     /**
-     * Schema table name to migrate
-     * @var string
-     */
-    public $tableName = 'preferencias';
-
-    /**
      * Run the migrations.
-     * @table preferencias
      *
      * @return void
      */
     public function up()
     {
-        Schema::create($this->tableName, function (Blueprint $table) {
-            $table->engine = 'InnoDB';
+        Schema::create('evidencia_tickets', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre');
-            $table->text('descripcion')->nullable();
+            $table->foreignId('ticket_id')->nullable()->constrained('tickets'); // Relación con tickets
+            $table->text('ruta');
+            $table->string('extension', 45)->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
@@ -37,6 +30,6 @@ class CreatePreferenciasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists($this->tableName);
+        Schema::dropIfExists('evidencia_tickets');
     }
 }

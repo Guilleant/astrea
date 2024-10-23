@@ -41,29 +41,29 @@
                     <ul
                         class="flex flex-col font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-2 md:border-0 md:bg-white">
                         <li>
-                            <a href="{{ route('nosotros') }}"
+                            {{-- <a href="{{ route('nosotros') }}"
                                 class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent"
-                                aria-current="page">Nosotros</a>
+                                aria-current="page">Nosotros</a> --}}
                         </li>
                         <li>
-                            <a href="{{ asset('comunidad') }}"
-                                class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Comunidad</a>
+                            {{-- <a href="{{ asset('comunidad') }}"
+                                class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Comunidad</a> --}}
                         </li>
                         <li>
-                            <a href="{{ route('servicio') }}"
-                                class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Servicios</a>
+                            {{-- <a href="{{ route('servicio') }}"
+                                class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Servicios</a> --}}
                         </li>
 
                         <li>
-                            <a href="{{ route('showplanes') }}"
-                                class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Planes</a>
+                            {{-- <a href="{{ route('showplanes') }}"
+                                class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Planes</a> --}}
                         </li>
 
                         @if (Auth::user())
                             @hasanyrole('Administrador|Pautar')
                                 <li>
-                                    <a href="{{ route('inmuebles') }}"
-                                        class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Inmuebles</a>
+                                    {{-- <a href="{{ route('inmuebles') }}"
+                                        class="block py-2 px-3 text-[#1EC1B1] rounded hover:bg-gray-100 md:bg-transparent">Inmuebles</a> --}}
                                 </li>
                             @endhasanyrole
                         @endif
@@ -116,17 +116,17 @@
                                         </li>
                                         <li>
                                             @hasrole('Administrador')
-                                                <a href="{{ route('propietario-arrendatario') }}"
+                                                {{-- <a href="{{ route('propietario-arrendatario') }}"
                                                     class="block px-4 py-2 hover:bg-gray-100">
                                                     Manejar cuentas
-                                                </a>
+                                                </a> --}}
                                             @endhasrole
                                             @hasanyrole('Arrendatario|Pautar')
-                                                <a href="{{ route('propietario-arrendatario') }}"
+                                                {{-- <a href="{{ route('propietario-arrendatario') }}"
                                                     class="block px-4 py-2 hover:bg-gray-100">Mi cuenta</a>
 
                                                 <a href="{{ route('mis-habitaciones') }}"
-                                                    class="block px-4 py-2 hover:bg-gray-100">Mis habitaciones</a>
+                                                    class="block px-4 py-2 hover:bg-gray-100">Mis habitaciones</a> --}}
                                             @endhasanyrole
                                         </li>
                                     </ul>

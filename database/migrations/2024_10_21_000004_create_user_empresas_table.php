@@ -4,27 +4,19 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCaracteristicasTable extends Migration
+class CreateUserEmpresasTable extends Migration
 {
     /**
-     * Schema table name to migrate
-     * @var string
-     */
-    public $tableName = 'caracteristicas';
-
-    /**
      * Run the migrations.
-     * @table caracteristicas
      *
      * @return void
      */
     public function up()
     {
-        Schema::create($this->tableName, function (Blueprint $table) {
-            $table->engine = 'InnoDB';
+        Schema::create('user_empresas', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre');
-            $table->text('descripcion')->nullable();
+            $table->foreignId('empresa_id')->nullable()->constrained('empresas');
+            $table->string('telefono', 45)->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
@@ -37,6 +29,6 @@ class CreateCaracteristicasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists($this->tableName);
+        Schema::dropIfExists('user_empresas');
     }
 }

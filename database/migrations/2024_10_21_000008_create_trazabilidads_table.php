@@ -4,27 +4,20 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateTipomovilidadsTable extends Migration
+class CreateTrazabilidadsTable extends Migration
 {
     /**
-     * Schema table name to migrate
-     * @var string
-     */
-    public $tableName = 'tipomovilidads';
-
-    /**
      * Run the migrations.
-     * @table movilidads
      *
      * @return void
      */
     public function up()
     {
-        Schema::create($this->tableName, function (Blueprint $table) {
-            $table->engine = 'InnoDB';
+        Schema::create('trazabilidads', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre');
-            $table->text('descripcion')->nullable();
+            $table->foreignId('ticket_id')->nullable()->constrained('tickets'); // Relación con tickets
+            $table->foreignId('agente_id')->nullable()->constrained('agentes'); // Relación con agentes
+            $table->longText('comentario')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
@@ -37,6 +30,6 @@ class CreateTipomovilidadsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists($this->tableName);
+        Schema::dropIfExists('trazabilidads');
     }
 }
