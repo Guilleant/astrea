@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class RegionDepartamentoMunicipio extends Model
@@ -41,18 +42,13 @@ class RegionDepartamentoMunicipio extends Model
      */
     public static $rules = [];
 
-    public function galeria()
+    /**
+     * Get all of the empresas for the RegionDepartamentoMunicipio
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function empresas(): HasMany
     {
-        return $this->hasOne(Galeria::class, 'ciudad_id');
-    }
-
-    public function inmuebles()
-    {
-        return $this->hasMany(Inmueble::class, 'ciudad_id');
-    }
-
-    public function habitaciones()
-    {
-        return $this->hasManyThrough(Habitacion::class, Inmueble::class, 'ciudad_id', 'inmueble_id', 'id', 'id');
+        return $this->hasMany(Empresa::class, 'ciudad_id');
     }
 }
