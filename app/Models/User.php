@@ -44,9 +44,4 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
-
-    public function propietarioarrendatario()
-    {
-        return $this->hasOne(Propietarioarrendatario::class);
-    }
 }

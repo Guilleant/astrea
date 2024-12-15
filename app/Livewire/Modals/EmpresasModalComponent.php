@@ -22,6 +22,8 @@ class EmpresasModalComponent extends Component
     public EmpresaForm $form;
     //public ?Empresa $modelItem = null;
 
+    public $banners;
+
     public function mount($openmodalcreate, $idEdit = null): void
     {
         $this->$openmodalcreate = $openmodalcreate;
@@ -47,7 +49,7 @@ class EmpresasModalComponent extends Component
 
     public function save()
     {
-
+        dd($this->banners);
         $resp = $this->form->save();
 
         if ($resp->getStatusCode() == 200) {
