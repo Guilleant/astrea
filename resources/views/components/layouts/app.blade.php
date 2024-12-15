@@ -65,38 +65,16 @@
                     <x-menu-item title="Mi cuenta" icon="o-user" link="{{ route('propietario-arrendatario') }}" />
                 @endhasrole
 
-                @hasrole('Administrador')
+                @hasrole('Super')
                     <x-menu-item title="Dashboard" icon="o-sparkles" link="{{ route('dashboard') }}" />
 
                     <x-menu-sub title="Usuarios" icon="o-user-group">
                         {{-- <x-menu-item title="Roles" icon="o-square-3-stack-3d" link="{{ route('roles') }}" /> --}}
                         <x-menu-item title="Usuarios" icon="o-user" link="{{ route('users') }}" />
-                        <x-menu-item title="Manejar cuentas" icon="o-user"
-                            link="{{ route('propietario-arrendatario') }}" />
-                        <x-menu-item title="Bancos" icon="o-credit-card" link="{{ route('bancos') }}" />
-                        <x-menu-item title="Cuentas de propietarios" icon="o-credit-card"
-                            link="{{ route('cuentaspropietarios') }}" />
                     </x-menu-sub>
 
                     <x-menu-sub title="Básicos" icon="o-cog">
-                        <x-menu-item title="Caracteristicas" icon="o-rectangle-stack"
-                            link="{{ route('caracteristicas') }}" />
-                        <x-menu-item title="Servicios" icon="o-calculator" link="{{ route('servicios') }}" />
-                        <x-menu-item title="Grupos" icon="o-rectangle-group" link="{{ route('grupos') }}" />
-                        <x-menu-item title="Categorias Inmuebles" icon="o-bookmark" link="{{ route('categorias') }}" />
-                        <x-menu-item title="Tipo Valoraciones" icon="o-star" link="{{ route('tipovaloraciones') }}" />
-                        <x-menu-item title="Tipo Movilidad" icon="o-map-pin" link="{{ route('tipomovilidad') }}" />
-                        <x-menu-item title="Planes" icon="o-megaphone" link="{{ route('planes') }}" />
-                        <x-menu-item title="Documentos" icon="o-document-text" link="{{ route('documentos') }}" />
-                        <x-menu-item title="Contratos" icon="o-document-text" link="{{ route('contratos') }}" />
-                        <x-menu-sub title="Gestión Bancaria" icon="o-credit-card">
-                            <x-menu-item title="Listado de Bancos" icon="o-credit-card" link="{{ route('bancos') }}" />
-                            <x-menu-item title="Cuentas Bancarias" icon="o-credit-card"
-                                link="{{ route('cuentaspropietarios') }}" />
-                        </x-menu-sub>
-                        <x-menu-item title="Ciudades" icon="o-building-office-2" link="{{ route('ciudadesimagen') }}" />
-                        {{-- <x-menu-item title="Preferencias" icon="o-adjustments-horizontal"
-                        link="{{ route('preferencias') }}" /> --}}
+                        <x-menu-item title="Empresas" icon="o-rectangle-stack" link="{{ route('empresas') }}" />
                     </x-menu-sub>
                 @endhasrole
                 @hasanyrole('Administrador|Pautar')

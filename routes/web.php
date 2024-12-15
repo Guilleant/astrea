@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Livewire\Componentes\Publica\IndexComponent;
 use App\Livewire\DashboardComponent;
 use App\Livewire\EmpresasComponent;
+use App\Livewire\UsersComponent;
 
 Route::get('login', function () {
     return view('auth.login');
@@ -35,6 +36,11 @@ Route::get('/', IndexComponent::class)->name('inicio');
 
 Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
 
+Route::group(['middleware' => ['auth', 'role:Super']], function () {
+    Route::get('/users', UsersComponent::class)->name('users');
+    Route::get('/empresas', EmpresasComponent::class)->name('empresas');
+});
+
 Route::group(['middleware' => ['auth', 'role:Administrador']], function () {});
 
 Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {});
@@ -43,6 +49,6 @@ Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function (
 
 Route::group(['middleware' => ['auth', 'role:Administrador|Pautar|Arrendatario']], function () {});
 
-Route::get('/empresas', EmpresasComponent::class)->name('empresas');
+
 // Asegúrate de que esta línea esté al final para evitar conflictos
 // require __DIR__ . '/auth.php';

@@ -9,6 +9,7 @@
         "barryvdh/laravel-dompdf": "^2.2",
         "blade-ui-kit/blade-icons": "^1.6",
         "brunocfalcao/blade-feather-icons": "^4.0",
+        "dasundev/livewire-dropzone": "^2.0",
         "guzzlehttp/guzzle": "^7.2",
         "laravel/fortify": "^1.21",
         "laravel/framework": "^10.10",
