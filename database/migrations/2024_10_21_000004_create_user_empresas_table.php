@@ -15,6 +15,7 @@ class CreateUserEmpresasTable extends Migration
     {
         Schema::create('user_empresas', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->nullable()->constrained('users');
             $table->foreignId('empresa_id')->nullable()->constrained('empresas');
             $table->string('telefono', 45)->nullable();
             $table->timestamps();

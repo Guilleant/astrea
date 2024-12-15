@@ -86,4 +86,9 @@ class EmpresaServices
             })
             ->paginate($numItems);
     }
+
+    public static function allEmpresas()
+    {
+        return Empresa::select('id', DB::raw('nombre AS name'));
+    }
 }

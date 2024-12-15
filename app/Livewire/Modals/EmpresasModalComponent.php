@@ -49,7 +49,6 @@ class EmpresasModalComponent extends Component
 
     public function save()
     {
-        dd($this->banners);
         $resp = $this->form->save();
 
         if ($resp->getStatusCode() == 200) {

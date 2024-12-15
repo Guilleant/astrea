@@ -2,13 +2,14 @@
 
 namespace App\Livewire;
 
-use App\Services\ServicioplanServices;
+use App\Models\trazabilidad;
+use App\Services\TrazabilidadServices;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Mary\Traits\Toast;
 
-class ServicioplansComponent extends Component
+class TrazabilidadsComponent extends Component
 {
     use WithPagination;
     use Toast;
@@ -36,7 +37,7 @@ class ServicioplansComponent extends Component
 
     public bool $drawer = false;
 
-    public array $sortBy = ['column' => 'name', 'direction' => 'asc'];
+    public array $sortBy = ['column' => 'ticket_id', 'direction' => 'asc'];
 
     public $headers;
 
@@ -68,7 +69,7 @@ class ServicioplansComponent extends Component
     public function render()
     {
         $rows = $this->rows();
-        return view('livewire.servicioplans-component', compact('rows'));
+        return view('livewire.trazabilidads-component', compact('rows'));
     }
 
     // Clear filters
@@ -93,7 +94,7 @@ class ServicioplansComponent extends Component
 
     public function confirmDelete(): void
     {
-        $resp = ServicioplanServices::delete($this->idDelete);
+        $resp = TrazabilidadServices::delete($this->idDelete);
 
         if ($resp->getStatusCode() == 200) {
             $this->warning("Eliminado", position: 'toast-bottom');
@@ -108,10 +109,10 @@ class ServicioplansComponent extends Component
     public function headers(): array
     {
         return [
-            ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
-            ['key' => 'name', 'label' => 'Name', 'class' => 'w-64'],
-            ['key' => 'age', 'label' => 'Age', 'class' => 'w-20'],
-            ['key' => 'email', 'label' => 'E-mail', 'sortable' => false]
+            ['key' => 'id_ticket', 'label' => 'Ticket', 'class' => 'w-1'],
+            ['key' => 'id_agente', 'label' => 'agente', 'class' => 'w-64', 'sortable' => false],
+            ['key' => 'comentario', 'label' => 'Comentario', 'class' => 'w-20', 'sortable' => false],
+
         ];
     }
 
@@ -120,7 +121,7 @@ class ServicioplansComponent extends Component
      */
     public function rows(): LengthAwarePaginator
     {
-        return  ServicioplanServices::paginate($this->search, $this->sortBy, $this->numItems);
+        return  trazabilidadServices::paginate($this->search, $this->sortBy, $this->numItems);
     }
 
     public function updatedSortBy()

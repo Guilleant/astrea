@@ -44,4 +44,14 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    public function userEmpresas()
+    {
+        return $this->hasMany(UserEmpresa::class, 'user_id');
+    }
+
+    public function agente()
+    {
+        return $this->hasOne(Agente::class, 'user_id');
+    }
 }

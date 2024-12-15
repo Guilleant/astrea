@@ -15,8 +15,8 @@ class CreateTrazabilidadsTable extends Migration
     {
         Schema::create('trazabilidads', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('ticket_id')->nullable()->constrained('tickets'); // Relación con tickets
-            $table->foreignId('agente_id')->nullable()->constrained('agentes'); // Relación con agentes
+            $table->foreignId('ticket_id')->nullable()->constrained('tickets');
+            $table->foreignId('agente_id')->nullable()->constrained('agentes');
             $table->longText('comentario')->nullable();
             $table->timestamps();
             $table->softDeletes();

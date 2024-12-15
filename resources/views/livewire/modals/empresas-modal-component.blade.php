@@ -8,9 +8,7 @@
                     <x-input inline label="Telefono" wire:model="form.telefono" />
                     {{-- <x-input inline label="Ciudad_id" wire:model="form.ciudad_id" /> --}}
                     <x-choices-offline wire:model="form.ciudad_id" :options="$data" placeholder="Buscar Ciudad ..."
-                        single searchable />
-
-                    {{-- <livewire:dropzone wire:model="banners" :rules="['image', 'mimes:png,jpeg', 'max:10420']" :multiple="true" /> --}}
+                        single searchable inline />
                 </div>
 
                 <x-slot:actions>
