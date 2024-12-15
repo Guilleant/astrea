@@ -19,22 +19,6 @@
             </div>
         </div>
         {{-- md:w-80 lg:w-96 --}}
-        <div class="absolute bottom-0 right-0  md:w-xl z-10 flex flex-col">
-            <a href="{{ route('ciudades') }}"
-                class="py-1 px-3 md:py-6 md:px-8 lg:py-8 lg:px-10 bg-[#1ec1b1] transition-colors hover:bg-[#1ec1b1]/90 rounded-tl-[40px]">
-                <h2
-                    class="w-full h-full text-white font-bold text-xs md:text-xl lg:text-3xl text-right transition-transform hover:scale-105">
-                    Nuestros colivings
-                </h2>
-            </a>
-            <a href="{{ route('comunidad') }}"
-                class="py-1 px-3 md:py-6 md:px-8 lg:py-8 lg:px-10 bg-white transition-colors hover:bg-white/90">
-                <h2
-                    class="w-full h-full text-[#1ec1b1] font-bold text-xs md:text-xl lg:text-3xl text-right transition-transform hover:scale-105">
-                    Únete a una comunidad
-                </h2>
-            </a>
-        </div>
     </header>
 
     <section class="flex flex-col items-center mb-20 lg:mb-48 md:mt-32" id="ciudad-section">
@@ -42,33 +26,13 @@
             <h2 class="text-xl md:text-4xl px-3 md:px-20 lg:px-32 text-[#1ec1b1] text-center font-bold">
                 Principales ubicaciones
             </h2>
-            <a href="{{ route('ciudades') }}"
-                class="text-xs md:text-base bg-[#1ec1b1] text-white py-1 px-4 rounded-md">Ver todas</a>
         </header>
         <p class="text-sm md:text-2xl px-3 md:px-20 lg:px-32 text-[#1ec1b1]/80 font-base mb-4 animate-fadeInOpacity">
             Descubre todos los espacios y experiencias unicas que te ofrece Bluely en todo el territorio colombiano
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-12 lg:gap-x-4 lg:gap-y-16 justify-items-center">
-            @foreach ($ciudades as $ciudad)
-                <a href="{{ route('ciudad', ['id' => $ciudad['id']]) }}"
-                    class="relative w-[90%] max-w-72 overflow-hidden rounded-tr-[60px] md:rounded-tr-[90px] lg:rounded-tr-[120px] animate-fadeInOpacity transition-transform hover:scale-105">
 
-                    <img src="{{ asset($ciudad->galeria->rutafoto ?? 'img/ciudad/default.avif') }}"
-                        class="min-h-72 rounded-md object-cover" />
-
-                    <div class="absolute bottom-0 p-4 bg-black bg-opacity-60 w-full">
-                        <h3 class="text-white text-xl md:text-2xl font-bold text-center">
-                            {{ $ciudad['nombre_municipio'] }}
-                        </h3>
-                        <p class="text-white/90 text-xs md:text-sm truncate">
-                            {{ $ciudad->galeria->count() > 0
-                                ? $ciudad->galeria->descripcion
-                                : 'Disfruta de los colivings de ' . $ciudad->nombre_municipio }}
-                        </p>
-                    </div>
-                </a>
-            @endforeach
         </div>
     </section>
 
@@ -81,15 +45,6 @@
         </h2>
 
         <div class="flex flex-col items-center w-full">
-            <a href="{{ route('inmuebles') }}"
-                class="bg-white w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
-                <h4 class="text-[#1ec1b1] text-lg md:text-2xl">¿Tienes una casa grande que quieras arrendar?</h4>
-                <p class="text-[#1ec1b1]/80 text-xs md:text-base">Lorem ipsum dolor sit amet consectetur adipisicing
-                    elit.
-                    Optio ipsa quos ut
-                    magnam beatae, in sint ad
-                    ullam nostrum dignissimos a sequi quam?</p>
-            </a>
             <button data-modal-target="default-modal" data-modal-toggle="default-modal"
                 class="bg-[#1ec1b1] w-full py-6 md:py-10 px-3 md:px-20 lg:px-32 transition-all hover:brightness-105 hover:scale-105">
                 <h4 class="text-white text-xl md:text-2xl text-left">¿Eres dueño de una casa que quieres vender?
@@ -194,11 +149,6 @@
                     placeat, deleniti aliquam ea in laborum animi totam incidunt omnis nam ut. Ducimus, animi.
                     Vero provident nihil odit.
                 </p>
-
-                <a href="{{ route('comunidad') }}"
-                    class="py-3 px-5 bg-[#1ec1b1] text-white font-semibold rounded-lg hover:bg-opacity-90">
-                    Mas información
-                </a>
             </div>
         </div>
     </section>
@@ -279,31 +229,6 @@
         <h2 class="text-xl md:text-4xl text-[#1ec1b1] text-center mt-12 mb-8 font-bold animate-fadeInScale">
             ¿Qué dicen nuestros clientes?
         </h2>
-
-        @if ($resenas->count() > 0)
-            <!--Grid de testimonios-->
-            <div
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-x-4 lg:gap-y-10 justify-items-center">
-                @foreach ($resenas as $resena)
-                    <div
-                        class="flex items-center flex-col gap-y-4 p-8 bg-[#1ec1b1] w-[90%] max-w-80 min-h-80 rounded-tl-[40px] md:rounded-tl-[60px] lg:rounded-tl-[90px] rounded-br-[40px] md:rounded-br-[60px] lg:rounded-br-[80px] animate-fadeInOpacity">
-                        <p class="text-white text-sm md:text-base font-normal mt-6 mb-2">{{ $resena['descripcion'] }}
-                        </p>
-
-                        <div class="flex items-center justify-between mt-auto w-full">
-                            <span class="self-start text-white/90">{{ $resena['estrellas'] }} ⭐</span>
-                            <span class="self-end text-white/90">{{ substr($resena['created_at'], 0, -8) }}</span>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        @else
-            <article class="bg-[#1ec1b1] text-white rounded-xl px-8 py-10 mx-auto col-span-3">
-                <h3 class="text-xl md:text-2xl font-bold mb-1">No hay reseñas actualmente</h3>
-                <p class="text-base md:text-lg font-base text-opacity-80">Sigue explorando nuestro pagina, no te
-                    arrepentiras...</p>
-            </article>
-        @endif
     </section>
 
     <section class="flex flex-col items-center bg-white">

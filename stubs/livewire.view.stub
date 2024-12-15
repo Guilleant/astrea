@@ -58,5 +58,5 @@
         </x-slot:actions>
     </x-modal>
 
-    @livewire('modals.$VIEW_MODAL_NAME$-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
+    @livewire('modals.categoriaagentes-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
 </div>

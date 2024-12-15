@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Livewire\Forms\UserEmpresaForm;
 use App\Models\User;
+use App\Models\UserEmpresa;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 
@@ -79,7 +81,16 @@ class UserServices
             ->paginate($numItems);
     }
 
-    public static function getRolesUser($id)
+    public static function getRolesUser($id) {}
+
+
+    public static function allUsuarioNoEmpresas()
     {
+        $usuarios = UserEmpresa::pluck('user_id')->filter(function ($item) {
+            return $item != null;
+        })->toArray();
+
+        return User::select('id', 'name')
+            ->whereNotIn('id', $usuarios);
     }
 }

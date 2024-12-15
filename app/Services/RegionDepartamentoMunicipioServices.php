@@ -84,22 +84,8 @@ class RegionDepartamentoMunicipioServices
             ->paginate($numItems);
     }
 
-    public static function getPrincipalCities()
+    public static function allMunicipioDpto()
     {
-        return RegionDepartamentoMunicipio::whereIn('id', [1, 122, 1011, 1081, 948])->get();
-    }
-
-    public static function getCityWithHabitacions($cityId = null)
-    {
-        $query = RegionDepartamentoMunicipio::has('habitaciones')
-            ->with(['inmuebles.habitaciones' => function ($query) {
-                $query->select('id', 'inmueble_id', 'descripcion');
-            }]);
-
-        if ($cityId) {
-            $query->where('id', $cityId);
-        }
-
-        return $query->get();
+        return RegionDepartamentoMunicipio::select('id', DB::raw('Concat(nombre_municipio,  " - (", nombre_dpto, ")" ) AS name'));
     }
 }
