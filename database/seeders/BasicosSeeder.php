@@ -72,7 +72,8 @@ class BasicosSeeder extends Seeder
                 [
                     'name' => 'Administrador',
                     'email' => 'Administrador@pssucre.com',
-                    'type' => 'Interno',
+                    'space' => 'Interno',
+                    'type' => 'Super',
                     'password' => Hash::make('password')
                 ]
             )->assignRole('Super');
@@ -84,7 +85,8 @@ class BasicosSeeder extends Seeder
                 [
                     'name' => 'Administrador Unicordoba',
                     'email' => 'administrador@unicordoba.edu.co',
-                    'type' => 'Externo',
+                    'space' => 'Externo',
+                    'type' => 'Administrador',
                     'password' => Hash::make('password')
                 ]
             )->assignRole('Administrador');
@@ -96,7 +98,8 @@ class BasicosSeeder extends Seeder
                 [
                     'name' => 'Administrador Gobernación Sucre',
                     'email' => 'administrador@gobernacionsucre.edu.co',
-                    'type' => 'Externo',
+                    'space' => 'Externo',
+                    'type' => 'Administrador',
                     'password' => Hash::make('password')
                 ]
             )->assignRole('Administrador');

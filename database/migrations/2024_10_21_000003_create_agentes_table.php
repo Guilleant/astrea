@@ -15,6 +15,7 @@ class CreateAgentesTable extends Migration
     {
         Schema::create('agentes', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->unique()->nullable()->constrained('users');
             $table->string('telefono', 45)->nullable();
             $table->timestamps();
             $table->softDeletes();

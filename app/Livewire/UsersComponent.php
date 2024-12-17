@@ -3,6 +3,8 @@
 namespace App\Livewire;
 
 use App\Livewire\Modals\UsersModalComponent;
+use App\Services\AgenteServices;
+use App\Services\UserEmpresaServices;
 use App\Services\UserServices;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Component;
@@ -45,6 +47,7 @@ class UsersComponent extends Component
     public $openmodaldelete = false;
     public $openmodaluserroles = false;
     public $idDelete = null;
+    public $openmodaluserdata = false;
 
     protected $listeners = ['resetComponent'];
 
@@ -53,6 +56,11 @@ class UsersComponent extends Component
     public $idEdit = null;
     public $idmodalcreate;
     public $idmodaluserroles;
+    public $idmodaluserdata;
+
+    public $tipoData;
+
+    public $tipoDelete;
 
     public function openModalCreate($id = null)
     {
@@ -82,10 +90,11 @@ class UsersComponent extends Component
     }
 
     // Delete action
-    public function delete($id): void
+    public function delete($id, $tipo): void
     {
         $this->idDelete = $id;
         $this->openmodaldelete = true;
+        $this->tipoDelete = $tipo;
     }
 
     public function cancelDelete(): void
@@ -96,7 +105,13 @@ class UsersComponent extends Component
 
     public function confirmDelete(): void
     {
-        $resp = UserServices::delete($this->idDelete);
+        if ($this->tipoDelete == 0) {
+            $resp = UserServices::delete($this->idDelete);
+        } elseif ($this->tipoDelete == 1) {
+            $resp = AgenteServices::delete($this->idDelete);
+        } else {
+            $resp = UserEmpresaServices::delete($this->idDelete);
+        }
 
         if ($resp->getStatusCode() == 200) {
             $this->warning("Eliminado", position: 'toast-bottom');
@@ -113,7 +128,8 @@ class UsersComponent extends Component
         return [
             ['key' => 'name', 'label' => 'Name', 'class' => 'w-64'],
             ['key' => 'email', 'label' => 'E-mail', 'sortable' => false],
-            ['key' => 'type', 'label' => 'Entorno', 'class' => 'w-64'],
+            ['key' => 'space', 'label' => 'Entorno', 'class' => 'w-64'],
+            ['key' => 'agente', 'label' => '', 'class' => 'w-64'],
         ];
     }
 
@@ -162,5 +178,18 @@ class UsersComponent extends Component
     {
         $this->openmodaluserroles = true;
         $this->idmodaluserroles = uniqid();
+    }
+
+    public function userData($id, $tipoData)
+    {
+        $this->idEdit = $id;
+        $this->tipoData = $tipoData;
+        $this->openModalUserData();
+    }
+
+    public function openModalUserData()
+    {
+        $this->openmodaluserdata = true;
+        $this->idmodaluserdata = uniqid();
     }
 }

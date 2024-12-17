@@ -3,6 +3,9 @@
 namespace App\Services;
 
 use App\Models\Empresa;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 
@@ -39,7 +42,7 @@ class EmpresaServices
         }
     }
 
-    public static function getById(int $id): Empresa
+    public static function getById(int $id) //: Empresa
     {
         return Empresa::find($id);
     }
@@ -89,6 +92,14 @@ class EmpresaServices
 
     public static function allEmpresas()
     {
-        return Empresa::select('id', DB::raw('nombre AS name'));
+        if (Auth::user()->hasRole('Super')) {
+            return Empresa::select('id', DB::raw('nombre AS name'));
+        } else {
+            //Obteher la empresa del usuario autenticado
+            $euIds = User::find(Auth::user()->id)->userEmpresa->pluck('empresa_id')->toArray();
+
+            return Empresa::select('id', DB::raw('nombre AS name'))
+                ->whereIn('id', $euIds);
+        }
     }
 }

@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->enum('type', ['Interno', 'Externo'])->after('remember_token')->nullable();
+            $table->enum('space', ['Interno', 'Externo'])->after('remember_token')->nullable();
+            $table->enum('type', ['Ninguno', 'Super', 'Administrador', 'Agente', 'Usuario'])->after('space')->nullable();
         });
     }
 

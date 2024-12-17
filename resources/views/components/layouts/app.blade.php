@@ -61,39 +61,37 @@
 
                 <x-menu-item title="Inicio" icon="o-home" link="{{ route('inicio') }}" />
 
-                @hasrole('Pautar|Arrendatario')
-                    <x-menu-item title="Mi cuenta" icon="o-user" link="{{ route('propietario-arrendatario') }}" />
-                @endhasrole
-
-                @hasrole('Super')
+                @hasanyrole('Super|Administrador')
                     <x-menu-item title="Dashboard" icon="o-sparkles" link="{{ route('dashboard') }}" />
 
                     <x-menu-sub title="Usuarios" icon="o-user-group">
-                        {{-- <x-menu-item title="Roles" icon="o-square-3-stack-3d" link="{{ route('roles') }}" /> --}}
                         <x-menu-item title="Usuarios" icon="o-user" link="{{ route('users') }}" />
-                    </x-menu-sub>
-
-                    <x-menu-sub title="Básicos" icon="o-cog">
-                        <x-menu-item title="Empresas" icon="o-rectangle-stack" link="{{ route('empresas') }}" />
-                    </x-menu-sub>
-                @endhasrole
-                @hasanyrole('Administrador|Pautar')
-                    <x-menu-sub title="Inmuebles" icon="o-building-office">
-                        <x-menu-item title="Inmuebles" icon="o-building-office" link="{{ route('inmuebles') }}" />
-                        <x-menu-sub title="Habitaciones" icon="o-building-office-2">
-                            <x-menu-item title="Habitaciones" icon="o-building-office-2"
-                                link="{{ route('habitaciones') }}" />
-                            <x-menu-item title="Pautas" icon="o-building-office-2" link="{{ route('mispautas') }}" />
-                        </x-menu-sub>
+                        @hasanyrole('Super')
+                            <x-menu-item title="Agentes" icon="o-rectangle-stack" link="{{ route('agentes') }}" />
+                        @endhasanyrole
                     </x-menu-sub>
                 @endhasanyrole
-                @hasrole('Arrendatario')
-                    <x-menu-item title="Reseñas" icon="o-star" link="{{ route('resenas') }}" />
-                @endhasrole
-                @hasrole('Pautar')
-                    <x-menu-item title="Cuentas bancarias" icon="o-credit-card"
-                        link="{{ route('cuentaspropietarios') }}" />
-                @endhasrole
+
+                <x-menu-sub title="Básicos" icon="o-cog">
+                    @hasanyrole('Super')
+                        <x-menu-item title="Empresas" icon="o-rectangle-stack" link="{{ route('empresas') }}" />
+                        <x-menu-item title="Categorias" icon="o-rectangle-stack" link="{{ route('categorias') }}" />
+                    @endhasanyrole
+                </x-menu-sub>
+
+                <x-menu-sub title="Tickets" icon="o-cog">
+                    @hasanyrole('Administrador|Super|Usuario')
+                        <x-menu-item title="Tickets" icon="o-rectangle-stack" link="{{ route('tickets') }}" />
+                    @endhasanyrole
+
+                    @hasanyrole('Administrador|Super|Agentes')
+                        <x-menu-item title="Trazabilidad" icon="o-rectangle-stack" link="{{ route('trazabilidad') }}" />
+                    @endhasanyrole
+
+                    @hasanyrole('Super|Agentes')
+                        <x-menu-item title="Viáticos" icon="o-rectangle-stack" link="{{ route('viaticos') }}" />
+                    @endhasanyrole
+                </x-menu-sub>
             </x-menu>
         </x-slot:sidebar>
 

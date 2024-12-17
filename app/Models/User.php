@@ -22,7 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'type',
+        'space',
+        // 'type',
     ];
 
     /**
@@ -45,7 +46,7 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    public function userEmpresas()
+    public function userEmpresa()
     {
         return $this->hasMany(UserEmpresa::class, 'user_id');
     }

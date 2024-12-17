@@ -82,10 +82,6 @@
                                 class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
                                 @if (!Auth::user())
                                     <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
-                                        {{-- <li>
-                                            <a href="{{ route('register', ['space' => 'Externo', 'type' => 'Arrendatario']) }}"
-                                                class="block px-4 py-2 hover:bg-gray-100">Registrarse para arrendar</a>
-                                        </li> --}}
                                         <li>
                                             <a href="{{ route('registrar', ['space' => 'Externo', 'type' => 'Pautar']) }}"
                                                 class="block px-4 py-2 hover:bg-gray-100">Registrarse para pautar</a>
@@ -106,7 +102,9 @@
                                         <li>
                                             <div class="flex">
                                                 <div class="grow">
-                                                    {{ Auth::user()->name }}
+                                                    <a href="{{ route('dashboard') }}"
+                                                        class="block px-4 py-2 hover:bg-gray-100">{{ Auth::user()->name }}
+                                                    </a>
                                                 </div>
                                                 <div class="flex-none">
                                                     <x-button icon="o-power" class="btn-circle btn-ghost btn-xs"

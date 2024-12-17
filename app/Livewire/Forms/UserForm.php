@@ -9,19 +9,23 @@ use Livewire\Form;
 
 class UserForm extends Form
 {
+    // #[Validate('required', as: 'Empresa',  message: 'El :attribute Es Obligatorio')]
+    // public $empresa_id;
     #[Validate('required', as: 'Nombre del Usuario',  message: 'El :attribute Es Obligatorio')]
     public $name;
     #[Validate('required', as: 'Email del Usuario',  message: 'El :attribute Es Obligatorio')]
     public $email;
-    #[Validate('required', as: 'Password',  message: 'El :attribute Es Obligatorio')]
-    public $password;
-    #[Validate('required', as: 'Confirmar Password',  message: 'El :attribute Es Obligatorio')]
+    #[Validate('required_if:editId,null', as: 'Password',  message: 'El :attribute Es Obligatorio si el entorno es Externo')]
+    public $password = null;
+    #[Validate('required_if:editId,null', as: 'Confirmar Password',  message: 'El :attribute Es Obligatorio si el entorno es Externo')]
+    #[Validate('same:password', as: 'Confirmar Password',  message: 'El :attribute No coincide')]
     public $password_confirmation;
     #[Validate('required', as: 'Entorno',  message: 'El :attribute Es Obligatorio')]
     public $space;
-    #[Validate('required_if:space,Externo', as: 'Tipo',  message: 'El :attribute Es Obligatorio si el entorno es Externo')]
-    public $type;
+    // #[Validate('required_if:space,Externo', as: 'Tipo',  message: 'El :attribute Es Obligatorio si el entorno es Externo')]
+    // public $type;
 
+    // public $telefono;
     public $editId = null;
     public ?User $modelItem = null;
 
@@ -42,7 +46,7 @@ class UserForm extends Form
             'password' => $this->password,
             'password_confirmation' => $this->password_confirmation,
             'space' => $this->space,
-            'type' => $this->type,
+            // 'type' => $this->type,
             'editId' => $this->editId,
         ];
 
@@ -64,12 +68,11 @@ class UserForm extends Form
         $this->name = $modelItem->name;
         $this->email = $modelItem->email;
         $this->space = $modelItem->type;
-        $this->type = isset($modelItem->propietarioarrendatario) ? $modelItem->propietarioarrendatario->tipo : null;
     }
 
-    public function setSpaceType($idspace, $idtype)
+    public function setSpaceType($idspace, $idtype = null)
     {
         $this->space = $idspace;
-        $this->type = $idtype;
+        // $this->type = $idtype;
     }
 }

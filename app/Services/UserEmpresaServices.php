@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Empresa;
 use App\Models\User;
 use App\Models\UserEmpresa;
 use Illuminate\Support\Facades\DB;
@@ -32,7 +33,7 @@ class UserEmpresaServices
             if (!$user) {
                 throw new \Exception('El ID del usuario no existe.');
             }
-    
+
             // Crea o actualiza el registro
             $registro = UserEmpresa::updateOrCreate(
                 ['id' => $data['id'] ?? null], // Usa null si no existe
@@ -42,7 +43,7 @@ class UserEmpresaServices
                     'user_id' => $data['user_id'], // Asegúrate de que este ID sea correcto
                 ]
             );
-    
+
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
@@ -86,9 +87,9 @@ class UserEmpresaServices
             ->join('empresas', 'user_empresas.empresa_id', '=', 'empresas.id')
             ->select('user_empresas.id', 'empresas.nombre', 'users.name', 'user_empresas.telefono')
             ->where(function ($query) use ($search) {
-            $query->where('empresas.nombre', 'like', '%' . $search . '%')
-            ->orWhere('users.name', 'like', '%' . $search . '%')
-            ->orWhere('user_empresas.telefono', 'like', '%' . $search . '%');
+                $query->where('empresas.nombre', 'like', '%' . $search . '%')
+                    ->orWhere('users.name', 'like', '%' . $search . '%')
+                    ->orWhere('user_empresas.telefono', 'like', '%' . $search . '%');
             })
             ->paginate($numItems);
     }
@@ -96,5 +97,12 @@ class UserEmpresaServices
     public static function allIdsUserEmpresa()
     {
         return UserEmpresa::select('id', DB::raw("id as name"))->get();
+    }
+
+    public static function userEmpresa($uid, $eid)
+    {
+        return UserEmpresa::where('user_id', $uid)
+            ->where('empresa_id', $eid)
+            ->first();
     }
 }

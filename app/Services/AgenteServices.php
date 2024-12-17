@@ -99,5 +99,10 @@ class AgenteServices
     {
         return Agente::select('id', DB::raw('id AS name'));
     }
-}
 
+    public static function userAgente($uid,)
+    {
+        return Agente::where('user_id', $uid)
+            ->first();
+    }
+}

@@ -44,29 +44,36 @@ Route::get('/reset-password/{token}', function ($token) {
 
 Route::get('/', IndexComponent::class)->name('inicio');
 
+// Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
 Route::middleware(['auth:web', 'verified'])->get('/dashboard', DashboardComponent::class)->name('dashboard');
 
 Route::group(['middleware' => ['auth', 'role:Super']], function () {
-    Route::get('/users', UsersComponent::class)->name('users');
     Route::get('/empresas', EmpresasComponent::class)->name('empresas');
+    Route::get('/categorias', CategoriasComponent::class)->name('categorias');
+    Route::get('/agentes', AgentesComponent::class)->name('agentes');
+    Route::get('/categoriaagentes', CategoriaAgentesComponent::class)->name('categoriaagentes');
+    Route::get('/escalamientos', EscalamientosComponent::class)->name('escalamientos');
 });
 
-Route::group(['middleware' => ['auth', 'role:Administrador']], function () {});
+Route::group(['middleware' => ['auth', 'role:Administrador|Super']], function () {
+    Route::get('/users', UsersComponent::class)->name('users');
+    Route::get('/userempresas', UserEmpresasComponent::class)->name('userempresas');
+});
 
-Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {});
+Route::group(
+    ['middleware' => ['auth', 'role:Administrador|Super|Usuario']],
+    function () {
+        Route::get('/tickets', TicketsComponent::class)->name('tickets');
+    }
+);
 
-Route::group(['middleware' => ['auth', 'role:Administrador|Pautar']], function () {});
+Route::group(['middleware' => ['auth', 'role:Administrador|Super|Agentes']], function () {
+    Route::get('/trazabilidad', TrazabilidadsComponent::class)->name('trazabilidad');
+});
 
-Route::group(['middleware' => ['auth', 'role:Administrador|Pautar|Arrendatario']], function () {});
+Route::group(['middleware' => ['auth', 'role:Super|Agentes']], function () {
+    Route::get('/viaticos', ViaticosComponent::class)->name('viaticos');
+});
 
-Route::get('/empresas', EmpresasComponent::class)->name('empresas');
-Route::get('/categorias', CategoriasComponent::class)->name('categorias');
-Route::get('/agentes', AgentesComponent::class)->name('agentes');
-Route::get('/userempresas', UserEmpresasComponent::class)->name('userempresas');
-Route::get('/tickets', TicketsComponent::class)->name('tickets');
-Route::get('/categoriaagentes', CategoriaAgentesComponent::class)->name('categoriaagentes');
-Route::get('/trazabilidad', TrazabilidadsComponent::class)->name('trazabilidad');
-Route::get('/viaticos', ViaticosComponent::class)->name('viaticos');
-Route::get('/escalamientos', EscalamientosComponent::class)->name('escalamientos');
 // Asegúrate de que esta línea esté al final para evitar conflictos
 // require __DIR__ . '/auth.php';
