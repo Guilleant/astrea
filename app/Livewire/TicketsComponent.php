@@ -109,14 +109,14 @@ class TicketsComponent extends Component
     public function headers(): array
     {
         return [
-           // ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
+            // ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
             ['key' => 'consecutivo', 'label' => 'Consecutivo', 'class' => 'w-64'],
             ['key' => 'descripcion', 'label' => 'Descripción', 'class' => 'w-64', 'sortable' => false],
             ['key' => 'estado', 'label' => 'Estado', 'class' => 'w-20', 'sortable' => false],
-            ['key' => 'id_user_empresas', 'label' => 'User Empresa', 'class' => 'w-48', 'sortable' => false],
-            ['key' => 'nombre_categoria', 'label' => 'Nombre Categoria', 'class' => 'w-48', 'sortable' => false],
-            ['key' => 'id_agentes', 'label' => 'Agente', 'class' => 'w-48', 'sortable' => false]
-            
+            ['key' => 'userempresa.user.name', 'label' => 'User Empresa', 'class' => 'w-48', 'sortable' => false],
+            ['key' => 'categoria.nombre', 'label' => 'Nombre Categoria', 'class' => 'w-48', 'sortable' => false],
+            ['key' => 'agente.user.name', 'label' => 'Agente', 'class' => 'w-48', 'sortable' => false]
+
         ];
     }
 
@@ -125,7 +125,7 @@ class TicketsComponent extends Component
      */
     public function rows(): LengthAwarePaginator
     {
-        return  TicketServices::paginate($this->search, $this->sortBy, $this->numItems);
+        return TicketServices::paginate($this->search, $this->sortBy, $this->numItems);
     }
 
     public function updatedSortBy()

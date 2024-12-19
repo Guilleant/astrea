@@ -14,9 +14,9 @@
 
             </div>
         </x-slot:middle>
-        <x-slot:actions>
+        {{-- <x-slot:actions>
             <x-button label="Filtrar" @click="$wire.drawer = true" responsive icon="o-funnel" />
-        </x-slot:actions>
+        </x-slot:actions> --}}
     </x-header>
 
     <!-- TABLE  -->
@@ -38,14 +38,14 @@
     </x-card>
 
     <!-- FILTER DRAWER -->
-    <x-drawer wire:model="drawer" title="Filtros" right separator with-close-button class="lg:w-1/3">
+    {{-- <x-drawer wire:model="drawer" title="Filtros" right separator with-close-button class="lg:w-1/3">
         <x-input placeholder="Buscar..." wire:model.live.debounce="search" icon="o-magnifying-glass" @keydown.enter="$wire.drawer = false" />
 
         <x-slot:actions>
             <x-button label="Reiniciar" icon="o-x-mark" wire:click="clear" spinner />
             <x-button label="Hecho" icon="o-check" class="btn-primary" @click="$wire.drawer = false" />
         </x-slot:actions>
-    </x-drawer>
+    </x-drawer> --}}
 
     <x-modal wire:model="openmodaldelete" title="¿Desea Eliminar?" class="backdrop-blur">
         <div>Click "Cancelar" or presione ESC para salir.

@@ -21,7 +21,7 @@ class UserRoleServices
         //
     }
 
-     public static function upsert($data)
+    public static function upsert($data)
     {
         DB::beginTransaction();
         try {
@@ -35,6 +35,7 @@ class UserRoleServices
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
+            DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
@@ -65,7 +66,6 @@ class UserRoleServices
             DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
-
     }
 
     public static function paginate($search, $sortBy, $numItems = 5)
@@ -75,5 +75,4 @@ class UserRoleServices
             ->orWhere('descripcion', 'like', '%' . $search . '%')
             ->paginate($numItems);
     }
-
 }

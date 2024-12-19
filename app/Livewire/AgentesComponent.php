@@ -110,8 +110,8 @@ class AgentesComponent extends Component
     {
         return [
             ['key' => 'id', 'label' => '#', 'class' => 'w-1'],
+            ['key' => 'user.name', 'label' => 'Nombre', 'class' => 'w-64'],
             ['key' => 'telefono', 'label' => 'Telefono', 'class' => 'w-64'],
-
         ];
     }
 

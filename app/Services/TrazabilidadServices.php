@@ -35,6 +35,7 @@ class TrazabilidadServices
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
+            DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
@@ -70,13 +71,13 @@ class TrazabilidadServices
     public static function paginate($search, $sortBy, $numItems = 5)
     {
         return Trazabilidad::orderBy($sortBy['column'], $sortBy['direction'])
-            ->join('tickets', 'trazabilidads.ticket_id', '=', 'tickets.id')  
-            ->join('agentes', 'trazabilidads.agente_id', '=', 'agentes.id')  
-            ->select('tickets.id as id_ticket', 'agentes.id as id_agente', 'trazabilidads.comentario')  
+            ->join('tickets', 'trazabilidads.ticket_id', '=', 'tickets.id')
+            ->join('agentes', 'trazabilidads.agente_id', '=', 'agentes.id')
+            ->select('tickets.id as id_ticket', 'agentes.id as id_agente', 'trazabilidads.comentario')
             ->where(function ($query) use ($search) {
                 $query->where('tickets.id', 'like', '%' . $search . '%')
                     ->orWhere('agentes.id', 'like', '%' . $search . '%')
-                    ->orWhere('trazabilidads.comentario', 'like', '%' . $search . '%');  
+                    ->orWhere('trazabilidads.comentario', 'like', '%' . $search . '%');
             })
             ->paginate($numItems);
     }

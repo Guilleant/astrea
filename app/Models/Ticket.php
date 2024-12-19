@@ -14,20 +14,20 @@ class Ticket extends Model
     use SoftDeletes;
 
     protected $fillable = [
-//Attributes name
-            'id',
-            'consecutivo',
-            'user_empresa_id',
-            'categoria_id',
-            'descripcion',
-            'agente_id',
-            'estado',
-            'fechaCierre',
+        //Attributes name
+        'id',
+        'consecutivo',
+        'user_empresa_id',
+        'categoria_id',
+        'descripcion',
+        'agente_id',
+        'estado',
+        'fechaCierre',
     ];
-    
+
     public function userempresa(): BelongsTo
     {
-        return $this->belongsTo(userempresa::class, 'user_empresa_id');
+        return $this->belongsTo(UserEmpresa::class, 'user_empresa_id');
     }
 
     public function categoria(): BelongsTo
@@ -47,5 +47,10 @@ class Ticket extends Model
     public function viatico(): HasMany
     {
         return $this->hasMany(viatico::class, 'ticket_id');
+    }
+
+    public function evidencias()
+    {
+        return $this->hasMany(EvidenciaTicket::class, 'ticket_id');
     }
 }

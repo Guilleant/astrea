@@ -35,6 +35,7 @@ class AgenteServices
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
+            DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }

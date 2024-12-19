@@ -12,41 +12,52 @@ use Mary\Traits\Toast;
 use App\Services\UserEmpresaServices;
 use App\Services\CategoriaServices;
 use App\Services\AgenteServices;
+use App\Services\EmpresaServices;
+use Livewire\Features\SupportFileUploads\WithFileUploads;
 
 class TicketsModalComponent extends Component
 {
-    use Toast;
+    use Toast, WithFileUploads;
 
     public $openmodalcreate = false;
-    public $personalWidth = Globals::W_XL;
+    public $idEdit = null;
+    public $personalWidth = Globals::W_5XL;
 
     public TicketForm $form;
     //public ?Ticket $modelItem = null;
+    public $localEmpresaId;
+    public $localEmpresaIdAnterior = null;
+    public $dataUsersEmpresa = [];
+    public $datacategoriaid;
+    public $dataagenteid;
+    public $dataempresas;
 
-    public function mount($openmodalcreate, $idEdit = null): void
+    public $idIsUploading = false;
+    public $idGalería;
+
+    public function mount(): void
     {
-        $this->$openmodalcreate = $openmodalcreate;
-
-        if ($idEdit) {
-            $modelItem = TicketServices::getById($idEdit);
+        if ($this->idEdit) {
+            $modelItem = TicketServices::getById($this->idEdit);
 
             if ($modelItem && $modelItem->exists) {
                 $this->form->setTicket($modelItem);
+                $emp = UserEmpresaServices::getById($modelItem->user_empresa_id);
+                $this->localEmpresaIdAnterior = $emp ? $emp->empresa->id : null;
             }
         }
-
         //Iniciar valores por defecto de los campos del form
     }
 
     public function render()
     {
-
-        $datacategoriaid = CategoriaServices::allIdsCategorias();
-
-        $dataagenteid = AgenteServices::allIdsAgentes();
-
-        $data = UserEmpresaServices::allIdsUserEmpresa();
-        return view('livewire.modals.tickets-modal-component', compact('data', 'datacategoriaid', 'dataagenteid'));
+        $this->datacategoriaid = CategoriaServices::allIdsCategorias();
+        $this->dataagenteid = AgenteServices::allIdsAgentes();
+        $this->dataempresas = EmpresaServices::allEmpresas()->get();
+        $this->localEmpresaId = $this->localEmpresaIdAnterior;
+        $this->updatedLocalEmpresaId();
+        $this->idGalería = uniqid();
+        return view('livewire.modals.tickets-modal-component');
     }
 
     public function save()
@@ -68,5 +79,29 @@ class TicketsModalComponent extends Component
     {
         $this->reset(['openmodalcreate']);
         $this->dispatch(['cancelModal'])->to(TicketsComponent::class);
+    }
+
+    public function updatedLocalEmpresaId()
+    {
+        $this->dataUsersEmpresa = UserEmpresaServices::userEmpresa(null, $this->localEmpresaId)->get();
+        $this->form->user_empresa_id = count($this->dataUsersEmpresa) ? $this->dataUsersEmpresa[0]->id : null;
+        $this->localEmpresaIdAnterior = $this->localEmpresaId;
+    }
+
+    public function startUpload()
+    {
+        $this->form->isUploading = true;
+        $this->idIsUploading = uniqid();
+    }
+
+    public function finishUpload()
+    {
+        $this->form->isUploading = false;
+        $this->idIsUploading = uniqid();
+    }
+
+    public function removeFile($id)
+    {
+        unset($this->form->file[$id]);
     }
 }

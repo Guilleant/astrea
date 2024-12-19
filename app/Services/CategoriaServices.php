@@ -35,6 +35,7 @@ class CategoriaServices
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
+            DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
@@ -79,8 +80,8 @@ class CategoriaServices
     {
         return Categoria::select('id', DB::raw("CONCAT(id, ' - ', nombre) as name"))->get();
     }
-  
-  public static function allcategoriaagente()
+
+    public static function allcategoriaagente()
     {
         return Categoria::select('id', DB::raw('nombre AS name'));;
     }

@@ -7,8 +7,8 @@
                     <x-input inline label="Direccion" wire:model="form.direccion" />
                     <x-input inline label="Telefono" wire:model="form.telefono" />
                     {{-- <x-input inline label="Ciudad_id" wire:model="form.ciudad_id" /> --}}
-                    <x-choices-offline wire:model="form.ciudad_id" :options="$data" placeholder="Buscar Ciudad ..."
-                        single searchable inline />
+                    <x-choices-offline hint="Ciudad" wire:model="form.ciudad_id" :options="$data"
+                        placeholder="Buscar Ciudad ..." single searchable />
                 </div>
 
                 <x-slot:actions>

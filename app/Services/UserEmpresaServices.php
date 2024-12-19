@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Empresa;
+use App\Models\Ticket;
 use App\Models\User;
 use App\Models\UserEmpresa;
 use Illuminate\Support\Facades\DB;
@@ -101,8 +102,14 @@ class UserEmpresaServices
 
     public static function userEmpresa($uid, $eid)
     {
-        return UserEmpresa::where('user_id', $uid)
-            ->where('empresa_id', $eid)
-            ->first();
+        if ($uid) {
+            return UserEmpresa::where('user_id', $uid)
+                ->where('empresa_id', $eid)
+                ->first();
+        }
+
+        return UserEmpresa::where('user_empresas.empresa_id', $eid)
+            ->join('users', 'users.id', '=', 'user_empresas.user_id')
+            ->select('user_empresas.id', 'users.name');
     }
 }

@@ -3,7 +3,10 @@
 namespace App\Services;
 
 use App\Models\Agente;
+use App\Models\Categoria;
 use App\Models\Ticket;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 
@@ -25,6 +28,7 @@ class TicketServices
     public static function upsert($data)
     {
         DB::beginTransaction();
+
         try {
 
             $registro = Ticket::updateOrCreate(
@@ -33,9 +37,31 @@ class TicketServices
                 ],
                 $data,
             );
+
+            if ($data['file']) {
+                $paths = [];
+                foreach ($data['file'] as $key => $item) {
+                    $path = $item->storeAs('tickets', uniqid() . '.' . $item->extension(), 'public');
+                    $paths[] = $path;
+                }
+
+                foreach ($paths as $path) {
+                    $data = [
+                        'id' => null,
+                        'ruta' => $path,
+                        'ticket_id' => $registro->id,
+                        'extension' => $item->extension(),
+                    ];
+
+                    $resp = EvidenciaTicketServices::upsert($data);
+                }
+            }
+
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
+            DB::rollBack();
+            dd($th);
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
@@ -70,25 +96,26 @@ class TicketServices
 
     public static function paginate($search, $sortBy, $numItems = 5)
     {
-        //return Ticket::orderBy($sortBy['column'], $sortBy['direction'])
-        //  ->where('consecutivo', 'like', '%' . $search . '%')
-        //->orWhere('descripcion', 'like', '%' . $search . '%')
-        //->paginate($numItems);
+        if (Auth::user()->hasRole('Super')) {
+            return Ticket::orderBy($sortBy['column'], $sortBy['direction'])
+                ->where('consecutivo', 'like', '%' . $search . '%')
+                ->orWhere('descripcion', 'like', '%' . $search . '%')
+                ->paginate($numItems);
+        } elseif (Auth::user()->hasRole('Administrador')) {
+            //Obteher la empresa del usuario autenticado
+            $euIds = User::find(Auth::user()->id)->userEmpresa->pluck('empresa_id')->toArray();
 
-
-        return Ticket::orderBy($sortBy['column'], $sortBy['direction'])
-            ->join('user_empresas', 'tickets.user_empresa_id', '=', 'user_empresas.id')
-            ->join('categorias', 'tickets.categoria_id', '=', 'categorias.id')
-            ->join('agentes', 'tickets.agente_id', '=', 'agentes.id')
-            ->select('tickets.id', 'tickets.consecutivo', 'tickets.descripcion', 'tickets.estado',  'user_empresas.id as id_user_empresas', 'categorias.nombre as nombre_categoria', 'agentes.id as id_agentes')
-            ->where(function ($query) use ($search) {
-                $query->where('tickets.consecutivo', 'like', '%' . $search . '%')
-                    ->orWhere('tickets.descripcion', 'like', '%' . $search . '%')
-                    ->orWhere('user_empresas.id', 'like', '%' . $search . '%')
-                    ->orWhere('categorias.nombre', 'like', '%' . $search . '%')
-                    ->orWhere('agentes.id', 'like', '%' . $search . '%');
-            })
-            ->paginate($numItems);
+            return Ticket::orderBy($sortBy['column'], $sortBy['direction'])
+                ->join('user_empresas', 'user_empresas.id', 'tickets.user_empresa_id')
+                ->join('empresas', 'empresas.id', 'user_empresas.empresa_id')
+                ->whereIn('empresas.id', $euIds)
+                ->where(function ($query) use ($search) {
+                    $query->where('tickets.consecutivo', 'like', '%' . $search . '%')
+                        ->orWhere('tickets.descripcion', 'like', '%' . $search . '%');;
+                })
+                ->select('tickets.*')
+                ->paginate($numItems);
+        }
     }
 
     public static function allticketsid()
@@ -105,5 +132,15 @@ class TicketServices
     {
         return Ticket::select('id', DB::raw("id as name"));
     }
-    
+
+    public static function consecutivo($catId)
+    {
+        $consec = Categoria::leftJoin('tickets', 'categorias.id', '=', 'tickets.categoria_id')
+            ->where('categorias.id', $catId)
+            ->groupBy('categorias.nombre')
+            ->select(DB::raw('CONCAT( categorias.nombre, LPAD(cast(RIGHT(ifnull(MAX( tickets.consecutivo ), "000000"), 5) AS UNSIGNED) + 1, 5, "0") ) consecutivo_t'))
+            ->pluck('consecutivo_t')->toArray();
+
+        return $consec[0];
+    }
 }

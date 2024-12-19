@@ -21,7 +21,7 @@ class EscalamientoServices
         //
     }
 
-     public static function upsert($data)
+    public static function upsert($data)
     {
         DB::beginTransaction();
         try {
@@ -35,6 +35,7 @@ class EscalamientoServices
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
+            DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
@@ -65,25 +66,21 @@ class EscalamientoServices
             DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
-
     }
 
     public static function paginate($search, $sortBy, $numItems = 5)
     {
         return Escalamiento::orderBy($sortBy['column'], $sortBy['direction'])
-        ->join('tickets', 'escalamientos.ticket_id', '=', 'tickets.id')  
-        ->join('agentes as agente_anterior', 'escalamientos.agente_anterior_id', '=', 'agente_anterior.id') 
-        ->join('agentes as agente_actual', 'escalamientos.agente_actual_id', '=', 'agente_actual.id') 
-        ->select('tickets.id as id_ticket', 'agente_anterior.id as id_agente_anterior', 'agente_actual.id as id_agente_actual', 'escalamientos.motivoescalamiento')
-        ->where(function ($query) use ($search) {
-            $query->where('tickets.id', 'like', '%' . $search . '%') 
-                      ->orWhere('agente_anterior.id', 'like', '%' . $search . '%') 
-                      ->orWhere('agente_actual.id', 'like', '%' . $search . '%') 
-                      ->orWhere('escalamientos.motivoescalamiento', 'like', '%' . $search . '%');  
-        })
-        ->paginate($numItems);
+            ->join('tickets', 'escalamientos.ticket_id', '=', 'tickets.id')
+            ->join('agentes as agente_anterior', 'escalamientos.agente_anterior_id', '=', 'agente_anterior.id')
+            ->join('agentes as agente_actual', 'escalamientos.agente_actual_id', '=', 'agente_actual.id')
+            ->select('tickets.id as id_ticket', 'agente_anterior.id as id_agente_anterior', 'agente_actual.id as id_agente_actual', 'escalamientos.motivoescalamiento')
+            ->where(function ($query) use ($search) {
+                $query->where('tickets.id', 'like', '%' . $search . '%')
+                    ->orWhere('agente_anterior.id', 'like', '%' . $search . '%')
+                    ->orWhere('agente_actual.id', 'like', '%' . $search . '%')
+                    ->orWhere('escalamientos.motivoescalamiento', 'like', '%' . $search . '%');
+            })
+            ->paginate($numItems);
     }
-
 }
-
-
