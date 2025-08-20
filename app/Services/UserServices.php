@@ -69,7 +69,7 @@ class UserServices
         } catch (\Throwable $th) {
             DB::rollBack();
             if (stripos($th->getMessage(), 'constraint')) {
-                return response()->json(['message' => 'Tiene registros relacionados'], 500);
+                return response()->json(['message' => 'Tiene registros relacionados. Consulte con el administrador'], 500);
             }
 
             return response()->json(['message' => $th->getMessage()], 500);
@@ -173,7 +173,6 @@ class UserServices
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
             DB::rollBack();
-            dd($th);
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }

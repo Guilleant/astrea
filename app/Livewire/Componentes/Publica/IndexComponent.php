@@ -16,48 +16,6 @@ class IndexComponent extends Component
 {
     use Toast;
 
-    public $ciudades = [];
-
-    public $beneficios = [
-        ['nombre' => 'Beneficio 1', 'descripcion' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'],
-        ['nombre' => 'Beneficio 2', 'descripcion' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'],
-        ['nombre' => 'Beneficio 3', 'descripcion' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'],
-        ['nombre' => 'Beneficio 4', 'descripcion' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'],
-        ['nombre' => 'Beneficio 5', 'descripcion' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'],
-        ['nombre' => 'Beneficio 6', 'descripcion' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'],
-    ];
-
-    public $preguntasFrequentes = [
-        'primerItem' => [
-            'id' => 1,
-            'title' => 'Primera pregunta',
-            'paragraph' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        ],
-        'segundoItem' => [
-            'id' => 2,
-            'title' => 'Segunda pregunta',
-            'paragraph' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        ],
-        'tercerItem' => [
-            'id' => 3,
-            'title' => 'Tercera pregunta',
-            'paragraph' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        ],
-    ];
-
-    public $resenas = [];
-
-    public $habitaciones = [];
-    public $hasHabitaciones = false;
-
-    // formulario de contacto
-    public $form = [
-        'nombre' => '',
-        'correo' => '',
-        'telefono' => '',
-        'mensaje' => '',
-    ];
-
     public function mount() {}
 
     public function contactar()

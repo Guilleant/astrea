@@ -13,7 +13,9 @@ class DocumentGalleryComponent extends Component
     use Toast;
 
     public $evidencias = [];
-    public $ticketId;
+    public $idEdit;
+    public $modelo;
+    public $campo =  null;
 
     //Para abrir los modales
     public $openmodaldeleteevidencia = false;
@@ -42,7 +44,18 @@ class DocumentGalleryComponent extends Component
 
     public function confirmDelete(): void
     {
-        $resp = EvidenciaTicketServices::delete($this->idDeleteEvidencia);
+        $serviceClass = "\\App\\Services\\" . $this->modelo . "Services";
+        if (!$this->campo) {
+            $resp = $serviceClass::delete($this->idDeleteEvidencia);
+        } else {
+            $registro = $serviceClass::getById($this->idEdit);
+            $field = $this->campo;
+            if ($registro) {
+                $registro->$field = '';
+                $registro->save();
+            }
+            $resp = response()->json(['message' => 'OK'], 200);
+        }
 
         if ($resp->getStatusCode() == 200) {
             $this->loadEvidencias();
@@ -56,6 +69,8 @@ class DocumentGalleryComponent extends Component
 
     public function loadEvidencias()
     {
-        $this->evidencias = EvidenciaTicketServices::all($this->ticketId);
+        $serviceClass = "\\App\\Services\\" . $this->modelo . "Services";
+
+        $this->evidencias = $serviceClass::all($this->idEdit);
     }
 }

@@ -14,9 +14,9 @@
 
             </div>
         </x-slot:middle>
-        <x-slot:actions>
+        {{-- <x-slot:actions>
             <x-button label="Filtrar" @click="$wire.drawer = true" responsive icon="o-funnel" />
-        </x-slot:actions>
+        </x-slot:actions> --}}
     </x-header>
 
     <!-- TABLE  -->

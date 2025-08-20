@@ -73,8 +73,6 @@ class UsersModalComponent extends Component
             $this->form->setSpaceType($this->form->space ?? null, $this->form->type ?? null);
         }
 
-        $this->empresas = EmpresaServices::allEmpresas()->get();
-
         return view('livewire.modals.users-modal-component');
     }
 

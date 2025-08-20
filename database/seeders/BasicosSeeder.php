@@ -27,21 +27,9 @@ class BasicosSeeder extends Seeder
 
             DB::table('empresas')->delete();
             $data = array(
-                ['id' => 1, 'nombre' => 'Parquesoft Sincelejo', 'direccion' => 'Sincelejo', 'telefono' => '28209876', 'ciudad_id' => 767,  'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-                ['id' => 2, 'nombre' => 'Unicórdoba', 'direccion' => 'Montería', 'telefono' => '28209874', 'ciudad_id' => 377,  'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-                ['id' => 3, 'nombre' => 'Gobernación de Sucre', 'direccion' => 'Sinceleo', 'telefono' => '28209823', 'ciudad_id' => 767,  'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
+                ['id' => 1, 'nombre' => 'Alcaldía de Corozal', 'direccion' => 'Corozal', 'telefono' => '2840000', 'ciudad_id' => 1051,  'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
             );
             DB::table('empresas')->insert($data);
-
-            DB::table('categorias')->delete();
-            $data = array(
-                ['id' => 1, 'nombre' => 'Caracerística 1', 'descripcion' => 'Caracteristica 1', 'tiempo' => 1, 'unidad' => 'Dias', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-                ['id' => 2, 'nombre' => 'Caracerística 2', 'descripcion' => 'Caracteristica 2', 'tiempo' => 1, 'unidad' => 'Dias', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-                ['id' => 3, 'nombre' => 'Caracerística 3', 'descripcion' => 'Caracteristica 3', 'tiempo' => 1, 'unidad' => 'Dias', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-                ['id' => 4, 'nombre' => 'Caracerística 4', 'descripcion' => 'Caracteristica 4', 'tiempo' => 1, 'unidad' => 'Dias', 'created_at' => date("Y-m-d H:i:s"), 'updated_at' => date("Y-m-d H:i:s"),],
-
-            );
-            DB::table('categorias')->insert($data);
 
             DB::table('roles')->delete();
 

@@ -18,7 +18,7 @@
         "livewire/livewire": "^3.5",
         "livewire/volt": "^1.6",
         "robsontenorio/mary": "dev-guilleant-dev",
-        "spatie/laravel-permission": "^6.7",
+        "spatie/laravel-permission": "^6.21",
         "spatie/laravel-sluggable": "^3.6",
         "vinkla/hashids": "^11.0",
         "wire-elements/modal": "^2.0"

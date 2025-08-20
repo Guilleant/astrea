@@ -14,9 +14,9 @@
 
             </div>
         </x-slot:middle>
-        <x-slot:actions>
+        {{-- <x-slot:actions>
             <x-button label="Filtrar" @click="$wire.drawer = true" responsive icon="o-funnel" />
-        </x-slot:actions>
+        </x-slot:actions> --}}
     </x-header>
 
     <!-- TABLE  -->
@@ -58,5 +58,5 @@
         </x-slot:actions>
     </x-modal>
 
-    @livewire('modals.categoriaagentes-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
+    @livewire('modals.$VIEW_MODAL_NAME$-modal-component', ['openmodalcreate' => $openmodalcreate, 'idEdit' => $idEdit], key($idmodalcreate))
 </div>

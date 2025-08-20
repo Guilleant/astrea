@@ -129,7 +129,6 @@ class UsersComponent extends Component
             ['key' => 'name', 'label' => 'Name', 'class' => 'w-64'],
             ['key' => 'email', 'label' => 'E-mail', 'sortable' => false],
             ['key' => 'space', 'label' => 'Entorno', 'class' => 'w-64'],
-            ['key' => 'agente', 'label' => '', 'class' => 'w-64'],
         ];
     }
 
