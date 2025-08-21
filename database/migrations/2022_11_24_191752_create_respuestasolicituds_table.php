@@ -29,12 +29,12 @@ class CreateRespuestaSolicitudsTable extends Migration
             $table->foreignId('area_id')->constrained('areas');
             $table->foreignId('actividadpot_id')->constrained('actividadpots');
             $table->foreignId('cuadroUso_id')->constrained('cuadrousos');
-            $table->text('requerimientos');
-            $table->text('notaAdicional');
+            $table->text('requerimientos')->default(null);
+            $table->text('notaAdicional')->default(null);
             // $table->integer('fimaJefe')->unsigned();
-            $table->integer('firmaSecretario')->unsigned();
-            $table->integer('firmaElabora')->unsigned();
-            $table->integer('firmaAprueba')->unsigned();
+            $table->foreignId('firmaSecretario')->references('id')->on('firmaautorizadas');
+            $table->foreignId('firmaElabora')->references('id')->on('firmaautorizadas');
+            $table->foreignId('firmaAprueba')->references('id')->on('firmaautorizadas');
             $table->timestamps();
             $table->softDeletes();
         });

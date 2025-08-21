@@ -16,7 +16,7 @@ class CreateCertsuelofirmasTable extends Migration
     {
         Schema::create('certsuelofirmas', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('tipoSolicitud_id')->constrained('tipoSolicituds');
+            $table->foreignId('tipoSolicitud_id')->constrained('tiposolicituds');
             $table->foreignId('firmaAutorizada_id')->constrained('firmaautorizadas');
             $table->timestamps();
             $table->softDeletes();

@@ -16,8 +16,8 @@ class CreateDocumentotiposolicitudsTable extends Migration
     {
         Schema::create('documentotiposolicituds', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('documento_id')->constrained('Documentos');
-            $table->foreignId('tiposolicitud_id')->constrained('TipoSolicituds');
+            $table->foreignId('documento_id')->constrained('documentos');
+            $table->foreignId('tiposolicitud_id')->constrained('tiposolicituds');
             $table->smallInteger('activoSN');
             $table->timestamps();
             $table->softDeletes();

@@ -13,7 +13,7 @@ class SueloForm extends Form
     public $tipoSolicitud;
     #[Validate('required', as: 'Establecimiento',  message: 'El :attribute Es Obligatorio')]
     public $establecimientoEvento_id;
-    #[Validate('required', as: 'Solicitante',  message: 'El :attribute Es Obligatorio')]
+    // #[Validate('required', as: 'Solicitante',  message: 'El :attribute Es Obligatorio')]
     public $solicitante_id;
     #[Validate('required', as: 'Predio',  message: 'El :attribute Es Obligatorio')]
     public $predio_id;

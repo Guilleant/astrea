@@ -16,7 +16,7 @@ class CreateSolicitantesTable extends Migration
     {
         Schema::create('solicitantes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('tipoidentificacion_id')->constrained('TipoIdentificacions');
+            $table->foreignId('tipoidentificacion_id')->constrained('tipoidentificacions');
             $table->bigInteger('nroIdentificacion')->unique();
             $table->string('nombreSolicitante');
             $table->string('ultimaDireccionSolicitante');

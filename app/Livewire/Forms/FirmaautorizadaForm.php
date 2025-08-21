@@ -29,9 +29,6 @@ class FirmaautorizadaForm extends Form
             'nombreFirma' => $this->nombreFirma,
             'cargoFirma' => $this->cargoFirma,
             'file' => $this->file,
-            'firma' => '',
-            'rutaFirma' => '',
-            'tipoImagen' => '',
         ];
 
         $resp = FirmaautorizadaServices::upsert($data);

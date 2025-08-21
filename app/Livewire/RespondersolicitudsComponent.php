@@ -2,9 +2,11 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Forms\RespuestasolicitudForm;
 use App\Services\ActividadpotServices;
 use App\Services\AreaServices;
 use App\Services\CuadrousoServices;
+use App\Services\FirmaautorizadaServices;
 use App\Services\RespuestasolicitudServices;
 use App\Services\SueloServices;
 use App\Utils\Globals;
@@ -32,16 +34,36 @@ class RespondersolicitudsComponent extends Component
         'lastModified' => null,
     ];
 
-    public function mount() {}
+    public $areas = [];
+    public $actividades = [];
+    public $cuadros = [];
+    public $secres = [];
+    public $proyec = [];
+    public $aprobo = [];
+
+    public RespuestasolicitudForm $form;
+
+    public function mount()
+    {
+        $this->areas = AreaServices::allselect()->toArray();
+        $this->actividades = ActividadpotServices::allselect()->toArray();
+        $this->secres = FirmaautorizadaServices::allselect('Secre')->toArray();
+        $this->proyec = FirmaautorizadaServices::allselect('Proyec')->toArray();
+        $this->aprobo = FirmaautorizadaServices::allselect('Aprob')->toArray();
+
+        // asignar valores iniciales del form si aplica
+
+        $this->form->establecimientoSN = false;
+    }
 
     public function render()
     {
+        $this->form->suelo_id = $this->idsuelo;
         $suelo = SueloServices::getById($this->idsuelo);
-        $areas = AreaServices::allselect()->toArray();
-        $actividades = ActividadpotServices::allselect()->toArray();
-        $cuadros = CuadrousoServices::allselect()->toArray();
 
-        return view('livewire.respondersolicituds-component', compact('suelo', 'areas', 'actividades', 'cuadros'));
+        $this->cuadros = CuadrousoServices::allselectByArea($this->form->area_id)->toArray();
+
+        return view('livewire.respondersolicituds-component', compact('suelo'));
     }
 
     public function openmodalPreview($doc)
@@ -67,5 +89,33 @@ class RespondersolicitudsComponent extends Component
             'path'      => Storage::path($doc),         // Ruta física en el servidor
             'lastModified' => Storage::disk('public')->lastModified($doc), // timestamp última modificación
         ];
+    }
+
+    public function save()
+    {
+        // dd($this->form, $this->idsuelo);
+        $resp = $this->form->save();
+
+        if ($resp->getStatusCode() == 200) {
+            $this->success("Guardado", position: 'toast-bottom');
+            return redirect()->route('suelos');
+        } else {
+            $this->error("Error al Guardar", $resp->getData()->message, position: 'toast-bottom');
+        }
+    }
+
+    public function updated($property)
+    {
+        if ($property === 'form.area_id') {
+            $this->actualizaCuadroUsos();
+        }
+    }
+
+    public function actualizaCuadroUsos()
+    {
+        $this->cuadros = [];
+        if ($this->form->area_id) {
+            $this->cuadros = CuadrousoServices::allselectByArea($this->form->area_id)->toArray();
+        }
     }
 }

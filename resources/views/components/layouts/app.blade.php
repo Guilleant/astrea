@@ -36,14 +36,13 @@
     {{-- MAIN --}}
     <x-main full-width>
         {{-- SIDEBAR --}}
-        <x-slot:sidebar drawer="main-drawer" collapsible class="bg-base-100 lg:bg-inherit">
+        <x-slot:sidebar drawer="main-drawer" class="bg-base-100 lg:bg-inherit">
 
             {{-- BRAND --}}
             <x-app-brand class="p-5 pt-3" />
 
             {{-- MENU --}}
             <x-menu activate-by-route>
-
                 {{-- User --}}
                 @if ($user = auth()->user())
                     <x-menu-separator />
@@ -139,7 +138,7 @@
     {{-- <script src="{{ asset('vendor/livewire/livewire.min.js') }}" data-csrf="{{ csrf_token() }}"
         data-navigate-once="true"></script> --}}
 
-    @stack('js')
+    {{-- @stack('js') --}}
 </body>
 
 </html>

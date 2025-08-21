@@ -17,7 +17,7 @@ class CreateEstablecimientoeventosTable extends Migration
         Schema::create('establecimientoeventos', function (Blueprint $table) {
             $table->id();
             $table->text('razonSocial_Evento');
-            $table->foreignId('tipoidentificacion_id')->constrained('tipoIdentificacions');
+            $table->foreignId('tipoidentificacion_id')->constrained('tipoidentificacions');
             $table->bigInteger('identificacionRepresentante');
             $table->string('nombreRepresentante');
             $table->string('direccionEstablecimiento_Evento');

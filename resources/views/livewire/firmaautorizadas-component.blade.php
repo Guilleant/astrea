@@ -36,7 +36,7 @@
             @endscope
 
             @scope('cell_firma', $row)
-                <img src="{{ Storage::url($row->rutaFirma) }}" alt="Document"
+                <img src="{{ Storage::url($row->rutaFirma) }}" alt="Sin firma"
                     class="w-20 h-8 object-cover rounded shadow cursor-pointer"
                     onclick="window.open('{{ Storage::url($row->rutaFirma) }}', '_blank')" />
             @endscope

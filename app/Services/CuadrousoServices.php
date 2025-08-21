@@ -89,4 +89,11 @@ class CuadrousoServices
     {
         return Cuadrouso::select('id', DB::raw("CONCAT('<<Permitidos>>: ', permitidos, '<<Condicionados>>: ', condicionados, '<<Alto Impacto:>>: ', altoimpacto) as name"))->get();
     }
+
+    public static function allselectByArea($idArea = null)
+    {
+        return Cuadrouso::select('id', DB::raw("CONCAT('<<Permitidos>>: ', permitidos, '<<Condicionados>>: ', condicionados, '<<Alto Impacto:>>: ', altoimpacto) as name"))
+            ->where('area_id', $idArea)
+            ->get();
+    }
 }

@@ -18,9 +18,9 @@ class CreateFirmaautorizadasTable extends Migration
             $table->id();
             $table->string('nombreFirma');
             $table->string('cargoFirma');
-            $table->binary('firma');
-            $table->text('rutaFirma');
-            $table->string('tipoImagen');
+            $table->binary('firma')->default(null);
+            $table->text('rutaFirma')->default(null);
+            $table->string('tipoImagen')->default(null);
             $table->timestamps();
             $table->softDeletes();
         });

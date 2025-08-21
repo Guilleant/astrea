@@ -12,6 +12,16 @@ class Respuestasolicitud extends Model
     use SoftDeletes;
 
     protected $fillable = [
-//Attributes name
+        //Attributes name
+        'suelo_id',
+        'establecimientoSN',
+        'area_id',
+        'actividadpot_id',
+        'cuadroUso_id',
+        'requerimientos',
+        'notaAdicional',
+        'firmaSecretario',
+        'firmaElabora',
+        'firmaAprueba',
     ];
 }

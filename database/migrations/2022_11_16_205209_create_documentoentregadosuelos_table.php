@@ -16,7 +16,7 @@ class CreateDocumentoentregadosuelosTable extends Migration
     {
         Schema::create('documentoentregadosuelos', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('suelo_id')->constrained('Suelos');
+            $table->foreignId('suelo_id')->constrained('suelos');
             // $table->foreignId('documentostiposolicitud_id')->constrained('documentotiposolicituds');
             $table->text('rutaDocumentoEntregado');
             $table->timestamps();

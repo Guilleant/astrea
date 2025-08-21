@@ -25,7 +25,6 @@ class FirmaautorizadaServices
     {
         DB::beginTransaction();
         try {
-
             $registro = Firmaautorizada::updateOrCreate(
                 [
                     'id' => $data['id']
@@ -48,20 +47,19 @@ class FirmaautorizadaServices
                     $paths[] = $path;
                     $exts[$path] = $data['file']->extension();
                 }
-            }
 
-            foreach ($paths as $path) {
-                $registro->firma = '';
-                $registro->rutaFirma = $path;
-                $registro->tipoImagen = $exts[$path];
-                $registro->save();
+                foreach ($paths as $path) {
+                    $registro->firma = '';
+                    $registro->rutaFirma = $path;
+                    $registro->tipoImagen = $exts[$path];
+                    $registro->save();
+                }
             }
 
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
             DB::rollBack();
-            dd($th);
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
@@ -105,8 +103,9 @@ class FirmaautorizadaServices
             ->paginate($numItems);
     }
 
-    public static function allselect()
+    public static function allselect($cargo = null)
     {
-        return Firmaautorizada::select('id', 'nombreFirma as name')->get();
+        return Firmaautorizada::select('id', 'nombreFirma as name', DB::raw("CONCAT('/storage/', rutaFirma) as avatar"))
+            ->where('cargoFirma', 'like', '%' . $cargo . '%')->get();
     }
 }
