@@ -93,11 +93,11 @@ class BasicosSeeder extends Seeder
 
             User::updateOrCreate(
                 [
-                    'email' => 'proyectasuelo@corozal.gov.vo',
+                    'email' => 'proyectasuelo@corozal.gov.co',
                 ],
                 [
                     'name' => 'Proyecta Certificado Suelo',
-                    'email' => 'proyectasuelo@corozal.gov.vo',
+                    'email' => 'proyectasuelo@corozal.gov.co',
                     'space' => 'Externo',
                     'type' => 'Usuario',
                     'password' => Hash::make('password')
@@ -106,11 +106,11 @@ class BasicosSeeder extends Seeder
 
             $externo = User::updateOrCreate(
                 [
-                    'email' => 'revisasuelo@corozal.gov.vo',
+                    'email' => 'revisasuelo@corozal.gov.co',
                 ],
                 [
                     'name' => 'Revisa Suelo',
-                    'email' => 'revisasuelo@corozal.gov.vo',
+                    'email' => 'revisasuelo@corozal.gov.co',
                     'space' => 'Externo',
                     'type' => 'Usuario',
                     'password' => Hash::make('password')
@@ -119,11 +119,11 @@ class BasicosSeeder extends Seeder
 
             $externo = User::updateOrCreate(
                 [
-                    'email' => 'apruebasuelo@corozal.gov.vo',
+                    'email' => 'apruebasuelo@corozal.gov.co',
                 ],
                 [
-                    'name' => 'Revisa Suelo',
-                    'email' => 'apruebasuelo@corozal.gov.vo',
+                    'name' => 'Aprueba Suelo',
+                    'email' => 'apruebasuelo@corozal.gov.co',
                     'space' => 'Externo',
                     'type' => 'Usuario',
                     'password' => Hash::make('password')
