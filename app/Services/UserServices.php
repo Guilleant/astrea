@@ -176,4 +176,9 @@ class UserServices
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
+
+    public static function allselect()
+    {
+        return User::select('id', 'name')->get();
+    }
 }

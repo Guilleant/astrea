@@ -11,6 +11,7 @@ use App\Services\PredioServices;
 use App\Services\SolicitanteServices;
 use App\Services\TipoidentificacionServices;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\WithFileUploads;
@@ -99,10 +100,12 @@ class SuelosPublicaComponent extends Component
         if (trim($referencia) === '') {
             return;
         }
+
         $this->predios = PredioServices::getByReferenciaCatastral($referencia);
 
-        // Validar si el predio_id actual está en los IDs consultados
-        if (!$this->predios->pluck('id')->contains($this->form->predio_id)) {
+        $ids = array_column($this->predios, 'id');
+
+        if (!in_array($this->form->predio_id, $ids)) {
             $this->form->predio_id = null;
         }
     }

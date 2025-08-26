@@ -11,10 +11,10 @@ class ActividadpotForm extends Form
 {
     #[Validate('required', as: 'Nombre del Actividadpot',  message: 'El :attribute Es Obligatorio')]
     public $articulo;
-public $tituloArticulo;
-public $nroNorma;
-public $tituloNorma;
-public $descripcionNorma;
+    public $tituloArticulo;
+    public $nroNorma;
+    public $tituloNorma;
+    public $descripcionNorma;
 
     public $editId = null;
     public ?Actividadpot $modelItem = null;
@@ -26,10 +26,10 @@ public $descripcionNorma;
         $data = [
             'id' => $this->editId,
             'articulo' => $this->articulo,
-'tituloArticulo' => $this->tituloArticulo,
-'nroNorma' => $this->nroNorma,
-'tituloNorma' => $this->tituloNorma,
-'descripcionNorma' => $this->descripcionNorma,
+            'tituloArticulo' => $this->tituloArticulo,
+            'nroNorma' => $this->nroNorma,
+            'tituloNorma' => $this->tituloNorma,
+            'descripcionNorma' => $this->descripcionNorma,
         ];
 
         $resp = ActividadpotServices::upsert($data);
@@ -44,9 +44,9 @@ public $descripcionNorma;
         $this->modelItem = $modelItem;
         $this->editId = $modelItem->id;
         $this->articulo = $modelItem->articulo;
-$this->tituloArticulo = $modelItem->tituloArticulo;
-$this->nroNorma = $modelItem->nroNorma;
-$this->tituloNorma = $modelItem->tituloNorma;
-$this->descripcionNorma = $modelItem->descripcionNorma;
+        $this->tituloArticulo = $modelItem->tituloArticulo;
+        $this->nroNorma = $modelItem->nroNorma;
+        $this->tituloNorma = $modelItem->tituloNorma;
+        $this->descripcionNorma = $modelItem->descripcionNorma;
     }
 }

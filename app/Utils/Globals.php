@@ -2,8 +2,11 @@
 
 namespace App\Utils;
 
+use App\Services\CertificadoDompdfServices;
+use App\Services\RespuestasolicitudServices;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
+use Exception;
 
 class Globals
 {
@@ -17,4 +20,99 @@ class Globals
     const W_5XL = '5xl';
     const W_6XL = '6xl';
     const W_7XL = '7xl';
+
+    public static function generarPdfSuelo($idsuelo)
+    {
+        try {
+            $respuesta = RespuestasolicitudServices::getBySueloId($idsuelo);
+            if ($respuesta) {
+                $data = [
+                    'numero' => $respuesta->id,
+                    'establecimiento' => $respuesta->suelo->establecimientoEvento->razonSocial_Evento,
+                    'direccion' => $respuesta->suelo->establecimientoEvento->direccionEstablecimiento_Evento,
+                    'area' => $respuesta->area->nombreArea,
+                    'usoprincipal' => $respuesta->actividad->descripcionNorma,
+                    'usocomplementario' => $respuesta->cuadro->permitidos,
+                    'usorestringido' => $respuesta->cuadro->condicionados,
+                    'usoprohibido' => $respuesta->cuadro->altoImpacto,
+                    'nombresolicitante' => $respuesta->suelo->solicitante->nombreSolicitante,
+                    'identificacionsolicitante' => $respuesta->suelo->solicitante->tipoidentificacion->abreviaturaTipoIdentificacion . ' ' . $respuesta->suelo->solicitante->nroIdentificacion,
+                    'secretario' => $respuesta->firmasecretario->nombreFirma,
+                    'cargosecretario' => $respuesta->firmasecretario->cargoFirma,
+                    'firmasecretario' => $respuesta->firmasecretario->rutaFirma,
+                    'elabora' => $respuesta->firmaelabora->nombreFirma,
+                    'cargoelabora' => $respuesta->firmaelabora->cargoFirma,
+                    'firmaelabora' => $respuesta->firmaelabora->rutaFirma,
+                    'aprueba' => $respuesta->firmaaprueba->nombreFirma,
+                    'cargoaprueba' => $respuesta->firmaaprueba->cargoFirma,
+                    'firmaaprueba' => $respuesta->firmaaprueba->rutaFirma,
+                    'fechafirma' => self::formatoFecha($respuesta->updated_at),
+                    'fechafinal' => $respuesta->updated_at->format('d-m-Y')
+                ];
+
+                $service = new CertificadoDompdfServices();
+                $relativePath = $service->generarCertificado($data);
+
+                return response()->json(['message' => 'OK', 'relativePath' => $relativePath], 200);
+            } else {
+                return response()->json(['message' => 'OK'], 500);
+            }
+        } catch (Exception $th) {
+            return response()->json(['message' => 'OK'], 500);
+        }
+    }
+
+    public static function formatoFecha($fecha, $tipo = 1)
+    {
+        // Array con los números en letras (puedes extender si necesitas más de 31)
+        $numerosEnLetras = [
+            1 => 'uno',
+            2 => 'dos',
+            3 => 'tres',
+            4 => 'cuatro',
+            5 => 'cinco',
+            6 => 'seis',
+            7 => 'siete',
+            8 => 'ocho',
+            9 => 'nueve',
+            10 => 'diez',
+            11 => 'once',
+            12 => 'doce',
+            13 => 'trece',
+            14 => 'catorce',
+            15 => 'quince',
+            16 => 'dieciséis',
+            17 => 'diecisiete',
+            18 => 'dieciocho',
+            19 => 'diecinueve',
+            20 => 'veinte',
+            21 => 'veintiuno',
+            22 => 'veintidós',
+            23 => 'veintitrés',
+            24 => 'veinticuatro',
+            25 => 'veinticinco',
+            26 => 'veintiséis',
+            27 => 'veintisiete',
+            28 => 'veintiocho',
+            29 => 'veintinueve',
+            30 => 'treinta',
+            31 => 'treinta y uno'
+        ];
+
+        // Crear objeto Carbon
+        $fecha_objeto = Carbon::parse($fecha)->locale('es');
+
+        // Día en número
+        $dia = $fecha_objeto->day;
+
+        // Día en texto
+        $diaTexto = $numerosEnLetras[$dia] ?? $dia;
+
+        // Mes y año
+        $mes = $fecha_objeto->translatedFormat('F'); // mes en español
+        $anio = $fecha_objeto->year;
+
+        // Construcción final
+        return "{$diaTexto} ({$dia}) días del mes de {$mes} de {$anio}";
+    }
 }

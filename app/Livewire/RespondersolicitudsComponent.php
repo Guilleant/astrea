@@ -12,6 +12,7 @@ use App\Services\SueloServices;
 use App\Utils\Globals;
 use Carbon\Carbon;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -23,7 +24,7 @@ class RespondersolicitudsComponent extends Component
 
     public $personalWidth = Globals::W_7XL;
 
-    public $idsuelo = null;
+    public $idsuelo = 0;
     public $modalPreview = false;
     public $rutadoc = null;
     public $metadata = [
@@ -40,20 +41,36 @@ class RespondersolicitudsComponent extends Component
     public $secres = [];
     public $proyec = [];
     public $aprobo = [];
+    public $estados = [];
 
     public RespuestasolicitudForm $form;
 
+    public $guardar;
+    public $guardary;
+    public $guardarz;
+    public $habilitarRespuesta;
+
     public function mount()
     {
+        // asignar valores iniciales del form si aplica
         $this->areas = AreaServices::allselect()->toArray();
         $this->actividades = ActividadpotServices::allselect()->toArray();
         $this->secres = FirmaautorizadaServices::allselect('Secre')->toArray();
         $this->proyec = FirmaautorizadaServices::allselect('Proyec')->toArray();
         $this->aprobo = FirmaautorizadaServices::allselect('Aprob')->toArray();
 
-        // asignar valores iniciales del form si aplica
-
         $this->form->establecimientoSN = false;
+
+        //Verificar si tiene respuesta la solicitud
+        $modelItem = RespuestasolicitudServices::getBySueloId($this->idsuelo);
+
+        if ($modelItem) {
+            $this->form->setRespuestasolicitud($modelItem);
+        }
+
+        RespuestasolicitudServices::getEstadosPlaneacion($this->estados, $this->guardar, $this->guardary, $this->guardarz);
+
+        $this->form->estado = $this->estados[0]['id'] ?? null;
     }
 
     public function render()
@@ -93,7 +110,6 @@ class RespondersolicitudsComponent extends Component
 
     public function save()
     {
-        // dd($this->form, $this->idsuelo);
         $resp = $this->form->save();
 
         if ($resp->getStatusCode() == 200) {
@@ -117,5 +133,10 @@ class RespondersolicitudsComponent extends Component
         if ($this->form->area_id) {
             $this->cuadros = CuadrousoServices::allselectByArea($this->form->area_id)->toArray();
         }
+    }
+
+    public function puedeResponder($idsuelo = 0)
+    {
+        return SueloServices::puedeResponder($idsuelo);
     }
 }

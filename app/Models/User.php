@@ -23,7 +23,7 @@ class User extends Authenticatable
         'email',
         'password',
         'space',
-        // 'type',
+        'type',
     ];
 
     /**
@@ -54,5 +54,15 @@ class User extends Authenticatable
     public function agente()
     {
         return $this->hasOne(Agente::class, 'user_id');
+    }
+
+    public function firma()
+    {
+        return $this->hasOne(Firmaautorizada::class);
+    }
+
+    public function estadosrespuestasolicitud()
+    {
+        return $this->hasMany(Respuestasolicitudestado::class);
     }
 }

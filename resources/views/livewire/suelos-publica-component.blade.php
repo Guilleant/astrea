@@ -186,7 +186,7 @@
                             </div>
                         </x-slot:actions>
                     </x-card>
-                    <x-errors title="Oops!" description="Please, fix them." icon="o-face-frown" />
+                    <x-errors title="¡Algo falta!" description="Por favor, revisar." icon="o-face-frown" />
                 </x-form>
 
             </div>

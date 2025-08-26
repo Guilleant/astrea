@@ -70,6 +70,9 @@
                 </div>
 
                 <div class="grid grid-cols-1 gap-4">
+                    <x-choices-offline label="Usuario del Sistema" wire:model="form.user_id" :options="$users"
+                        placeholder="Seleccione usuario..." single searchable />
+
                     <x-input inline label="Nombre para la firma" wire:model="form.nombreFirma" />
                     <x-input inline label="Cargo de quien firma" wire:model="form.cargoFirma" />
                 </div>

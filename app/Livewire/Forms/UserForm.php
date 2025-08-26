@@ -22,8 +22,11 @@ class UserForm extends Form
     public $password_confirmation;
     #[Validate('required', as: 'Entorno',  message: 'El :attribute Es Obligatorio')]
     public $space;
+    public $space2;
     // #[Validate('required_if:space,Externo', as: 'Tipo',  message: 'El :attribute Es Obligatorio si el entorno es Externo')]
-    // public $type;
+    #[Validate('required', as: 'Tipo',  message: 'El :attribute Es Obligatorio si el entorno es Externo')]
+    public $type;
+    public $type2;
 
     // public $telefono;
     public $editId = null;
@@ -46,7 +49,7 @@ class UserForm extends Form
             'password' => $this->password,
             'password_confirmation' => $this->password_confirmation,
             'space' => $this->space,
-            // 'type' => $this->type,
+            'type' => $this->type,
             'editId' => $this->editId,
         ];
 
@@ -67,12 +70,13 @@ class UserForm extends Form
         $this->editId = $modelItem->id;
         $this->name = $modelItem->name;
         $this->email = $modelItem->email;
-        $this->space = $modelItem->type;
+        $this->space2 = $modelItem->space;
+        $this->type2 = $modelItem->type;
     }
 
     public function setSpaceType($idspace, $idtype = null)
     {
         $this->space = $idspace;
-        // $this->type = $idtype;
+        $this->type = $idtype;
     }
 }

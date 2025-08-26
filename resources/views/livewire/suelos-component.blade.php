@@ -30,12 +30,38 @@
                     <x-button icon="o-pencil-square" @click="$wire.openModalCreate({{ $item['id'] }})"
                         class="btn-ghost btn-sm text-green-500" tooltip="Editar" wire:loading.attr="disabled" />
 
-                    <x-button icon="o-clipboard-document-check" link="{{ route('respondersuelos', $item['id']) }}"
-                        class="btn-ghost btn-sm text-green-500" tooltip="Responder" wire:loading.attr="disabled" />
+                    @if ($this->puedeResponder($item->id))
+                        <x-button icon="o-clipboard-document-check" link="{{ route('respondersuelos', $item['id']) }}"
+                            class="btn-ghost btn-sm text-green-500" tooltip="Responder" wire:loading.attr="disabled" />
+                    @endif
 
-                    <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
-                        class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" wire:loading.attr="disabled" />
+                    @if ($this->isAprobado($item->id))
+                        <x-button icon="o-printer" wire:click="generarCertificadoSuelo({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-green-500" tooltip="Certificado" wire:loading.attr="disabled" />
+                    @endif
+
+                    @hasanyrole('Super')
+                        <x-button icon="o-trash" @click="$wire.delete({{ $item['id'] }})"
+                            class="btn-ghost btn-sm text-red-500" tooltip="Eliminar" wire:loading.attr="disabled" />
+                    @endhasanyrole
                 </div>
+            @endscope
+
+            @scope('cell_tiempo', $item)
+                @if (!$item->respuesta)
+                    {{ 'Creado ' . $item->created_at->diffForHumans() }}
+                @else
+                    {{ 'Respondido ' . $item->respuesta->created_at->diffForHumans() }}
+                @endif
+            @endscope
+
+            @scope('cell_respuesta', $item)
+                @if ($item->respuesta)
+                    <x-badge value="{{ $item->respuesta->estado }}"
+                        style="background-color: rgb(110 231 183 / var(--tw-bg-opacity, 1));" />
+                @else
+                    <x-badge value="En proceso" style="background-color: rgb(255 165 0 / var(--tw-bg-opacity, 1));" />
+                @endif
             @endscope
         </x-table>
     </x-card>
@@ -63,4 +89,25 @@
     </x-modal>
 
     @livewire('modals.suelos-modal-component', ['openmodalcreatesuelo' => $openmodalcreatesuelo, 'idEditsuelo' => $idEditsuelo], key($idmodalcreate))
+
+    {{-- <a id="pdfLink" href="" target="_blank" style="display:none;"></a> --}}
+
 </div>
+
+@push('js')
+    {{-- <script>
+        document.addEventListener("livewire:initialized", () => {
+            Livewire.on('open-pdf', (payload) => {
+                let link = document.getElementById('pdfLink');
+                let fileUrl = payload.url; // 👈 más claro
+                link.setAttribute('href', fileUrl);
+                console.log("atributo href:", link.getAttribute('href'));
+                link.click();
+            });
+        });
+
+        // window.addEventListener('open-pdf', event => {
+        //     window.open(event.detail.url, '_blank');
+        // });
+    </script> --}}
+@endpush

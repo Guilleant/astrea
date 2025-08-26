@@ -9,9 +9,12 @@ use Livewire\Form;
 
 class SueloForm extends Form
 {
+    #[Validate('required', as: 'Archivo', message: 'El :attribute es requerido. Al menos un archivo debe ser cargado.')]
+    public $file = [];
+
     #[Validate('required', as: 'Tipo de Solicitud',  message: 'El :attribute Es Obligatorio')]
     public $tipoSolicitud;
-    #[Validate('required', as: 'Establecimiento',  message: 'El :attribute Es Obligatorio')]
+    // #[Validate('required', as: 'Establecimiento',  message: 'El :attribute Es Obligatorio')]
     public $establecimientoEvento_id;
     // #[Validate('required', as: 'Solicitante',  message: 'El :attribute Es Obligatorio')]
     public $solicitante_id;
@@ -51,9 +54,6 @@ class SueloForm extends Form
     public $ultimaDireccionSolicitante;
 
     public $referenciaCatastral;
-
-    #[Validate('required', as: 'Archivo', message: 'El :attribute es requerido. Al menos un archivo debe ser cargado.')]
-    public $file = [];
 
     public function rules()
     {

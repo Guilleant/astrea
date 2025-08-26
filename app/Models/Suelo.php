@@ -42,4 +42,9 @@ class Suelo extends Model
     {
         return $this->hasMany(Documentoentregadosuelo::class, 'suelo_id');
     }
+
+    public function respuesta()
+    {
+        return $this->hasOne(Respuestasolicitud::class, 'suelo_id');
+    }
 }

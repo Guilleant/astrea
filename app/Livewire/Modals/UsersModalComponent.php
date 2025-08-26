@@ -33,13 +33,6 @@ class UsersModalComponent extends Component
 
     public function mount() //$openmodalcreate, $idEdit = null): void
     {
-        if ($this->idEdit) {
-            $modelItem = UserServices::getById($this->idEdit);
-            if ($modelItem && $modelItem->exists) {
-                $this->form->setUser($modelItem);
-            }
-        }
-
         if (Auth::user()->hasRole('Super')) {
             $this->entornos = [
                 [
@@ -60,19 +53,27 @@ class UsersModalComponent extends Component
             ];
         }
 
+        // $this->form->space = $this->entornos[0]['id'];
         // $this->updatedFormSpace();
 
-        $this->form->setSpaceType($this->entornos[0]['name']); //,  $this->tipos[0]['name']);
+        if ($this->idEdit) {
+            $modelItem = UserServices::getById($this->idEdit);
+            if ($modelItem && $modelItem->exists) {
+                $this->form->setUser($modelItem);
+            }
+        }
     }
 
     public function render()
     {
-        if (!$this->openmodalcreate) {
-            $this->form->setSpaceType('Interno',  'Ninguno');
-        } else {
-            $this->form->setSpaceType($this->form->space ?? null, $this->form->type ?? null);
+        if ($this->idEdit) {
+            //     $this->form->setSpaceType('Interno',  'Ninguno');
+            // } else {
+            // $this->form->setSpaceType($this->form->space2 ?? null, $this->form->type2 ?? null);
+            $this->form->space = $this->form->space2;
+            $this->updatedFormSpace();
+            $this->form->type = $this->form->type2;
         }
-
         return view('livewire.modals.users-modal-component');
     }
 
@@ -98,45 +99,45 @@ class UsersModalComponent extends Component
 
     public function updatedFormSpace()
     {
-        // if (Auth::user()->hasRole('Super')) {
-        //     if ($this->form->space == 'Externo') {
-        //         $this->tipos = [
-        //             [
-        //                 'id' => 'Ninguno',
-        //                 'name' => 'Ninguno'
-        //             ],
-        //             [
-        //                 'id' => 'Administrador',
-        //                 'name' => 'Administrador'
-        //             ],
-        //             [
-        //                 'id' => 'Usuario',
-        //                 'name' => 'Usuario'
-        //             ],
-        //         ];
-        //     } else {
+        if (Auth::user()->hasRole('Super')) {
+            if ($this->form->space == 'Externo') {
+                $this->tipos = [
+                    [
+                        'id' => 'Ninguno',
+                        'name' => 'Ninguno'
+                    ],
+                    [
+                        'id' => 'Administrador',
+                        'name' => 'Administrador'
+                    ],
+                    [
+                        'id' => 'Usuario',
+                        'name' => 'Usuario'
+                    ],
+                ];
+            } else {
 
-        //         $this->tipos = [
-        //             [
-        //                 'id' => 'Ninguno',
-        //                 'name' => 'Ninguno'
-        //             ],
-        //             [
-        //                 'id' => 'Super',
-        //                 'name' => 'Super'
-        //             ],
-        //             [
-        //                 'id' => 'Administrador',
-        //                 'name' => 'Administrador'
-        //             ],
-        //             [
-        //                 'id' => 'Agente',
-        //                 'name' => 'Agente'
-        //             ],
-        //         ];
-        //     }
-        // }
+                $this->tipos = [
+                    [
+                        'id' => 'Ninguno',
+                        'name' => 'Ninguno'
+                    ],
+                    [
+                        'id' => 'Super',
+                        'name' => 'Super'
+                    ],
+                    [
+                        'id' => 'Administrador',
+                        'name' => 'Administrador'
+                    ],
+                    [
+                        'id' => 'Agente',
+                        'name' => 'Agente'
+                    ],
+                ];
+            }
+        }
 
-        // $this->form->type = $this->tipos[0]['id'];
+        $this->form->type = $this->tipos[0]['id'];
     }
 }

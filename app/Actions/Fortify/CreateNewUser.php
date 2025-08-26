@@ -58,6 +58,7 @@ class CreateNewUser implements CreatesNewUsers
                     'email' => $input['email'],
                     'password' => Hash::make($input['password']),
                     'space' => $input['space'],
+                    'type' => $input['type'],
                 ]);
 
                 $user->assignRole('Ninguno'); // Asignar rol por defecto
@@ -68,6 +69,7 @@ class CreateNewUser implements CreatesNewUsers
                     'name' => $input['name'],
                     'email' => $input['email'],
                     'space' => $input['space'],
+                    'type' => $input['type'],
                 ]);
             }
 

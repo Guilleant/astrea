@@ -6,6 +6,7 @@ use App\Livewire\FirmaautorizadasComponent;
 use App\Livewire\Forms\FirmaautorizadaForm;
 use App\Models\Firmaautorizada;
 use App\Services\FirmaautorizadaServices;
+use App\Services\UserServices;
 use App\Utils\Globals;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\WithFileUploads;
@@ -45,7 +46,8 @@ class FirmaautorizadasModalComponent extends Component
     {
         $this->idGalería = uniqid();
         $this->idFileInput = uniqid();
-        return view('livewire.modals.firmaautorizadas-modal-component');
+        $users = UserServices::allselect()->toArray();
+        return view('livewire.modals.firmaautorizadas-modal-component', compact('users'));
     }
 
     public function save()

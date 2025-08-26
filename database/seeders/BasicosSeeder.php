@@ -53,44 +53,82 @@ class BasicosSeeder extends Seeder
                 ['name' => 'Usuario']
             );
 
+            Role::create(
+                ['name' => 'ProyectaSuelo']
+            );
+
+            Role::create(
+                ['name' => 'RevisaSuelo']
+            );
+
+            Role::create(
+                ['name' => 'ApruebaSuelo']
+            );
+
             User::updateOrCreate(
                 [
-                    'email' => 'Administrador@pssucre.com',
+                    'email' => 'inguillermo.gonzalez@gmail.com',
                 ],
                 [
-                    'name' => 'Administrador',
-                    'email' => 'Administrador@pssucre.com',
+                    'name' => 'Guillermo Gonzalez Marquez',
+                    'email' => 'inguillermo.gonzalez@gmail.com',
                     'space' => 'Interno',
                     'type' => 'Super',
-                    'password' => Hash::make('password')
+                    'password' => Hash::make('Pr0th35$')
                 ]
             )->assignRole('Super');
 
             User::updateOrCreate(
                 [
-                    'email' => 'administrador@unicordoba.edu.co',
+                    'email' => 'angginy.padilla@gmail.com',
                 ],
                 [
-                    'name' => 'Administrador Unicordoba',
-                    'email' => 'administrador@unicordoba.edu.co',
+                    'name' => 'Anyini Padilla Ruiz',
+                    'email' => 'angginy.padilla@gmail.com',
+                    'space' => 'Interno',
+                    'type' => 'Super',
+                    'password' => Hash::make('94021717619')
+                ]
+            )->assignRole('Super');
+
+            User::updateOrCreate(
+                [
+                    'email' => 'proyectasuelo@corozal.gov.vo',
+                ],
+                [
+                    'name' => 'Proyecta Certificado Suelo',
+                    'email' => 'proyectasuelo@corozal.gov.vo',
                     'space' => 'Externo',
-                    'type' => 'Administrador',
+                    'type' => 'Usuario',
                     'password' => Hash::make('password')
                 ]
-            )->assignRole('Administrador');
+            )->assignRole('ProyectaSuelo');
 
             $externo = User::updateOrCreate(
                 [
-                    'email' => 'administrador@gobernacionsucre.edu.co',
+                    'email' => 'revisasuelo@corozal.gov.vo',
                 ],
                 [
-                    'name' => 'Administrador Gobernación Sucre',
-                    'email' => 'administrador@gobernacionsucre.edu.co',
+                    'name' => 'Revisa Suelo',
+                    'email' => 'revisasuelo@corozal.gov.vo',
                     'space' => 'Externo',
-                    'type' => 'Administrador',
+                    'type' => 'Usuario',
                     'password' => Hash::make('password')
                 ]
-            )->assignRole('Administrador');
+            )->assignRole('RevisaSuelo');
+
+            $externo = User::updateOrCreate(
+                [
+                    'email' => 'apruebasuelo@corozal.gov.vo',
+                ],
+                [
+                    'name' => 'Revisa Suelo',
+                    'email' => 'apruebasuelo@corozal.gov.vo',
+                    'space' => 'Externo',
+                    'type' => 'Usuario',
+                    'password' => Hash::make('password')
+                ]
+            )->assignRole('ApruebaSuelo');
 
             DB::commit();
         } catch (\Throwable $th) {

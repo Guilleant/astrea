@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Establecimientoevento;
 use App\Models\Solicitante;
 use App\Models\Suelo;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 
@@ -122,7 +123,7 @@ class SueloServices
         }
     }
 
-    public static function getById(int $id): Suelo
+    public static function getById(int $id)
     {
         return Suelo::find($id);
     }
@@ -152,9 +153,52 @@ class SueloServices
 
     public static function paginate($search, $sortBy, $numItems = 5)
     {
-        return Suelo::orderBy($sortBy['column'], $sortBy['direction'])
-            ->where('solicitante_id', 'like', '%' . $search . '%')
-            ->orWhere('predio_id', 'like', '%' . $search . '%')
+        // return Suelo::orderBy($sortBy['column'], $sortBy['direction'])
+        //     ->where('solicitante_id', 'like', '%' . $search . '%')
+        //     ->orWhere('predio_id', 'like', '%' . $search . '%')
+        //     ->paginate($numItems);
+
+        return Suelo::with('respuesta')
+            ->where(function ($q) use ($search) {
+                $q->where('solicitante_id', 'like', '%' . $search . '%')
+                    ->orWhere('predio_id', 'like', '%' . $search . '%');
+            })
+            ->orderByRaw('CASE WHEN NOT EXISTS (
+                            SELECT 1 FROM respuestasolicituds r 
+                            WHERE r.suelo_id = suelos.id
+                        ) THEN 0 ELSE 1 END ASC')
+            ->orderBy('created_at', 'asc')
             ->paginate($numItems);
+    }
+
+    public static function puedeResponder($idsuelo = 0)
+    {
+        $suelo = SueloServices::getById($idsuelo);
+        $estado = $suelo->respuesta ? $suelo->respuesta->estado : null;
+
+        if ($suelo) {
+            if ($estado != 'Aprobado') {
+                if ((Auth::user()->hasRole('ProyectaSuelo') &&  (!$suelo->respuesta || $estado == 'Verificar')) ||
+                    (Auth::user()->hasRole('RevisaSuelo') && ($estado == 'Proyectado' || $estado == 'Revisar')) ||
+                    (Auth::user()->hasRole('ApruebaSuelo') && ($estado == 'Revisado' || $estado == 'Aprobar'))
+                ) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static function isAprobado($idsuelo = 0)
+    {
+        $suelo = SueloServices::getById($idsuelo);
+        $estado = $suelo->respuesta ? $suelo->respuesta->estado : null;
+
+        if ($suelo && $estado) {
+            if ($estado == 'Aprobado') {
+                return true;
+            }
+        }
+        return false;
     }
 }

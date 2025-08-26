@@ -1,25 +1,24 @@
 <?php
 
+use App\Http\Livewire\GenerarCertificadoDompdfComponent as LivewireGenerarCertificadoDompdfComponent;
+use App\Livewire\GenerarCertificadoDompdfComponent;
 use App\Livewire\ActividadpotsComponent;
-use App\Livewire\AgentesComponent;
 use App\Livewire\AreasComponent;
-use App\Livewire\CategoriaAgentesComponent;
-use App\Livewire\CategoriasComponent;
 use App\Livewire\CertsuelofirmasComponent;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Componentes\Publica\IndexComponent;
+use App\Livewire\ConsultarsolicitudComponent;
 use App\Livewire\CuadrousosComponent;
 use App\Livewire\DashboardComponent;
 use App\Livewire\DestinosComponent;
 use App\Livewire\DocumentosComponent;
 use App\Livewire\DocumentotiposolicitudsComponent;
-use App\Livewire\EmpresasComponent;
-use App\Livewire\EscalamientosComponent;
 use App\Livewire\EstablecimientoeventosComponent;
 use App\Livewire\FichasComponent;
 use App\Livewire\FirmaautorizadasComponent;
 use App\Livewire\PrediosComponent;
 use App\Livewire\RespondersolicitudsComponent;
+use App\Livewire\RoleComponent;
 use App\Livewire\SectorsComponent;
 use App\Livewire\SolicitantesComponent;
 use App\Livewire\SuelosComponent;
@@ -33,6 +32,7 @@ use App\Livewire\TipoidentificacionsComponent;
 use App\Livewire\TiposolicitudsComponent;
 use App\Livewire\TratamientosComponent;
 use App\Livewire\UsersComponent;
+use App\Livewire\VerificaCertificadosusosuelosComponent;
 use App\Livewire\VigenciasComponent;
 use App\Models\Documentotiposolicitud;
 use App\Models\Ticket;
@@ -77,6 +77,7 @@ Route::group(['middleware' => ['auth', 'role:Super']], function () {
 });
 
 Route::group(['middleware' => ['auth', 'role:Administrador|Super']], function () {
+    Route::get('/roles', RoleComponent::class)->name('roles');
     Route::get('/users', UsersComponent::class)->name('users');
     Route::get('/actividadpots', ActividadpotsComponent::class)->name('actividadpots');
     Route::get('/tipoidentificacions', TipoidentificacionsComponent::class)->name('tipoidentificacions');
@@ -95,11 +96,20 @@ Route::group(['middleware' => ['auth', 'role:Administrador|Super']], function ()
     Route::get('/establecimientos', EstablecimientoeventosComponent::class)->name('establecimientos');
     Route::get('/solicitantes', SolicitantesComponent::class)->name('solicitantes');
     Route::get('/sectors', SectorsComponent::class)->name('sectors');
-    Route::get('/suelos', SuelosComponent::class)->name('suelos');
-    Route::get('/respondersuelos/{idsuelo}', RespondersolicitudsComponent::class)->name('respondersuelos');
+    Route::get('/generarcertusosuelos', GenerarCertificadoDompdfComponent::class)->name('generarcertusosuelo');
 });
 
+Route::group(
+    ['middleware' => ['auth', 'role:ProyectaSuelo|RevisaSuelo|ApruebaSuelo']],
+    function () {
+        Route::get('/suelos', SuelosComponent::class)->name('suelos');
+        Route::get('/respondersuelos/{idsuelo}', RespondersolicitudsComponent::class)->name('respondersuelos');
+    }
+);
+
 Route::get('/suelospub', SuelosPublicaComponent::class)->name('suelospub');
+Route::get('/verificar-certificado/{idcert}', VerificaCertificadosusosuelosComponent::class)->name('verificar-certificado');
+Route::get('/consultarsolicitudsuelos', ConsultarsolicitudComponent::class)->name('consultarsolicitudsuelos');
 
 Route::group(
     ['middleware' => ['auth', 'role:Administrador|Super|Usuario']],

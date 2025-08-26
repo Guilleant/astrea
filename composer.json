@@ -6,10 +6,11 @@
     "license": "MIT",
     "require": {
         "php": "^8.1",
-        "barryvdh/laravel-dompdf": "^2.2",
+        "barryvdh/laravel-dompdf": "^3.1",
         "blade-ui-kit/blade-icons": "^1.6",
         "brunocfalcao/blade-feather-icons": "^4.0",
         "dasundev/livewire-dropzone": "^2.0",
+        "endroid/qr-code": "^6.0",
         "guzzlehttp/guzzle": "^7.2",
         "laravel/fortify": "^1.21",
         "laravel/framework": "^10.10",
@@ -20,6 +21,7 @@
         "robsontenorio/mary": "dev-guilleant-dev",
         "spatie/laravel-permission": "^6.21",
         "spatie/laravel-sluggable": "^3.6",
+        "tecnickcom/tcpdf": "^6.10",
         "vinkla/hashids": "^11.0",
         "wire-elements/modal": "^2.0"
     },

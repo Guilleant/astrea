@@ -16,11 +16,12 @@ class CreateFirmaautorizadasTable extends Migration
     {
         Schema::create('firmaautorizadas', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users');
             $table->string('nombreFirma');
             $table->string('cargoFirma');
-            $table->binary('firma')->default(null);
-            $table->text('rutaFirma')->default(null);
-            $table->string('tipoImagen')->default(null);
+            $table->binary('firma')->nullable();
+            $table->text('rutaFirma')->nullable();
+            $table->string('tipoImagen')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
@@ -33,6 +34,8 @@ class CreateFirmaautorizadasTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::drop('firmaautorizadas');
+        Schema::enableForeignKeyConstraints();
     }
 }

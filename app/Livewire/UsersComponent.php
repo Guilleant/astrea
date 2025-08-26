@@ -17,7 +17,7 @@ class UsersComponent extends Component
     use Toast;
 
     public string $search = '';
-    public $numItems = 5;
+    public $numItems;
     public $items = [
         [
             'id' => 5,
@@ -129,6 +129,7 @@ class UsersComponent extends Component
             ['key' => 'name', 'label' => 'Name', 'class' => 'w-64'],
             ['key' => 'email', 'label' => 'E-mail', 'sortable' => false],
             ['key' => 'space', 'label' => 'Entorno', 'class' => 'w-64'],
+            ['key' => 'type', 'label' => 'Tipo', 'class' => 'w-64'],
         ];
     }
 

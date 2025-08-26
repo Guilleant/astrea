@@ -13,15 +13,19 @@ class Firmaautorizada extends Model
 
     protected $fillable = [
         //Attributes name
+        'user_id',
         'nombreFirma',
         'cargoFirma',
         'rutaFirma',
-        'firma',
-        'tipoImagen',
     ];
 
     public function certsuelofirmas()
     {
         return $this->hasMany(Certsuelofirma::class, 'firmaAutorizada_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'id');
     }
 }

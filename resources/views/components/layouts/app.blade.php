@@ -71,6 +71,7 @@
                     <x-menu-item title="Dashboard" icon="o-sparkles" link="{{ route('dashboard') }}" />
 
                     <x-menu-sub title="Usuarios" icon="o-user-group">
+                        <x-menu-item title="Roles" icon="o-user" link="{{ route('roles') }}" />
                         <x-menu-item title="Usuarios" icon="o-user" link="{{ route('users') }}" />
                     </x-menu-sub>
                 @endhasanyrole
@@ -115,7 +116,7 @@
                 </x-menu-sub>
 
                 <x-menu-sub title="Uso de suelos" icon="o-clipboard-document-list">
-                    @hasanyrole('Administrador|Super')
+                    @hasanyrole('Administrador|Super|ProyectaSuelo|RevisaSuelo|ApruebaSuelo')
                         <x-menu-item title="Solicitudes" icon="o-pencil-square" link="{{ route('suelos') }}" />
                         <x-menu-item title="Respuestas" icon="o-chat-bubble-left-right"
                             link="{{ route('dashboard') }}" />
@@ -138,7 +139,24 @@
     {{-- <script src="{{ asset('vendor/livewire/livewire.min.js') }}" data-csrf="{{ csrf_token() }}"
         data-navigate-once="true"></script> --}}
 
-    {{-- @stack('js') --}}
+    @stack('js')
+
+    <a id="pdfLink" href="" target="_blank" style="display:none;"></a>
+    <script>
+        document.addEventListener("livewire:initialized", () => {
+            Livewire.on('open-pdf', (payload) => {
+                let link = document.getElementById('pdfLink');
+                let fileUrl = payload.url; // 👈 más claro
+                link.setAttribute('href', fileUrl);
+                console.log("atributo href:", link.getAttribute('href'));
+                link.click();
+            });
+        });
+
+        // window.addEventListener('open-pdf', event => {
+        //     window.open(event.detail.url, '_blank');
+        // });
+    </script>
 </body>
 
 </html>

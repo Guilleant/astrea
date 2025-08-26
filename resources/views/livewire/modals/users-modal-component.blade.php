@@ -20,7 +20,7 @@
                             type="password" />
                     @endif
                     <x-select inline label="Entorno" icon="o-user" :options="$entornos" wire:model.live="form.space" />
-                    {{-- <x-select inline label="Tipo" icon="o-user" :options="$tipos" wire:model="form.type" /> --}}
+                    <x-select inline label="Tipo" icon="o-user" :options="$tipos" wire:model="form.type" />
 
                 </div>
 

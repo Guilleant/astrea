@@ -93,6 +93,13 @@ class PredioServices
             ->orWhere('ref_larga', 'like', '%' . $referenciaCatastral . '%')
             ->orWhere('matricula', 'like', '%' . $referenciaCatastral . '%')
             ->orWhere('direccion', 'like', '%' . $referenciaCatastral . '%')
-            ->get();
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'id' => $item->id,
+                    'name' => $item->name,
+                ];
+            })
+            ->toArray();
     }
 }

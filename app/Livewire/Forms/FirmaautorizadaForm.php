@@ -11,10 +11,13 @@ class FirmaautorizadaForm extends Form
 {
     #[Validate('required', as: 'Nombre del Firmaautorizada',  message: 'El :attribute Es Obligatorio')]
     public $nombreFirma;
+    #[Validate('required', as: 'Cargo',  message: 'El :attribute Es Obligatorio')]
     public $cargoFirma;
     public $firma;
     public $rutaFirma;
     public $tipoImagen;
+    #[Validate('required', as: 'Usuario registrado',  message: 'El :attribute Es Obligatorio')]
+    public $user_id;
     public $file;
 
     public $editId = null;
@@ -26,6 +29,7 @@ class FirmaautorizadaForm extends Form
 
         $data = [
             'id' => $this->editId,
+            'user_id' => $this->user_id,
             'nombreFirma' => $this->nombreFirma,
             'cargoFirma' => $this->cargoFirma,
             'file' => $this->file,
@@ -42,6 +46,7 @@ class FirmaautorizadaForm extends Form
     {
         $this->modelItem = $modelItem;
         $this->editId = $modelItem->id;
+        $this->user_id = $modelItem->user_id;
         $this->nombreFirma = $modelItem->nombreFirma;
         $this->cargoFirma = $modelItem->cargoFirma;
         $this->firma = $modelItem->firma;

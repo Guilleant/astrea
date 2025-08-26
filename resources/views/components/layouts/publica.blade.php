@@ -61,7 +61,7 @@
                                             Solicitud</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('login') }}"
+                                        <a href="{{ route('consultarsolicitudsuelos') }}"
                                             class="block px-4 py-2 hover:bg-gray-100">Consultar Solicitudes</a>
                                     </li>
                                 </ul>
@@ -123,6 +123,25 @@
     </main>
 
     @livewireScripts
+
+    @stack('js')
+
+    <a id="pdfLink" href="" target="_blank" style="display:none;"></a>
+    <script>
+        document.addEventListener("livewire:initialized", () => {
+            Livewire.on('open-pdf', (payload) => {
+                let link = document.getElementById('pdfLink');
+                let fileUrl = payload.url; // 👈 más claro
+                link.setAttribute('href', fileUrl);
+                console.log("atributo href:", link.getAttribute('href'));
+                link.click();
+            });
+        });
+
+        // window.addEventListener('open-pdf', event => {
+        //     window.open(event.detail.url, '_blank');
+        // });
+    </script>
 </body>
 <x-toast />
 

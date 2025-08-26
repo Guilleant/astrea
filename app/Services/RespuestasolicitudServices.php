@@ -3,6 +3,10 @@
 namespace App\Services;
 
 use App\Models\Respuestasolicitud;
+use App\Models\Respuestasolicitudestado;
+use App\Models\Suelo;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
 
@@ -32,6 +36,16 @@ class RespuestasolicitudServices
                 ],
                 $data,
             );
+
+            //Almacenar el estado
+            Respuestasolicitudestado::create(
+                [
+                    'respuestasolicitud_id' => $registro->id,
+                    'estado' => $data['estado'],
+                    'user_id' => Auth::user()->id
+                ]
+            );
+
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
@@ -40,7 +54,7 @@ class RespuestasolicitudServices
         }
     }
 
-    public static function getById(int $id): Respuestasolicitud
+    public static function getById(int $id)
     {
         return Respuestasolicitud::find($id);
     }
@@ -73,6 +87,75 @@ class RespuestasolicitudServices
         return Respuestasolicitud::orderBy($sortBy['column'], $sortBy['direction'])
             ->where('suelo_id', 'like', '%' . $search . '%')
             ->orWhere('actividadpot_id', 'like', '%' . $search . '%')
+            ->paginate($numItems);
+    }
+
+    public static function getBySueloId(int $id)
+    {
+        return Respuestasolicitud::where('suelo_id', $id)->first();
+    }
+
+    public static function getEstadosPlaneacion(&$estados, &$guardar, &$guardary, &$guardarz)
+    {
+        $guardar = $guardary = $guardarz = null;
+
+        if (Auth::user()->hasRole(['ProyectaSuelo'])) {
+            $estados[] = ['id' => 'Verificar', 'name' => 'Verificar'];
+            $estados[] = ['id' => 'Proyectado', 'name' => 'Proyectado'];
+            $guardar = 'Verificar';
+            $guardary = 'Proyectado';
+            $guardarz = null;
+        }
+
+        if (Auth::user()->hasRole(['RevisaSuelo'])) {
+            $estados[] = ['id' => 'Verificar', 'name' => 'Proyectar'];
+            $estados[] = ['id' => 'Revisado', 'name' => 'Revisado'];
+            $guardar = 'Revisar';
+            $guardary = 'Revisado';
+            $guardarz = 'Verificar';
+        }
+
+        if (Auth::user()->hasRole(['ApruebaSuelo'])) {
+            $estados[] = ['id' => 'Revisar', 'name' => 'Revisar'];
+            $estados[] = ['id' => 'Aprobado', 'name' => 'Aprobado'];
+            $guardar = 'Aprobar';
+            $guardary = 'Aprobado';
+            $guardarz = 'Revisar';
+        }
+    }
+
+    public static function paginateconsulta($search, $nroIdent, $sortBy, $numItems = 5)
+    {
+        // Si no hay número de identificación → retornar paginador vacío
+        if (empty($nroIdent)) {
+            return new LengthAwarePaginator([], 0, $numItems);
+        }
+
+        // return Respuestasolicitud::with(['suelo.solicitante', 'suelo.establecimientoEvento'])
+        //     ->whereHas('suelo.solicitante', function ($q) use ($nroIdent) {
+        //         $q->where('nroIdentificacion', $nroIdent);
+        //     })
+        //     ->whereHas('suelo.establecimientoEvento', function ($q) use ($search) {
+        //         $q->where('razonSocial_Evento', 'like', '%' . $search . '%');
+        //     })
+        //     ->orderBy(
+        //         Suelo::select('created_at')
+        //             ->whereColumn('suelos.id', 'respuestasolicituds.suelo_id'),
+        //         $sortBy['direction'] // solo tomamos la dirección de $sortBy
+        //     )
+        //     ->paginate($numItems);
+
+        return Suelo::with(['solicitante', 'establecimientoEvento'])
+            ->whereHas('solicitante', function ($q) use ($nroIdent) {
+                $q->where('nroIdentificacion', $nroIdent);
+            })
+            ->whereHas('establecimientoEvento', function ($q) use ($search) {
+                $q->where('razonSocial_Evento', 'like', '%' . $search . '%');
+            })
+            ->orderBy(
+                'created_at',
+                $sortBy['direction'] // solo tomamos la dirección de $sortBy
+            )
             ->paginate($numItems);
     }
 }
