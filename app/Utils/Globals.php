@@ -2,11 +2,17 @@
 
 namespace App\Utils;
 
+use App\Jobs\SendEmailJob;
+use App\Mail\ContactUsMail;
+use App\Mail\UsoSueloMail;
+use App\Models\User;
+use App\Notifications\CertUsoMailNotification;
 use App\Services\CertificadoDompdfServices;
 use App\Services\RespuestasolicitudServices;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 use Exception;
+use Illuminate\Support\Facades\Mail;
 
 class Globals
 {
@@ -114,5 +120,43 @@ class Globals
 
         // Construcción final
         return "{$diaTexto} ({$dia}) días del mes de {$mes} de {$anio}";
+    }
+
+    public static function usoSueloNotificacion($data)
+    {
+        $mensajes = null;
+
+        try {
+            $notification = new \MBarlow\Megaphone\Types\Important(
+                $data['title'], // Notification Title
+                $data['body'], // Notification Body
+                $data['url'], // Optional: URL. Megaphone will add a link to this URL within the Notification display.
+                'Más...' // Optional: Link Text. The text that will be shown on the link button.
+            );
+
+            $users = User::role($data['rolnotificacion'])->get();
+
+            foreach ($users as $user) {
+                $user->notify($notification);
+            }
+            $mensajes = "Notificaciones enviadas.";
+
+            foreach ($users as $user) {
+                $user->notify(new CertUsoMailNotification($data));
+            }
+
+            $mensajes .= "<br>Correos enviados.";
+
+            return response()->json(['message' => $mensajes], 200);
+        } catch (\Throwable $e) {
+            \log()::error("Error en SendEmailJob: " . $e->getMessage());
+            if (!$mensajes) {
+                $mensajes .= "{$e->getMessage()}.";
+                return response()->json(['message' => $mensajes], 500);
+            }
+
+            $mensajes .= "<br>{$e->getMessage()}.";
+            return response()->json(['message' => $mensajes], 200);
+        }
     }
 }

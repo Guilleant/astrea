@@ -77,7 +77,7 @@ class SuelosPublicaComponent extends Component
         $resp = $this->form->save();
 
         if ($resp->getStatusCode() == 200) {
-            $this->success("Guardado", position: 'toast-bottom');
+            $this->success("Guardado.\n" . $resp->getData()->message, position: 'toast-bottom');
             $this->form->reset();
             $this->step = 1;
         } else {

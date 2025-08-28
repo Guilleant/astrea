@@ -52,7 +52,6 @@ class IndexComponent extends Component
                 css: 'text-white bg-[#1ec1b1] border border-[#1ec1b1]/50',
             );
         } catch (\Exception $e) {
-            dd($e);
             $this->error(
                 'Error al enviar el mensaje',
                 'Por favor intenta de nuevo más tarde.',

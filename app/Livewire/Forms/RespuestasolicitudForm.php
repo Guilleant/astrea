@@ -38,16 +38,29 @@ class RespuestasolicitudForm extends Form
 
     public function save()
     {
+        $rolnotificacion = null;
+
         if (Auth::user()->hasRole('ProyectaSuelo')) {
             $this->firmaElabora = $this->estado == 'Proyectado' ? (Auth::user()->firma ? Auth::user()->firma->id : null) : null;
+            if ($this->estado == 'Proyectado') {
+                $rolnotificacion = ['RevisaSuelo'];
+            }
         }
 
         if (Auth::user()->hasRole('RevisaSuelo')) {
             $this->firmaAprueba = $this->estado == 'Revisado' ? (Auth::user()->firma ? Auth::user()->firma->id : null) : null;
+            if ($this->estado == 'Revisado') {
+                $rolnotificacion = ['ApruebaSuelo'];
+            } elseif ($this->estado == 'Revisar') {
+                $rolnotificacion = ['ProyectaSuelo'];
+            }
         }
 
         if (Auth::user()->hasRole('ApruebaSuelo')) {
             $this->firmaSecretario = $this->estado == 'Aprobado' ? (Auth::user()->firma ? Auth::user()->firma->id : null) : null;
+            if ($this->estado == 'Revisar') {
+                $rolnotificacion = ['RevisaSuelo'];
+            }
         }
 
         $this->validate();
@@ -66,6 +79,7 @@ class RespuestasolicitudForm extends Form
             'firmaAprueba' => $this->firmaAprueba,
             'estado' => $this->estado,
             'nroconsignacion' => $this->nroconsignacion,
+            'rolnotificacion' => $rolnotificacion,
         ];
 
         $resp = RespuestasolicitudServices::upsert($data);

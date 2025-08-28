@@ -16,7 +16,7 @@ class EstablecimientoEventoSeeder extends Seeder
     public function run()
     {
         //Nombre de la tabla
-        $tabla = "EstablecimientoEventos";
+        $tabla = "establecimientoEventos";
 
         Schema::disableForeignKeyConstraints();
 

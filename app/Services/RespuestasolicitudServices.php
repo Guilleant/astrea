@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Respuestasolicitud;
 use App\Models\Respuestasolicitudestado;
 use App\Models\Suelo;
+use App\Utils\Globals;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -46,7 +47,17 @@ class RespuestasolicitudServices
                 ]
             );
 
+            $datanot = [
+                'title' => 'Respuesta de uso de suelo Actualizada',
+                'body' => 'Se ha actualizado la respuesta de uso de suelo.',
+                'url' => route('respondersuelos', $registro->id),
+                'rolnotificacion' => $data['rolnotificacion']
+            ];
+
+            Globals::usoSueloNotificacion($datanot);
             DB::commit();
+
+
             return response()->json(['message' => 'OK'], 200);
         } catch (\Throwable $th) {
             DB::rollBack();

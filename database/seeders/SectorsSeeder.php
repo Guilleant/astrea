@@ -16,7 +16,7 @@ class SectorsSeeder extends Seeder
     public function run()
     {
         //Nombre de la tabla
-        $tabla = "Sectors";
+        $tabla = "sectors";
 
         Schema::disableForeignKeyConstraints();
 
@@ -24,7 +24,7 @@ class SectorsSeeder extends Seeder
         DB::table($tabla)->truncate();
 
         //Array con los datos
-        $i=1;
+        $i = 1;
         $datos = [
             [1, 'A', 'Tranquilidad y Silencio', 'Hospitales, bibliotecas, guarderías, sanatorios, hogares geriátricos.', 55, 50],
             [2, 'B', 'Tranquilidad y Ruido Moderado', 'Zonas residenciales o exclusivamente destinadas para desarrollo habitacional, hotelería y hospedajes.', 65, 55],

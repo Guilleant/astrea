@@ -17,6 +17,22 @@
 
     {{-- @livewireStyles --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        /* Estilos para tema claro */
+        .mi-icono-svg {
+            stroke: #000000;
+            /* Contorno negro para tema claro */
+        }
+
+        /* Estilos para tema oscuro */
+        @media (prefers-color-scheme: dark) {
+            .mi-icono-svg {
+                stroke: #ffffff;
+                /* Contorno blanco para tema oscuro */
+            }
+        }
+    </style>
 </head>
 
 <body class="min-h-screen font-sans antialiased bg-base-200/50 dark:bg-base-200">
@@ -45,8 +61,7 @@
             <x-menu activate-by-route>
                 {{-- User --}}
                 @if ($user = auth()->user())
-                    <x-menu-separator />
-
+                    {{-- <x-menu-separator /> --}}
                     <x-list-item :item="$user" value="name" sub-value="email" no-separator no-hover
                         class="-mx-2 !-my-2 rounded">
                         <x-slot:actions>
@@ -54,7 +69,15 @@
                                 no-wire-navigate link="/logout" />
                         </x-slot:actions>
                     </x-list-item>
-
+                    <x-menu-separator />
+                    <x-list-item :item="['name' => null]" no-separator no-hover class="-mx-2 !-my-2 rounded">
+                        <x-slot:value>
+                            Notificaciones
+                        </x-slot:value>
+                        <x-slot:actions>
+                            <livewire:megaphone />
+                        </x-slot:actions>
+                    </x-list-item>
                     <x-menu-separator />
                 @endif
 
@@ -157,6 +180,62 @@
         //     window.open(event.detail.url, '_blank');
         // });
     </script>
+
+    <template id="custom-bell-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="#94FF99" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="black" class="w-8 h-8">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+        </svg>
+
+    </template>
+
+    @verbatim
+        <script>
+            function replaceMegaphoneIcon() {
+                const megaphone = document.querySelector('.megaphone button');
+                const megaphone1 = document.querySelector('.megaphone');
+
+                if (megaphone && !megaphone.dataset.replaced) {
+                    const originalIcon = megaphone.querySelector('svg');
+                    const newIconTemplate = document.getElementById('custom-bell-icon');
+
+                    if (originalIcon && newIconTemplate) {
+                        // Clonar el nuevo ícono desde el template
+                        const newIcon = newIconTemplate.content.cloneNode(true).firstElementChild;
+
+                        // Mantener las clases de tamaño del original
+                        newIcon.classList.add(...originalIcon.classList);
+
+                        // Reemplazar
+                        originalIcon.replaceWith(newIcon);
+
+                        // Marcar como reemplazado para evitar loop
+                        megaphone.dataset.replaced = "true";
+
+                        // Tomar el primer div dentro de .megaphone
+                        const firstDiv = megaphone1.querySelector("div");
+
+                        if (firstDiv) {
+                            firstDiv.className = "relative w-6 h-6"; // reemplaza las clases
+                        }
+
+                    }
+                }
+            }
+
+            // Observer para detectar cuando se agrega el botón
+            const observer = new MutationObserver(replaceMegaphoneIcon);
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+
+            // Ejecutar también al cargar la página
+            document.addEventListener("DOMContentLoaded", replaceMegaphoneIcon);
+        </script>
+    @endverbatim
+
 </body>
 
 </html>

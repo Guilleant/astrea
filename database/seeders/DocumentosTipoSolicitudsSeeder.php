@@ -16,7 +16,7 @@ class DocumentosTipoSolicitudsSeeder extends Seeder
     public function run()
     {
         //Nombre de la tabla
-        $tabla = "Documentotiposolicituds";
+        $tabla = "documentotiposolicituds";
 
         Schema::disableForeignKeyConstraints();
 

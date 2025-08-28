@@ -16,7 +16,7 @@ class CuadroUsosSeeder extends Seeder
     public function run()
     {
         //Nombre de la tabla
-        $tabla = "CuadroUsos";
+        $tabla = "cuadrousos";
 
         Schema::disableForeignKeyConstraints();
 

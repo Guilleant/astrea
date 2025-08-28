@@ -16,7 +16,7 @@ class ActividadesPOTSeeder extends Seeder
     public function run()
     {
         //Nombre de la tabla
-        $tabla = "ActividadPOTs";
+        $tabla = "actividadpots";
 
         Schema::disableForeignKeyConstraints();
 

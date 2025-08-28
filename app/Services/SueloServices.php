@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Establecimientoevento;
 use App\Models\Solicitante;
 use App\Models\Suelo;
+use App\Utils\Globals;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\WithPagination;
@@ -115,10 +116,22 @@ class SueloServices
             }
 
             DB::commit();
-            return response()->json(['message' => 'OK'], 200);
+
+            // return response()->json(['message' => 'OK'], 200);
+            $mensaje = 'Ok';
+
+            $datanot = [
+                'title' => 'Solicitud de uso de suelo Creada',
+                'body' => 'Han solicitado la expedición de un certificado de uso de suelo.',
+                'url' => route('respondersuelos', $registrosuelo->id),
+                'rolnotificacion' => ['ProyectaSuelo']
+            ];
+
+            $resp = Globals::usoSueloNotificacion($datanot);
+
+            return response()->json(['message' => 'Ok.<br>' . $resp->getData()->message], 200);
         } catch (\Throwable $th) {
             DB::rollBack();
-            dd($th);
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }

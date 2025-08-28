@@ -16,7 +16,7 @@ class TratamientosSeeder extends Seeder
     public function run()
     {
         //Nombre de la tabla
-        $tabla = "Tratamientos";
+        $tabla = "tratamientos";
 
         Schema::disableForeignKeyConstraints();
 
@@ -24,15 +24,15 @@ class TratamientosSeeder extends Seeder
         DB::table($tabla)->truncate();
 
         //Array con los datos
-        $i=1;
+        $i = 1;
         $datos = [
-            [1, 'Conservación ','E5C8EA'],
-            [2, 'Consolidación moderada ','E7E6E6'],
-            [3, 'Consolidación alta','BDD7EE'],
-            [4, 'Mejoramiento Integral ','FFE0A3'],
-            [5, 'Desarrollo Urbano ','DEB9AA'],
-            [6, 'Renovación Urbana ','CF7790'],
-            [7, 'Consolidación de  equipamientos ','3687A0'],
+            [1, 'Conservación ', 'E5C8EA'],
+            [2, 'Consolidación moderada ', 'E7E6E6'],
+            [3, 'Consolidación alta', 'BDD7EE'],
+            [4, 'Mejoramiento Integral ', 'FFE0A3'],
+            [5, 'Desarrollo Urbano ', 'DEB9AA'],
+            [6, 'Renovación Urbana ', 'CF7790'],
+            [7, 'Consolidación de  equipamientos ', '3687A0'],
         ];
 
         //Insertar los datos
@@ -42,7 +42,7 @@ class TratamientosSeeder extends Seeder
                 'id' => $reg[0],
                 'nombreTto' => $reg[1],
                 'colorTto' => $reg[2],
-               
+
                 //Fecha y hora de Inserción y Actualización
                 'created_at' => date("Y-m-d H:i:s"),
                 'updated_at' => date("Y-m-d H:i:s"),

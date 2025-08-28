@@ -16,7 +16,7 @@ class AreasSeeder extends Seeder
     public function run()
     {
         //Nombre de la tabla
-        $tabla = "Areas";
+        $tabla = "areas";
 
         Schema::disableForeignKeyConstraints();
 
