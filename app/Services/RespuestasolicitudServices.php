@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Mail\UsoSueloMail;
 use App\Models\Respuestasolicitud;
 use App\Models\Respuestasolicitudestado;
 use App\Models\Suelo;
@@ -9,6 +10,7 @@ use App\Utils\Globals;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Livewire\WithPagination;
 
 
@@ -47,6 +49,26 @@ class RespuestasolicitudServices
                 ]
             );
 
+            $mensaje = "";
+
+            //Cuarpo del correo que permite enviar el correo a los solicitantes
+            if ($data['estado'] == 'Aprobado') {
+
+                $datanot = [
+                    'to' => [$registro->suelo->correoNotificacion],
+                    'title' => 'Certificado de uso de suelo creado',
+                    'body' => 'Puede descargar el certificado de uso de suelo en el siguiente link. Digite la cédula y presione la tecla <kbd>Tab</kbd>',
+                    'url' => route('consultarsolicitudsuelos'),
+                ];
+
+                $resp = Globals::sendMailExterno($datanot);
+
+                // exec('php artisan queue:work --stop-when-empty --tries=3 --queue=default > /dev/null 2>&1 &');
+
+                $mensaje .= $resp->getData()->message . '<br>';
+            }
+
+            //Proceso por medio del cual se envían
             $datanot = [
                 'title' => 'Respuesta de uso de suelo Actualizada',
                 'body' => 'Se ha actualizado la respuesta de uso de suelo.',
@@ -54,11 +76,12 @@ class RespuestasolicitudServices
                 'rolnotificacion' => $data['rolnotificacion']
             ];
 
-            Globals::usoSueloNotificacion($datanot);
+            $resp = Globals::usoSueloNotificacion($datanot);
+            $mensaje .= $resp->getData()->message . '<br>';
+
             DB::commit();
 
-
-            return response()->json(['message' => 'OK'], 200);
+            return response()->json(['message' => 'OK<br>' . $mensaje], 200);
         } catch (\Throwable $th) {
             DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);

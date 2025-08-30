@@ -86,7 +86,7 @@ class RespondersolicitudsComponent extends Component
     public function openmodalPreview($doc)
     {
         $this->metadata = $this->getFileMetadata($doc);
-        $this->rutadoc = $this->metadata['url'];
+        $this->rutadoc = $this->metadata ? $this->metadata['url'] : null;
         $this->modalPreview = true;
     }
 

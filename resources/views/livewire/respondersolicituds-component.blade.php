@@ -142,7 +142,7 @@
     </div>
 
     <x-modal wire:model="modalPreview" personalWidth="{{ $personalWidth }}" class="backdrop-blur">
-        <x-slot:actions>
+        @if ($metadata)
             @if ($metadata['mime'] === 'application/pdf')
                 <embed id="visorPDF" src="{{ $rutadoc }}" frameborder="0" width="100%" height="400px">
             @elseif (str_contains($metadata['mime'], 'image/'))
@@ -158,6 +158,12 @@
                     </span>
                 </div>
             @endif
+        @else
+            <x-header subtitle="Documento No Encontrado" separator progress-indicator>
+            </x-header>
+        @endif
+
+        <x-slot:actions>
             <x-button label="Cancel" @click="$wire.modalPreview = false" />
         </x-slot:actions>
     </x-modal>

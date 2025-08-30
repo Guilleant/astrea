@@ -21,6 +21,6 @@ class Solicitante extends Model
 
     public function tipoidentificacion()
     {
-        return $this->belongsTo(TipoIdentificacion::class);
+        return $this->belongsTo(Tipoidentificacion::class);
     }
 }

@@ -113,7 +113,7 @@
     <table class="tabla-encabezado">
         <tr>
             <td>
-                <h2>CERTIFICADO USO DE SUELO N°{{ $data['numero'] }}</h2>
+                <h2>CERTIFICADO USO DE SUELO</h2>
             </td>
             <td><img src="{{ public_path("storage/qrcodes/qr_{$data['numero']}.png") }}" alt="QR Certificado"
                     width="100"></td>
@@ -150,11 +150,24 @@
         </p>
     </div>
     <br>
-    <p class="centrado firmaprincipal" style="text-transform: uppercase; margin:0; padding:0;">
-        <img src="{{ public_path('storage/' . $data['firmasecretario']) }}" alt="Firma Secretario" width="100px"
-            height="50px"><br>
-        <b>{{ $data['secretario'] }}<br>{{ $data['cargosecretario'] }}</b>
-    </p>
+    <table style="width:100%; border-collapse:collapse; margin:0; padding:0;">
+        <tr>
+            <!-- Columna firma (ocupa 4 columnas) -->
+            <td colspan="4" style="text-align:center; vertical-align:middle; margin:0; padding:0;">
+                <p class="centrado firmaprincipal" style="text-transform: uppercase; margin:0; padding:0;">
+                    <img src="{{ public_path('storage/' . $data['firmasecretario']) }}" alt="Firma Secretario"
+                        width="100px" height="50px"><br>
+                    <b>{{ $data['secretario'] }}<br>{{ $data['cargosecretario'] }}</b>
+                </p>
+            </td>
+
+            <!-- Columna QR -->
+            <td style="text-align:center; vertical-align:middle; margin:0; padding:0;">
+                <img src="{{ public_path("storage/qrcodes/qr_{$data['numero']}.png") }}" alt="QR Certificado"
+                    style="width:76px; height:76px;">
+            </td>
+        </tr>
+    </table>
 
     <table class="tabla-firma"
         style="border-collapse: collapse; width:100%; font-size:10px; line-height:1; margin:5px 0 0 0; padding:0;">

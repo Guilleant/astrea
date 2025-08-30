@@ -118,8 +118,6 @@ class SueloServices
             DB::commit();
 
             // return response()->json(['message' => 'OK'], 200);
-            $mensaje = 'Ok';
-
             $datanot = [
                 'title' => 'Solicitud de uso de suelo Creada',
                 'body' => 'Han solicitado la expedición de un certificado de uso de suelo.',
@@ -166,20 +164,31 @@ class SueloServices
 
     public static function paginate($search, $sortBy, $numItems = 5)
     {
-        // return Suelo::orderBy($sortBy['column'], $sortBy['direction'])
-        //     ->where('solicitante_id', 'like', '%' . $search . '%')
-        //     ->orWhere('predio_id', 'like', '%' . $search . '%')
-        //     ->paginate($numItems);
+        $estados = self::getEstadosByRoles();
 
         return Suelo::with('respuesta')
             ->where(function ($q) use ($search) {
                 $q->where('solicitante_id', 'like', '%' . $search . '%')
                     ->orWhere('predio_id', 'like', '%' . $search . '%');
             })
+            ->where(function ($q) use ($estados) {
+                if (in_array('Proyectar', $estados) && in_array('Proyectado', $estados)) {
+                    // Suelos sin respuesta O con respuesta en esos estados
+                    $q->whereDoesntHave('respuesta')
+                        ->orWhereHas('respuesta', function ($sub) use ($estados) {
+                            $sub->whereIn('estado', $estados);
+                        });
+                } else {
+                    // Solo suelos con respuesta en los estados dados
+                    $q->whereHas('respuesta', function ($sub) use ($estados) {
+                        $sub->whereIn('estado', $estados);
+                    });
+                }
+            })
             ->orderByRaw('CASE WHEN NOT EXISTS (
-                            SELECT 1 FROM respuestasolicituds r 
-                            WHERE r.suelo_id = suelos.id
-                        ) THEN 0 ELSE 1 END ASC')
+                        SELECT 1 FROM respuestasolicituds r 
+                        WHERE r.suelo_id = suelos.id
+                    ) THEN 0 ELSE 1 END ASC')
             ->orderBy('created_at', 'asc')
             ->paginate($numItems);
     }
@@ -213,5 +222,24 @@ class SueloServices
             }
         }
         return false;
+    }
+
+    public static function getEstadosByRoles()
+    {
+        if (Auth::user()->hasRole('ProyectaSuelo')) {
+            return ['Verificar', 'Proyectar', 'Proyectado', 'Aprobado'];
+        }
+
+        if (Auth::user()->hasRole('RevisaSuelo')) {
+            return ['Proyectado', 'Revisar', 'Revisado', 'Aprobado'];
+        }
+
+        if (Auth::user()->hasRole('ApruebaSuelo')) {
+            return ['Revisado', 'Aprobar', 'Aprobado'];
+        }
+
+        if (Auth::user()->hasRole(['Super', 'Administrador'])) {
+            return ['Verificar', 'Proyectar', 'Proyectado', 'Revisar', 'Revisado', 'Aprobar', 'Aprobado'];
+        }
     }
 }

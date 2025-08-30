@@ -12,6 +12,7 @@ use App\Services\RespuestasolicitudServices;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 use Exception;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class Globals
@@ -149,7 +150,31 @@ class Globals
 
             return response()->json(['message' => $mensajes], 200);
         } catch (\Throwable $e) {
-            \log()::error("Error en SendEmailJob: " . $e->getMessage());
+            Log::error("Error en SendEmailJob: " . $e->getMessage());
+            if (!$mensajes) {
+                $mensajes .= "{$e->getMessage()}.";
+                return response()->json(['message' => $mensajes], 500);
+            }
+
+            $mensajes .= "<br>{$e->getMessage()}.";
+            return response()->json(['message' => $mensajes], 200);
+        }
+    }
+
+    public static function sendMailExterno($data)
+    {
+        $mensajes = null;
+
+        try {
+            Mail::to($data['to'])->queue(new UsoSueloMail(
+                $data['title'],
+                $data['body'],
+                $data['url']
+            ));
+
+            return response()->json(['message' => "Correo a solicitante enviado."], 200);
+        } catch (\Throwable $e) {
+            Log::error("Error en SendEmailJob: " . $e->getMessage());
             if (!$mensajes) {
                 $mensajes .= "{$e->getMessage()}.";
                 return response()->json(['message' => $mensajes], 500);
