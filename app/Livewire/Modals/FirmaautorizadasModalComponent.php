@@ -70,4 +70,14 @@ class FirmaautorizadasModalComponent extends Component
         $this->reset(['openmodalcreate']);
         $this->dispatch(['cancelModal'])->to(FirmaautorizadasComponent::class);
     }
+
+    public function removeFile($id = null)
+    {
+        if ($id) {
+            unset($this->form->file[$id]);
+        } else {
+            unset($this->form->file);
+            $this->form->file = null;
+        }
+    }
 }

@@ -3,33 +3,53 @@
         <div class="w-full max-w-4xl flex flex-col gap-6">
             <div class="w-full mt-4">
                 <!-- HEADER -->
-                <x-header title="Consultar Solicitudes de Certificados de Uso de Suelos" separator progress-indicator>
-                    <x-slot:middle class="!justify-end">
-                        <div class="flex flex-col gap-4 sm:flex-row justify-end">
+                <x-header title="Consultar Solicitudes de Recibos/Certificados de Uso de Suelos" separator
+                    progress-indicator />
+
+                <div class="flex justify-between flex-col gap-4 sm:flex-row mb-6">
+                    <div>
+                        <fieldset>
                             <div>
-                                <x-input label="Nro. Identificación" wire:model="nroident" wire:blur="rows" clearable
-                                    icon="o-magnifying-glass" inline />
+                                <input type="radio" id="huey" name="drone" value="1" checked
+                                    wire:model.live.debounce="itemconsulta" />
+                                <label for="huey">Recibo</label>
                             </div>
 
                             <div>
-                                <x-input label="Buscar..." wire:model.live.debounce="search" clearable
-                                    icon="o-magnifying-glass" inline />
+                                <input type="radio" id="dewey" name="drone" value="2"
+                                    wire:model.live.debounce="itemconsulta" />
+                                <label for="dewey">Cert. Uso</label>
                             </div>
+                        </fieldset>
+                    </div>
 
-                            <div>
-                                <x-select label="" :options="$items" wire:model.live.debounce="numItems" />
-                            </div>
+                    <div>
+                        <x-input label="Nro. Identificación" wire:model="nroident" wire:blur="rows" clearable
+                            icon="o-magnifying-glass" inline />
+                    </div>
 
-                        </div>
-                    </x-slot:middle>
-                </x-header>
+                    <div>
+                        <x-input label="Buscar..." wire:model.live.debounce="search" clearable icon="o-magnifying-glass"
+                            inline />
+                    </div>
+
+                    <div>
+                        <x-select label="" :options="$items" wire:model.live.debounce="numItems" />
+                    </div>
+                </div>
 
                 <!-- TABLE  -->
                 <x-card>
                     <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
                         @scope('actions', $item)
+
                             <div class="flex justify-items-end">
                                 @if ($item->respuesta)
+                                    @if ($item->respuesta->estado == 'Entregado')
+                                        <x-button icon="o-printer" wire:click="descargarRecibo({{ $item['id'] }})"
+                                            class="btn-ghost btn-sm text-green-500" tooltip="Certificado"
+                                            wire:loading.attr="disabled" />
+                                    @endif
                                     @if ($item->respuesta->estado == 'Aprobado')
                                         <x-button icon="o-printer" wire:click="generarCertificadoSuelo({{ $item['id'] }})"
                                             class="btn-ghost btn-sm text-green-500" tooltip="Certificado"

@@ -56,6 +56,11 @@
                                 class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow w-44">
                                 <ul class="py-2 text-sm text-[#1EC1B1]" aria-labelledby="dropdownLargeButton">
                                     <li>
+                                        <a href="{{ route('solicitudrecibos') }}"
+                                            class="block px-4 py-2 hover:bg-gray-100">Solicitud de recibo</a>
+                                    </li>
+                                    <hr>
+                                    <li>
                                         <a href="{{ route('suelospub') }}"
                                             class="block px-4 py-2 hover:bg-gray-100">Crear
                                             Solicitud</a>
@@ -133,7 +138,7 @@
                 let link = document.getElementById('pdfLink');
                 let fileUrl = payload.url; // 👈 más claro
                 link.setAttribute('href', fileUrl);
-                console.log("atributo href:", link.getAttribute('href'));
+                // console.log("atributo href:", link.getAttribute('href'));
                 link.click();
             });
         });

@@ -165,20 +165,6 @@ class RespuestasolicitudServices
             return new LengthAwarePaginator([], 0, $numItems);
         }
 
-        // return Respuestasolicitud::with(['suelo.solicitante', 'suelo.establecimientoEvento'])
-        //     ->whereHas('suelo.solicitante', function ($q) use ($nroIdent) {
-        //         $q->where('nroIdentificacion', $nroIdent);
-        //     })
-        //     ->whereHas('suelo.establecimientoEvento', function ($q) use ($search) {
-        //         $q->where('razonSocial_Evento', 'like', '%' . $search . '%');
-        //     })
-        //     ->orderBy(
-        //         Suelo::select('created_at')
-        //             ->whereColumn('suelos.id', 'respuestasolicituds.suelo_id'),
-        //         $sortBy['direction'] // solo tomamos la dirección de $sortBy
-        //     )
-        //     ->paginate($numItems);
-
         return Suelo::with(['solicitante', 'establecimientoEvento'])
             ->whereHas('solicitante', function ($q) use ($nroIdent) {
                 $q->where('nroIdentificacion', $nroIdent);

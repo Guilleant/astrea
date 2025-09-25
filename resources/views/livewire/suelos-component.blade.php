@@ -14,16 +14,10 @@
 
             </div>
         </x-slot:middle>
-        {{-- <x-slot:actions>
-            <x-button label="Filtrar" @click="$wire.drawer = true" responsive icon="o-funnel" />
-        </x-slot:actions> --}}
     </x-header>
 
     <!-- TABLE  -->
     <x-card>
-        {{-- <x-button label="Nuevo" icon="o-document-plus" class="btn-primary" @click="$wire.openModalCreate()"
-            wire:loading.attr="disabled" /> --}}
-
         <x-table :headers="$headers" :rows="$rows" :sort-by="$sortBy" with-pagination>
             @scope('actions', $item)
                 <div class="flex justify-items-end">
@@ -91,25 +85,4 @@
     </x-modal>
 
     @livewire('modals.suelos-modal-component', ['openmodalcreatesuelo' => $openmodalcreatesuelo, 'idEditsuelo' => $idEditsuelo], key($idmodalcreate))
-
-    {{-- <a id="pdfLink" href="" target="_blank" style="display:none;"></a> --}}
-
 </div>
-
-@push('js')
-    {{-- <script>
-        document.addEventListener("livewire:initialized", () => {
-            Livewire.on('open-pdf', (payload) => {
-                let link = document.getElementById('pdfLink');
-                let fileUrl = payload.url; // 👈 más claro
-                link.setAttribute('href', fileUrl);
-                console.log("atributo href:", link.getAttribute('href'));
-                link.click();
-            });
-        });
-
-        // window.addEventListener('open-pdf', event => {
-        //     window.open(event.detail.url, '_blank');
-        // });
-    </script> --}}
-@endpush

@@ -2,9 +2,13 @@
 
 namespace App\Livewire;
 
+use App\Services\RespuestarecibosueloServices;
 use App\Services\RespuestasolicitudServices;
+use App\Services\SolicitudreciboServices;
 use App\Utils\Globals;
+use Exception;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -35,6 +39,13 @@ class ConsultarsolicitudComponent extends Component
             'name' => '100'
         ],
     ];
+
+    public $consultar = [
+        ['id' => 1, 'name' => 'Recibos'],
+        ['id' => 2, 'name' => 'Uso de suelos'],
+    ];
+
+    public $itemconsulta;
 
     public bool $drawer = false;
 
@@ -67,11 +78,13 @@ class ConsultarsolicitudComponent extends Component
     {
         $this->headers = $this->headers();
         $this->numItems = $this->items[0]['id'];
+        $this->itemconsulta = $this->consultar[0]['id'];
     }
 
     #[Layout('components.layouts.publica')]
     public function render()
     {
+        $this->headers = $this->headers();
         $rows = $this->rows();
         return view('livewire.consultarsolicitud-component', compact('rows'));
     }
@@ -92,19 +105,31 @@ class ConsultarsolicitudComponent extends Component
 
     public function headers(): array
     {
+        if ($this->itemconsulta == 2) {
+            return [
+                ['key' => 'establecimientoEvento.razonSocial_Evento', 'label' => 'Establecimiento/Evento', 'class' => 'w-64'],
+                ['key' => 'created_at', 'label' => 'Fecha', 'class' => 'w-20'],
+                ['key' => 'respuesta.estado', 'label' => 'Estado', 'class' => 'w-20']
+            ];
+        }
+
         return [
-            ['key' => 'establecimientoEvento.razonSocial_Evento', 'label' => 'Establecimiento/Evento', 'class' => 'w-64'],
+            ['key' => 'solicitante.nombreSolicitante', 'label' => 'Solicitante', 'class' => 'w-64'],
             ['key' => 'created_at', 'label' => 'Fecha', 'class' => 'w-20'],
             ['key' => 'respuesta.estado', 'label' => 'Estado', 'class' => 'w-20']
         ];
     }
+
 
     /**
      * Obtener datos de la fila de la tabla
      */
     public function rows(): LengthAwarePaginator
     {
-        return  RespuestasolicitudServices::paginateconsulta($this->search, $this->nroident, $this->sortBy, $this->numItems);
+        if ($this->itemconsulta == 2) {
+            return  RespuestasolicitudServices::paginateconsulta($this->search, $this->nroident, $this->sortBy, $this->numItems);
+        }
+        return  RespuestarecibosueloServices::paginateconsulta($this->search, $this->nroident, $this->sortBy, $this->numItems);
     }
 
     public function updatedSortBy()
@@ -153,5 +178,38 @@ class ConsultarsolicitudComponent extends Component
         } else {
             $this->warning($response->getData()->message, position: 'toast-bottom');
         }
+    }
+
+    public function descargarRecibo($idrecibo = 0)
+    {
+        $ruta = SolicitudreciboServices::getRutaRecibo($idrecibo);
+        $this->descargarArchivo($ruta);
+    }
+
+    public function descargarArchivo($ruta = '')
+    {
+        try {
+            if ($ruta && Storage::disk('public')->exists($ruta)) {
+                // URL pública para abrir en navegador
+                $url = asset("storage/{$ruta}");
+
+                // si se llama desde Livewire
+                $this->dispatch('open-pdf', url: $url);
+            } else {
+                $this->error("Error al Descargar", "El archivo no existe.", position: 'toast-bottom');
+            }
+        } catch (Exception $e) {
+            $this->error("Error al Descargar", $e->getMessage(), position: 'toast-bottom');
+        }
+    }
+
+    public function puedeDescargar()
+    {
+        return $this->itemconsulta == 1;
+    }
+
+    public function puedeGenerar()
+    {
+        return $this->itemconsulta == 2;
     }
 }

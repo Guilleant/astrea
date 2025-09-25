@@ -29,6 +29,8 @@ class CreateAgentesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('agentes');
+        Schema::enableForeignKeyConstraints();
     }
 }

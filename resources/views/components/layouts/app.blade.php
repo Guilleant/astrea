@@ -139,6 +139,10 @@
                 </x-menu-sub>
 
                 <x-menu-sub title="Uso de suelos" icon="o-clipboard-document-list">
+                    @hasanyrole('Administrador|Super|ProyectaSuelo')
+                        <x-menu-item title="Recibos" icon="o-pencil-square" link="{{ route('recibos') }}" />
+                    @endhasanyrole
+
                     @hasanyrole('Administrador|Super|ProyectaSuelo|RevisaSuelo|ApruebaSuelo')
                         <x-menu-item title="Solicitudes" icon="o-pencil-square" link="{{ route('suelos') }}" />
                         <x-menu-item title="Respuestas" icon="o-chat-bubble-left-right"
@@ -171,7 +175,7 @@
                 let link = document.getElementById('pdfLink');
                 let fileUrl = payload.url; // 👈 más claro
                 link.setAttribute('href', fileUrl);
-                console.log("atributo href:", link.getAttribute('href'));
+                // console.log("atributo href:", link.getAttribute('href'));
                 link.click();
             });
         });
@@ -225,11 +229,13 @@
             }
 
             // Observer para detectar cuando se agrega el botón
-            const observer = new MutationObserver(replaceMegaphoneIcon);
-            observer.observe(document.body, {
-                childList: true,
-                subtree: true
-            });
+            if (typeof observer === "undefined") {
+                let observer = new MutationObserver(replaceMegaphoneIcon);
+                observer.observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
+            }
 
             // Ejecutar también al cargar la página
             document.addEventListener("DOMContentLoaded", replaceMegaphoneIcon);

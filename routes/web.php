@@ -17,10 +17,14 @@ use App\Livewire\EstablecimientoeventosComponent;
 use App\Livewire\FichasComponent;
 use App\Livewire\FirmaautorizadasComponent;
 use App\Livewire\PrediosComponent;
+use App\Livewire\RespondersolicitudreciboComponent;
 use App\Livewire\RespondersolicitudsComponent;
+use App\Livewire\RespuestasolicitudrecibosComponent;
 use App\Livewire\RoleComponent;
 use App\Livewire\SectorsComponent;
 use App\Livewire\SolicitantesComponent;
+use App\Livewire\SolicitudrecibosComponent;
+use App\Livewire\SolicitudrecibosPublicaComponent;
 use App\Livewire\SuelosComponent;
 use App\Livewire\SuelosPublicaComponent;
 use App\Livewire\TrazabilidadsComponent;
@@ -35,7 +39,9 @@ use App\Livewire\UsersComponent;
 use App\Livewire\VerificaCertificadosusosuelosComponent;
 use App\Livewire\VigenciasComponent;
 use App\Models\Documentotiposolicitud;
+use App\Models\Respuestasolicitudrecibo;
 use App\Models\Ticket;
+use App\Services\RespuestasolicitudreciboServices;
 
 Route::get('login', function () {
     return view('auth.login');
@@ -102,14 +108,18 @@ Route::group(['middleware' => ['auth', 'role:Administrador|Super']], function ()
 Route::group(
     ['middleware' => ['auth', 'role:ProyectaSuelo|RevisaSuelo|ApruebaSuelo']],
     function () {
+        Route::get('/recibos', SolicitudrecibosComponent::class)->name('recibos');
         Route::get('/suelos', SuelosComponent::class)->name('suelos');
         Route::get('/respondersuelos/{idsuelo}', RespondersolicitudsComponent::class)->name('respondersuelos');
+        Route::get('/respondersolicitudrecibos/{idrecibo}', RespuestasolicitudrecibosComponent::class)->name('respondersolicitudrecibos');
     }
 );
 
 Route::get('/suelospub', SuelosPublicaComponent::class)->name('suelospub');
 Route::get('/verificar-certificado/{idcert}', VerificaCertificadosusosuelosComponent::class)->name('verificar-certificado');
 Route::get('/consultarsolicitudsuelos', ConsultarsolicitudComponent::class)->name('consultarsolicitudsuelos');
+
+Route::get('/solicitudrecibos', SolicitudrecibosPublicaComponent::class)->name('solicitudrecibos');
 
 Route::group(
     ['middleware' => ['auth', 'role:Administrador|Super|Usuario']],
