@@ -21,22 +21,9 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
 
-        $this->call(BasicosSeeder::class);
-        $this->call(RegionDptoMunicipioSeeder::class);
         $this->call([
-            ActividadesPOTSeeder::class,
-            AreasSeeder::class,
-            CuadroUsosSeeder::class,
-            DestinosSeeder::class,
-            FichasSeeder::class,
-            PrediosSeeder::class,
-            TratamientosSeeder::class,
-            TipoSolicitudsSeeder::class,
-            DocumentosSeeder::class,
             TipoIdentificacionsSeeder::class,
-            DocumentosTipoSolicitudsSeeder::class,
-            SectorsSeeder::class,
-            DocumentosTipoSolicitudsSeeder::class,
+            BasicosSeeder::class,
         ]);
 
         // \App\Models\Resena::factory(30)->create();

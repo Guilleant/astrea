@@ -33,6 +33,8 @@
             }
         }
     </style>
+
+    @stack('miscss')
 </head>
 
 <body class="min-h-screen font-sans antialiased bg-base-200/50 dark:bg-base-200">
@@ -58,7 +60,7 @@
             <x-app-brand class="p-5 pt-3" />
 
             {{-- MENU --}}
-            <x-menu activate-by-route>
+            <x-menu activate-by-route class="w-full">
                 {{-- User --}}
                 @if ($user = auth()->user())
                     {{-- <x-menu-separator /> --}}
@@ -70,18 +72,8 @@
                         </x-slot:actions>
                     </x-list-item>
                     <x-menu-separator />
-                    <x-list-item :item="['name' => null]" no-separator no-hover class="-mx-2 !-my-2 rounded">
-                        <x-slot:value>
-                            Notificaciones
-                        </x-slot:value>
-                        <x-slot:actions>
-                            <livewire:megaphone />
-                        </x-slot:actions>
-                    </x-list-item>
-                    <x-menu-separator />
                 @endif
 
-                {{-- <x-menu-item title="Inicio" icon="o-home" link="{{ route('inicio') }}" /> --}}
                 <li>
                     <a href="{{ route('inicio') }}"
                         class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-gray-100">
@@ -101,52 +93,21 @@
 
                 <x-menu-sub title="Básicos" icon="o-cog">
                     @hasanyrole('Administrador|Super')
-                        <x-menu-item title="Actividades POT" icon="o-rectangle-stack" link="{{ route('actividadpots') }}" />
-                        <x-menu-item title="Tipos Identificación" icon="o-rectangle-stack"
-                            link="{{ route('tipoidentificacions') }}" />
-                        <x-menu-item title="Firmas Autorizadas" icon="o-rectangle-stack"
-                            link="{{ route('firmaautorizadas') }}" />
-                        <x-menu-item title="Firmas Asignadas" icon="o-rectangle-stack" link="{{ route('certsfirmas') }}" />
+                        <x-menu-item title="Tipo de Valores" icon="o-rectangle-stack" link="{{ route('tipovalores') }}" />
+                        <x-menu-item title="Valores" icon="o-rectangle-stack" link="{{ route('valores') }}" />
+                        <x-menu-item title="Estados" icon="o-rectangle-stack" link="{{ route('estados') }}" />
+                        <x-menu-item title="Entidades" icon="o-rectangle-stack" link="{{ route('entidades') }}" />
+                        <x-menu-item title="Dependencias" icon="o-rectangle-stack" link="{{ route('dependencias') }}" />
                     @endhasanyrole
                 </x-menu-sub>
 
-                <x-menu-sub title="Cuadro de usos" icon="o-arrow-path-rounded-square">
-                    @hasanyrole('Administrador|Super')
-                        <x-menu-item title="Vigencias" icon="o-rectangle-stack" link="{{ route('vigencias') }}" />
-                        <x-menu-item title="Fichas" icon="o-rectangle-stack" link="{{ route('fichas') }}" />
-                        <x-menu-item title="Tratamientos" icon="o-rectangle-stack" link="{{ route('tratamientos') }}" />
-                        <x-menu-item title="Áreas" icon="o-rectangle-stack" link="{{ route('areas') }}" />
-                        <x-menu-item title="Cuadros de uso" icon="o-rectangle-stack" link="{{ route('cuadrousos') }}" />
+                <x-menu-sub title="Procesos" icon="o-clipboard-document-list">
+                    @hasanyrole('Administrador|Super|Juridica|Dependencia')
+                        <x-menu-item title="Abogados" icon="o-pencil-square" link="{{ route('abogados') }}" />
+                        <x-menu-item title="Demandantes" icon="o-pencil-square" link="{{ route('demandantes') }}" />
                     @endhasanyrole
-                </x-menu-sub>
-
-                <x-menu-sub title="Predios" icon="o-building-storefront">
-                    @hasanyrole('Administrador|Super')
-                        <x-menu-item title="Destinos" icon="o-rectangle-stack" link="{{ route('destinos') }}" />
-                        <x-menu-item title="Predios" icon="o-rectangle-stack" link="{{ route('predios') }}" />
-                    @endhasanyrole
-                </x-menu-sub>
-
-                <x-menu-sub title="Básico Solicitudes" icon="o-pencil">
-                    @hasanyrole('Administrador|Super')
-                        <x-menu-item title="Documentos" icon="o-rectangle-stack" link="{{ route('documentos') }}" />
-                        <x-menu-item title="Tipos" icon="o-rectangle-stack" link="{{ route('tiposolicituds') }}" />
-                        <x-menu-item title="Establecimientos o Eventos" icon="o-rectangle-stack"
-                            link="{{ route('establecimientos') }}" />
-                        <x-menu-item title="Solicitantes" icon="o-rectangle-stack" link="{{ route('solicitantes') }}" />
-                        <x-menu-item title="Sectores" icon="o-rectangle-stack" link="{{ route('sectors') }}" />
-                    @endhasanyrole
-                </x-menu-sub>
-
-                <x-menu-sub title="Uso de suelos" icon="o-clipboard-document-list">
-                    @hasanyrole('Administrador|Super|ProyectaSuelo')
-                        <x-menu-item title="Recibos" icon="o-pencil-square" link="{{ route('recibos') }}" />
-                    @endhasanyrole
-
-                    @hasanyrole('Administrador|Super|ProyectaSuelo|RevisaSuelo|ApruebaSuelo')
-                        <x-menu-item title="Solicitudes" icon="o-pencil-square" link="{{ route('suelos') }}" />
-                        <x-menu-item title="Respuestas" icon="o-chat-bubble-left-right"
-                            link="{{ route('dashboard') }}" />
+                    @hasanyrole('Administrador|Super|Juridica|Dependencia|Abogado')
+                        <x-menu-item title="Procesos" icon="o-chat-bubble-left-right" link="{{ route('procesos') }}" />
                     @endhasanyrole
                 </x-menu-sub>
             </x-menu>
@@ -154,7 +115,15 @@
 
         {{-- The `$slot` goes here --}}
         <x-slot:content>
-            {{ $slot }}
+            <div class="flex">
+                <div class="flex-1">
+                    {{ $slot }}
+                </div>
+                <div class="flex-none">
+                    <livewire:megaphone />
+                </div>
+
+            </div>
         </x-slot:content>
     </x-main>
 
@@ -186,8 +155,8 @@
     </script>
 
     <template id="custom-bell-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="#94FF99" viewBox="0 0 24 24" stroke-width="1.5"
-            stroke="black" class="w-8 h-8">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="#94FF99" viewBox="0 0 24 24" stroke-width="1.5" stroke="black"
+            class="w-8 h-8">
             <path stroke-linecap="round" stroke-linejoin="round"
                 d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
         </svg>
@@ -210,6 +179,7 @@
 
                         // Mantener las clases de tamaño del original
                         newIcon.classList.add(...originalIcon.classList);
+                        newIcon.classList.remove('fill-black');
 
                         // Reemplazar
                         originalIcon.replaceWith(newIcon);

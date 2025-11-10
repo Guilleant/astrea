@@ -8,6 +8,7 @@ use App\Mail\UsoSueloMail;
 use App\Models\User;
 use App\Notifications\CertUsoMailNotification;
 use App\Services\CertificadoDompdfServices;
+use App\Services\DependenciasServices;
 use App\Services\RespuestasolicitudServices;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
@@ -27,6 +28,7 @@ class Globals
     const W_5XL = '5xl';
     const W_6XL = '6xl';
     const W_7XL = '7xl';
+    const W_SC2XL = 'screen-2xl';
 
     public static function generarPdfSuelo($idsuelo)
     {
@@ -123,7 +125,7 @@ class Globals
         return "{$diaTexto} ({$dia}) días del mes de {$mes} de {$anio}";
     }
 
-    public static function usoSueloNotificacion($data)
+    public static function redireccionProcesoNotificacion($data)
     {
         $mensajes = null;
 
@@ -132,19 +134,18 @@ class Globals
                 $data['title'], // Notification Title
                 $data['body'], // Notification Body
                 $data['url'], // Optional: URL. Megaphone will add a link to this URL within the Notification display.
-                'Más...' // Optional: Link Text. The text that will be shown on the link button.
+                // 'Más...' // Optional: Link Text. The text that will be shown on the link button.
             );
 
-            $users = User::role($data['rolnotificacion'])->get();
+            $dep = DependenciasServices::getById($data['dependencia_id']);
+            $user = $dep?->user;
+            $user?->notify($notification);
 
-            foreach ($users as $user) {
-                $user->notify($notification);
-            }
             $mensajes = "Notificaciones enviadas.";
 
-            foreach ($users as $user) {
-                $user->notify(new CertUsoMailNotification($data));
-            }
+            // $user?->notify(new CertUsoMailNotification($data));
+            $data['to'] = $user?->email;
+            self::sendMailExterno($data);
 
             $mensajes .= "<br>Correos enviados.";
 

@@ -35,6 +35,7 @@ class CertUsoMailNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
+            ->subject($this->data['subject'] ?? 'Notificación del Sistema')
             ->line($this->data['title'])
             ->line($this->data['body'])
             ->action('Notification Action', $this->data['url'])

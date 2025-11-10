@@ -1,0 +1,40 @@
+/* ============================
+   FIX para MaryUI Choices dentro de modales
+   ============================ */
+
+/* El modal no debe recortar el contenido */
+.modal-box {
+    overflow: visible !important;
+}
+
+/* La lista desplegable debe flotar encima */
+.choices__list--dropdown,
+.choices__list[aria-expanded] {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    z-index: 9999 !important;
+    /* bien alto para estar sobre el modal */
+    width: 100% !important;
+    max-height: 20rem !important;
+    /* ajusta si necesitas más espacio */
+    overflow-y: auto !important;
+    background-color: white !important;
+    /* asegura contraste */
+    border-radius: 0.5rem;
+    /* bordes bonitos */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    /* sombra para distinguir */
+}
+
+/* Opcional: mejorar los items */
+.choices__item--selectable {
+    padding: 0.5rem 1rem;
+}
+
+.choices__item--selectable.is-highlighted {
+    background-color: #f3f4f6;
+    /* Tailwind gray-100 */
+    color: #111827;
+    /* Tailwind gray-900 */
+}

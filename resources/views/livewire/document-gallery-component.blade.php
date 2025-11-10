@@ -16,7 +16,7 @@
                             <span class="text-gray-600">Archivo no disponible</span>
                         </div>
                     @else
-                        @if (in_array($evidencia->extension, ['png', 'jpg', 'jpeg', 'gif']))
+                        @if (Str::endsWith(strtolower($evidencia->ruta), ['.png', '.jpg', '.jpeg', '.gif']))
                             <!-- Imagen -->
                             <img src="{{ Storage::url($evidencia->ruta) }}" alt="Document"
                                 class="w-full h-40 object-cover rounded shadow cursor-pointer"

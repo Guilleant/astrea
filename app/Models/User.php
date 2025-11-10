@@ -47,23 +47,18 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    public function userEmpresa()
+    public function dependencia()
     {
-        return $this->hasMany(UserEmpresa::class, 'user_id');
+        return $this->belongsTo(Dependencia::class);
     }
 
-    public function agente()
+    public function abogado()
     {
-        return $this->hasOne(Agente::class, 'user_id');
+        return $this->hasOne(Abogado::class);
     }
 
-    public function firma()
+    public function redireccions()
     {
-        return $this->hasOne(Firmaautorizada::class);
-    }
-
-    public function estadosrespuestasolicitud()
-    {
-        return $this->hasMany(Respuestasolicitudestado::class);
+        return $this->hasMany(Redireccion::class);
     }
 }

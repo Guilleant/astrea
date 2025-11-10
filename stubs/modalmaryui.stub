@@ -2,6 +2,7 @@
 
 namespace $NAMESPACE$;
 
+use App\Livewire\$CLASS_NAME$sComponent;
 use App\Livewire\Forms\$CLASS_NAME$Form;
 use App\Models\$CLASS_NAME$;
 use App\Services\$CLASS_NAME$Services;
@@ -58,6 +59,6 @@ class $CLASS_NAME$sModalComponent extends Component
     public function cancel()
     {
         $this->reset(['openmodalcreate']);
-        $this->dispatch(['cancelModal'])->to($CLASS_NAME$Component::class);
+        $this->dispatch(['cancelModal'])->to($CLASS_NAME$sComponent::class);
     }
 }

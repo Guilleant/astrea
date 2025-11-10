@@ -161,13 +161,6 @@ class UserServices
                         $data
                     );
                 }
-                // $registro = UserEmpresa::updateOrCreate(
-                //     [
-                //         'user_id' => $data['user_id'],
-                //         'empresa_id' => $data['empresa_id']
-                //     ],
-                //     $data,
-                // );
             }
             DB::commit();
             return response()->json(['message' => 'OK'], 200);
@@ -177,8 +170,19 @@ class UserServices
         }
     }
 
-    public static function allselect()
+    public static function allselect($tipo = null)
     {
-        return User::select('id', 'name')->get();
+        $roles = [];
+        if ($tipo == 1) { //Rol de Dependencia
+            $roles = ['Dependencia'];
+        } elseif ($tipo == 2) { //Rol de Abogado
+            $roles = ['Abogado'];
+        }
+
+        // Se obtienen los id de los usuarios que tienen el/los rol/roles especificado(s)
+        $users = User::role($roles)->get()->pluck('id')->toArray();
+        return User::select('id', 'name')
+            ->whereIn('id', $users)
+            ->get();
     }
 }

@@ -29,5 +29,15 @@ export default {
             pattern: /(max|min)-(w)-(sm|md|lg|xl|2xl|3xl|4xl|5xl|6xl|7xl)/,
             variants: ["sm", "md", "lg", "xl"],
         },
+        {
+            // Para grid-cols de 1 a 12 (ajusta si necesitas más)
+            pattern: /grid-cols-(\d+)/,
+            variants: ["sm", "md", "lg", "xl"],
+        },
+        {
+            // col-span de 1 a 12
+            pattern: /col-span-(\d+)/,
+            variants: ["sm", "md", "lg", "xl"],
+        },
     ],
 };
