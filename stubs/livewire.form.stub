@@ -1,0 +1,40 @@
+<?php
+
+namespace $NAMESPACE$;
+
+use App\Models\$CLASS_NAME$;
+use App\Services\$CLASS_NAME$Services;
+use Livewire\Attributes\Validate;
+use Livewire\Form;
+
+class $CLASS_NAME$Form extends Form
+{
+    #[Validate('required', as: 'Nombre del $CLASS_NAME$',  message: 'El :attribute Es Obligatorio')]
+    $ATTRIBUTES_MODEL$
+
+    public $editId = null;
+    public ?$CLASS_NAME$ $modelItem = null;
+
+    public function save()
+    {
+        $this->validate();
+
+        $data = [
+            'id' => $this->editId,
+            $DATA_MODEL$
+        ];
+
+        $resp = $CLASS_NAME$Services::upsert($data);
+
+        $this->reset();
+
+        return $resp;
+    }
+
+    public function set$CLASS_NAME$(?$CLASS_NAME$ $modelItem = null)
+    {
+        $this->modelItem = $modelItem;
+        $this->editId = $modelItem->id;
+        $ASSIGN_MODEL$
+    }
+}

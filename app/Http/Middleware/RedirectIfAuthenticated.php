@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use App\Providers\RouteServiceProvider;
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
+
+class RedirectIfAuthenticated
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     */
+    public function handle(Request $request, Closure $next, string ...$guards): Response
+    {
+        $guards = empty($guards) ? [null] : $guards;
+
+        foreach ($guards as $guard) {
+            if (Auth::guard($guard)->check()) {
+                // ********* Mio
+                $user = Auth::user()->propietarioarrendatario;
+                // dd($user);
+                if (!$user) {
+                    return redirect(route('dashboard'));
+                }
+
+                if ($user->tipo == 'Pautar') {
+                    //Vista principal del Arrendatario
+                    return redirect()->intended(route('inicio'));
+                }
+
+                //Vista principal del Propietario
+                return redirect()->intended(route('inicio'));
+
+                // return redirect(RouteServiceProvider::HOME);
+            }
+        }
+
+        return $next($request);
+    }
+}
